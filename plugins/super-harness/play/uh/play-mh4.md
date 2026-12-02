@@ -23,6 +23,7 @@ STOP: the builder approves the patch
 - Grep every agent and skill file for an instruction that contradicts a rule (the design agent's
   "never invent a look" once cancelled three directions).
 - Check each step's named agent and skills against what its Do lines need.
+- Any reorder updates `uh0.3-run-mode.md` § The order in the same commit; grep every place that states run order, not just the labels.
 - Patch: rewrite to fit, as a diff. Log a line in the firm's harness change log.
 
 ## The new model pass

@@ -2,7 +2,7 @@
 
 Serves: both lines in `objective.md`. Nothing gets nurtured, priced or built toward either line
 for someone who isn't in the CRM; this is the firm's own house first (rule 33).
-Runs in: every run, every mode, first (after [Setup Code](setup-code.md) for anyone not on Claude
+Runs in: every run, every mode, after UH0.0 (and after [Setup Code](setup-code.md) for anyone not on Claude
 Code). Entry: a name and one way to reach them, and `profile.md` from [UH0.0](uh0.0-profile.md).
 Agent: writer: the main session (needs Write for run.md and the built-in browser on
 the CRM, or `crm.md` in the run folder by default) · checker `critic`

@@ -1,7 +1,7 @@
 # The Super Harness: index
 
 The whole play, as a table of contents. Detail lives in the step files; every step names its
-objective, agent, skills, output and exit ([template](step-template.md)). Play v2.
+objective, agent, skills, output and exit ([template](step-template.md)). Play v3.
 
 ## The ultra harness: three loops, each made of micro loops
 
