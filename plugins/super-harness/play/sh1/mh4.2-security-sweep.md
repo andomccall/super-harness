@@ -3,7 +3,7 @@
 Serves: the long term line in `objective.md`. One leaked record or runaway bill ends trust faster than any feature
 builds it; this proves the live app holds its keys, roles, data and spend.
 Runs in: every mode with SH1. Entry: mh4.1 done.
-Agent: writer `build` (`db` for policies) · checker `review`, plus `compliance` when UH1.1e marked regulated data
+Agent: writer `build` (`db` for policies) · checker `review`, plus `compliance` when UH0.4e marked regulated data
 Skills: `/security-review`
 STOP: none (a key rotation or a live integration flip found here is a gate: [gates](../gates.md))
 

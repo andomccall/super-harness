@@ -3,8 +3,8 @@
 Serves: both lines in `objective.md`. Discovery ends in one call that names what moves the short
 term line first and parks the rest, so the client trusts the restraint and the long term phase
 two is already written.
-Runs in: every mode with SH1, after UH2. Entry: the UH1 core, the SH1 add-on (mh1.1e, mh1.1f,
-mh1.1i) and the UH2 boards done.
+Runs in: every mode with SH1, after UH0.7. Entry: the UH0 discovery core, the SH1 add-on (mh1.1e, mh1.1f,
+mh1.1i) and the UH0.7 boards done.
 Agent: writer `scout` · checker `critic`
 Skills: `discovery` (phase 5, the verdict report)
 STOP: none (the client hears it at mh1.3 with the proposal)
@@ -19,7 +19,7 @@ STOP: none (the client hears it at mh1.3 with the proposal)
 - mh1.1l2 Name each first item and the objective line it moves, short or long.
 - mh1.1l3 Give each parked item one line on why not now.
 - mh1.1l4 Read the order from the stage and the mode in `run.md`: when SH2 is in the mode, SH2 mh1 runs after SH1 mh1.2; only its launch (SH2 mh3) waits for the system to be live. Stage 2 does the production checklist first.
-- mh1.1l5 If the client has no CRM of their own (UH1.1b), put it in the call ([rule 33](../rules.md)).
+- mh1.1l5 If the client has no CRM of their own (UH0.4b), put it in the call ([rule 33](../rules.md)).
 - mh1.1l6 Put first what moves the 90 day line in `objective.md`; only when it doesn't decide, the system goes first and site work after.
 - mh1.1l7 Name a new site asked for at intake as an SH1 build in this same proposal (mh1.2a3).
 - mh1.1l8 Write every buy verdict from mh1.1j as "buy X", not as a build.

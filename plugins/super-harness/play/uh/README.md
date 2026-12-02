@@ -1,8 +1,18 @@
 # The ultra harness (UH): index
 
-[Setup Code](setup-code.md) for anyone not on Claude Code yet, then UH0, UH1 and UH2, once per
-client, then any combination of the super harnesses, declared in UH0.3. "Ultra harness" is a
-run mode name, never a price.
+Three loops, each made of micro loops. "Ultra harness" names the run, never a price.
+
+| Loop | Micro loops |
+|---|---|
+| UH0 Front door | UH0.0 to UH0.7, below, once per client |
+| UH1 Win and build | [SH1 Build](../sh1/README.md), [SH2 Sales and marketing](../sh2/README.md) |
+| UH2 Scale | [SH3 Team and scale](../sh3/README.md), [SH4 Retain and expand](../sh4/README.md) [draft], which closes back to UH0 |
+
+Each super harness runs alone or in any combination, in the order UH0.3 declares.
+
+## UH0 Front door
+
+[Setup Code](setup-code.md) for anyone not on Claude Code yet, then:
 
 | Step | File |
 |---|---|
@@ -10,11 +20,11 @@ run mode name, never a price.
 | UH0.1 The client in the CRM, on the phase bar | [uh0.1-crm.md](uh0.1-crm.md) |
 | UH0.2 The objective, short and long term | [uh0.2-objective.md](uh0.2-objective.md) |
 | UH0.3 The run mode | [uh0.3-run-mode.md](uh0.3-run-mode.md) |
-| UH1 Discovery: the core, then each harness's add-on | [uh1-discovery.md](uh1-discovery.md) |
-| UH1.1 The starting point | [uh1.1-starting-point.md](uh1.1-starting-point.md) |
-| UH1.2 Intake | [uh1.2-intake.md](uh1.2-intake.md) |
-| UH1.3 The interview | [uh1.3-interview.md](uh1.3-interview.md) |
-| UH2 Design: the boards and the client's pick | [uh2-design.md](uh2-design.md) |
+| UH0.4 to UH0.6 Discovery: the core, then each harness's add-on | [uh0-discovery.md](uh0-discovery.md) |
+| UH0.4 The starting point | [uh0.4-starting-point.md](uh0.4-starting-point.md) |
+| UH0.5 Intake | [uh0.5-intake.md](uh0.5-intake.md) |
+| UH0.6 The interview | [uh0.6-interview.md](uh0.6-interview.md) |
+| UH0.7 Design: the boards and the client's pick | [uh0.7-design.md](uh0.7-design.md) |
 | Then SH1, SH2, SH3 in the UH0.3 order | [../sh1/](../sh1/README.md), [../sh2/](../sh2/README.md), [../sh3/](../sh3/README.md) |
 
 ## Used at every step
@@ -34,5 +44,5 @@ per harness, § Open questions) and `objective.md`. Every output a step names la
 
 ## Reporting
 
-Every update is the step with its prefix: "UH1.2, next UH1.3", "SH2 mh1.4 STOP". Never "done"
+Every update is the step with its prefix: "UH0.5, next UH0.6", "SH2 mh1.4 STOP". Never "done"
 without the step. Run local with bypass permissions; bypass never skips a STOP or a gate.

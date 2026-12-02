@@ -13,7 +13,7 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 ## Input
 - the books or their exports (A2), bank statements (A1), agreements (A11), subscription bills
   (A12), each from the client's storage or `<run>/sh3/sources/`
-- the UH1 core's stack map and its cost column; the money picture in `<run>/sh3/intake.md`
+- the UH0 discovery core's stack map and its cost column; the money picture in `<run>/sh3/intake.md`
 
 ## Do
 - SH3 mh1.2a Write the last 12 months from the books: revenue by line, gross margin, the top

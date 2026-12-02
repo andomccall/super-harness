@@ -14,7 +14,7 @@ The four mh3 steps roll into one page for the Monthly Initiative Checkpoint (SH3
 ## Input
 - `<run>/sh3/months/YYYY-MM.md` § Close, People, Compliance, Pipeline
 - `objective.md`; `okrs.md` once approved; the OMI score line from the last check
-- the picked look ([UH2](../uh/uh2-design.md)), when the page is shown as more than the file
+- the picked look ([UH0.7](../uh/uh0.7-design.md)), when the page is shown as more than the file
 
 ## Do
 - SH3 mic1 Write the page in this order: the objective lines and pace against each; the closed

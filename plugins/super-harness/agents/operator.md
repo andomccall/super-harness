@@ -9,7 +9,7 @@ then `sh3/README.md`.
 ## Every run
 - Read the index, the run's `run.md` and `objective.md`, the company mod, then the step file you're on.
 - Write only the Output the step file names, in the run folder. Meet its Exit before you call the step done.
-- Every mode starts at UH0.1 and the UH1 core; SH3's own work starts at its add-on, SH3 mh1.0. In a combo, reuse the one proposal and contract.
+- Every mode starts at UH0.1 and the UH0 discovery core; SH3's own work starts at its add-on, SH3 mh1.0. In a combo, reuse the one proposal and contract.
 
 ## Data handling (before the first export)
 - Raw exports (bank, payroll, HR, books) go only in the run's git-ignored `sources/`. Confirm the

@@ -1,5 +1,7 @@
 # SH3: the Team and scale super harness
 
+Loop: UH2 Scale ([index](../README.md)), with SH4.
+
 SH3 runs the company that carries the build and the customers: GCCO (Governance, Cadence,
 Compensation, Objectives and key results), money, compliance, people, the client's pipeline.
 Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary](../glossary.md).
@@ -9,10 +11,10 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 | Step | What it settles | File |
 |---|---|---|
 | UH0 | the CRM record, the objective, the run mode; the company's mod (UH0.1g) | [../uh/README.md](../uh/README.md) |
-| UH1 core | discovery, once per client: code, docs, calls, live systems, the stack map, data counts, people, the interview | [../uh/uh1-discovery.md](../uh/uh1-discovery.md) |
-| SH3 mh1.0 | SH3's add-on to UH1: the org, the money and compliance pictures, today's meetings; alone, the proposal and contract | [mh1.0-entry.md](mh1.0-entry.md) |
+| UH0 discovery core | discovery, once per client: code, docs, calls, live systems, the stack map, data counts, people, the interview | [../uh/uh0-discovery.md](../uh/uh0-discovery.md) |
+| SH3 mh1.0 | SH3's add-on to UH0 discovery: the org, the money and compliance pictures, today's meetings; alone, the proposal and contract | [mh1.0-entry.md](mh1.0-entry.md) |
 | SH3 mh1.0d | after the signature: sources, the addendum, the dry run, connectors, the routine host | [mh1.0d-addendum.md](mh1.0d-addendum.md) |
-| UH2 | the picked look, when SH3 makes anything people see (the MIC page, the weekly video, training material) | [../uh/uh2-design.md](../uh/uh2-design.md) |
+| UH0.7 | the picked look, when SH3 makes anything people see (the MIC page, the weekly video, training material) | [../uh/uh0.7-design.md](../uh/uh0.7-design.md) |
 | SH3 mh1 to mh4 | the ring below | |
 
 ## Run modes
@@ -22,7 +24,7 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 - **In a combo:** one proposal and one contract cover SH3 (SH1 mh1.3 and mh1.4 when SH1 runs,
   else SH2 mh2.2 and mh2.3). The add-on (mh1.0a) runs before that proposal; mh1.0c on runs
   after the signature.
-- **Added later:** a client already through UH1 runs only the add-on, then the ring.
+- **Added later:** a client already through UH0 discovery runs only the add-on, then the ring.
 - **Where the run lives:** `<run>` is `docs/clients/<slug>/`. With no SH1 there's no client
   repo, so it stays there for its whole life. SH3's outputs land in `<run>/sh3/`; raw exports
   only in `<run>/sh3/sources/`, git-ignored ([data handling](data-handling.md)).

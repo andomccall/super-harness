@@ -13,7 +13,7 @@ The same ring at three depths. The headcount cutoffs below also set the price ti
 monthly rate by size: [SH1 mh1.3b](../sh1/mh1.3-proposal.md), the one copy of the price.
 
 ## Input
-- the seat count from `<run>/sh3/intake.md` (or the UH1 core's people list); `objective.md`
+- the seat count from `<run>/sh3/intake.md` (or the UH0 discovery core's people list); `objective.md`
 
 ## Do
 - SH3 sz1 Count the people (employees and contractors, not AI agents) and pick the size by the
@@ -29,7 +29,7 @@ monthly rate by size: [SH1 mh1.3b](../sh1/mh1.3-proposal.md), the one copy of th
 
 Options, midsize and up:
 - SH3 sz4 The weekly video (SH3 mh3.2h), made with the AI media pipeline
-  ([../sh2/ai-media.md](../sh2/ai-media.md)) in the UH2 look ([../uh/uh2-design.md](../uh/uh2-design.md)).
+  ([../sh2/ai-media.md](../sh2/ai-media.md)) in the UH0.7 look ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
   Written into the scope as an option, never assumed.
 
 ## Output

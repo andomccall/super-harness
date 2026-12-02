@@ -9,7 +9,7 @@ Skills: `marketing:campaign-plan` (unverified)
 STOP: none
 
 ## Input
-- `docs/clients/<slug>/sh2/discovery-addon.md`; `intake.md` and `interview.md` (UH1)
+- `docs/clients/<slug>/sh2/discovery-addon.md`; `intake.md` and `interview.md` (UH0 discovery)
 - `objective.md`; the company mod `docs/sh/<slug>.md`
 
 ## Do

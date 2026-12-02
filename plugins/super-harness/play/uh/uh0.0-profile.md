@@ -20,7 +20,7 @@ STOP: none
 - UH0.0f Archetype: one brand archetype with the two lines of evidence for it, and the gap between it and how reviews describe them.
 - UH0.0g Social reach: each account, followers, posting rate in the last 90 days, best post. Counts come from a scrape or the page, dated; never estimated.
 - UH0.0h Competitors: 3 to 5 in the same market and area, each on c, d, e and g, in one table with the client as the first row.
-- UH0.0i Software they show in public: booking, chat, forms, review widgets, site builder, CRM tells in the page source. This seeds the UH1.2 stack map.
+- UH0.0i Software they show in public: booking, chat, forms, review widgets, site builder, CRM tells in the page source. This seeds the UH0.5 stack map.
 - UH0.0j Write 3 to 5 openings: where the public record shows a problem software or marketing could fix, each tied to a line above. No price, no pitch.
 - UH0.0k Mark every fact not found [unknown]. Never invent a number.
 

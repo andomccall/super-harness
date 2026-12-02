@@ -1,11 +1,11 @@
 ---
 name: directions
-description: Make the design directions a client picks from before anything is designed or built: three boards for each new website or landing page, three for a campaign look (landing hero, an ad, a social post), one for app screens. Use at UH2 Design, or whenever someone asks for a site, a landing page, a campaign look, "a few looks", "options" or "versions" of a page.
+description: Make the design directions a client picks from before anything is designed or built: three boards for each new website or landing page, three for a campaign look (landing hero, an ad, a social post), one for app screens. Use at UH0.7 Design, or whenever someone asks for a site, a landing page, a campaign look, "a few looks", "options" or "versions" of a page.
 ---
 
 # Directions
 
-The step owns the counts, the board content and the exit: `${CLAUDE_PLUGIN_ROOT}/play/uh/uh2-design.md`.
+The step owns the counts, the board content and the exit: `${CLAUDE_PLUGIN_ROOT}/play/uh/uh0.7-design.md`.
 Run its Do lines in order. Where this skill and the step differ, the step wins.
 
 ## How

@@ -1,9 +1,9 @@
 # SH2 device: The AI media pipeline
 
 Serves: `objective.md`, the short term line. Makes the campaign's images, voice and video in
-the UH2 pick at the running cost the proposal set, so assets ship on the timeline the short term number needs.
+the UH0.7 pick at the running cost the proposal set, so assets ship on the timeline the short term number needs.
 Runs in: any mode with SH2, solo or combo. Used at SH2 mh3.1b; the same pipeline makes SH3's weekly
-video (SH3 mh3.2h). Entry: the signed asset list and the UH2 pick ([../uh/uh2-design.md](../uh/uh2-design.md)).
+video (SH3 mh3.2h). Entry: the signed asset list and the UH0.7 pick ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
 Agent: writer `design` · checkers `critic`; `compliance` for any real face or voice
 Skills: `small-business:canva-creator` (unverified)
 STOP: none (anything public goes through the mh3.3 STOP)
@@ -14,11 +14,11 @@ The media owner is one named person: the client's admin trained in AI media, or 
 
 ## Input
 - `docs/clients/<slug>/sh2/campaign.md` (asset lines), the signed contract (the signed list)
-- `directions.md` (the UH2 pick); the company mod `docs/sh/<slug>.md` (logo, palette, type, voice)
+- `directions.md` (the UH0.7 pick); the company mod `docs/sh/<slug>.md` (logo, palette, type, voice)
 - each person's written yes for any real face or voice
 
 ## Do
-- M1 Lock the brand assets from the UH2 pick: logo, palette, type, the voice. No new look here.
+- M1 Lock the brand assets from the UH0.7 pick: logo, palette, type, the voice. No new look here.
 - M2 Define the avatars: the team, ops, the customers and their settings, the product.
 - M3 Pick the AI voices.
 - M4 Make the image packs: day in the life sets of 12, with seasonal variants.

@@ -16,7 +16,7 @@ it; the detail lives there, once.
 11. Every client gets a Build Hub at SH1 mh1.4 ([sh1/build-hub.md](sh1/build-hub.md)).
 12. Run locally with bypass permissions. Bypass never overrides a STOP or a gate ([gates.md](gates.md)).
 13. When a new model ships, run the new model pass before the next run ([uh/play-mh4.md](uh/play-mh4.md)).
-14. Keep every open question in one place, `run.md` § Open questions, each with a default. Scope questions get asked in UH1, never carried past the contract. A look is chosen at the UH2 pick ([uh/uh2-design.md](uh/uh2-design.md)) and refined at the walkthrough (SH1 mh2.3). Technical calls are the agent's, logged. Anything found mid-step gets a default and goes to the next STOP in one batch.
+14. Keep every open question in one place, `run.md` § Open questions, each with a default. Scope questions get asked in UH0 discovery, never carried past the contract. A look is chosen at the UH0.7 pick ([uh/uh0.7-design.md](uh/uh0.7-design.md)) and refined at the walkthrough (SH1 mh2.3). Technical calls are the agent's, logged. Anything found mid-step gets a default and goes to the next STOP in one batch.
 15. A thing missing a verb is a scope bug ([sh1/mh1.2c-verb-sweep.md](sh1/mh1.2c-verb-sweep.md)); mh3.4 checks again in the live app.
 16. A build with users isn't scoped until its people, onboarding, payment, access and fine print are ([sh1/mh1.1e-people-access.md](sh1/mh1.1e-people-access.md)).
 17. A replacement isn't scoped until its replacement inventory is ([sh1/mh1.1f-replacement-migration.md](sh1/mh1.1f-replacement-migration.md)).
@@ -39,4 +39,4 @@ it; the detail lives there, once.
 34. Every step file has an objective line, an agent, skills, an output and an exit ([step-template.md](step-template.md)). A step without them doesn't run.
 35. A STOP is skipped only with a logged override line ([uh/overrides.md](uh/overrides.md)).
 36. When a rule changes, grep every agent and skill file for the opposite instruction in the same pass. Where a skill and a step differ, the step wins and the skill is fixed.
-37. Discovery (UH1) and design (UH2) run once per client, before any super harness; a harness added later runs only its add-on ([uh/uh1-discovery.md](uh/uh1-discovery.md)).
+37. Discovery (UH0 discovery) and design (UH0.7) run once per client, before any super harness; a harness added later runs only its add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).

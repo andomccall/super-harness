@@ -12,28 +12,30 @@ STOP: none (the mode is part of the proposal the client signs)
 ## Modes
 
 Any super harness alone, or any combination (decisions). Declared here, up front. Every mode
-runs [UH1 Discovery](uh1-discovery.md) and [UH2 Design](uh2-design.md) first, once per client.
+runs [UH0 discovery](uh0-discovery.md) and [UH0.7 Design](uh0.7-design.md) first, once per client.
 
-| Mode | When | Its UH1 add-on | Its first own step after UH2 |
+| Mode | When | Its UH0 discovery add-on | Its first own step after UH0.7 |
 |---|---|---|---|
 | SH1 alone | software only | SH1 mh1.1e, mh1.1f, mh1.1i | SH1 mh1.1l |
 | SH2 alone | sales and marketing, no software | SH2 mh1.0 add-on | SH2 mh1 |
 | SH3 alone | the organization, no software, no campaign | SH3 mh1.0 (mh1.0a, before the proposal: it sizes SH3) | SH3 mh1.0d addendum, then SH3 mh1 (after signing) |
 | Any combination (the ultra harness) | more than one | each harness's add-on | the order below |
 
+SH4 Retain and expand is [draft]: it can't be put in a mode until its steps are written ([../sh4/README.md](../sh4/README.md)).
+
 "Ultra harness" names the mode, never a price: the price is the size tier (SH1 mh1.3b).
 
 ## The order
 
-1. UH1 Discovery core and the add-ons in the mode.
-2. UH2 Design.
+1. UH0 discovery core and the add-ons in the mode.
+2. UH0.7 Design.
 3. SH1 mh1.1 add-on and mh1.2 when SH1 runs; SH2 mh1 when SH2 runs (files only until signed).
 4. SH2 mh2.1 the pitch when SH2 runs, then one proposal (SH1 mh1.3) and one contract (SH1 mh1.4)
    for the whole mix. With no SH1 in the mix, the one proposal and contract come from SH2 mh2.2
    and mh2.3 when SH2 runs, else from SH3 mh1.0b (`sh3/proposal.md`, `sh3/contract.md`), all
    from [../templates/contract.md](../templates/contract.md).
 5. SH3's post-signature part after signing: the addendum (SH3 mh1.0d) and SH3 mh1. Its add-on
-   (SH3 mh1.0a) already ran in UH1.
+   (SH3 mh1.0a) already ran in UH0 discovery.
 6. SH1 mh2 and mh3, SH2 mh3, SH3 mh2.
 7. Each closes its own mh4.
 
@@ -41,12 +43,12 @@ runs [UH1 Discovery](uh1-discovery.md) and [UH2 Design](uh2-design.md) first, on
 - UH0.3a Pick the mode from the objective: name which line (short, long or both) each chosen harness moves.
 - UH0.3b Drop a harness that moves no line; say why in one line.
 - UH0.3c Write the mode and the order into `run.md`, with the current step of each harness.
-- UH0.3d Write the UH2 show date into `run.md`: "with the proposal", unless the firm owner gives an earlier date.
+- UH0.3d Write the UH0.7 show date into `run.md`: "with the proposal", unless the firm owner gives an earlier date.
 
 ## Output
-- `run.md` § Mode: the harnesses, the order, the current step of each, the UH2 show date
+- `run.md` § Mode: the harnesses, the order, the current step of each, the UH0.7 show date
 
 ## Exit
 - every chosen harness names the objective line it moves
 - every harness left out has its one line why
-- `run.md` shows the current step for each, with its prefix (UH1.1, SH2 mh1.1)
+- `run.md` shows the current step for each, with its prefix (UH0.4, SH2 mh1.1)

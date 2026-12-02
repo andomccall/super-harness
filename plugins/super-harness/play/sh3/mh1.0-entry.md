@@ -1,32 +1,32 @@
-# SH3 mh1.0 Entry: SH3's add-on to UH1
+# SH3 mh1.0 Entry: SH3's add-on to UH0 discovery
 
 Serves: both lines of `objective.md`. Short term: SH3 starts from the org, money, compliance and
 meeting facts the 90 day line rests on, asked once, under a contract that covers them. Long
 term: every later SH3 number (OMI, close, payroll, filings) traces back to an answer recorded here.
-Runs in: any mode with SH3. A client who adds SH3 later runs only this add-on; the UH1 core is
-never rerun. Entry: the UH1 core done ([uh1-discovery.md](../uh/uh1-discovery.md)), and
+Runs in: any mode with SH3. A client who adds SH3 later runs only this add-on; the UH0 discovery core is
+never rerun. Entry: the UH0 discovery core done ([uh0-discovery.md](../uh/uh0-discovery.md)), and
 `run.md` names SH3 in its mode (UH0.3).
 Agent: writer `operator` · checkers `critic` (the add-on, the scope), `ledger` (price math,
 the size), `compliance` (the data handling clause)
 Skills: `discovery` (Phase 1, 1b) · `crm-setup` (phase moves) · `recap`
 STOP: alone only, two: the builder sets the price (mh1.0b3), then the client owner signs (mh1.0b5)
 
-The UH1 core already holds the code, docs, calls, live systems, the stack map (books, payroll
+The UH0 discovery core already holds the code, docs, calls, live systems, the stack map (books, payroll
 and HR tools included), the data counts, the people and the interview
-([uh1.2-intake.md](../uh/uh1.2-intake.md), [uh1.3-interview.md](../uh/uh1.3-interview.md)). This step asks only what SH3 needs beyond it.
+([uh0.5-intake.md](../uh/uh0.5-intake.md), [uh0.6-interview.md](../uh/uh0.6-interview.md)). This step asks only what SH3 needs beyond it.
 The post-signature half (sources, the addendum, the dry run, connectors, the routine host) is
 [mh1.0d-addendum.md](mh1.0d-addendum.md).
 
 ## Input
 - `<run>/run.md`, `<run>/objective.md`, the CRM record ([UH0.1](../uh/uh0.1-crm.md))
-- the UH1 core's files: `<run>/starting-point.md`, `intake.md` (the stack map), `interview.md`
-  ([uh1-discovery.md](../uh/uh1-discovery.md))
+- the UH0 discovery core's files: `<run>/starting-point.md`, `intake.md` (the stack map), `interview.md`
+  ([uh0-discovery.md](../uh/uh0-discovery.md))
 - the company's mod, `docs/sh/<slug>.md`, made at [UH0.1g](../uh/uh0.1-crm.md)
 - in a combo: the one proposal and the one contract (SH1 mh1.3 and mh1.4 when SH1 runs, else
   SH2 mh2.2 and mh2.3)
 
 ## Do
-Ask nothing the UH1 core answers; cite it by path. Ask for nothing sensitive before a signature:
+Ask nothing the UH0 discovery core answers; cite it by path. Ask for nothing sensitive before a signature:
 no pay values, no statements, no IDs.
 - SH3 mh1.0a1 The org: every seat and role, who each reports to, full time, part time or
   contractor, and the company's own ladder, or "none".
@@ -61,14 +61,14 @@ Every mode:
 - SH3 mh1.0c3 Write SH3's size and current step (`SH3 mh1.0d`) into `run.md`.
 
 ## Output
-- `<run>/sh3/intake.md`: the add-on's answers, each beside the UH1 core file it builds on
+- `<run>/sh3/intake.md`: the add-on's answers, each beside the UH0 discovery core file it builds on
 - alone: `<run>/sh3/scope.md`, `proposal.md`, `contract.md`; `stop-mh1.0b3.md` and
   `stop-mh1.0b5.md`, each with its `-recap.m4a`
 - `<run>/sh3/amendment.md`, when mh1.0c1 needs one
 - `run.md`: SH3's size, § Open questions, the current step; the CRM phase moved
 
 ## Exit
-- `critic` rejects an add-on question the UH1 core already answers, a seat with no reporting
+- `critic` rejects an add-on question the UH0 discovery core already answers, a seat with no reporting
   line, a ladder that is neither the company's own nor "none", and a scope with no size, cut
   list or running costs (alone)
 - `ledger` rejects a price that doesn't match SH1 mh1.3b, a second price anywhere in `sh3/`,

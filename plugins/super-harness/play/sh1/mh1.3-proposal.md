@@ -10,7 +10,7 @@ STOP: the builder confirms the size tier and sets the payment terms
 
 ## Input
 - `scope.md`, `plan.md`, `verbs.md`, `migration.md` (when any), `intake.md` (headcount),
-  `run.md` (mode, § Open questions, the UH2 show date), `directions.md` (the boards)
+  `run.md` (mode, § Open questions, the UH0.7 show date), `directions.md` (the boards)
 
 ## Do
 - mh1.3a1 List the cost drivers: software only or hardware too, hosting, database, video, image generation, API calls, data and storage.
@@ -22,7 +22,7 @@ STOP: the builder confirms the size tier and sets the payment terms
 - mh1.3c1 In a combo, take SH2's asset lines into § Campaign with no price beside them.
 - mh1.3d1 Write the payment terms as [FIRM]; the builder fills them at the STOP.
 - mh1.3d2 Bring every item in `run.md` § Open questions with its default to the STOP in one batch.
-- mh1.3d3 Bring the UH2 boards to this STOP unless `run.md` has an earlier show date.
+- mh1.3d3 Bring the UH0.7 boards to this STOP unless `run.md` has an earlier show date.
 - mh1.3d4 Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)).
 - mh1.3e1 When the builder sends the proposal, move the CRM to Proposal sent ([UH0.1](../uh/uh0.1-crm.md)). Sending it is the builder's.
 

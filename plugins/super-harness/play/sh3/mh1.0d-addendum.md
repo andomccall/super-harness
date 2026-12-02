@@ -13,14 +13,14 @@ STOP: none; the addendum goes out on your send, and narrowing a connector is the
 
 ## Input
 - the signed contract (or `<run>/sh3/amendment.md`), `<run>/sh3/intake.md`
-- the UH1 core's stack map in `<run>/intake.md` ([uh1.2-intake.md](../uh/uh1.2-intake.md))
+- the UH0 discovery core's stack map in `<run>/intake.md` ([uh0.5-intake.md](../uh/uh0.5-intake.md))
 - the company's mod, `docs/sh/<slug>.md` ([UH0.1g](../uh/uh0.1-crm.md))
 
 ## Do
 - SH3 mh1.0d Write `<run>/sh3/.gitignore` with `sources/`, commit it before any request, and
   prove it with `git check-ignore <run>/sh3/sources/x`.
 - SH3 mh1.0e Draft the intake addendum, one batch, every item a read-only document or export,
-  never a question the add-on or the UH1 core already asked:
+  never a question the add-on or the UH0 discovery core already asked:
   - A1 business bank statements, the last 12 months
   - A2 the books' exports for the same months, from the system named at mh1.0a2 (or the
     payment processor plus the bank)
@@ -56,7 +56,7 @@ STOP: none; the addendum goes out on your send, and narrowing a connector is the
 
 ## Exit
 - `compliance` rejects an addendum item sent before the signature date, an item that isn't
-  read-only, and an item that asks a question the add-on or the UH1 core already answered
+  read-only, and an item that asks a question the add-on or the UH0 discovery core already answered
 - `ledger` rejects a `.gitignore` commit later than the addendum's send date, and any sensitive
   value in a file ([data-handling.md](data-handling.md))
 - `critic` rejects a skill named in an SH3 step with no row in `dry-run.md`, and a connector

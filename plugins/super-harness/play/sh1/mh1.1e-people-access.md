@@ -3,8 +3,8 @@
 Serves: both lines in `objective.md`. A build with users can't hit a short term adoption line if people can't be
 invited, given a role, or trust the terms; this scopes all of it into the first release
 ([rule 16](../rules.md)).
-Runs in: every mode with SH1, inside UH1 as SH1's add-on, for any build with users. Entry: UH1.3 done.
-Agent: writer `scout` · checker `critic`, plus `compliance` when UH1.1e marked regulated data
+Runs in: every mode with SH1, inside UH0 discovery as SH1's add-on, for any build with users. Entry: UH0.6 done.
+Agent: writer `scout` · checker `critic`, plus `compliance` when UH0.4e marked regulated data
 Skills: `discovery`
 STOP: none (the owner approves the fine print with the contract at mh1.4)
 
