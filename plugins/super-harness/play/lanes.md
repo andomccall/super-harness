@@ -8,6 +8,6 @@ the item in the CRM (default: `crm.md` in the run folder).
   approval it goes straight to SH1 mh3.
 - **Full ring:** new function, backend plus front end. Anything with a migration, a new role or
   permission, an external system, an automation or job, money, or a new surface. It runs SH1
-  mh1 to mh4, with mh2 design (and UH2's three boards when the new surface is a site or landing page).
+  mh1 to mh4, with mh2 design (and UH0.7's three boards when the new surface is a site or landing page).
 
 When unsure: Full ring. A company's mod can send more to Full ring, never less.

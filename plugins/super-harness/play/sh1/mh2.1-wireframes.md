@@ -1,6 +1,6 @@
 # SH1 mh2.1 Wireframes (doc 1 of 3)
 
-Serves: the short term line in `objective.md`. Draws every screen the 90 day line needs in the picked look (UH2), so the
+Serves: the short term line in `objective.md`. Draws every screen the 90 day line needs in the picked look (UH0.7), so the
 build is checked against a target and no verb reaches mh3 without a control.
 Runs in: every mode with SH1, every Full ring build. Entry: mh1.3 STOP closed (or an override
 line), `directions.md` holds a recorded pick. Runs before the contract.
@@ -13,7 +13,7 @@ STOP: none
   `people-access.md` (roles, matrix), `plan.md`, [design rules](../design-rules.md)
 
 ## Do
-- mh2.1a1 Check `directions.md` has a pick, a name and a date. None: stop and go back to [UH2](../uh/uh2-design.md).
+- mh2.1a1 Check `directions.md` has a pick, a name and a date. None: stop and go back to [UH0.7](../uh/uh0.7-design.md).
 - mh2.1a2 Start the canvas from the picked board: its layout, type and density. Never a fresh look.
 - mh2.1a3 Draw every screen of every surface in scope, desktop and phone.
 - mh2.1a4 Draw the nav as the left icon rail, collapsible, and the bottom bar on phone.

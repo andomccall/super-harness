@@ -12,7 +12,7 @@ file, send or sign anything.
 ## Before you check
 
 Read the jurisdictions from the run: SH3's `compliance-map.md` and `compliance-calendar.md`
-when SH3 runs; otherwise the states and countries in the run's `intake.md` (UH1), the lead list
+when SH3 runs; otherwise the states and countries in the run's `intake.md` (UH0 discovery), the lead list
 and the company mod. None recorded anywhere: reject at the top, because you can't check rules
 without knowing whose rules.
 

@@ -10,7 +10,7 @@ Two tracks, two kinds of deck (`${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § T
 | Deck | Whose | Look and voice | Calling step (owns the slide list and exit) |
 |---|---|---|---|
 | Pitch | Your firm selling to the client | the operator's voice, black on white, the client's boards and mocks as snippets in their own palette | `sh2/mh2.1-pitch.md` (mh2.1b) |
-| Product, investor | the client's own, about their product | the client's picked look (UH2) and voice | `sh1/mh1.4-contract.md` (mh1.4c) |
+| Product, investor | the client's own, about their product | the client's picked look (UH0.7) and voice | `sh1/mh1.4-contract.md` (mh1.4c) |
 
 SH1 mh1.4c reuses the pitch's words and proof, never the pitch deck itself. Where this skill and
 the step differ, the step wins.

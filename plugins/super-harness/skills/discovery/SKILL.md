@@ -8,8 +8,8 @@ description: Run the client discovery phase before scoping a software build. Use
 The owner designs for the system they wish they ran; the daily user survives the one that
 exists. Watch first, count the data, then hand the client one verdict on every feature.
 
-This skill runs inside UH1 Discovery and SH1 mh1.1. The steps are the authority; this file is
-the order and the verdict device. Index: `${CLAUDE_PLUGIN_ROOT}/play/uh/uh1-discovery.md`.
+This skill runs inside UH0 discovery and SH1 mh1.1. The steps are the authority; this file is
+the order and the verdict device. Index: `${CLAUDE_PLUGIN_ROOT}/play/uh/uh0-discovery.md`.
 
 **Only the operator** sends the access requests and obtains the export and shadow access. This skill
 drafts the asks and parses the data. It never sends anything to a client.
@@ -26,9 +26,9 @@ skill, the step wins.
 
 | Phase | Step |
 |---|---|
-| 1 Brief, the interview, the user surfaces | uh/uh1.3-interview.md |
-| 1a The data count, the stack map and costs | uh/uh1.2-intake.md |
-| 2 Access asks: audit log export, shadow access (the operator sends) | uh/uh1.2-intake.md |
+| 1 Brief, the interview, the user surfaces | uh/uh0.6-interview.md |
+| 1a The data count, the stack map and costs | uh/uh0.5-intake.md |
+| 2 Access asks: audit log export, shadow access (the operator sends) | uh/uh0.5-intake.md |
 | 3 Ingest and 4 the verdict, over the replacement inventory | sh1/mh1.1f-replacement-migration.md |
 | 5 The verdict report | sh1/mh1.1l-recommendation.md |
 | 6 Scope and proposal | sh1/mh1.2-concept.md, sh1/mh1.3-proposal.md |

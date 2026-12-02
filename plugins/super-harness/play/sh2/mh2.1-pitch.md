@@ -15,7 +15,7 @@ STOP: none
 - the client's identity from the company mod (the firm's own deck uses the firm's brand; black on white, Geist, only if it has none)
 
 ## Do
-- mh2.1a Make one deck in the firm's own look (its brand; black on white by default): the pitch is the firm selling to the buyer, and the client's UH2 pick is shown with the proposal. In a combo, this deck carries the build too; no second pitch document.
+- mh2.1a Make one deck in the firm's own look (its brand; black on white by default): the pitch is the firm selling to the buyer, and the client's UH0.7 pick is shown with the proposal. In a combo, this deck carries the build too; no second pitch document.
 - mh2.1b Write what it says: the problem in the buyer's words, why now (sourced), the offer, the funnel sheet's headline (the objective and what it takes), the proof, the one ask.
 - mh2.1c Use a past client as proof only with that client's yes on record (the date and where it's filed).
 - mh2.1d Write the objection sheet: the five objections this buyer raises (from discovery and past calls), each with its answer and its proof.

@@ -9,13 +9,14 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 | Harness | STOP | Whose yes |
 |---|---|---|
 | UH0 | UH0.2 the client agrees the objective | the client (the firm owner for the firm's own runs) |
-| UH2 | the client picks the look | the client |
+| UH0.7 | the client picks the look | the client |
 | SH1 | mh1.3 size tier confirmed and terms set | the builder |
 | SH1 | mh2.4 design frozen (before the contract) | the client |
 | SH1 | mh1.4 contract signed | the client |
 | SH1 | mh4.4 new rules | the builder |
 | SH2 | the STOPs in [sh2/README.md](sh2/README.md) | per that index |
 | SH3 | the STOPs in [sh3/README.md](sh3/README.md) | per that index |
+| SH4 | [draft]: set when [sh4/README.md](sh4/README.md) is written | not set |
 
 ## Gates (SH1 mh3 and anywhere)
 

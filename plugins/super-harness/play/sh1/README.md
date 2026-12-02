@@ -1,21 +1,23 @@
 # SH1: the Build super harness
 
+Loop: UH1 Win and build ([index](../README.md)), with SH2.
+
 SH1 takes one build from what exists today to live, then turns what it learned into rules.
 Four mini harnesses, one file per step. This page is the index only; the detail is in the steps.
 Shared rules live once: [rules](../rules.md), [gates](../gates.md), [lanes](../lanes.md),
 [design rules](../design-rules.md), [glossary](../glossary.md).
 
-## Before SH1: UH0, UH1, UH2
+## Before SH1: the UH0 Front door (UH0.0 to UH0.7)
 
 Every run starts at [UH0](../uh/README.md), whatever the mode: the public profile
 ([UH0.0](../uh/uh0.0-profile.md)), the client in the CRM
 ([UH0.1](../uh/uh0.1-crm.md)), the objective ([UH0.2](../uh/uh0.2-objective.md)), the run mode
 ([UH0.3](../uh/uh0.3-run-mode.md)). Then, once per client:
 
-1. [UH1 Discovery](../uh/uh1-discovery.md) core: [UH1.1 Starting point](../uh/uh1.1-starting-point.md),
-   [UH1.2 Intake](../uh/uh1.2-intake.md), [UH1.3 Interview](../uh/uh1.3-interview.md).
-2. SH1 mh1.1, SH1's discovery add-on: mh1.1e, mh1.1f, mh1.1i run inside UH1, after the core.
-3. [UH2 Design](../uh/uh2-design.md): the boards and the client's pick (it waits on mh1.1i: a
+1. [UH0 discovery](../uh/uh0-discovery.md) core: [UH0.4 Starting point](../uh/uh0.4-starting-point.md),
+   [UH0.5 Intake](../uh/uh0.5-intake.md), [UH0.6 Interview](../uh/uh0.6-interview.md).
+2. SH1 mh1.1, SH1's discovery add-on: mh1.1e, mh1.1f, mh1.1i run inside UH0 discovery, after the core.
+3. [UH0.7 Design](../uh/uh0.7-design.md): the boards and the client's pick (it waits on mh1.1i: a
    bought tool gets no board).
 4. SH1 mh1.1l, the recommendation, then mh1.2 onward.
 
@@ -44,13 +46,13 @@ Every run starts at [UH0](../uh/README.md), whatever the mode: the public profil
 | [mh1.3 Proposal](mh1.3-proposal.md) | | | |
 | [mh1.4 Contract](mh1.4-contract.md), [Build Hub](build-hub.md) | | | |
 
-The mh1.1 letters a to d now live in UH1 and UH2 (label map: [glossary](../glossary.md)).
+The mh1.1 letters a to d now live in UH0 discovery and UH0.7 (label map: [glossary](../glossary.md)).
 
 ## STOPs
 
 | Step | Whose | The one thing they do |
 |---|---|---|
-| UH2 (before SH1) | the client | picks the look |
+| UH0.7 (before SH1) | the client | picks the look |
 | mh1.3 | the builder | confirms the size tier and sets the payment terms |
 | mh2.4 | the client | signs off the frozen design |
 | mh1.4 | the client | signs the contract |

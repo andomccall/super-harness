@@ -3,19 +3,19 @@
 Serves: `objective.md`, the short term line. Ships the signed list and turns on every capture
 point and script, the work that moves the short term number from the first live day.
 Runs in: any mode with SH2, solo or combo. Entry: the contract signed; the hand-off in the client's system (mh2.4d).
-Agent: writer `marketer`; `design` (assets, the landing page in the UH2 pick); `build` (software) · checkers `critic`; `compliance` (anything outbound); `review` plus `/code-review` (code)
+Agent: writer `marketer`; `design` (assets, the landing page in the UH0.7 pick); `build` (software) · checkers `critic`; `compliance` (anything outbound); `review` plus `/code-review` (code)
 Skills: `marketing:email-sequence` (unverified) · `small-business:speed-to-lead` (unverified) · `speed-test` (the landing page)
 STOP: none (each script, sequence and asset still needs the client's yes before it goes live)
 
 ## Input
 - the signed contract; `docs/clients/<slug>/sh2/hand-off.md`, `offer.md`, `campaign.md`, `capture.md`, `playbook.md`
-- `objective.md`; `directions.md` (the UH2 pick, [../uh/uh2-design.md](../uh/uh2-design.md)); the stack map and jurisdictions in `intake.md`; the company mod `docs/sh/<slug>.md`
+- `objective.md`; `directions.md` (the UH0.7 pick, [../uh/uh0.7-design.md](../uh/uh0.7-design.md)); the stack map and jurisdictions in `intake.md`; the company mod `docs/sh/<slug>.md`
 
 ## Do
 - mh3.1a Run the real message test from `offer.md` (was mh1.2d): five people who fit the audience, put in front of it by the client, read each finalist and say back what it offers; or a live A/B test with its sample size stated. Record each answer in the paper test table. Pick the winner.
-- mh3.1b Work the deliverable list in order. Images, voice and video come through [ai-media.md](ai-media.md), in the UH2 pick. Close each line with what shipped, where, and the link.
-- mh3.1c Build the landing page in the UH2 pick; no new directions. Build it through SH1 mh2 and mh3 (a canvas before code, `review` plus `/code-review`, checked in a browser), or the lite path declared in `run.md`.
-- mh3.1d Turn on every capture point: draft each first reply and nurture in the client's voice, `compliance` re-passes it for the jurisdictions in `intake.md` ([../uh/uh1.2-intake.md](../uh/uh1.2-intake.md)) or on the lead list, the client approves it, then it's set in the system the [capture table](capture-table.md) names.
+- mh3.1b Work the deliverable list in order. Images, voice and video come through [ai-media.md](ai-media.md), in the UH0.7 pick. Close each line with what shipped, where, and the link.
+- mh3.1c Build the landing page in the UH0.7 pick; no new directions. Build it through SH1 mh2 and mh3 (a canvas before code, `review` plus `/code-review`, checked in a browser), or the lite path declared in `run.md`.
+- mh3.1d Turn on every capture point: draft each first reply and nurture in the client's voice, `compliance` re-passes it for the jurisdictions in `intake.md` ([../uh/uh0.5-intake.md](../uh/uh0.5-intake.md)) or on the lead list, the client approves it, then it's set in the system the [capture table](capture-table.md) names.
 - mh3.1e Turn on the [sales playbook](sales-playbook.md): scripts in the client's CRM, sequences as CRM workflows, the AI caller if one is used. `compliance` re-passes each final version (the mh1.3f pass was on paper) and the client approves it before live.
 - mh3.1f For any user-facing AI frame: verify the paste path per app, ship a paste file with no comments, state the provider's retention line, include the full crisis set (988 call, text and chat, 911, abuse lines, outside the US, young users) and the client's own contact block.
 - mh3.1g Move the deal's stage in the client's CRM in the same pass as any step that touches it.
@@ -29,6 +29,6 @@ STOP: none (each script, sequence and asset still needs the client's yes before 
 - Every deliverable traces to a signed line, and every signed line has a deliverable.
 - No capture point is live without an owner, a response time, a first reply and a nurture.
 - No script or sequence is live without the client's yes and a `compliance` re-pass dated after mh1.3f.
-- Software and landing pages show the UH2 pick or a canvas before code, a `review` pass, and what was seen in the browser at 1280 and 375. "It builds" fails.
+- Software and landing pages show the UH0.7 pick or a canvas before code, a `review` pass, and what was seen in the browser at 1280 and 375. "It builds" fails.
 - No file in `sh2/` holds a second set of design directions.
 - Every AI frame passes the mh3.1f list.

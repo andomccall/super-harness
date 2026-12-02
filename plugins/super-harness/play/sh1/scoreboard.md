@@ -11,7 +11,7 @@ Every number comes from a source: git dates, the walkthrough change log, `live-v
 
 - **Build:** client and build name, with a link to its run folder.
 - **Type:** Net new, IP to software, Extend, Replace (mh1.1i).
-- **Discovery to signature:** days from UH1.1 to the mh1.4 signature.
+- **Discovery to signature:** days from UH0.4 to the mh1.4 signature.
 - **Signature to live:** days from the signature to the mh3.4 live date.
 - **Walkthrough changes:** the count in `walkthrough.md` § Changes.
 - **Verb misses live:** verbs found missing at the mh3.4 live recheck.

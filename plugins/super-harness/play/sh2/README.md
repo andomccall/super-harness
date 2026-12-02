@@ -1,5 +1,7 @@
 # SH2: Sales and marketing
 
+Loop: UH1 Win and build ([index](../README.md)), with SH1.
+
 The index. Takes a client from "who is this for" to a paid, shipped, referred engagement, then
 edits its own templates. Every step file follows `../step-template.md`; labels and the
 `[CLIENT: ...]` and `[FIRM: ...]` marks are defined once in [../glossary.md](../glossary.md).
@@ -11,13 +13,13 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
 | Label | Step | File |
 |---|---|---|
 | UH0 | CRM record, objective, run mode | [../uh/uh0.1-crm.md](../uh/uh0.1-crm.md), [../uh/uh0.2-objective.md](../uh/uh0.2-objective.md), [../uh/uh0.3-run-mode.md](../uh/uh0.3-run-mode.md) |
-| UH1 | Discovery core: starting point, intake, interview, stack map, counts, people | [../uh/uh1-discovery.md](../uh/uh1-discovery.md) |
-| SH2 mh1.0 | SH2's add-on to UH1: buyer and audience inputs, past deals, channels, competitors, system of record | [mh1.0-discovery-addon.md](mh1.0-discovery-addon.md) |
-| UH2 | Design: the one picked look every SH2 asset uses | [../uh/uh2-design.md](../uh/uh2-design.md) |
+| UH0 discovery | Discovery core: starting point, intake, interview, stack map, counts, people | [../uh/uh0-discovery.md](../uh/uh0-discovery.md) |
+| SH2 mh1.0 | SH2's add-on to UH0 discovery: buyer and audience inputs, past deals, channels, competitors, system of record | [mh1.0-discovery-addon.md](mh1.0-discovery-addon.md) |
+| UH0.7 | Design: the one picked look every SH2 asset uses | [../uh/uh0.7-design.md](../uh/uh0.7-design.md) |
 
 ## Run modes
 
-- **Any mode with SH2**, solo or combo: UH0, UH1 core and UH2 run once for the client; mh1.0
+- **Any mode with SH2**, solo or combo: UH0, UH0 discovery core and UH0.7 run once for the client; mh1.0
   runs whenever SH2 is in the mix. A client who adds SH2 later runs only mh1.0.
 - **One proposal, one contract.** SH2 alone: mh2.2 and mh2.3 write `sh2/proposal.md` and
   `sh2/contract.md`. With SH1 in the mix: SH1 mh1.3 and mh1.4 write the run's one
@@ -25,7 +27,7 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
   step reads "the proposal" and "the contract" as whichever of these the run has.
 - **Price:** one copy only, [../sh1/mh1.3-proposal.md](../sh1/mh1.3-proposal.md) mh1.3b, a flat
   monthly rate by company size. No SH2 file states a figure.
-- **One look:** SH2 never runs its own design pick; every asset uses the UH2 pick.
+- **One look:** SH2 never runs its own design pick; every asset uses the UH0.7 pick.
 - **Open items:** one place, `run.md` § Open questions ([../rules.md](../rules.md) rule 14).
 - **Skipping a STOP:** one line in the run's `overrides.md` ([../uh/overrides.md](../uh/overrides.md)).
   No line, no skip. Every STOP ships the recap ([../uh/stop-recap.md](../uh/stop-recap.md)); a

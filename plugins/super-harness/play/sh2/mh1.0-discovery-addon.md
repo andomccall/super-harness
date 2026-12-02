@@ -1,18 +1,18 @@
 # SH2 mh1.0 Discovery add-on
 
-Serves: `objective.md`, both lines. Adds only what the UH1 core doesn't cover and the funnel
+Serves: `objective.md`, both lines. Adds only what the UH0 discovery core doesn't cover and the funnel
 needs: real past deals give the rates that prove the short term number, and the channels and
 reach size the long term one.
 Runs in: any mode with SH2, solo or combo. A client who adds SH2 later runs only this add-on.
-Entry: the UH1 core done ([../uh/uh1-discovery.md](../uh/uh1-discovery.md)).
+Entry: the UH0 discovery core done ([../uh/uh0-discovery.md](../uh/uh0-discovery.md)).
 Agent: writer `marketer` · checker `critic`
 Skills: `discovery` (Phase 1, the data count) · `marketing:competitive-brief` (unverified)
 STOP: none
 
 ## Input
 - `docs/clients/<slug>/run.md`, `objective.md`
-- `intake.md` ([../uh/uh1.2-intake.md](../uh/uh1.2-intake.md)) and `interview.md`
-  ([../uh/uh1.3-interview.md](../uh/uh1.3-interview.md)): the stack map, counts, people
+- `intake.md` ([../uh/uh0.5-intake.md](../uh/uh0.5-intake.md)) and `interview.md`
+  ([../uh/uh0.6-interview.md](../uh/uh0.6-interview.md)): the stack map, counts, people
 - the CRM record and its call notes or transcripts (in the CRM)
 - the client's site and public channels; the company mod `docs/sh/<slug>.md` if one exists
 

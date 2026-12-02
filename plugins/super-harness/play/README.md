@@ -3,7 +3,20 @@
 The whole play, as a table of contents. Detail lives in the step files; every step names its
 objective, agent, skills, output and exit ([template](step-template.md)). Play v2.
 
-## Start here: UH0, UH1, UH2, before any super harness
+## The ultra harness: three loops, each made of micro loops
+
+Index: [uh/README.md](uh/README.md).
+
+| Loop | What it does | Its micro loops |
+|---|---|---|
+| **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below |
+| **UH1 Win and build** | win the client and build the software | [SH1 Build](sh1/README.md), [SH2 Sales and marketing](sh2/README.md) |
+| **UH2 Scale** | run the organization, then keep and grow the client | [SH3 Team and scale](sh3/README.md), [SH4 Retain and expand](sh4/README.md) [draft] |
+
+SH4 closes the loop back to UH0 for the next build. Each super harness runs alone or in any
+combination, declared at UH0.3. "Ultra harness" names the run, never a price.
+
+## UH0 Front door
 
 [Setup Code](uh/setup-code.md) first for anyone not on Claude Code. Then, once per client:
 
@@ -13,11 +26,8 @@ objective, agent, skills, output and exit ([template](step-template.md)). Play v
 | UH0.1 | The client in the firm's CRM, on the phase bar, and their mod | [uh/uh0.1-crm.md](uh/uh0.1-crm.md) |
 | UH0.2 | The objective: short term and up to 12 months | [uh/uh0.2-objective.md](uh/uh0.2-objective.md) |
 | UH0.3 | The run mode: which super harnesses, in what order | [uh/uh0.3-run-mode.md](uh/uh0.3-run-mode.md) |
-| UH1 | Discovery: the core (UH1.1 to UH1.3), then each harness's add-on | [uh/uh1-discovery.md](uh/uh1-discovery.md) |
-| UH2 | Design: the boards, and the client picks the look | [uh/uh2-design.md](uh/uh2-design.md) |
-
-The ultra harness (UH) is UH0 to UH2 plus any combination of the super harnesses, a run mode
-name, never a price: [uh/README.md](uh/README.md).
+| UH0.4 to UH0.6 | Discovery: the starting point, intake, the interview, then each harness's add-on | [uh/uh0-discovery.md](uh/uh0-discovery.md) |
+| UH0.7 | Design: the boards, and the client picks the look | [uh/uh0.7-design.md](uh/uh0.7-design.md) |
 
 ## The super harnesses
 
@@ -25,11 +35,11 @@ Each is a ring of four mini harnesses, mh1 to mh4. Each runs alone or in any com
 
 | Harness | For | Index |
 |---|---|---|
-| SH1 Build | software: prelim (after UH1 and UH2), design, dev, post | [sh1/README.md](sh1/README.md) |
+| SH1 Build | software: prelim (after UH0 discovery and UH0.7), design, dev, post | [sh1/README.md](sh1/README.md) |
 | SH2 Sales and marketing | win the client, deliver, turn the result into the next client | [sh2/README.md](sh2/README.md) |
 | SH3 Team and scale | the organization: GCCO, money, compliance, people | [sh3/README.md](sh3/README.md) |
+| SH4 Retain and expand [draft] | keep and grow the client after launch: support, renewals, new builds, referrals | [sh4/README.md](sh4/README.md) |
 
-SH4 is out of the index until it's defined.
 
 ## Shared, written once
 

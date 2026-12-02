@@ -10,7 +10,7 @@ Skills: `operations:process-doc` (unverified until SH3 mh1.0f)
 STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 
 ## Input
-- `<run>/sh3/intake.md` (seats, reporting lines, the ladder); the UH1 core's stack map
+- `<run>/sh3/intake.md` (seats, reporting lines, the ladder); the UH0 discovery core's stack map
 - `<run>/sh3/addendum.md` answers; files in `<run>/sh3/sources/` by path
 - the company's mod
 
@@ -26,7 +26,7 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 - SH3 mh1.1d Flag every row with two owners or none, numbered F1, F2 and so on. The flag list
   feeds SH3 mh2.2 Governance.
 - SH3 mh1.1e Mark anything inferred `(inferred)` and anything waiting on an answer
-  `[source needed: ...]`. Never ask the owner a question the UH1 core or the add-on already answered.
+  `[source needed: ...]`. Never ask the owner a question the UH0 discovery core or the add-on already answered.
 - SH3 mh1.1f Count it: people, seats, actions, documents, logins, and how many rows have exactly
   one owner.
 
@@ -36,7 +36,7 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 
 ## Exit
 - `critic` rejects a row with no source, an action with no owner that isn't flagged, a ladder
-  position that isn't the company's own or "none", a question the UH1 core or the add-on already
+  position that isn't the company's own or "none", a question the UH0 discovery core or the add-on already
   answered, and a count that doesn't match the rows
 - `ledger` rejects any pay value or other sensitive value in the file
   ([data-handling.md](data-handling.md))

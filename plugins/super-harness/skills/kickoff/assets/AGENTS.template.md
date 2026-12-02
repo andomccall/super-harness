@@ -9,8 +9,8 @@ This project runs the Super Harness play. Step files: `${CLAUDE_PLUGIN_ROOT}/pla
 ## Agents (from the super-harness plugin)
 | Agent | Writes or checks |
 |---|---|
-| scout | UH0.0, UH1 Discovery and SH1 mh1: intake, interviews, scope, proposal |
-| design | UH2 boards, SH1 mh2 wireframes and prototype |
+| scout | UH0.0, UH0 discovery and SH1 mh1: intake, interviews, scope, proposal |
+| design | UH0.7 boards, SH1 mh2 wireframes and prototype |
 | marketer | SH2: buyer, offer, campaign, funnel, pitch, follow up (files only) |
 | operator | SH3: org, money and compliance maps, GCCO, close packet |
 | critic | checks any doc, plan or scope before a STOP |
@@ -20,26 +20,26 @@ This project runs the Super Harness play. Step files: `${CLAUDE_PLUGIN_ROOT}/pla
 The checker is never the writer.
 
 ## Skills
-crm-setup (UH0.1), objective (UH0.2), discovery (UH1), directions (UH2), verb-sweep (SH1 mh1.2c),
+crm-setup (UH0.1), objective (UH0.2), discovery (UH0 discovery), directions (UH0.7), verb-sweep (SH1 mh1.2c),
 deck, recap (every STOP), build-hub (SH1 mh1.4), speed-test (SH1 mh3.3, mh4.1), funnel-sheet
 (SH2), omi-score (SH3), critic, kickoff.
 
 ## Step order
 1. UH0.0 Profile, UH0.1 CRM, UH0.2 Objective, UH0.3 Run mode
-2. UH1 Discovery: UH1.1 Starting point, UH1.2 Intake, UH1.3 Interview
-3. UH2 Design: the boards and the client's pick
+2. UH0 discovery: UH0.4 Starting point, UH0.5 Intake, UH0.6 Interview
+3. UH0.7 Design: the boards and the client's pick
 4. SH1 mh1 Prelim: mh1.1 add-on, mh1.2 Concept, mh1.2c Verb sweep, mh1.3 Proposal
 5. SH1 mh2 Design: mh2.1 Wireframes, mh2.2 Prototype, mh2.3 Walkthrough, mh2.4 Freeze
 6. SH1 mh1.4 Contract and the Build Hub (full design comes before the contract)
 7. SH1 mh3 Dev: mh3.1 Branch, mh3.2 Push, mh3.3 Merge, mh3.4 Deploy
 8. SH1 mh4 Post: mh4.1 Code and speed sweep, mh4.2 Security, mh4.3 Post mortem, mh4.4 Upskill
-SH2 and SH3 run in the order UH0.3 declares. Report every update as the step: "UH1.2, next UH1.3".
+SH2 and SH3 run in the order UH0.3 declares. Report every update as the step: "UH0.5, next UH0.6".
 
 ## STOPs (a person's yes in chat, never inferred)
 | Step | Whose yes |
 |---|---|
 | UH0.2 objective agreed | the client |
-| UH2 look picked | the client |
+| UH0.7 look picked | the client |
 | SH1 mh1.3 size tier and terms | the builder |
 | SH1 mh2.4 design frozen | the client |
 | SH1 mh1.4 contract signed, no code before it | the client |

@@ -22,7 +22,7 @@ STOP: none (the person types the two Terminal lines themselves)
   an agent can't type a Mac password or answer a login prompt.
 
 ## Output
-- the checklist, all done, printed in the person's session; its date goes in `run.md` at UH1.1f
+- the checklist, all done, printed in the person's session; its date goes in `run.md` at UH0.4f
 
 ## Exit
 - the agent prints the checklist, all done

@@ -1,9 +1,9 @@
 # Design rules
 
-Written once here. UH2, SH1 mh2.1 to mh2.4 and mh3.4 link to this file.
+Written once here. UH0.7, SH1 mh2.1 to mh2.4 and mh3.4 link to this file.
 
 ## Directions
-- The counts, the boards and the client's pick live in [uh/uh2-design.md](uh/uh2-design.md), a
+- The counts, the boards and the client's pick live in [uh/uh0.7-design.md](uh/uh0.7-design.md), a
   STOP. Boards vary layout, type and density; a brand fixes the palette, the same on every board.
 - No brand given: black on white on every board. Black on white is the default only when the client has no brand of its own.
 

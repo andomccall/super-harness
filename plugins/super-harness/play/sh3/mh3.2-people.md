@@ -14,7 +14,7 @@ STOP: none; gates: payroll runs, offers, exits, contracts, every access grant or
 ## Input
 - `<run>/sh3/compensation.md` once set, the last register until then; `governance.md`
 - the applicant tracker, the HR file list, by path; the SH2 sales playbook when SH2 runs
-- the picked look ([UH2](../uh/uh2-design.md)) for training material and the weekly video
+- the picked look ([UH0.7](../uh/uh0.7-design.md)) for training material and the weekly video
 
 ## Do
 - SH3 mh3.2a Prep payroll every pay period against the comp plan, or the last register before
@@ -28,7 +28,7 @@ STOP: none; gates: payroll runs, offers, exits, contracts, every access grant or
   ([setup code](../uh/setup-code.md)).
 - SH3 mh3.2d Train and certify per role: an orientation, the role's SOPs (a workflow tracked by
   hand gets written as an SOP here), the scripts for their stage of the SH2 playbook, and the
-  role's compliance rules, the material in the UH2 look. Then the go-live check in
+  role's compliance rules, the material in the UH0.7 look. Then the go-live check in
   [talent-funnel.md](talent-funnel.md). When a script changes at SH2 mh4, everyone using it is
   retrained.
 - SH3 mh3.2e Draft pay changes from the comp plan, for the payroll gate.
@@ -38,7 +38,7 @@ STOP: none; gates: payroll runs, offers, exits, contracts, every access grant or
   they'd want to work with. Log it like the SH2 ask ledger.
 - SH3 mh3.2h Midsize and up, when the scope lists it as an option ([sizes.md](sizes.md)): plan
   the weekly training video by week with the AI media pipeline
-  ([../sh2/ai-media.md](../sh2/ai-media.md)) in the UH2 look: a script, slides, a voiceover, one
+  ([../sh2/ai-media.md](../sh2/ai-media.md)) in the UH0.7 look: a script, slides, a voiceover, one
   template (intro, leaderboard, news, the training itself, outro). The slides are reused in the
   manager's training meeting.
 

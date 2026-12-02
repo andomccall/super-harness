@@ -2,8 +2,8 @@
 
 Serves: both lines in `objective.md`. Decides whether building is the fastest way to the short
 term line and the cheapest way to hold the long term one, before scope locks ([rule 20](../rules.md)).
-Runs in: every mode with SH1, inside UH1 as SH1's add-on; UH2 waits on it (a bought tool gets
-no board). Entry: UH1.3 done; mh1.1f done when the type is Replace.
+Runs in: every mode with SH1, inside UH0 discovery as SH1's add-on; UH0.7 waits on it (a bought tool gets
+no board). Entry: UH0.6 done; mh1.1f done when the type is Replace.
 Agent: writer `scout` · checker `critic`, and `ledger` on the running costs
 Skills: `discovery`
 STOP: none

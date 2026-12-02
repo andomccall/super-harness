@@ -3,8 +3,8 @@
 Serves: both lines in `objective.md`. A "turn the old system off" line (like "drop Sunbase and
 run 100% on our build") only lands if everything in use is rebuilt and every record moves; this
 lists both ([rule 17](../rules.md)).
-Runs in: every mode with SH1, inside UH1 as SH1's add-on, when the stack map has a "replace"
-verdict. Entry: UH1.3 done; the inventory waits for the UH1.2q export and shadow notes.
+Runs in: every mode with SH1, inside UH0 discovery as SH1's add-on, when the stack map has a "replace"
+verdict. Entry: UH0.6 done; the inventory waits for the UH0.5q export and shadow notes.
 Agent: writer `scout` · checker `critic`, and `ledger` on the migration costs
 Skills: `discovery` (phases 3 and 4)
 STOP: none (only the owner cuts a row, by name, inside this step)

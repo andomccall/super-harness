@@ -11,7 +11,7 @@ STOP: none (each item still needs its owner's yes before it goes)
 ## Input
 - the draft item (script, sequence, first reply, recording ask, testimonial, review ask or reply)
 - the lead's consent field; the stack map's tools
-- the jurisdictions in `intake.md` ([../uh/uh1.2-intake.md](../uh/uh1.2-intake.md)), or on the lead list when SH3 doesn't run
+- the jurisdictions in `intake.md` ([../uh/uh0.5-intake.md](../uh/uh0.5-intake.md)), or on the lead list when SH3 doesn't run
 
 ## Do
 - O1 Name the item's channel and the rules below that apply to it.

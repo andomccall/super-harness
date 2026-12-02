@@ -10,7 +10,7 @@ STOP: none (the client approves each first reply at mh3.1d)
 
 ## Input
 - `docs/clients/<slug>/sh2/campaign.md` (channels, the landing page form)
-- the stack map in `intake.md` (UH1, each tool); `discovery-addon.md` (the system of record)
+- the stack map in `intake.md` (UH0 discovery, each tool); `discovery-addon.md` (the system of record)
 - [outbound-compliance.md](outbound-compliance.md)
 
 ## Do

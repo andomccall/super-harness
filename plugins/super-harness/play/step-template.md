@@ -5,7 +5,7 @@ Every step file in `docs/sh/uh/`, `sh1/`, `sh2/` and `sh3/` uses this shape, in 
 Labels are addresses (rule 30): every sub-step keeps its label.
 
 ```markdown
-# UH2 Design
+# UH0.7 Design
 
 Serves: short, long or both (`objective.md`). In one line: how this step moves that line, for
 this kind of build.
@@ -18,8 +18,8 @@ STOP: none | who decides, and the one thing they do
 - files read, by path, from the run folder
 
 ## Do
-- UH2a ... one instruction per line, specific, no "as needed"
-- UH2b ...
+- UH0.7a ... one instruction per line, specific, no "as needed"
+- UH0.7b ...
 
 ## Output
 - the file this step writes, by path in the run folder (`docs/clients/<slug>/...`); a STOP
