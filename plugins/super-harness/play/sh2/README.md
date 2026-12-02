@@ -12,14 +12,14 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
 
 | Label | Step | File |
 |---|---|---|
-| UH0 | CRM record, objective, run mode | [../uh/uh0.1-crm.md](../uh/uh0.1-crm.md), [../uh/uh0.2-objective.md](../uh/uh0.2-objective.md), [../uh/uh0.3-run-mode.md](../uh/uh0.3-run-mode.md) |
+| UH0.0 to UH0.3 | Profile, CRM record, objective, run mode | [../uh/uh0.1-crm.md](../uh/uh0.1-crm.md), [../uh/uh0.2-objective.md](../uh/uh0.2-objective.md), [../uh/uh0.3-run-mode.md](../uh/uh0.3-run-mode.md) |
 | UH0 discovery | Discovery core: starting point, intake, interview, stack map, counts, people | [../uh/uh0-discovery.md](../uh/uh0-discovery.md) |
 | SH2 mh1.0 | SH2's add-on to UH0 discovery: buyer and audience inputs, past deals, channels, competitors, system of record | [mh1.0-discovery-addon.md](mh1.0-discovery-addon.md) |
 | UH0.7 | Design: the one picked look every SH2 asset uses | [../uh/uh0.7-design.md](../uh/uh0.7-design.md) |
 
 ## Run modes
 
-- **Any mode with SH2**, solo or combo: UH0, UH0 discovery core and UH0.7 run once for the client; mh1.0
+- **Any mode with SH2**, solo or combo: the UH0 Front door (UH0.0 to UH0.7) runs once for the client; mh1.0
   runs whenever SH2 is in the mix. A client who adds SH2 later runs only mh1.0.
 - **One proposal, one contract.** SH2 alone: mh2.2 and mh2.3 write `sh2/proposal.md` and
   `sh2/contract.md`. With SH1 in the mix: SH1 mh1.3 and mh1.4 write the run's one

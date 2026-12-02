@@ -10,7 +10,7 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 
 | Step | What it settles | File |
 |---|---|---|
-| UH0 | the CRM record, the objective, the run mode; the company's mod (UH0.1g) | [../uh/README.md](../uh/README.md) |
+| UH0.0 to UH0.3 | the profile, the CRM record, the objective, the run mode; the company's mod (UH0.1g) | [../uh/README.md](../uh/README.md) |
 | UH0 discovery core | discovery, once per client: code, docs, calls, live systems, the stack map, data counts, people, the interview | [../uh/uh0-discovery.md](../uh/uh0-discovery.md) |
 | SH3 mh1.0 | SH3's add-on to UH0 discovery: the org, the money and compliance pictures, today's meetings; alone, the proposal and contract | [mh1.0-entry.md](mh1.0-entry.md) |
 | SH3 mh1.0d | after the signature: sources, the addendum, the dry run, connectors, the routine host | [mh1.0d-addendum.md](mh1.0d-addendum.md) |

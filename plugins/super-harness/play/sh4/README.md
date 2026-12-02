@@ -20,6 +20,6 @@ mh4 ([uh/play-mh4.md](../uh/play-mh4.md)).
 ## Already covered elsewhere, until SH4 is written
 
 - Referrals and reviews: [SH2 mh3.3, mh3.4](../sh2/README.md) and the [ask ledger](../sh2/ask-ledger.md).
-- A next build: a new run from [UH0.1](../uh/uh0.1-crm.md) on the same client record; one discovery
+- A next build: a new run from [UH0.0](../uh/uh0.0-profile.md) on the same client record (the profile refreshes); one discovery
   per client, so only the new harness's add-on runs ([uh0-discovery.md](../uh/uh0-discovery.md)).
 - Renewal terms: past the term, the flat size tier renews at the same monthly rate ([SH1 mh1.3b](../sh1/mh1.3-proposal.md)).
