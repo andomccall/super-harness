@@ -1,0 +1,11 @@
+{
+  "name": "super-harness",
+  "owner": { "name": "Super Harness" },
+  "plugins": [
+    {
+      "name": "super-harness",
+      "source": "./plugins/super-harness",
+      "description": "The Super Harness play: agents, skills and step files."
+    }
+  ]
+}

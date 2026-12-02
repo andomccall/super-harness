@@ -1,0 +1,41 @@
+# The play's own mh4, and the new model pass
+
+Serves: both lines in every client's `objective.md`: a play that drifts slows every short term
+line and repeats the same misses across the long term ones.
+Runs in: every quarter, whenever a super harness is added or rewritten, and the day a new model
+ships (rule 29). Not part of a client run.
+Agent: writer: the main session (needs Write for the audit file and Edit for the patch) ·
+checker `critic` (a checker that wrote none of the play)
+Skills: `critic` · `observe`
+STOP: the builder approves the patch
+
+## Input
+- the SH1, SH2 and SH3 scoreboards, every run's `upskill.md`, the play files, `.claude/agents/`
+  and `~/.claude/skills/`
+
+## The quarterly pass
+- Score: read the SH1, SH2 and SH3 scoreboards across runs. What got slower, what keeps coming back.
+- Queue: collect every mh4.4 diff the runs proposed since the last pass.
+- Critic: grade every super harness cold against the six principles
+  : index files, every step tied to the
+  objective, agent and skills named, every file under 100 lines, an output and an exit on every
+  step, each harness runs alone. Plus one Company A run with numbers, checked like a real run.
+- Grep every agent and skill file for an instruction that contradicts a rule (the design agent's
+  "never invent a look" once cancelled three directions).
+- Check each step's named agent and skills against what its Do lines need.
+- Patch: rewrite to fit, as a diff. Log a line in the firm's harness change log.
+
+## The new model pass
+- Read the model's release notes, specs and prompting guidance from the source.
+- Diff every place the play, skills, agent files and CLAUDE.md conflict with it.
+- Patch, then rerun the critic on one live run and compare against the last grade.
+
+## Output
+- `audit-<date>.md` beside the play: the grade, the gaps, the patch
+
+## Exit
+- for every step, the named agent has the tools the Do lines need (Write, Bash, browser), and
+  every named skill's lists match the step's; a mismatch is a finding, fixed before the grade is recorded
+- the grade is recorded, against the last one
+- every queued mh4.4 diff is applied, merged into another, or declined with a reason
+- the builder's yes on the patch, dated

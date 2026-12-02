@@ -1,0 +1,38 @@
+# SH1 mh1.1e People and access
+
+Serves: both lines in `objective.md`. A build with users can't hit a short term adoption line if people can't be
+invited, given a role, or trust the terms; this scopes all of it into the first release
+([rule 16](../rules.md)).
+Runs in: every mode with SH1, inside UH1 as SH1's add-on, for any build with users. Entry: UH1.3 done.
+Agent: writer `scout` · checker `critic`, plus `compliance` when UH1.1e marked regulated data
+Skills: `discovery`
+STOP: none (the owner approves the fine print with the contract at mh1.4)
+
+## Input
+- `interview.md` (surfaces, people), `intake.md` (data counts, stack map), `starting-point.md`
+
+## Do
+- mh1.1e1 Write the team verbs: add, invite, change role, deactivate on the way out.
+- mh1.1e2 If the build holds HR records, list every field (role, pay, date of birth, SSN, address, phone, email, contractor, full or part time) and who sees each.
+- mh1.1e3 Mark each sensitive field masked on screen, encrypted, and every view or change logged.
+- mh1.1e4 Write onboarding: what a new user sees from the invite to their first real action.
+- mh1.1e5 Write how it's paid: free, card, invoice, per seat or a plan; and whether there's a trial.
+- mh1.1e6 List the roles and what each can do, one row per role.
+- mh1.1e7 Write who sees whose data: other people's entries, only their team's, or their own only.
+- mh1.1e8 Start the role by route matrix: one row per role, one column per surface, each cell see, edit or none. mh4.2 checks the live app against it.
+- mh1.1e9 Mark every access rule as enforced in the database (row level security), never only hidden on screen.
+- mh1.1e10 Draft the fine print from the fields the app actually collects: terms of use, privacy policy, disclaimers the product needs, consent at sign-up, how a user exports or deletes their data.
+- mh1.1e11 When regulated data is marked, run `compliance` on the fields, roles and fine print; log each finding and its fix.
+- mh1.1e12 A build with no users writes one line: "no users", and why.
+
+## Output
+- `people-access.md` in the run folder: team, HR fields, onboarding, payment, roles, role by
+  route matrix, fine print drafts, compliance findings
+
+## Exit
+- every role has a row and a cell for every surface in scope
+- every HR field (when any) names who sees it and is marked masked, encrypted, logged
+- onboarding runs from invite to first real action with no gap
+- payment and trial are answered, or marked "free" or "no trial"
+- the fine print lists the collected fields it was drafted from
+- regulated data: the `compliance` pass is recorded with every finding closed or carried as a default

@@ -1,0 +1,40 @@
+# SH3 The talent funnel
+
+Serves: both lines of `objective.md`. Short term: the seats the 90 day line needs are
+filled by a funnel with known rates, not luck. Long term: the headcount plan behind the year
+target is worked backward into ads and interviews, the way SH2 works back from the objective.
+Runs in: every mode with SH3 that hires, inside SH3 mh3.2b and mh3.2d. Entry: the seat in the
+governance table (SH3 mh2.2); the headcount plan (SH3 mh2.4a) once it exists.
+Agent: writer `operator` · checkers `ledger` (rates, cost per hire), `critic` (stages,
+certification), `compliance` (screening)
+Skills: `funnel-sheet` (the method), `small-business:job-post-builder`,
+`small-business:hiring-screener` (each unverified until SH3 mh1.0f)
+STOP: none; gates: offers and access grants
+
+Hiring, run like the SH2 funnel sheet. Also the one copy of rule 32: nobody takes live leads
+before passing their certification.
+
+## Input
+- the applicant tracker, by export path; `governance.md`; `okrs.md` headcount plan
+
+## Do
+- SH3 tf1 Lay out the stages: ad, applicants, round 1, round 2, offer, accept, start, 90 days.
+- SH3 tf2 Give each stage a rate, an owner and a time limit (how long a candidate waits before
+  they hear back). A rate with no data reads `[baseline needed]`.
+- SH3 tf3 Put two numbers on top: cost per hire, and 90 day retention.
+- SH3 tf4 Work backward from the headcount plan to the ads and interviews each month needs.
+- SH3 tf5 Certify before live leads: after training (SH3 mh3.2d), a role play or a call review,
+  scored against the script. A pass is logged with the date and the scorer. Nobody takes live
+  leads before passing.
+
+## Output
+- `<run>/sh3/talent-funnel.md`: stages, rates, owners, time limits, cost per hire, 90 day
+  retention, the backward math
+- `<run>/sh3/certifications.md`: person, role, script version, score, scorer, date
+
+## Exit
+- `critic` rejects a stage with no rate, owner or time limit, and anyone on live leads with no
+  passed row in `certifications.md`
+- `ledger` rejects a rate that doesn't tie to the tracker, and backward math that doesn't reach
+  the headcount plan
+- `compliance` rejects screening that ranks or rejects a candidate on its own

@@ -1,0 +1,34 @@
+# SH2 mh2.1 Pitch
+
+Serves: `objective.md`, the short term line. Sells the approved offer to the buyer in one
+artifact, the step that turns the plan into a signed engagement working toward the short term
+number.
+Runs in: any mode with SH2, solo or combo. The deck is made here; SH1 mh1.4c reuses it, never a
+second deck. Entry: the mh1.4 STOP cleared (or a skip line in `overrides.md`).
+Agent: writer `design` (the deck), `marketer` (the words and the objection sheet) · checker `critic`
+Skills: `deck` · `crm-setup` (a no or a stall)
+STOP: none
+
+## Input
+- `docs/clients/<slug>/sh2/buyer.md`, `offer.md`, `funnel-sheet.md`, `stop-mh1.4.md`
+- call notes on the CRM record; `objective.md`
+- the client's identity from the company mod (the firm's own deck uses the firm's brand; black on white, Geist, only if it has none)
+
+## Do
+- mh2.1a Make one deck in the firm's own look (its brand; black on white by default): the pitch is the firm selling to the buyer, and the client's UH2 pick is shown with the proposal. In a combo, this deck carries the build too; no second pitch document.
+- mh2.1b Write what it says: the problem in the buyer's words, why now (sourced), the offer, the funnel sheet's headline (the objective and what it takes), the proof, the one ask.
+- mh2.1c Use a past client as proof only with that client's yes on record (the date and where it's filed).
+- mh2.1d Write the objection sheet: the five objections this buyer raises (from discovery and past calls), each with its answer and its proof.
+- mh2.1e Put no price, range or term in the deck, the words or the objection sheet before the proposal STOP (SH2 mh2.2, or SH1 mh1.3 in a combo). A price objection is answered with the value, never a figure.
+- mh2.1f On a no or a stall, write a reason code (price, timing, fit, went elsewhere, no decision) and a nurture date on the CRM record; the deal stays at Prospect, status Nurturing, or exits as Lost. Never deleted.
+
+## Output
+- `docs/clients/<slug>/sh2/pitch.md` (the deck link and the words)
+- `docs/clients/<slug>/sh2/objections.md`
+
+## Exit
+- One deck; in a combo, SH1 links to this deck.
+- The objection sheet has five rows, each with an answer and a proof.
+- Every named client used as proof has a dated yes on file.
+- No price, range or term in any mh2.1 output before the proposal STOP.
+- Every no or stall has a reason code and a nurture date on the CRM record.

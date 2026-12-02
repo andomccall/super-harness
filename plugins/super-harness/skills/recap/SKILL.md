@@ -1,0 +1,30 @@
+---
+name: recap
+description: Write and render the 60 second audio recap that every Super Harness STOP ships (rule 19), plus the STOP packet it summarizes. Use at any STOP (SH1 mh1.3, mh1.4, mh2.4, mh4.4, SH2 and SH3 STOPs, UH0.2), or when the operator asks for "the recap", "an audio recap", or "the STOP packet".
+---
+
+# The STOP recap
+
+Step file (owns the packet's contents and the exit): `${CLAUDE_PLUGIN_ROOT}/play/uh/stop-recap.md`.
+The packet and audio reach a client only on the operator's send.
+
+## Do
+1. Write `stop-<step>.md` in the run folder: what was built against `objective.md` and the frozen
+   design; what drifted or got skipped; what's still owed; every open question in one batch, each
+   with a default; the one decision only the owner makes.
+2. Write the script at the end of that file: under 1,200 characters. Start with the step and where
+   it stands. Say numbers the way a person says them ("twenty two thousand"). No names of the
+   owner. End on the one decision.
+3. Render it, beside the packet:
+   ```bash
+   say -v Samantha -r 185 -f script.txt -o recap.aiff && afconvert -f m4af -d aac recap.aiff stop-<step>-recap.m4a
+   ```
+   `script.txt` is a scratch copy of the packet's script, in the scratchpad; the packet holds the real one. Check the length with
+   `afinfo stop-<step>-recap.m4a | grep duration`.
+4. Name the tool in the packet (Mac `say`, Samantha). A paid voice service needs the operator's yes and a cap first.
+5. Any change to the script: render again.
+
+## Exit
+- the packet names the one decision; every open question has a default
+- the audio exists, under 65 seconds, and matches the script
+- numbers in the script match the packet (`ledger` checks when there are numbers)

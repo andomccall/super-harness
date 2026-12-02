@@ -1,0 +1,79 @@
+# SH3: the Team and scale super harness
+
+SH3 runs the company that carries the build and the customers: GCCO (Governance, Cadence,
+Compensation, Objectives and key results), money, compliance, people, the client's pipeline.
+Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary](../glossary.md).
+
+## The order, every mode
+
+| Step | What it settles | File |
+|---|---|---|
+| UH0 | the CRM record, the objective, the run mode; the company's mod (UH0.1g) | [../uh/README.md](../uh/README.md) |
+| UH1 core | discovery, once per client: code, docs, calls, live systems, the stack map, data counts, people, the interview | [../uh/uh1-discovery.md](../uh/uh1-discovery.md) |
+| SH3 mh1.0 | SH3's add-on to UH1: the org, the money and compliance pictures, today's meetings; alone, the proposal and contract | [mh1.0-entry.md](mh1.0-entry.md) |
+| SH3 mh1.0d | after the signature: sources, the addendum, the dry run, connectors, the routine host | [mh1.0d-addendum.md](mh1.0d-addendum.md) |
+| UH2 | the picked look, when SH3 makes anything people see (the MIC page, the weekly video, training material) | [../uh/uh2-design.md](../uh/uh2-design.md) |
+| SH3 mh1 to mh4 | the ring below | |
+
+## Run modes
+
+- **SH3 alone:** the add-on carries its own `<run>/sh3/proposal.md` and `<run>/sh3/contract.md`
+  (from [the contract template](../templates/contract.md)). No SH1 dependency.
+- **In a combo:** one proposal and one contract cover SH3 (SH1 mh1.3 and mh1.4 when SH1 runs,
+  else SH2 mh2.2 and mh2.3). The add-on (mh1.0a) runs before that proposal; mh1.0c on runs
+  after the signature.
+- **Added later:** a client already through UH1 runs only the add-on, then the ring.
+- **Where the run lives:** `<run>` is `docs/clients/<slug>/`. With no SH1 there's no client
+  repo, so it stays there for its whole life. SH3's outputs land in `<run>/sh3/`; raw exports
+  only in `<run>/sh3/sources/`, git-ignored ([data handling](data-handling.md)).
+- **Open items:** one place, `run.md` § Open questions.
+- **Agents:** writer `operator` on every step. Checkers `ledger` (numbers), `compliance`
+  (people, filings), `critic` (words, plans); never the writer.
+
+## Steps
+
+| mh1 Baseline (once) | mh2 GCCO (install order, one letter at a time) | mh3 Monthly run | mh4 Scale and learn (quarterly) |
+|---|---|---|---|
+| [mh1.0 Entry](mh1.0-entry.md), [mh1.0d Addendum](mh1.0d-addendum.md) | [mh2.1 Cadence](mh2.1-cadence.md) | [mh3.1 Close](mh3.1-close.md) | [mh4.1 OMI re-score](mh4.1-omi-rescore.md) |
+| [mh1.1 Org map](mh1.1-org-map.md) | [mh2.2 Governance](mh2.2-governance.md) | [mh3.2 People](mh3.2-people.md) | [mh4.2 Fail points](mh4.2-fail-points.md) |
+| [mh1.2 Money map](mh1.2-money-map.md) | [mh2.3 Compensation](mh2.3-compensation.md) | [mh3.3 Compliance and tax](mh3.3-compliance-tax.md) | [mh4.3 Root cause](mh4.3-root-cause.md) |
+| [mh1.3 Compliance map](mh1.3-compliance-map.md) | [mh2.4 OKRs](mh2.4-okrs.md) | [mh3.4 The client's pipeline](mh3.4-client-pipeline.md) | [mh4.4 Edits](mh4.4-edits.md) |
+| [mh1.4 OMI baseline](mh1.4-omi-baseline.md) | | [The MIC page](mic-page.md) | |
+
+Shared inside SH3: [OMI](omi.md) (the one copy of its rule), [data handling](data-handling.md),
+[triggers](triggers.md), [sizes](sizes.md), [talent funnel](talent-funnel.md), [infinity loop](infinity-loop.md).
+
+## STOPs
+
+| Step | Whose | The one thing they do |
+|---|---|---|
+| mh1.0b3 (alone only) | the builder | sets the price |
+| mh1.0b5 (alone only) | the client owner | signs the contract |
+| mh1.4 | the client owner | confirms the baseline is true |
+| mh2.2f | the client owner | confirms the governance table (logged; not counted as a STOP) |
+| mh2.3g | the client owner | sets the compensation |
+| mh2.4g | the client owner | approves the year's target, channel goals and budget |
+| mh3.1 to mh3.4 | per the gates below | says yes to a gated action |
+| mh4.4 | the owner (their company), the builder (the play) | approves the edits |
+
+Every STOP ships a [recap](../uh/stop-recap.md); a skip takes an [override](../uh/overrides.md)
+line. A client STOP packet reaches the client only on your send.
+
+## SH3's gates
+
+The authority for SH3 ([../gates.md](../gates.md) links here): a person's yes in chat, every
+time. Adding them to your standing rules is your call, as a diff only.
+
+| Gate | Whose yes |
+|---|---|
+| Payroll runs and any pay change | the client owner |
+| Payments, bill runs, transfers, refunds | the client owner |
+| Tax filings and tax payments | the client owner, or whoever files for them |
+| Offers, exits, employment and contractor contracts | the client owner |
+| Granting or removing access to any system | the client owner, or their admin |
+| Anything sent: email, text, post, invite, outreach | the person it goes out as |
+| Starting a scheduled routine | the builder (standing configuration) |
+
+`operator` never holds money, types an account, routing or card number, or enters a credential.
+Price: one copy, [SH1 mh1.3b](../sh1/mh1.3-proposal.md): a flat monthly rate by the size tier
+([sizes.md](sizes.md)); SH3 after month 3 is [FIRM].

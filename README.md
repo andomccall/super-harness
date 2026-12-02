@@ -1,0 +1,32 @@
+# Super Harness plugin
+
+The Super Harness play for Claude Code: 8 agents, 13 skills and the step files from UH0.0
+Profile to SH1 mh4.4 Upskill, plus SH2 (sales) and SH3 (team and scale).
+
+## Install
+
+In Claude Code, paste these two lines one at a time:
+
+```
+/plugin marketplace add andomccall/super-harness
+```
+
+```
+/plugin install super-harness@super-harness
+```
+
+From a terminal: `claude plugin marketplace add andomccall/super-harness`, then
+`claude plugin install super-harness@super-harness`.
+
+Then open an empty
+project folder and run `/kickoff`: it writes `CLAUDE.md` (which loads `AGENTS.md`) with the
+agents, skills, step order, STOPs, gates and run folder layout.
+
+## What's inside
+- `plugins/super-harness/agents/`: scout, design, marketer, operator, critic, ledger, compliance, observer
+- `plugins/super-harness/skills/`: crm-setup, objective, discovery, directions, verb-sweep, deck, recap, build-hub,
+  speed-test, funnel-sheet, omi-score, critic, kickoff
+- `plugins/super-harness/play/`: the step files the skills point to. Index: `play/README.md`
+
+The CRM defaults to a `crm.md` file in each run folder; name your own CRM in `AGENTS.md`.
+Designs use the client's brand, and black on white only when there is none.

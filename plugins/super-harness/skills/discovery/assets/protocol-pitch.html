@@ -1,0 +1,394 @@
+<title>Watch Before You Build</title>
+<style>
+
+
+:root{
+  --cream:#FFFFFF;
+  --paper:#FFFFFF;
+  --ink:#111111;
+  --ink-soft:#555555;
+  --fire:#111111;
+  --gold:#888888;
+  --olive:#333333;
+  --line:#e0e0e0;
+  --line-strong:#bbbbbb;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  font-size:18px;
+  line-height:1.62;
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{
+  max-width:820px;
+  margin:0 auto;
+  padding:clamp(32px,6vw,80px) clamp(20px,5vw,48px) 96px;
+}
+
+/* ---- type roles ---- */
+.eyebrow{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.22em;
+  font-weight:600;
+  font-size:13px;
+  color:var(--fire);
+  margin:0 0 14px;
+}
+h1{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  text-transform:uppercase;
+  font-weight:600;
+  letter-spacing:.005em;
+  line-height:1.02;
+  font-size:clamp(40px,8.5vw,72px);
+  margin:0 0 22px;
+  text-wrap:balance;
+}
+h2{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  text-transform:uppercase;
+  font-weight:600;
+  letter-spacing:.04em;
+  font-size:clamp(22px,4vw,28px);
+  line-height:1.1;
+  margin:0 0 6px;
+}
+h3{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  text-transform:uppercase;
+  font-weight:600;
+  letter-spacing:.05em;
+  font-size:16px;
+  margin:0;
+}
+p{margin:0 0 18px;}
+strong{font-weight:600;color:var(--ink);}
+.lede{
+  font-size:clamp(20px,3vw,23px);
+  line-height:1.5;
+  color:var(--ink);
+  margin-bottom:26px;
+}
+.section-label{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  text-transform:uppercase;
+  letter-spacing:.18em;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-soft);
+}
+
+/* ---- rules & rhythm ---- */
+section{margin-top:clamp(52px,8vw,84px);}
+.divider{
+  height:2px;background:var(--line-strong);border:0;margin:0;
+}
+.head-meta{
+  display:flex;flex-wrap:wrap;gap:14px 22px;align-items:baseline;
+  border-top:2px solid var(--ink);padding-top:16px;margin-top:34px;
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;
+  font-size:12.5px;color:var(--ink-soft);
+}
+.head-meta b{color:var(--ink);font-weight:600;}
+
+/* ---- thesis card ---- */
+.thesis{
+  background:var(--ink);
+  color:var(--cream);
+  padding:clamp(26px,5vw,40px);
+  border-radius:2px;
+}
+.thesis .eyebrow{color:var(--gold);}
+.thesis-line{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  text-transform:uppercase;
+  font-weight:500;
+  letter-spacing:.01em;
+  font-size:clamp(22px,4vw,32px);
+  line-height:1.16;
+  margin:0;
+  color:var(--cream);
+}
+.thesis-line em{
+  font-style:normal;
+  color:var(--fire);
+}
+.thesis-sub{
+  margin:20px 0 0;
+  color:#d6d6d6;
+  font-size:17px;
+  line-height:1.55;
+}
+
+/* ---- protocol steps ---- */
+.steps{display:flex;flex-direction:column;gap:2px;margin-top:8px;}
+.step{
+  display:grid;
+  grid-template-columns:64px 1fr;
+  gap:clamp(14px,3vw,26px);
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-left:3px solid var(--fire);
+  padding:24px clamp(20px,4vw,30px);
+}
+.step-num{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  font-weight:600;
+  font-size:34px;
+  line-height:1;
+  color:var(--fire);
+  font-variant-numeric:tabular-nums;
+}
+.step-body h2{margin-bottom:8px;}
+.step-body p{margin:0;color:var(--ink-soft);font-size:17px;}
+.step-body p + p{margin-top:10px;}
+.ask{
+  display:inline-block;margin-top:12px;
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;
+  font-size:12px;font-weight:600;color:var(--olive);
+  border:1px solid var(--line-strong);border-radius:2px;padding:5px 10px;
+}
+.ask.done{color:var(--ink-soft);}
+
+/* ---- price callout ---- */
+.price{
+  background:var(--paper);
+  border:2px solid var(--ink);
+  border-radius:2px;
+  padding:clamp(24px,5vw,36px);
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:24px;
+  align-items:center;
+}
+.price .num{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;
+  font-weight:600;
+  font-size:clamp(34px,7vw,52px);
+  line-height:1;
+  color:var(--ink);
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.price .num span{color:var(--ink-soft);font-size:.5em;font-weight:400;}
+.price p{margin:0;color:var(--ink-soft);font-size:16px;}
+.price h3{margin-bottom:8px;color:var(--ink);}
+
+/* ---- verdict grid ---- */
+.verdict{display:grid;grid-template-columns:1fr;gap:16px;margin-top:10px;}
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:2px;
+  padding:0;
+  overflow:hidden;
+}
+.card .stripe{height:6px;}
+.card .inner{padding:22px clamp(20px,4vw,28px) 24px;}
+.card .tag{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;
+  font-size:11px;font-weight:600;display:inline-block;margin-bottom:10px;
+}
+.card h2{margin-bottom:10px;}
+.card p{margin:0 0 12px;font-size:16.5px;color:var(--ink-soft);}
+.card .move{
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;
+  font-size:12.5px;font-weight:600;color:var(--ink);
+  border-top:1px solid var(--line);padding-top:12px;margin-top:4px;
+}
+.card .move b{font-weight:600;}
+.c-keep .stripe{background:var(--olive);}
+.c-keep .tag{color:var(--olive);}
+.c-clutter .stripe{background:var(--gold);}
+.c-clutter .tag{color:#555555;}
+.c-cut .stripe{background:var(--fire);}
+.c-cut .tag{color:var(--fire);}
+.card .signal{
+  display:block;margin-top:12px;font-size:14px;color:var(--ink-soft);
+  font-style:italic;
+}
+
+/* ---- recommendations ---- */
+.reco{
+  border:2px dashed var(--line-strong);
+  border-radius:2px;
+  padding:clamp(24px,5vw,34px);
+  background:rgba(255,255,255,.5);
+}
+.reco ul{margin:14px 0 0;padding:0;list-style:none;}
+.reco li{
+  padding:12px 0 12px 30px;position:relative;
+  border-top:1px solid var(--line);font-size:16.5px;color:var(--ink-soft);
+}
+.reco li:first-child{border-top:0;}
+.reco li::before{
+  content:"+";position:absolute;left:0;top:11px;
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:600;color:var(--fire);font-size:18px;
+}
+.reco li b{color:var(--ink);font-weight:600;}
+
+/* ---- footer ---- */
+.foot{
+  margin-top:80px;padding-top:20px;border-top:2px solid var(--ink);
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;
+  font-size:11.5px;color:var(--ink-soft);
+}
+.foot b{color:var(--ink);font-weight:600;}
+
+@media(min-width:680px){
+  .verdict{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:560px){
+  .price{grid-template-columns:1fr;}
+  .step{grid-template-columns:44px 1fr;}
+  .step-num{font-size:26px;}
+}
+</style>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Client Discovery Protocol</p>
+    <h1>Watch Before<br>You Build</h1>
+    <p class="lede">Before we scope a single feature, we study how your team actually uses the software they have now. Not how it's supposed to work. How it really works, workarounds and all.</p>
+    <div class="head-meta">
+      <span><b>Phase 0</b> of the build</span>
+      <span><b>3</b> data sources</span>
+      <span><b>1</b> verdict on every feature</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="thesis">
+      <p class="eyebrow">Why this phase exists</p>
+      <p class="thesis-line">The owner designs for the system they <em>wish</em> they ran. The daily user survives the one that <em>exists</em>.</p>
+      <p class="thesis-sub">You have a clear idea of how the software should work, built from your needs. But your ops and sales people have a different relationship with it. They hit dead ends, can't find reports, and quietly build their own workarounds in spreadsheets and side notes you never see. If we build only from your brief, we rebuild the same blind spots. So we watch first.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">The Protocol</p>
+    <h2 style="margin-top:10px;margin-bottom:22px;">Four moves, in order</h2>
+    <div class="steps">
+
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-body">
+          <h2>The Brief</h2>
+          <p>We sit with you and capture the intended process: how the business is supposed to run, role by role, in your own words. This is the map. The next three steps check it against the territory.</p>
+          <span class="ask done">Already complete</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-body">
+          <h2>The Audit Logs</h2>
+          <p>We request the activity history and usage export from your current CRM. The log doesn't lie about which fields get touched, which reports actually get pulled, and which features sit dead.</p>
+          <span class="ask">Ask: read-only export of CRM activity</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-body">
+          <h2>The Shadow</h2>
+          <p>We get access to watch your ops and sales people work in real time, a normal day, their real tasks. This is where the workarounds surface. Every time someone leaves the software to finish a job, that's a requirement your brief would never have named.</p>
+          <span class="ask">Ask: sit-in or screen recording, one user per role</span>
+        </div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-body">
+          <h2>The Parse</h2>
+          <p>We turn the logs and the shadow sessions into one verdict on every feature you have today. Keep it, cut the clutter, or kill what's actively hurting you. That verdict becomes the spec for the new build.</p>
+          <span class="ask">Deliverable: the feature verdict, below</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Pricing the phase</p>
+    <div class="price" style="margin-top:14px;">
+      <div>
+        <h3>Discovery is scoped and priced on its own</h3>
+        <p>It runs before the build and de-risks everything after it. You pay once to find out what to build, instead of paying twice to rebuild what missed. This cost folds into the total scope.</p>
+      </div>
+      <div class="num">$2,500 <span>to</span> $5,000</div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">The Feature Verdict</p>
+    <h2 style="margin-top:10px;margin-bottom:6px;">Every existing feature lands in one of three</h2>
+    <p style="color:var(--ink-soft);margin-bottom:6px;">Read left to right: what to protect, what to question, what to remove.</p>
+    <div class="verdict">
+
+      <div class="card c-keep">
+        <div class="stripe"></div>
+        <div class="inner">
+          <span class="tag">Keep</span>
+          <h2>Non-Negotiable</h2>
+          <p>The features work gets done through. High use in the logs, leaned on in the shadow sessions. Break these and the business stops.</p>
+          <div class="move"><b>Move:</b> carry forward, protect in the new build.</div>
+          <span class="signal">Flagged by: heavy log activity + constant real-time use</span>
+        </div>
+      </div>
+
+      <div class="card c-clutter">
+        <div class="stripe"></div>
+        <div class="inner">
+          <span class="tag">Question</span>
+          <h2>Shadow Add</h2>
+          <p>Not bad, not additive either. It sits there and creates clutter, one more thing to scan past. Nobody misses it when it's gone.</p>
+          <div class="move"><b>Move:</b> cut, hide, or demote. Buy back simplicity.</div>
+          <span class="signal">Flagged by: near-zero log use, never touched while watching</span>
+        </div>
+      </div>
+
+      <div class="card c-cut">
+        <div class="stripe"></div>
+        <div class="inner">
+          <span class="tag">Kill</span>
+          <h2>Deductive</h2>
+          <p>Having this makes the company worse. Rage clicks, dead ends, the step where a user gives up and opens a spreadsheet instead. It costs you every day.</p>
+          <div class="move"><b>Move:</b> remove or redesign. This is the win.</div>
+          <span class="signal">Flagged by: rage-click data, drop off, workaround behavior</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Beyond the scope</p>
+    <h2 style="margin-top:10px;margin-bottom:8px;">Recommended, not required</h2>
+    <div class="reco">
+      <p style="margin:0;color:var(--ink-soft);">These aren't in the build we scoped. The discovery surfaced them, and each one would make the day-to-day experience noticeably better. Your call whether they join the scope now or wait.</p>
+      <ul>
+        <li><b>Role-based views.</b> What a salesperson sees shouldn't be what an ops lead sees. Cut everyone's screen to their job.</li>
+        <li><b>The workaround, built in.</b> The spreadsheet your team keeps on the side is a feature request. We can bring it inside the tool.</li>
+        <li><b>The two-minute onboarding.</b> A new hire productive on day one, not week three.</li>
+        <li><b>Reports people can actually find.</b> The numbers you pull most, one click from the home screen.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span><b>Watch Before You Build</b> &nbsp;/&nbsp; Discovery Protocol</span>
+    <span>Phase 0 &nbsp;&middot;&nbsp; scoped separately</span>
+  </div>
+
+</div>

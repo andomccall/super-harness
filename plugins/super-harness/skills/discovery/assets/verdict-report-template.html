@@ -1,0 +1,136 @@
+<title>{{CLIENT}} Discovery</title>
+<style>
+
+:root{
+  --cream:#FFFFFF;--paper:#FFFFFF;--ink:#111111;--ink-soft:#555555;
+  --fire:#111111;--gold:#888888;--olive:#333333;--line:#e0e0e0;--line-strong:#bbbbbb;
+}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--cream);color:var(--ink);
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:840px;margin:0 auto;padding:clamp(32px,6vw,72px) clamp(20px,5vw,48px) 96px;}
+.eyebrow{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.22em;
+  font-weight:600;font-size:13px;color:var(--fire);margin:0 0 12px;}
+h1{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;font-weight:600;line-height:1.02;
+  font-size:clamp(36px,7vw,60px);margin:0 0 18px;text-wrap:balance;}
+h2{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.04em;
+  font-size:clamp(20px,4vw,26px);line-height:1.1;margin:0 0 6px;}
+p{margin:0 0 16px;}
+strong{font-weight:600;}
+.lede{font-size:clamp(19px,3vw,22px);line-height:1.5;margin-bottom:22px;color:var(--ink);}
+.section-label{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.18em;
+  font-size:12px;font-weight:600;color:var(--ink-soft);}
+section{margin-top:clamp(46px,7vw,72px);}
+.head-meta{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:baseline;
+  border-top:2px solid var(--ink);padding-top:16px;margin-top:28px;
+  font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;
+  font-size:12.5px;color:var(--ink-soft);}
+.head-meta b{color:var(--ink);font-weight:600;}
+/* summary tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px;}
+.tile{background:var(--paper);border:1px solid var(--line);border-top-width:6px;border-radius:2px;padding:18px 20px;}
+.tile .n{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:600;font-size:40px;line-height:1;font-variant-numeric:tabular-nums;}
+.tile .k{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.1em;font-size:11px;font-weight:600;margin-top:6px;color:var(--ink-soft);}
+.t-keep{border-top-color:var(--olive);}.t-keep .n{color:var(--olive);}
+.t-clutter{border-top-color:var(--gold);}.t-clutter .n{color:#555555;}
+.t-cut{border-top-color:var(--fire);}.t-cut .n{color:var(--fire);}
+/* verdict blocks */
+.block{margin-top:20px;}
+.block-head{display:flex;align-items:center;gap:12px;margin-bottom:12px;}
+.chip{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:11px;
+  font-weight:600;color:#fff;padding:5px 11px;border-radius:2px;}
+.chip.keep{background:var(--olive);}.chip.clutter{background:#555555;}.chip.cut{background:var(--fire);}
+.row{background:var(--paper);border:1px solid var(--line);border-left-width:3px;border-radius:2px;
+  padding:16px 20px;margin-bottom:8px;}
+.row.keep{border-left-color:var(--olive);}
+.row.clutter{border-left-color:var(--gold);}
+.row.cut{border-left-color:var(--fire);}
+.row .feat{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em;font-weight:600;font-size:17px;margin:0 0 4px;}
+.row .why{margin:0;font-size:15.5px;color:var(--ink-soft);}
+.row .sig{display:block;margin-top:7px;font-size:13px;font-style:italic;color:var(--ink-soft);}
+/* reco */
+.reco{border:2px dashed var(--line-strong);border-radius:2px;padding:clamp(22px,5vw,32px);background:rgba(255,255,255,.5);}
+.reco ul{margin:12px 0 0;padding:0;list-style:none;}
+.reco li{padding:11px 0 11px 28px;position:relative;border-top:1px solid var(--line);font-size:16px;color:var(--ink-soft);}
+.reco li:first-child{border-top:0;}
+.reco li::before{content:"+";position:absolute;left:0;top:10px;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;font-weight:600;color:var(--fire);font-size:17px;}
+.reco li b{color:var(--ink);font-weight:600;}
+.callout{background:var(--ink);color:var(--cream);padding:clamp(22px,5vw,32px);border-radius:2px;}
+.callout .eyebrow{color:var(--gold);}
+.callout p{margin:0;color:#d6d6d6;}
+.callout .big{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;color:var(--cream);font-size:clamp(20px,3.5vw,26px);line-height:1.2;margin:0 0 8px;}
+.foot{margin-top:72px;padding-top:18px;border-top:2px solid var(--ink);display:flex;justify-content:space-between;
+  flex-wrap:wrap;gap:8px;font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:var(--ink-soft);}
+.foot b{color:var(--ink);font-weight:600;}
+@media(max-width:560px){.tiles{grid-template-columns:1fr;}}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">Discovery Findings</p>
+    <h1>{{CLIENT}}</h1>
+    <p class="lede">{{SUMMARY}}</p>
+    <div class="head-meta">
+      <span><b>{{DATE}}</b></span>
+      <span>Current system: <b>{{CRM}}</b></span>
+      <span><b>{{TOTAL}}</b> features reviewed</span>
+    </div>
+  </header>
+
+  <section>
+    <p class="section-label">The verdict at a glance</p>
+    <div class="tiles">
+      <div class="tile t-keep"><div class="n">{{KEEP_COUNT}}</div><div class="k">Non-negotiable / keep</div></div>
+      <div class="tile t-clutter"><div class="n">{{CLUTTER_COUNT}}</div><div class="k">Shadow add / clutter</div></div>
+      <div class="tile t-cut"><div class="n">{{CUT_COUNT}}</div><div class="k">Deductive / kill</div></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Keep these</p>
+    <div class="block">
+      <div class="block-head"><span class="chip keep">Non-Negotiable</span><h2 style="margin:0;">Work gets done through these</h2></div>
+      {{KEEP_ROWS}}
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Question these</p>
+    <div class="block">
+      <div class="block-head"><span class="chip clutter">Shadow Add</span><h2 style="margin:0;">Clutter, safe to cut or hide</h2></div>
+      {{CLUTTER_ROWS}}
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Kill these</p>
+    <div class="block">
+      <div class="block-head"><span class="chip cut">Deductive</span><h2 style="margin:0;">Actively costing you</h2></div>
+      {{CUT_ROWS}}
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">Beyond the scope</p>
+    <h2 style="margin-top:8px;margin-bottom:8px;">Recommended, not required</h2>
+    <div class="reco">
+      <p style="margin:0;color:var(--ink-soft);">Surfaced during discovery. Not in the build we scoped. Each would make the day-to-day noticeably better. Your call whether they join the scope now.</p>
+      <ul>
+        {{RECO_ROWS}}
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="callout">
+      <p class="eyebrow">What happens next</p>
+      <p class="big">This verdict is the spec for the build.</p>
+      <p>{{NEXT}}</p>
+    </div>
+  </section>
+
+  <div class="foot">
+    <span><b>Watch Before You Build</b> &nbsp;/&nbsp; {{CLIENT}}</span>
+    <span>Discovery &middot; Phase 0</span>
+  </div>
+</div>

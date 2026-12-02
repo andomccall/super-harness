@@ -1,0 +1,28 @@
+# STOPs and gates
+
+A STOP is a step that's genuinely a person's. A gate is an action no agent takes alone. Each is
+a person's yes in chat, every time, never inferred. A gate can't be skipped, a STOP can only by
+an override line ([uh/overrides.md](uh/overrides.md)).
+
+## STOPs
+
+| Harness | STOP | Whose yes |
+|---|---|---|
+| UH0 | UH0.2 the client agrees the objective | the client (the firm owner for the firm's own runs) |
+| UH2 | the client picks the look | the client |
+| SH1 | mh1.3 size tier confirmed and terms set | the builder |
+| SH1 | mh2.4 design frozen (before the contract) | the client |
+| SH1 | mh1.4 contract signed | the client |
+| SH1 | mh4.4 new rules | the builder |
+| SH2 | the STOPs in [sh2/README.md](sh2/README.md) | per that index |
+| SH3 | the STOPs in [sh3/README.md](sh3/README.md) | per that index |
+
+## Gates (SH1 mh3 and anywhere)
+
+The standing gates: spending money, production
+database migrations, moving money or any trade or transfer, publishing to an app store or a
+third party platform, sending to a customer or contact list, rotating keys or flipping a live
+integration, rewriting published history. Merging to main is normal work.
+
+SH3 adds its own people and money gates (payroll, pay changes, filings, offers, access):
+[sh3/README.md](sh3/README.md). Added to the team's own gate list as a diff only; the firm owner decides.

@@ -1,0 +1,42 @@
+# The agent rules
+
+Numbered as before, so old references still land. Where a step enforces a rule, the rule links
+it; the detail lives there, once.
+
+1. Read the index ([README.md](README.md)), the run's `run.md` and `objective.md`, and the company mod at the start of every session.
+2. Run every step that isn't a STOP. At a STOP, write the one thing the person does and keep working on anything unblocked.
+3. Report as the step, with its prefix: "SH1 mh3.3, next mh3.4". Never "done" without the step.
+4. Never skip SH1 mh2. A build shipped before design still owes its three docs.
+5. Key names only in docs, never values.
+6. Every paid service gets a named spend cap the day it's wired.
+7. Verify in the running app, not from a passing build.
+8. Long jobs skip bad records into a log, stop after 3 identical failures, and keep a running total.
+9. At mh4.4, propose rule changes as a diff. The builder approves.
+10. When a step finishes, move the run's step in `run.md` in the same pass.
+11. Every client gets a Build Hub at SH1 mh1.4 ([sh1/build-hub.md](sh1/build-hub.md)).
+12. Run locally with bypass permissions. Bypass never overrides a STOP or a gate ([gates.md](gates.md)).
+13. When a new model ships, run the new model pass before the next run ([uh/play-mh4.md](uh/play-mh4.md)).
+14. Keep every open question in one place, `run.md` § Open questions, each with a default. Scope questions get asked in UH1, never carried past the contract. A look is chosen at the UH2 pick ([uh/uh2-design.md](uh/uh2-design.md)) and refined at the walkthrough (SH1 mh2.3). Technical calls are the agent's, logged. Anything found mid-step gets a default and goes to the next STOP in one batch.
+15. A thing missing a verb is a scope bug ([sh1/mh1.2c-verb-sweep.md](sh1/mh1.2c-verb-sweep.md)); mh3.4 checks again in the live app.
+16. A build with users isn't scoped until its people, onboarding, payment, access and fine print are ([sh1/mh1.1e-people-access.md](sh1/mh1.1e-people-access.md)).
+17. A replacement isn't scoped until its replacement inventory is ([sh1/mh1.1f-replacement-migration.md](sh1/mh1.1f-replacement-migration.md)).
+18. Every screen says each thing once and passes the readability floor ([design-rules.md](design-rules.md)).
+19. Every STOP ships a 60 second audio recap ([uh/stop-recap.md](uh/stop-recap.md)).
+20. Name the build type and run build or buy before scope locks ([sh1/mh1.1i-type-buy-market.md](sh1/mh1.1i-type-buy-market.md)).
+21. A go to market build isn't scoped until the company and funding scan is in `plan.md` (same file).
+22. Every epic has a writer and a checker. The checker signs off before merge.
+23. No campaign without an offer and a funnel sheet that reaches its objective on paper ([sh2/funnel-sheet.md](sh2/funnel-sheet.md)).
+24. Every capture point has an owner and a response time before it goes live ([sh2/capture-table.md](sh2/capture-table.md)).
+25. No SH2 mh3 close without the testimonial, review and referral asks made ([sh2/ask-ledger.md](sh2/ask-ledger.md)).
+26. GCCO goes in one letter at a time, Cadence first ([sh3/omi.md](sh3/omi.md)).
+27. Every merge passes the speed test on the Preview; every build gets a speed sweep at mh4.1 with before and after numbers.
+28. A build that reaches SH1 mh3.4 closes mh4.4 within two weeks; until then the client's next build doesn't start ([sh1/mh4.4-upskill.md](sh1/mh4.4-upskill.md)).
+29. The play runs its own mh4 every quarter and on every new super harness ([uh/play-mh4.md](uh/play-mh4.md)).
+30. Every step and sub-step has a label. Running a mini harness runs every step and sub-step under it, in order. Labels are addresses, never a menu to skip from ([glossary.md](glossary.md)).
+31. No AI caller, autodialed or prerecorded call, or marketing text goes out without consent on the lead, a Do Not Call check and the `compliance` checker's pass ([sh2/outbound-compliance.md](sh2/outbound-compliance.md)).
+32. Nobody takes live leads before passing their certification ([sh3/talent-funnel.md](sh3/talent-funnel.md)).
+33. Your own house first: no customer-facing work at scale before the business has its own place to manage customers ([uh/uh0.1-crm.md](uh/uh0.1-crm.md) for the firm's; SH2 mh1.4 checks the client's).
+34. Every step file has an objective line, an agent, skills, an output and an exit ([step-template.md](step-template.md)). A step without them doesn't run.
+35. A STOP is skipped only with a logged override line ([uh/overrides.md](uh/overrides.md)).
+36. When a rule changes, grep every agent and skill file for the opposite instruction in the same pass. Where a skill and a step differ, the step wins and the skill is fixed.
+37. Discovery (UH1) and design (UH2) run once per client, before any super harness; a harness added later runs only its add-on ([uh/uh1-discovery.md](uh/uh1-discovery.md)).

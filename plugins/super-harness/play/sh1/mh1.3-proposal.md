@@ -1,0 +1,40 @@
+# SH1 mh1.3 Proposal
+
+Serves: both lines in `objective.md`: the client buys the short term line at a flat rate they
+can hold for the long term one.
+Runs in: every mode with SH1. In a combo it is the one proposal for the whole mix
+(`<run>/proposal.md`); SH2 adds its asset lines as § Campaign. Entry: mh1.2 done, `plan.md` on one page.
+Agent: writer `scout` · checker `ledger` (price math), `critic` (scope matches the plan)
+Skills: `recap` · `crm-setup` (the phase move)
+STOP: the builder confirms the size tier and sets the payment terms
+
+## Input
+- `scope.md`, `plan.md`, `verbs.md`, `migration.md` (when any), `intake.md` (headcount),
+  `run.md` (mode, § Open questions, the UH2 show date), `directions.md` (the boards)
+
+## Do
+- mh1.3a1 List the cost drivers: software only or hardware too, hosting, database, video, image generation, API calls, data and storage.
+- mh1.3a2 Price monthly running costs per service, each with its named cap or "cap unverified" and the billing URL.
+- mh1.3b1 The price is a flat monthly rate by company size, never by scope, complexity or how many super harnesses are in the mode (the averages even out across clients).
+- mh1.3b2 Size, by headcount from `intake.md` with its source: small under 10 people [FIRM], $1,500 a month for 3 months; midsize 10 to 100 [FIRM], $6,500 a month, term 3 to 6 months [FIRM]; enterprise over 100 [FIRM], $17,500 a month for 3 to 6 months.
+- mh1.3b3 Running costs (the cost drivers: hosting, database, APIs, data) are listed separately, on the client's own accounts with caps; they're never part of the price.
+- mh1.3b4 Write the price once. A combo shows the one size tier, never a second price in § Campaign or anywhere else.
+- mh1.3c1 In a combo, take SH2's asset lines into § Campaign with no price beside them.
+- mh1.3d1 Write the payment terms as [FIRM]; the builder fills them at the STOP.
+- mh1.3d2 Bring every item in `run.md` § Open questions with its default to the STOP in one batch.
+- mh1.3d3 Bring the UH2 boards to this STOP unless `run.md` has an earlier show date.
+- mh1.3d4 Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)).
+- mh1.3e1 When the builder sends the proposal, move the CRM to Proposal sent ([UH0.1](../uh/uh0.1-crm.md)). Sending it is the builder's.
+
+## Output
+- `proposal.md` in the run folder: the package, the cut list, § Campaign (combo with SH2), the
+  size tier and its headcount source, the running costs with caps (separate from the price), the
+  payment terms, the open questions with defaults; `stop-mh1.3.md` and its recap
+
+## Exit
+- the price is one size tier, stated once, with the headcount it rests on and its source
+- no price is tied to scope, complexity or the number of harnesses; no per harness or ultra harness price appears
+- `ledger` ties the tier to the headcount and every running cost to a pricing page, and the total foots
+- every running cost has a cap or "cap unverified" with its billing URL, and sits outside the price
+- after the STOP, every [FIRM] mark is confirmed or changed except a cutoff or term left as its default
+- the STOP recap exists; the CRM shows Proposal sent with its date once it's sent

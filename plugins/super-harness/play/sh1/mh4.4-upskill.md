@@ -1,0 +1,44 @@
+# SH1 mh4.4 Upskill
+
+Serves: both lines in `objective.md`. Turns this run's lessons into rules before the client's
+next build starts, so the next short term line is reached with fewer misses.
+Runs in: every mode with SH1. Entry: mh4.3 done, `sh1-post.md` exists.
+Agent: writer `scout` (diffs into `upskill.md`) · checker `critic` · gatekeeper: the main session
+per `run.md` (the rule 28 block)
+Skills: `observe` · `recap`
+STOP: the builder approves the new rules
+
+## Input
+- `sh1-post.md`, the company mod (`docs/sh/<company>.md`),
+  [rules](../rules.md), the agent and skill files, [scoreboard.md](scoreboard.md)
+
+## Do: rules (mh4.4a)
+- mh4.4a1 Write each lesson from `sh1-post.md` as a diff to the company's mod: the line removed, the line added, the step it lands in.
+- mh4.4a2 Write a lesson that holds for every company as a proposed diff to the play ([rules](../rules.md) or the step file), never applied here.
+- mh4.4a3 Write skill and agent changes as diffs to their files.
+- mh4.4a4 Grep every agent and skill file for the opposite instruction to each change ([rule 36](../rules.md)).
+- mh4.4a5 Never edit the "never merges to main" lines in `.claude/agents/*.md`.
+
+## Do: the scoreboard row (mh4.4b)
+- mh4.4b1 Add one row to [scoreboard.md](scoreboard.md) from the numbers in `sh1-post.md`.
+
+## Do: the two week gate (mh4.4c)
+- mh4.4c1 The gatekeeper reads the live date in `run.md` and today's date.
+- mh4.4c2 Until mh4.4 closes, the gatekeeper keeps this run as the top line of the client's status.
+- mh4.4c3 The gatekeeper blocks the client's next build from starting SH1 mh1.1 until this mh4.4 closes ([rule 28](../rules.md)).
+- mh4.4c4 Past two weeks from the live date with mh4.4 open, the gatekeeper names it in the next status as overdue, with the days.
+
+## Do: the STOP (mh4.4d)
+- mh4.4d1 Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)) with the diffs in the packet.
+- mh4.4d2 Apply only the diffs the builder approves; record the approval and the date.
+
+## Output
+- `upskill.md` in the run folder: the diffs (mod, play, skills, agents) with the builder's
+  verdict on each; the scoreboard row; mh4.4 closed date in `run.md`
+
+## Exit
+- every lesson in `sh1-post.md` has a diff or a line on why not
+- no play diff was applied without the builder's approval
+- the scoreboard row exists, with every column filled or "[unknown]"
+- the closed date is in `run.md`; the scoreboard shows the days from mh3.4
+- the client's next build has no SH1 mh1.1 output dated before this close, unless an `overrides.md` line says so

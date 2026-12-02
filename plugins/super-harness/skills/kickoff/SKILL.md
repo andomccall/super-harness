@@ -1,0 +1,41 @@
+---
+name: kickoff
+description: Kick off a Super Harness project in a folder. Writes the project's main file (CLAUDE.md, which loads AGENTS.md) listing the agents and skills, the step order from UH0.0 to SH1 mh4, the STOPs and gates, and the run folder layout, then stops at a plan before building. Use when someone says "/kickoff", "kick off a project", "new project", "start a new build", "set up the harness here", or opens an empty folder for a new client or concept.
+---
+
+# Kickoff
+
+A new folder has the plugin's agents and skills but no main file telling a session how the
+play runs here. Kickoff writes it. The play's index: `${CLAUDE_PLUGIN_ROOT}/play/README.md`.
+
+## 0. Look before stamping
+If `CLAUDE.md` or `AGENTS.md` already exists, don't overwrite it: show what's there and offer
+to append the Super Harness section. A client run starts at UH0.0 (profile) and UH0.1 (CRM);
+kickoff can run before either.
+
+## 1. Ask (don't guess), one short batch
+- **Project name** and **slug** (lowercase, hyphens).
+- **Firm name** (who runs the play) and **client** (or "own concept").
+- **Outcome:** one sentence of what "it worked" looks like (UH0.2 sharpens it later).
+- **Brand:** the client's identity if it has one; with none, black on white.
+- **CRM:** `crm.md` in the run folder (default) or the name of their own CRM.
+
+## 2. Write the main files
+1. Copy `assets/AGENTS.template.md` to `AGENTS.md` and fill every `{{BRACKET}}` from step 1,
+   with today's date. Replace every `${CLAUDE_PLUGIN_ROOT}` with the plugin's resolved
+   absolute path, so a session reading the file can open the step files.
+2. Write `CLAUDE.md` as exactly:
+   ```
+   @AGENTS.md
+   ```
+3. Make the run folder: `docs/clients/<slug>/` with `run.md` (company, phase blank, mode
+   blank, § Open questions) and an empty `crm.md` holding the CRM header row from the
+   crm-setup skill, unless they named their own CRM.
+4. Write `STATUS.md`: one line naming the current step ("UH0.0, next UH0.1") and an empty
+   "Open items" table (item, who, unblocks, date added).
+
+No em or en dashes in anything written.
+
+## 3. Stop at the plan
+Don't build. Show the main file, name the next step (UH0.0 Profile), and wait for the person.
+Anything on the gates list waits on their yes.

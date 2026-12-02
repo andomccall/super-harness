@@ -1,0 +1,61 @@
+# SH1: the Build super harness
+
+SH1 takes one build from what exists today to live, then turns what it learned into rules.
+Four mini harnesses, one file per step. This page is the index only; the detail is in the steps.
+Shared rules live once: [rules](../rules.md), [gates](../gates.md), [lanes](../lanes.md),
+[design rules](../design-rules.md), [glossary](../glossary.md).
+
+## Before SH1: UH0, UH1, UH2
+
+Every run starts at [UH0](../uh/README.md), whatever the mode: the public profile
+([UH0.0](../uh/uh0.0-profile.md)), the client in the CRM
+([UH0.1](../uh/uh0.1-crm.md)), the objective ([UH0.2](../uh/uh0.2-objective.md)), the run mode
+([UH0.3](../uh/uh0.3-run-mode.md)). Then, once per client:
+
+1. [UH1 Discovery](../uh/uh1-discovery.md) core: [UH1.1 Starting point](../uh/uh1.1-starting-point.md),
+   [UH1.2 Intake](../uh/uh1.2-intake.md), [UH1.3 Interview](../uh/uh1.3-interview.md).
+2. SH1 mh1.1, SH1's discovery add-on: mh1.1e, mh1.1f, mh1.1i run inside UH1, after the core.
+3. [UH2 Design](../uh/uh2-design.md): the boards and the client's pick (it waits on mh1.1i: a
+   bought tool gets no board).
+4. SH1 mh1.1l, the recommendation, then mh1.2 onward.
+
+## Run modes
+
+- **SH1 alone:** software only.
+- **Any combination:** SH1 with SH2, SH3 or both, declared at UH0.3. One proposal (mh1.3) and
+  one contract (mh1.4) cover the whole mix.
+- **Order:** full design runs before the contract: mh1.3 Proposal, then
+  mh2.1 to mh2.4, then mh1.4 Contract with the decks built from the frozen design. The deck
+  shows screens that are already designed, so the design is what closes the deal. Still no
+  code before mh1.4.
+- **Lanes:** a Full ring item runs every step below; a Pilot push item goes straight to mh3.1.
+
+## Steps
+
+| mh1 Prelim | mh2 Design | mh3 Dev | mh4 Post |
+|---|---|---|---|
+| mh1.1 the add-on: | [mh2.1 Wireframes](mh2.1-wireframes.md) | [mh3.1 Branch](mh3.1-branch.md) | [mh4.1 Code and speed sweep](mh4.1-code-speed-sweep.md) |
+| [mh1.1e People and access](mh1.1e-people-access.md) | [mh2.2 Prototype](mh2.2-prototype.md) | [mh3.2 Push](mh3.2-push.md) | [mh4.2 Security sweep](mh4.2-security-sweep.md) |
+| [mh1.1f Replacement and migration](mh1.1f-replacement-migration.md) | [mh2.3 Walkthrough](mh2.3-walkthrough.md) | [mh3.3 Merge](mh3.3-merge.md) | [mh4.3 Post mortem](mh4.3-post-mortem.md) |
+| [mh1.1i Type, buy, market](mh1.1i-type-buy-market.md) | [mh2.4 Freeze](mh2.4-freeze.md) | [mh3.4 Deploy](mh3.4-deploy.md) | [mh4.4 Upskill](mh4.4-upskill.md) |
+| [mh1.1l Recommendation](mh1.1l-recommendation.md) | | | [Scoreboard](scoreboard.md) |
+| [mh1.2 Concept](mh1.2-concept.md), [plan template](plan-template.md) | | | |
+| [mh1.2c Verb sweep](mh1.2c-verb-sweep.md) | | | |
+| [mh1.3 Proposal](mh1.3-proposal.md) | | | |
+| [mh1.4 Contract](mh1.4-contract.md), [Build Hub](build-hub.md) | | | |
+
+The mh1.1 letters a to d now live in UH1 and UH2 (label map: [glossary](../glossary.md)).
+
+## STOPs
+
+| Step | Whose | The one thing they do |
+|---|---|---|
+| UH2 (before SH1) | the client | picks the look |
+| mh1.3 | the builder | confirms the size tier and sets the payment terms |
+| mh2.4 | the client | signs off the frozen design |
+| mh1.4 | the client | signs the contract |
+| mh3.1 to mh3.4 | per [gates](../gates.md) | says yes to a gated action |
+| mh4.4 | the builder | approves the new rules |
+
+Every STOP ships a recap ([stop recap](../uh/stop-recap.md)). A STOP is skipped only with one
+line in the run's `overrides.md` ([overrides](../uh/overrides.md)). No code before mh1.4; design (mh2) is not code and runs before it.

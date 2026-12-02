@@ -1,0 +1,36 @@
+# SH1 mh3.1 Branch (stage 1/4)
+
+Serves: the short term line in `objective.md`. Builds the epic that moves the 90 day line first, on a side branch,
+written by one agent and checked by another against the frozen design.
+Runs in: every mode with SH1; a Pilot push item enters here ([lanes](../lanes.md)). Entry: the
+mh2.4 STOP closed (Full ring), or the item approved (Pilot push).
+Agent: writer `build` (`db` for schema, RLS and seeds) · checker `review`
+Skills: `work`
+STOP: the gates, if this step hits one ([gates](../gates.md))
+
+## Input
+- `scope.md` (epics in order), `verbs.md`, `design.md` (frozen canvas, speed budget),
+  `people-access.md` (matrix), the client repo's own CLAUDE.md and rules
+
+## Do
+- mh3.1a1 Take the next epic in `scope.md` order. Never two writers on one surface.
+- mh3.1a2 Claim the paths the epic owns before touching code.
+- mh3.1a3 Cut a side branch (a worktree when another session is in the repo). Never main.
+- mh3.1a4 Check the git identity before the first commit: the author email matches the account Vercel builds for.
+- mh3.1a5 Build every screen to the frozen canvas and every in scope verb in `verbs.md`.
+- mh3.1a6 Write schema, row level security and seeds through `db`, as migrations on the branch; never applied to a live database.
+- mh3.1a7 Enforce every cell of the role by route matrix in the database, not only on screen.
+- mh3.1a8 Seed from the client's real data shape, at the real counts, never mockups.
+- mh3.1a9 Give every new paid service a named spend cap the day it's wired ([rule 6](../rules.md)).
+- mh3.1b1 Hand the branch to `review`, which didn't write it, to check against the frozen canvas and `verbs.md`.
+- mh3.1b2 Fix every `review` finding on the branch before mh3.2.
+
+## Output
+- the branch, its name and epic in `run.md`; `review`'s findings and fixes in the PR body draft
+
+## Exit
+- the branch isn't main and its commits carry the right author email
+- every screen in the epic matches a frozen canvas screen
+- every in scope verb for the epic has working code or a logged gap
+- no migration was applied to a live database
+- `review` signed off with no open finding

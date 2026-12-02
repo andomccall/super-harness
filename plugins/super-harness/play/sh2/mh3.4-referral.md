@@ -1,0 +1,29 @@
+# SH2 mh3.4 Referral
+
+Serves: `objective.md`, both lines. Turns a happy client into the next one: the audience's referrals feed
+the client's short term number, the buyer's referrals feed the firm's long term pipeline.
+Runs in: any mode with SH2, solo or combo. Entry: a win on the record (mh3.3a opened).
+Agent: writer `marketer` · checkers `critic`, `compliance` (any referral offer to the audience)
+Skills: `crm-setup` (each referred buyer)
+STOP: none (every intro is drafted, never sent; the buyer or you send)
+
+## Input
+- `docs/clients/<slug>/sh2/asks.md`, `buyer.md`, `followups.md`
+- the CRM record (the buyer's contacts); `[CLIENT: referral terms]` from the client
+
+## Do
+- mh3.4a Draft the audience's referral ask inside the campaign, on the client's terms `[CLIENT: referral terms]`. A reward is disclosed where it's offered, and `compliance` passes it.
+- mh3.4b Draft the buyer's referral ask: other buyers like this one, named organizations only, each with the one line intro the buyer would actually say. No fee and no bonus: a referral to the firm is goodwill, asked only after a win.
+- mh3.4c Add a firm CRM record at Prospect for each referred buyer the day the intro lands, source the referrer ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)).
+- mh3.4d Log every ask in the [ask ledger](ask-ledger.md).
+
+## Output
+- `docs/clients/<slug>/sh2/referrals.md` (the drafts and who sends each)
+- rows in `docs/clients/<slug>/sh2/asks.md`
+
+## Exit
+- mh3 doesn't close with zero asks in the ledger.
+- No referral list is built from personal data the client didn't hand over, and none is scraped.
+- The buyer's ask offers no fee or bonus.
+- Every referred buyer who replied has a CRM record at Prospect with its source.
+- Nothing was sent by the agent.

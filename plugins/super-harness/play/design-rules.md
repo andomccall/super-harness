@@ -1,0 +1,34 @@
+# Design rules
+
+Written once here. UH2, SH1 mh2.1 to mh2.4 and mh3.4 link to this file.
+
+## Directions
+- The counts, the boards and the client's pick live in [uh/uh2-design.md](uh/uh2-design.md), a
+  STOP. Boards vary layout, type and density; a brand fixes the palette, the same on every board.
+- No brand given: black on white on every board. Black on white is the default only when the client has no brand of its own.
+
+## Say it once
+One price, one primary action, one list, one place for proof. A section earns its place by
+answering the reader's question at that point. No card grid where a sentence does it, no small
+caps label repeating the headline.
+
+## Readable before pretty
+Contrast measured on rendered colors: 4.5 to 1 for body text, 3 to 1 for large text and
+controls. Body at least 16px. No thin weight under 24px. When an owner's preferred look fails,
+show it beside a passing version with both numbers; the passing one is the default.
+
+## Rows and lists
+Every repeated item is one line high: tables, chat, threads, kanban cards, feeds. Secondary data
+sits inline on the same line; long text truncates with the full text in `title`. Check every
+touched page at 1280 and 375 (a repeated sibling check script, ship only on "ok").
+
+## Navigation (every app)
+A vertical icon rail pinned left, collapsible; on mobile the same icons as a bottom bar. The
+active item reads in ink; the action color is for a primary action, never the nav.
+
+## Light only
+Never `prefers-color-scheme: dark` or a dark theme.
+
+## Speed budget
+Frozen at mh2.4: Core Web Vitals good (LCP under 2.5s, INP under 200ms, CLS under 0.1) and API
+responses under 500ms. Tested on the Preview before every merge (mh3.3), swept at mh4.1.

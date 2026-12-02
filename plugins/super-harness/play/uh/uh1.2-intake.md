@@ -1,0 +1,50 @@
+# UH1.2 Intake
+
+Serves: both lines in `objective.md`. Reads everything that already exists, so the interview asks
+only what's missing and the work that moves the short and long term lines matches what was
+asked, promised and built.
+Runs in: every run, every mode, once per client; every harness reads its output and never redoes
+it. Entry: UH1.1 done.
+Agent: writer `scout` · checker `critic`
+Skills: `discovery` (phases 1a and 2)
+STOP: none (the access asks are the firm owner's sends; see UH1.2q)
+
+## Input
+- `starting-point.md`, `run.md`, `objective.md`, the company mod
+- the client's folder, repo, live systems, docs, and their email, Slack, transcripts and Drive
+
+## Do
+- UH1.2a Index the client's folder in place. Never move or rename an original.
+- UH1.2b Sweep the code, read only: `git fetch`, branches, open PRs, deploy config, the live app with `curl`.
+- UH1.2c Sweep the docs: plans, specs, STATUS, proposals, contracts, PDFs, designs, artifacts.
+- UH1.2d Sweep the calls and conversation, filtered by the client's name and domain: email, Slack, meeting transcripts, Drive.
+- UH1.2e Sweep the live systems they run (site, CRM, booking, books), read only, with the login they gave or the public URL.
+- UH1.2f Run the sweeps in parallel, read only. Send nothing, reply to nothing.
+- UH1.2g Find builds by listing folders, never from an index.
+- UH1.2h Write a dated timeline: every version and decision, each with its source.
+- UH1.2i List the people: name, role, what they decide, how they're reached.
+- UH1.2j Count the data found per source: records, files, GB, users.
+- UH1.2k Reconcile three ways: what's asked now, what was promised (proposals, emails, calls), what exists (code, live systems).
+- UH1.2l Write the gap table, one row per gap, both sides sourced, one of: asked and built, asked not built, built never asked, promised but not in scope, two answers for one thing, a doc that disagrees with the live system.
+- UH1.2m Write the stack map, one row per function they run today: CRM, website, email sender, phone tool, booking tool, review platforms, books, payroll, HR, applicant tracking, recruiting, learning, compliance, anything else in use.
+- UH1.2n Give each stack row: the tool, who uses it, monthly cost, verdict (keep, extend, replace, park). Give the website row where its forms send leads today.
+- UH1.2o Record any secret found by name only. Never paste a value.
+- UH1.2p Write the interview gaps: every question intake couldn't answer and every contradiction, each with its source. This is the only list UH1.3 asks from.
+- UH1.2q Access asks (when the build replaces a platform): draft an audit log export and shadow access, one person per role, in `access-asks.md`. The firm owner sends them. The replacement inventory (SH1 mh1.1f) waits for the data; everything else continues.
+- UH1.2r Write § Jurisdictions: every state and country the client operates in, employs in, and sells to, each with its source (intake, the lead list). The `compliance` checker reads it there.
+
+## Output
+- `intake.md` in the run folder, sections in this order: Sources, Timeline, People, Data counts,
+  Gap table, Stack map, Jurisdictions, Interview gaps
+- `access-asks.md` (when a platform is replaced): each ask, the role it covers, sent date (the firm owner's)
+
+## Exit
+- every source is a link or a path
+- every timeline line has a date and a source
+- every gap row cites a source on both sides
+- every stack row has a tool, a user, a cost (or "unknown") and a verdict; the email sender,
+  phone, booking, review, books, payroll and HR rows are filled or "none"
+- a search of `intake.md` for key shaped strings finds no secret value
+- every interview gap cites the source that raised it
+- § Jurisdictions lists every operating, employing and selling state or country with a source, or "none found" with what was searched
+- a replaced platform has `access-asks.md` with one shadow ask per role; nothing in it was sent by an agent

@@ -1,0 +1,29 @@
+# SH2 mh4.1 Results
+
+Serves: `objective.md`, both lines. Scores the short term objective against what actually happened, in
+the campaign and in the sale, and says whether the long term line still holds.
+Runs in: any mode with SH2, solo or combo. Entry: the day 90 follow up (mh3.2b) written.
+Agent: writer `marketer` · checkers `critic`, `ledger` (every result and the scoreboard row)
+Skills: `funnel-sheet` (the scoring pass) · `crm-setup` (reading the phase dates)
+STOP: none
+
+## Input
+- `objective.md`; `docs/clients/<slug>/sh2/funnel-sheet.md`, `timeline.md`, `followups.md`, `asks.md`, `playbook.md`
+- the firm CRM record's phase dates ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)); the firm's billing tool
+
+## Do
+- mh4.1a Write the campaign result: for each funnel rate and metric, its target, the actual, the gap, its source, and whether the counting held up.
+- mh4.1b Write the objective result: the short term line met, missed (by how much) or not yet countable, and whether the long term line still holds.
+- mh4.1c Write the sale result and add its row to the [scoreboard](scoreboard.md).
+- mh4.1d Write the playbook result: the winning lines and the losing reason codes, by stage, as the next version's inputs. When a script changes, everyone using it is retrained (SH3 mh3.2d).
+- mh4.1e Count the ask ledger: asks sent, testimonials approved, reviews won and the average rating, referred deals opened.
+
+## Output
+- `docs/clients/<slug>/sh2/post.md`, Results section
+- one new row in [scoreboard.md](scoreboard.md)
+
+## Exit
+- Every result cites its source; none is read from a doc the system contradicts.
+- The objective result says met, missed by how much, or not countable and why.
+- The scoreboard row matches the CRM's phase dates and the billing record (`ledger`).
+- Each playbook stage has its winning line or its losing reason codes.
