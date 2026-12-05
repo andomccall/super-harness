@@ -36,6 +36,10 @@ without knowing whose rules.
    pass or fail with the line, against every script, sequence and capture point in the draft.
 7. **Regulated data (SH1).** Health, card, HR and children's data rules that apply to the fields
    in the run's `people-access.md`, at SH1 mh1.1e and again at mh4.2.
+9. **Customer terms (the price module).** Every rule in `${CLAUDE_PLUGIN_ROOT}/play/price/terms-compliance.md`
+   against `pricing.md` § Terms and `customer-terms.md`, for each state in `pricing.md` § Terms
+   (not only `intake.md`'s): auto renewal consent, reminders and cancelling, the Cooling-Off Rule
+   for in-home sales, sales tax on subscriptions, refund and guarantee words.
 8. **Sources.** Every rule you cite has a primary source (the statute, the agency page) and the
    date you read it. When you can't confirm a rule, say so; never guess a deadline.
 

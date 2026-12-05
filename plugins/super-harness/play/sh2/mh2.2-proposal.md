@@ -30,6 +30,7 @@ STOP: The firm owner confirms the size tier and the term (SH1 mh1.3b2) and the p
 ## Exit
 - Every asset line has a proposal line, and every proposal line traces to an asset.
 - The price is the SH1 mh1.3b size tier and names its size basis; no other price model appears.
+- No `pricing.md` figure (the client's own price) appears in the proposal.
 - No running cost is folded into the price; each sits on the client's account with who pays.
 - Line items times quantities equal the running cost total; months match the schedule (`ledger`).
 - Every price, term and payment method was set by the firm owner in chat, quoted with its date.

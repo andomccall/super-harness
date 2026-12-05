@@ -37,8 +37,10 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [gates.md](gates.md) | every STOP and gate, and whose yes |
 | [lanes.md](lanes.md) | Pilot push and Full ring |
 | [templates/contract.md](templates/contract.md) | the one contract for any mix |
+| [templates/customer-terms.md](templates/customer-terms.md) | the contract the client's buyers sign, by price model |
 | [step-template.md](step-template.md) | the shape of every step file |
 | [design-rules.md](design-rules.md) | the look, readability, single line rows |
+| [price/README.md](price/README.md) | the client's own price and terms: market, model, three rungs, terms, the contract their buyers sign |
 | [glossary.md](glossary.md) | labels, shorthand, terms |
 | [uh/overrides.md](uh/overrides.md) | how a STOP gets skipped on purpose |
 | [uh/stop-recap.md](uh/stop-recap.md) | the 60 second audio recap at every STOP |

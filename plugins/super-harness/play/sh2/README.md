@@ -26,7 +26,8 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
   `proposal.md` and `contract.md`, and SH2 adds its lines under § Campaign. Every later SH2
   step reads "the proposal" and "the contract" as whichever of these the run has.
 - **Price:** one copy only, [../sh1/mh1.3-proposal.md](../sh1/mh1.3-proposal.md) mh1.3b, a flat
-  monthly rate by company size. No SH2 file states a figure.
+  monthly rate by company size. No SH2 file states a the firm figure. The client's own price
+  for its offer lives in `pricing.md` ([../price/README.md](../price/README.md)) and its terms in `customer-terms.md`.
 - **One look:** SH2 never runs its own design pick; every asset uses the UH0.7 pick.
 - **Open items:** one place, `run.md` § Open questions ([../rules.md](../rules.md) rule 14).
 - **Skipping a STOP:** one line in the run's `overrides.md` ([../uh/overrides.md](../uh/overrides.md)).

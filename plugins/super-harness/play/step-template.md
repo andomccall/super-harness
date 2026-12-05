@@ -33,6 +33,11 @@ STOP: none | who decides, and the one thing they do
 
 - One instruction per line. A verb first. No "consider", "as needed", "where relevant".
 - Every step has an Output (a file path) and an Exit (testable checks). No exceptions.
+- A file a step writes goes in that step's Output and Exit in the same diff; a mention in Input doesn't count.
+- Every Rule in a device has a matching Exit line.
+- A checker named in an Exit has that check in its own agent file, and a one-copy rule list if it checks line by line.
+- An Exit that depends on a later STOP sits in that STOP's step, never in the step that runs before it.
+- A decision handed to a STOP is an edit to that STOP's file and to `gates.md` in the same diff; a client's decision never rides on a STOP where the builder decides.
 - Every Serves line names the objective line it moves: short, long or both.
 - Name the agent and skills by their real names; every one named must exist. A plugin skill not
   proven in a dry run: `name (unverified)`.
@@ -52,9 +57,9 @@ STOP: none | who decides, and the one thing they do
 SHs), the current step per SH, § Open questions (the only place for them, rule 14), the
 link to `objective.md`, and § Step log (rule 38), one row per step run:
 
-| Date | Step | Writer | Skills called | Checker · verdict | Output |
-|---|---|---|---|---|---|
-| 2026-12-02 | UH0.7 | `design` | `directions` | `critic` · pass | `directions.md` |
+| Date | Step | Writer | Skills called | Checker · verdict | Lesson | Output |
+|---|---|---|---|---|---|---|
+| 2026-12-02 | UH0.7 | `design` | `directions` | `critic` · pass | none | `directions.md` |
 
 A row whose Writer or Skills differ from the step file says why in the Output cell (a tool the
 agent lacks, a skill that doesn't exist yet). A step re-run adds a row; nothing is edited out.

@@ -23,6 +23,8 @@ STOP: the builder approves the patch
 - Grep every agent and skill file for an instruction that contradicts a rule (the design agent's
   "never invent a look" once cancelled three directions).
 - Check each step's named agent and skills against what its Do lines need.
+- Check every compliance rule that names a vertical has a template module for it (T5, in-home sales: `customer-terms.md` § 3f).
+- Read `lessons.md`: any id used twice is a repeat miss; fix the edit that didn't land first.
 - Any reorder updates `uh0.3-run-mode.md` § The order in the same commit; grep every place that states run order, not just the labels.
 - After any step moves, list every step whose Entry names it and walk each mode's order on paper to confirm the Entry still comes earlier.
 - Patch: rewrite to fit, as a diff. Log a line in the firm's harness change log.

@@ -3,7 +3,7 @@
 Serves: both lines in `objective.md`. Fixes the target and the speed numbers mh3 is checked against, so the
 90 day line isn't lost to drift and every merge is held to the same bar.
 Runs in: every mode with SH1. Entry: mh2.3 done, every change folded in.
-Agent: writer `design` · checker `critic`
+Agent: writer `design` (mh2.4d: `scout`) · checker `critic`; on mh2.4d also `ledger` and `compliance`
 Skills: `recap` · `speed-test` (to set the budget's baseline)
 STOP: the client signs off the frozen design
 
@@ -21,6 +21,11 @@ STOP: the client signs off the frozen design
 - mh2.4b3 For a stage 2 to 5 build, record today's numbers on the live pages as the baseline with `speed-test`.
 - mh2.4b4 List the main pages the budget covers.
 
+## Do: the client's price (mh2.4d, SH1 go to market alone)
+- mh2.4d1 Run P4 and P5 of [price and terms](../price/README.md); write `pricing.md` § Terms and Card and `customer-terms.md`.
+- mh2.4d2 Put the card and the terms in the STOP packet for the client to pick, beside the frozen design.
+- mh2.4d3 After the pick, record it word for word with the date in `pricing.md` and clear the draft marks it covers (P5e).
+
 ## Do: the sign off (mh2.4c)
 - mh2.4c1 Write the freeze date and the canvas version into `design.md`.
 - mh2.4c2 Send the STOP recap ([stop recap](../uh/stop-recap.md)).
@@ -29,8 +34,10 @@ STOP: the client signs off the frozen design
 ## Output
 - `design.md` § Freeze: freeze date, canvas and prototype links at the frozen version, the
   speed budget, the main pages, the concepts canvas link, the sign off
+- SH1 go to market alone: `docs/clients/<slug>/pricing.md` § Terms and Card, `docs/clients/<slug>/customer-terms.md`
 
 ## Exit
+- SH1 go to market alone: P4 and P5 Exits met, and the client's pick quoted and dated with no draft mark left on it
 - the freeze date, the canvas version and the client's sign off are recorded
 - the speed budget lists LCP, INP, CLS and the API number, and the pages they cover
 - a changed number names who set it and why

@@ -53,6 +53,7 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
   marketing, SH3 Team and scale, SH4 Retain and expand [draft].
 - **mh, a mini harness:** four steps, mhN.1 to mhN.4. SH1 mh1's add-on files (mh1.1e, mh1.1f,
   mh1.1i, mh1.1l) are sub-steps of mh1.1, and mh1.2c of mh1.2, never extra steps.
+- **Price and terms:** the client's price for their own product: the model (how they charge), three rungs (Entry, Standard, Premium) each with the trade it makes, add-ons, a capped Priority, the terms, and the contract their buyers sign ([price/README.md](price/README.md)). Never the firm's price.
 - **STOP:** Show The Owner Progress. A step that's genuinely a person's ([gates.md](gates.md)).
 - **Gate:** an action no agent takes alone ([gates.md](gates.md)).
 - **Override:** a logged line that lets a STOP be skipped ([uh/overrides.md](uh/overrides.md)).

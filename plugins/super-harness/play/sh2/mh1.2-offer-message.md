@@ -3,27 +3,32 @@
 Serves: `objective.md`, the short term line. The offer is what the audience says yes to; if it
 can't carry the short term number, the funnel fails on paper here, before anything is made.
 Runs in: any mode with SH2, solo or combo. Entry: `buyer.md` (mh1.1).
-Agent: writer `marketer` · checker `critic`
+Agent: writer `marketer` · checker `critic`, `ledger` and `compliance` on the price and terms files
 Skills: `marketing:campaign-plan` (unverified)
 STOP: none
 
 ## Input
 - `docs/clients/<slug>/sh2/buyer.md`
 - `sh2/discovery-addon.md` (offer inputs, past results); `objective.md`
+- `pricing.md` and `customer-terms.md`, if SH1 mh1.1k5 wrote them
 - the client's own words: site, emails, talks, call transcripts
 
 ## Do
-- mh1.2a Write the offer, one line each: the outcome, for whom, by when, what's included, the price shape (one price, or three options), the risk reversal (a guarantee or a trial), why now.
+- mh1.2a0 Run [price and terms](../price/README.md) P1 to P5 for whatever `pricing.md` and `customer-terms.md` don't have yet.
+- mh1.2a Write the offer, one line each: the outcome, for whom, by when, what's included, the price shape: a link to `pricing.md` § Card, the risk reversal (a link to `pricing.md` § Terms, never its own guarantee), why now.
 - mh1.2b Write one core message and three variants, in the client's voice, from their own words.
 - mh1.2c Run the paper test: a table of each variant against each audience row, three columns (do they understand it, do they care, do they know what to do next). Pick two finalists.
 - mh1.2d Write the real test plan only (who, how many, when). The test itself runs at SH2 mh3.1a, after the signature.
 - mh1.2e Label everything the client hasn't approved as draft.
 
 ## Output
+- `pricing.md` and `customer-terms.md` in the run folder (mh1.2a0)
 - `docs/clients/<slug>/sh2/offer.md` (offer, message and variants, paper test table, the two finalists, the mh3.1a test plan)
 
 ## Exit
 - No blank line in the offer.
+- The price shape links `pricing.md` § Card and copies none of its figures.
+- `pricing.md` and `customer-terms.md` meet the P1 to P4 Exits, and P5's Exits other than P5e (closed at mh1.4).
 - The paper test covers every variant against every audience row and names two finalists.
 - The real test plan names a date at or after mh3.1, five people who fit the audience or a stated A/B sample size, and who puts it in front of them.
 - No message is graded only by the agent that wrote it.

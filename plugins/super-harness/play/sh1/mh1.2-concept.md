@@ -32,7 +32,7 @@ STOP: none (the price STOP is mh1.3)
 - mh1.2d1 Write `plan.md` from [the plan template](plan-template.md), from discovery, never from a blank page.
 - mh1.2d2 Copy the objective lines from `objective.md` word for word.
 - mh1.2d3 Copy the rehearsal and swap dates from `migration.md` (when any).
-- mh1.2d4 Copy the market scan from `scope.md` beside the objective (go to market only).
+- mh1.2d4 Copy the market scan from `scope.md` beside the objective, and link `pricing.md` (go to market only).
 - mh1.2d5 Draw the system diagram under the two columns.
 - mh1.2d6 If it won't fit one page, the scope isn't clear: go back to the step that's vague.
 
