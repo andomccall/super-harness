@@ -3,7 +3,7 @@
 Serves: both lines in `objective.md`. Fixes the target and the speed numbers mh3 is checked against, so the
 90 day line isn't lost to drift and every merge is held to the same bar.
 Runs in: every mode with SH1. Entry: mh2.3 done, every change folded in.
-Agent: writer `design` (mh2.4d: `scout`) · checker `critic`; on mh2.4d also `ledger` and `compliance`
+Agent: writer `design` (mh2.4d: `scout`) · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; on mh2.4d also `ledger` and `compliance`
 Skills: `recap` · `speed-test` (to set the budget's baseline)
 STOP: the client signs off the frozen design
 
@@ -37,6 +37,7 @@ STOP: the client signs off the frozen design
 - SH1 go to market alone: `docs/clients/<slug>/pricing.md` § Terms and Card, `docs/clients/<slug>/customer-terms.md`
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - SH1 go to market alone: P4 and P5 Exits met, and the client's pick quoted and dated with no draft mark left on it
 - the freeze date, the canvas version and the client's sign off are recorded
 - the speed budget lists LCP, INP, CLS and the API number, and the pages they cover

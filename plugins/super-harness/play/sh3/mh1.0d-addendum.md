@@ -40,7 +40,7 @@ STOP: none; the addendum goes out on your send, and narrowing a connector is the
 - SH3 mh1.0f Dry run every skill the SH3 step files name, on a sample or the first real read.
   Record for each: what it can do, whether it stops at a draft before anything is sent, paid
   or filed, and the date. A skill that doesn't stop is never called on a gated step; `operator`
-  drafts that work by hand. A skill that passes drops its (unverified) mark in the mod.
+  drafts that work by hand. A skill that passes drops its mark in the mod.
 - SH3 mh1.0g Prove each connector read-only: one harmless read, the granted scope recorded in
   the mod. A connector with write scope is used for nothing until the owner narrows it.
 - SH3 mh1.0h Name the host for SH3's routines in the mod: the machine and the account

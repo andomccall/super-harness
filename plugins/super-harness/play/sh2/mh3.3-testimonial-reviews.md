@@ -4,7 +4,7 @@ Serves: `objective.md`, both lines. Turns the first measurable win into public p
 funnel's rates for the rest of the short term and compounds into the long term.
 Runs in: any mode with SH2, solo or combo. Entry: the first metric over target, or launch day if it lands well.
 Agent: writer `marketer` · checkers `critic`, `compliance` (16 CFR 255 and 465, platform rules)
-Skills: `small-business:review-reputation` (unverified) · `recap`
+Skills: `small-business:review-reputation` · `recap`
 STOP: the client approves anything public, word for word, with their name or not: the testimonial and every review reply before it posts.
 
 ## Input

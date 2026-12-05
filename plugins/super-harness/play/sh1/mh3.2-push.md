@@ -4,7 +4,7 @@ Serves: the short term line in `objective.md`. Puts the epic on GitHub with a Pr
 can drive, so the 90 day line is checked on a real URL, not a laptop.
 Runs in: every mode with SH1. Entry: mh3.1 done, `review` signed off.
 Agent: writer `build` · checker `review`
-Skills: `work`
+Skills: `work` (firms with a work queue; a run without one skips it and says so in the Step log)
 STOP: the gates, if this step hits one ([gates](../gates.md))
 
 ## Input

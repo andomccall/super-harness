@@ -6,7 +6,7 @@ already has.
 Runs in: any mode with SH2, solo or combo. Entry: `offer.md` (mh1.2); the UH0.7 boards made
 (`directions.md`, [../uh/uh0.7-design.md](../uh/uh0.7-design.md)). The pick comes at the mh1.4 STOP.
 Agent: writer `marketer` · checkers `critic` (words), `ledger` (funnel sheet), `compliance` (playbook, on paper)
-Skills: `marketing:campaign-plan` (unverified) · `funnel-sheet` · `small-business:speed-to-lead` (unverified)
+Skills: `marketing:campaign-plan` · `funnel-sheet` · `small-business:speed-to-lead`
 STOP: none
 
 ## Input

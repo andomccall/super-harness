@@ -6,7 +6,7 @@ pipeline.
 Runs in: any mode with SH2, solo or combo. Opened at SH2 mh3.3a, used at mh3.3 and mh3.4, read at each
 mh3.2 follow up, counted at mh4.1. Entry: the first metric over target, or launch day if it lands well.
 Agent: writer `marketer` · checkers `critic`, `ledger` (the counts at mh4.1)
-Skills: `small-business:review-reputation` (unverified)
+Skills: `small-business:review-reputation`
 STOP: none (anything public waits for the mh3.3 STOP)
 
 ## Input

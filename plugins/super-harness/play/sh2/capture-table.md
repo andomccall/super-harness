@@ -5,7 +5,7 @@ clock, so the capture rate in the funnel sheet is real and none of the short ter
 Runs in: any mode with SH2, solo or combo. Written at SH2 mh1.3e (rows), finished at mh3.1d (first
 replies and nurture, then live). Entry: `campaign.md` channels and the stack map.
 Agent: writer `marketer` · checkers `critic`, `compliance` (every first reply and nurture)
-Skills: `small-business:speed-to-lead` (unverified)
+Skills: `small-business:speed-to-lead`
 STOP: none (the client approves each first reply at mh3.1d)
 
 ## Input

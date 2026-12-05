@@ -5,7 +5,7 @@ later rate in the funnel belongs to a real group that can move the short term nu
 into the long term one.
 Runs in: any mode with SH2, solo or combo. Entry: `sh2/discovery-addon.md` (mh1.0).
 Agent: writer `marketer` · checker `critic`
-Skills: `marketing:campaign-plan` (unverified)
+Skills: `marketing:campaign-plan`
 STOP: none
 
 ## Input

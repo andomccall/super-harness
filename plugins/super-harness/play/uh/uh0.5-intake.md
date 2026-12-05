@@ -17,7 +17,7 @@ STOP: none (the access asks are your sends; see UH0.5q)
 - UH0.5a Index the client's folder in place. Never move or rename an original.
 - UH0.5b Sweep the code, read only: `git fetch`, branches, open PRs, deploy config, the live app with `curl`.
 - UH0.5c Sweep the docs: plans, specs, STATUS, proposals, contracts, PDFs, designs, artifacts.
-- UH0.5d Sweep the calls and conversation, filtered by the client's name and domain: email, Slack, meeting transcripts, Drive.
+- UH0.5d Sweep the calls and conversation, filtered by the client's name and domain: email, Slack, meeting transcripts (the firm's CRM call log, or the Zoom connector's recordings and transcripts), Drive.
 - UH0.5e Sweep the live systems they run (site, CRM, booking, books), read only, with the login they gave or the public URL.
 - UH0.5f Run the sweeps in parallel, read only. Send nothing, reply to nothing.
 - UH0.5g Find builds by listing folders, never from an index.

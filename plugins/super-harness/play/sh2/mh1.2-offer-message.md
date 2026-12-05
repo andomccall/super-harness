@@ -4,7 +4,7 @@ Serves: `objective.md`, the short term line. The offer is what the audience says
 can't carry the short term number, the funnel fails on paper here, before anything is made.
 Runs in: any mode with SH2, solo or combo. Entry: `buyer.md` (mh1.1).
 Agent: writer `marketer` · checker `critic`, `ledger` and `compliance` on the price and terms files
-Skills: `marketing:campaign-plan` (unverified)
+Skills: `marketing:campaign-plan`
 STOP: none
 
 ## Input
