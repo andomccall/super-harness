@@ -19,7 +19,7 @@ STOP: none
 - mh2.1b Write what it says: the problem in the buyer's words, why now (sourced), the offer, the funnel sheet's headline (the objective and what it takes), the proof, the one ask.
 - mh2.1c Use a past client as proof only with that client's yes on record (the date and where it's filed).
 - mh2.1d Write the objection sheet: the five objections this buyer raises (from discovery and past calls), each with its answer and its proof.
-- mh2.1e Put no price, range or term in the deck, the words or the objection sheet before the proposal STOP (SH2 mh2.2, or SH1 mh1.3 in a combo). A price objection is answered with the value, never a figure.
+- mh2.1e Put no the firm price, range or term in the deck, the words or the objection sheet before the proposal STOP (SH2 mh2.2, or SH1 mh1.3 in a combo). A price objection is answered with the value, never a figure.
 - mh2.1f On a no or a stall, write a reason code (price, timing, fit, went elsewhere, no decision) and a nurture date on the CRM record; the deal stays at Prospect, status Nurturing, or exits as Lost. Never deleted.
 
 ## Output

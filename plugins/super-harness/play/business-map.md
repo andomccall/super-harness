@@ -1,0 +1,75 @@
+# The business map
+
+The one map of a business the ultra harness runs on: every system a company needs, which step
+builds it, how it's scored, and the loop that makes the play and its agents better each cycle.
+Draft, 2026-12-05.
+
+## The nodes
+
+Each node is one system. Its score is 0 to 3: **0** missing, **1** exists but not written down,
+**2** written and used, **3** measured on a number that's read each month. The score is taken at
+UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touched.
+
+| # | Node | The question it answers | Built by | Artifact | Status in the play |
+|---|---|---|---|---|---|
+| 1 | Identity | who they are, how they look and sound | UH0.0, UH0.7 | `profile.md`, the picked look | covered |
+| 2 | Objective | what has to be true in 90 days and 12 months | UH0.2 | `objective.md` | covered |
+| 3 | Market | who else sells this, at what price | UH0.0h, P1 | `profile.md`, `pricing.md` § Market | covered |
+| 4 | Offer | what's sold, to whom, by when | SH2 mh1.2 | `offer.md` | covered |
+| 5 | Price model and terms | how they charge, three ways to buy, what the buyer commits to | [price/](price/README.md) P2 to P4 | `pricing.md` | new 2026-12-05 |
+| 6 | Customer contract | what the buyer signs | P5 | `customer-terms.md` | new 2026-12-05 |
+| 7 | Demand | how buyers find them | SH2 mh1.3 | campaign, funnel sheet, capture table | covered |
+| 8 | Sales | how a lead becomes a signed buyer | SH2 sales playbook | `sales-playbook.md` | covered |
+| 9 | Getting paid | invoicing, collections, refunds, failed payments | none | none | **gap**: SH3 closes the books but nothing builds the collection flow |
+| 10 | Customer record | one place every customer lives | rule 33, UH0.1, SH2 mh1.4 | the CRM | covered |
+| 11 | Delivery | the product or service the buyer gets | SH1 (software), SH2 mh3.1 (campaign) | the build, the delivery log | covered for software; **gap** for a service's own delivery checklist |
+| 12 | Support | how a buyer gets help | SH4 [draft] | none | **gap** until SH4 is written |
+| 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh3.3, mh3.4, SH4 [draft] | ask ledger | partial |
+| 14 | Team | who does the work, pay, hiring, onboarding | SH3 mh2.3, mh3.2 | org map, comp | covered |
+| 15 | Cadence and governance | how decisions and meetings run | SH3 mh2.1, mh2.2 (GCCO) | MIC page | covered |
+| 16 | Money | books, close, cash, margins | SH3 mh1.2, mh3.1 | money map, close packet | covered |
+| 17 | Compliance | filings, outbound, data, consumer rules | SH3 mh1.3, `compliance` on SH2, P4 and P5 ([price/terms-compliance.md](price/terms-compliance.md)) | compliance map | partial: consumer terms list is new, most state rows still to add |
+| 18 | Stack | the tools and who pays for each | UH0.5 | stack map | covered |
+| 19 | Data and security | backups, access, offboarding | UH0.4b (read only), SH1 mh4.2 | security sweep | partial: built software only, not the client's whole stack |
+| 20 | Unit economics | cost to win a customer, lifetime value, runway | P2 (cost to deliver) | none | **gap**: no step writes it |
+| 21 | Product loop | how buyer feedback becomes the next build | SH1 mh4, rule 39 | as-built canvas | partial: SH4 [draft] owns it |
+| 22 | Know-how | the process docs someone other than the owner runs from | SH3 | none | **gap** |
+| 23 | Legal and risk | the entity, licenses, insurance, trademarks | SH3 mh1.3 (filings) | compliance map | partial |
+| 24 | Vendors | suppliers and cost of goods, for anyone who resells or ships | none | none | **gap**, only when the business has them |
+
+## The cycle: how it gets better each run
+
+1. **Baseline.** UH0.4 scores every node 0 to 3 in `starting-point.md` § Business map, with the
+   one piece of evidence for each score. `critic` checks each score against its evidence line.
+2. **Pick.** UH0.6 names which nodes this run moves and to what score, tied to an `objective.md`
+   line; the client confirms the picked nodes at the UH0.7 STOP (the look), the first client STOP
+   after UH0.6. A node not picked isn't touched.
+3. **Build.** Each picked node runs its steps: named writer, named skills, named checker, one Step
+   log row (rule 38).
+4. **Re-score.** Each harness's mh4 re-scores the nodes it touched, with evidence; `critic` checks it.
+5. **Learn.** Every fail verdict, and every pass that changed a template, leaves a lesson. The
+   checker searches [lessons.md](lessons.md) first: a recurring miss reuses its id, a new one gets
+   the next id. The id goes in the Step log row's Lesson cell. mh4.4 turns lessons into diffs on the step file **and** the
+   writer agent's file, in the same commit.
+6. **Play pass.** Each quarter, [uh/play-mh4.md](uh/play-mh4.md) reads every run's node scores and
+   Step logs and patches the weakest node first.
+
+## How we know the agents are getting better
+
+| Measure | Read from | Target |
+|---|---|---|
+| First pass rate: steps the checker passed on round one | every run's Step log | rises, read per 5 runs |
+| Repeat misses: the same lesson id twice | the Step logs' Lesson cells | zero; a repeat means the last edit didn't land |
+| Node lift: score after minus score before, per run | `starting-point.md`, the mh4 re-scores | every picked node up at least 1 |
+| Time per node: first Step log row to the node's last | the Step logs, each step mapped to its node through the Built by column | falls, read per 5 runs |
+
+## Open
+
+- Next: score all nodes by hand on one existing run folder (`runs/state-mint/training-videos`) with
+  `critic` checking, to test the 0 to 3 scale before UH0.4, UH0.6 and each mh4 are edited.
+
+- Nodes 9, 11 (service delivery) and 12 have no step. Each needs its owner harness and a step file
+  before a run can pick it.
+- UH0.4, UH0.6 and each mh4 don't yet carry the map lines in steps 1, 2 and 4 above; they're
+  added once the map is agreed.
+- Nodes 20, 22 and 24 have no step either.

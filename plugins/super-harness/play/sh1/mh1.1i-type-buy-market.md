@@ -4,7 +4,7 @@ Serves: both lines in `objective.md`. Decides whether building is the fastest wa
 term line and the cheapest way to hold the long term one, before scope locks ([rule 20](../rules.md)).
 Runs in: every mode with SH1, inside UH0 discovery as SH1's add-on; UH0.7 waits on it (a bought tool gets
 no board). Entry: UH0.6 done; mh1.1f done when the type is Replace.
-Agent: writer `scout` · checker `critic`, and `ledger` on the running costs
+Agent: writer `scout` · checker `critic`, and `ledger` on the running costs and `pricing.md`
 Skills: `discovery`
 STOP: none
 
@@ -31,13 +31,17 @@ STOP: none
 - mh1.1k2 Go to market: scan Product Hunt and Crunchbase for companies already doing it: name, what they do, funding raised.
 - mh1.1k3 Record the search terms used, so "none found" is checkable.
 - mh1.1k4 Carry the scan into `plan.md` beside the objective at mh1.2 ([rule 21](../rules.md)).
+- mh1.1k5 Go to market: run P1 to P3 of [price and terms](../price/README.md).
+- mh1.1k6 Go to market: write `pricing.md` § Market, Model and Ladder, every figure marked draft.
 
 ## Output
 - `scope.md` in the run folder, sections Build type, Build or buy, Market
+- go to market: `pricing.md` in the run folder (P1 to P3)
 
 ## Exit
 - every build has a type
 - every candidate has a coverage percent and its misses
 - the verdict states the coverage, the edge sentence, both monthly costs, and the rule applied
 - go to market: the scan table and its search terms, or "none found" with the terms
-- `ledger` checks every price against its mh1.1j9 record (URL or invoice, figure, date)
+- go to market: `pricing.md` meets the P1 to P3 Exits ([../price/README.md](../price/README.md))
+- `ledger` checks every price against its mh1.1j9 record (URL or invoice, figure, date), and every `pricing.md` figure and the band math

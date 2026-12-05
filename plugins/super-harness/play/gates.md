@@ -12,6 +12,7 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 | UH0.7 | the client picks the look | the client |
 | SH1 | mh1.3 size tier confirmed and terms set | the builder |
 | SH1 | mh2.4 design frozen (before the contract) | the client |
+| Price and terms | P5: the client's own model, rungs, prices and terms (at SH2 mh1.4, or SH1 mh2.4 in SH1 go to market alone; never at mh1.3 or SH2 mh2.2) | the client |
 | SH1 | mh1.4 contract signed | the client |
 | SH1 | mh4.4 new rules | the builder |
 | SH2 | the STOPs in [sh2/README.md](sh2/README.md) | per that index |

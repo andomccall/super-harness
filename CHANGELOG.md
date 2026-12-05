@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0
+
+- New module, price and terms (`play/price/`): the client's own price for their own product, never the firm's. P1 competitors' public prices and the market band. P2 the model: project, custom build, subscription, retainer, usage, outcome or hybrid, with cost to deliver and value to the buyer. P3 three ways to buy (Entry, Standard, Premium), each with the trade it makes, add-on services, a capped Priority add-on and a custom quote route. P4 the terms: payment timing, commitment and cancelling, guarantee or refund, price changes, late payment. P5 the card and the contract.
+- New template `templates/customer-terms.md`: the contract the client's buyers sign, with modules by model and terms, including a three day cancel module for in-home sales.
+- New rule list `price/terms-compliance.md` for the compliance agent: ROSCA, the vacated click to cancel rule, California's automatic renewal law, the FTC Cooling-Off Rule, sales tax on subscriptions. The compliance agent checks it (item 9).
+- The client picks the model, rungs, prices and terms at SH2 mh1.4, or SH1 mh2.4 for a go to market build without SH2. The firm's proposal (SH1 mh1.3, SH2 mh2.2) never shows those figures.
+- UH0.0h2 gathers competitors' public prices on every run; SH2 mh1.0f adds a gap column to that table instead of a second list.
+- New draft `business-map.md`: 24 systems a business runs, scored 0 to 3, the cycle (baseline, pick, build, re-score, learn) and how to read whether the agents are getting better.
+- New `lessons.md` and a Lesson column in the Step log: a repeat miss reuses its id, so repeats can be counted.
+- Step template: a file a step writes is in its Output and Exit; every device rule has an Exit line; a STOP decision edits that STOP's file and gates.md; a checker named in an Exit has that check in its agent file.
+
 ## 2.1.0
 
 - Rule 38 locked: run a step as its file says, and prove it. Every STOP waits for the yes before the next step starts. Each step gets its named checker right after it, and the checker is never the writer. Every skill on the step's Skills line is called. One row per step in `run.md` § Step log.

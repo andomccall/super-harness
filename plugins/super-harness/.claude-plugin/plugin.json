@@ -1,6 +1,6 @@
 {
   "name": "super-harness",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "The Super Harness play for Claude Code: agents, skills and step files to run a client from first meeting to a live build, sales and team.",
   "keywords": ["playbook", "agency", "discovery", "design", "sales", "operations"]
 }

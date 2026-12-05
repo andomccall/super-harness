@@ -22,9 +22,9 @@ STOP: none
 - mh1.0c Write the audience inputs: who the client sells to today, in the client's own words, with the source of each line.
 - mh1.0d Write the past deals: every real sales conversation the client can show, one row each, with who, the first contact date, each stage reached (replied, called, proposal delivered, decided) with its date, and the outcome (won, lost with reason, open).
 - mh1.0e Write the channels and reach: each channel the client owns or can use (list, followers, attendance, referral partners, ad budget), its real size, its source and date.
-- mh1.0f Write three to five competitors: name, what it does, the gap, each with a source and date.
+- mh1.0f Add the gap column to the UH0.0h competitor table (what each misses that the client covers), each with a source and date; never a second list.
 - mh1.0g Write the system of record for leads: the tool the client manages leads in today, its owner and login holder, or "none" (as [UH0.4b](../uh/uh0.4-starting-point.md) counts it).
-- mh1.0h Write the offer inputs the core lacks: price points, past results, and the count `objective.md` is measured in, with how the client counts it today.
+- mh1.0h Write the offer inputs the core lacks: past results, and the count `objective.md` is measured in, with how the client counts it today.
 - mh1.0i Mark any count without a source `[baseline needed]` with a named owner.
 - mh1.0j Add every open item to `run.md` § Open questions as `[CLIENT: ...]` or `[FIRM: ...]`.
 

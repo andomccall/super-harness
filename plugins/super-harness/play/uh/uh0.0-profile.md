@@ -20,8 +20,9 @@ STOP: none
 - UH0.0f Archetype: one brand archetype with the two lines of evidence for it, and the gap between it and how reviews describe them.
 - UH0.0g Social reach: each account, followers, posting rate in the last 90 days, best post. Counts come from a scrape or the page, dated; never estimated.
 - UH0.0h Competitors: 3 to 5 in the same market and area, each on c, d, e and g, in one table with the client as the first row.
+- UH0.0h2 Competitor prices: each public plan's name, price, basis and what's in it, with the link and the date read; "not public" is a value. P1 of [price and terms](../price/README.md) builds on this table.
 - UH0.0i Software they show in public: booking, chat, forms, review widgets, site builder, CRM tells in the page source. This seeds the UH0.5 stack map.
-- UH0.0j Write 3 to 5 openings: where the public record shows a problem software or marketing could fix, each tied to a line above. No price, no pitch.
+- UH0.0j Write 3 to 5 openings: where the public record shows a problem software or marketing could fix, each tied to a line above. No price, no pitch. A price that's hidden, a quote only, or far off the competitors' is an opening.
 - UH0.0k Mark every fact not found [unknown]. Never invent a number.
 
 ## Output
@@ -30,5 +31,6 @@ STOP: none
 ## Exit
 - every fact carries a source link and a date
 - the competitor table has at least 3 rows on the same measures as the client
+- every competitor has its prices or "not public", each with a link and a date
 - no private source used, no one contacted, nothing signed into
 - the openings each point at a line in the profile

@@ -34,6 +34,7 @@ STOP: the builder confirms the size tier and the term, and sets the payment term
 
 ## Exit
 - the price is one size tier, stated once, with the headcount it rests on and its source
+- no `pricing.md` figure (the client's own price) appears in the proposal or its packet
 - no price is tied to scope, complexity or the number of harnesses; no per harness or ultra harness price appears
 - `ledger` ties the tier to the headcount and checks every running cost against its mh1.3a3 record (URL, figure, date), and the total foots
 - every running cost has a cap or "cap unverified" with its billing URL, and sits outside the price
