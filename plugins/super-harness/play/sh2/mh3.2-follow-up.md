@@ -15,7 +15,7 @@ STOP: none (the firm owner sends each follow up; setting the routine is a standi
 - mh3.2a On launch day, write the three follow up dates into `followups.md`. On the firm owner's yes, set one routine that drafts each follow up into the run folder on its date. Until the mechanism is proven in a dry run, also put the three dates on the firm owner's calendar as the fallback.
 - mh3.2b At days 30, 60 and 90, write each metric and each funnel rate: target, actual, source, what moved, what didn't, one next action.
 - mh3.2c Write the median lead response time from the CRM's own timestamps against its target.
-- mh3.2d At day 60, draft the phase 2 offer from the results, priced at its next proposal STOP from SH1 mh1.3b ([../sh1/mh1.3-proposal.md](../sh1/mh1.3-proposal.md)). A new site or full reskin not asked for at intake is sold here ([SH1 mh1.2a3](../sh1/mh1.2-concept.md)).
+- mh3.2d At day 60, draft the phase 2 offer from the results, priced at its next proposal STOP from SH1 mh1.3b ([../sh1/mh1.3-proposal.md](../sh1/mh1.3-proposal.md)). When SH4 runs, the offer is a candidate at SH4 mh3.2 and reaches the client only through SH4 mh3.4 and a new run at UH0.0, priced inside the tier by amendment (mh1.3b7). A new site or full reskin not asked for at intake is sold here ([SH1 mh1.2a3](../sh1/mh1.2-concept.md)).
 - mh3.2e Write each playbook stage's real rate against its target. Name the weakest stage and rework its script first.
 - mh3.2f Read the ask ledger's review count, average rating and median reply time at each follow up.
 

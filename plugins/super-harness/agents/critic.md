@@ -22,7 +22,7 @@ How you review:
 
 ## Super Harness steps
 
-When you check a Super Harness step output (a run folder under `docs/clients/`), open its step
+When you check a Super Harness step output (a run folder under `docs/clients/`, or `<run>/sh4/` in a client repo), open its step
 file in the play (`${CLAUDE_PLUGIN_ROOT}/play/`) first and check rule 38 before the content:
 `run.md` § Step log has a row for this step, its Writer matches the step file's Agent line (or reads
 `main session (rule 38 flex)` on a Pilot push or the firm's own internal run with no client and no

@@ -6,7 +6,7 @@ Three loops, each made of micro loops. "Ultra harness" names the run, never a pr
 |---|---|
 | UH0 Front door | UH0.0 to UH0.7, below, once per client |
 | UH1 Win and build | [SH1 Build](../sh1/README.md), [SH2 Sales and marketing](../sh2/README.md) |
-| UH2 Scale | [SH3 Team and scale](../sh3/README.md), [SH4 Retain and expand](../sh4/README.md) [draft], which closes back to UH0 |
+| UH2 Scale | [SH3 Team and scale](../sh3/README.md), [SH4 Retain and expand](../sh4/README.md), which closes back to UH0 |
 
 Each super harness runs alone or in any combination, in the order UH0.3 declares.
 

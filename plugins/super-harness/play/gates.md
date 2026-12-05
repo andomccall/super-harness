@@ -17,7 +17,7 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 | SH1 | mh4.4 new rules | the builder |
 | SH2 | the STOPs in [sh2/README.md](sh2/README.md) | per that index |
 | SH3 | the STOPs in [sh3/README.md](sh3/README.md) | per that index |
-| SH4 | [draft]: set when [sh4/README.md](sh4/README.md) is written | not set |
+| SH4 | the STOPs in [sh4/README.md](sh4/README.md) (mh1.1, mh3.1d, mh3.1f, mh3.3, mh3.4, mh4.4d, mh4.4e) | per that index |
 
 ## Gates (SH1 mh3 and anywhere)
 

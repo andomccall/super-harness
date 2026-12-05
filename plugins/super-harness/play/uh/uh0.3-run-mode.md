@@ -19,9 +19,10 @@ runs [UH0 discovery](uh0-discovery.md) and [UH0.7 Design](uh0.7-design.md) first
 | SH1 alone | software only | SH1 mh1.1e, mh1.1f, mh1.1i | SH1 mh1.1l |
 | SH2 alone | sales and marketing, no software | SH2 mh1.0 add-on | SH2 mh1.1 (mh1.0 already ran in UH0 discovery) |
 | SH3 alone | the organization, no software, no campaign | SH3 mh1.0 (mh1.0a, before the proposal: it sizes SH3) | SH3 mh1.0b (mh1.0a already ran in UH0 discovery); after signing, mh1.0d and mh1 |
+| SH4 alone | a client whose signed contract carries a monthly tier and § 4b, with something already live | none (UH0.7 has zero boards unless a new screen is drawn) | SH4 mh1.1 |
 | Any combination (the ultra harness) | more than one | each harness's add-on | the order below |
 
-SH4 Retain and expand is [draft]: it can't be put in a mode until its steps are written ([../sh4/README.md](../sh4/README.md)).
+SH4 Retain and expand has no add-on and no proposal of its own; where it starts and SH4 alone: [../sh4/README.md](../sh4/README.md) § Where SH4 starts.
 
 "Ultra harness" names the mode, never a price: the price is the size tier (SH1 mh1.3b).
 
@@ -39,6 +40,7 @@ SH4 Retain and expand is [draft]: it can't be put in a mode until its steps are 
    (SH3 mh1.0a) already ran in UH0 discovery.
 6. SH1 mh3, SH2 mh3, SH3 mh2.
 7. Each closes its own mh4.
+8. SH4 when it's in the mode: mh1 from the first live delivery, mh2 monthly beside each harness's mh4; SH4 mh3.4 opens the next run at UH0.0.
 
 ## Do
 - UH0.3a Pick the mode from the objective: name which line (short, long or both) each chosen harness moves. A harness that builds a tool doesn't move a line that's ongoing delivery: name who delivers it after mh4.

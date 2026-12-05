@@ -3,7 +3,7 @@
 Serves: both lines in `objective.md`: the client buys the short term line at a flat rate they
 can hold for the long term one.
 Runs in: every mode with SH1. In a combo it is the one proposal for the whole mix
-(`<run>/proposal.md`); SH2 adds its asset lines as § Campaign. Entry: mh1.2 done, `plan.md` on one page.
+(`<run>/proposal.md`); SH2 adds its asset lines as § Campaign. [Full ring as support](../lanes.md) replaces it with a support log line. Entry: mh1.2 done, `plan.md` on one page.
 Agent: writer `scout` · checker `ledger` (price math), `critic` (scope matches the plan)
 Skills: `recap` · `crm-setup` (the phase move)
 STOP: the builder confirms the size tier and the term, and sets the payment terms
@@ -17,8 +17,10 @@ STOP: the builder confirms the size tier and the term, and sets the payment term
 - mh1.3a2 Price monthly running costs per service, each with its named cap or "cap unverified" and the billing URL.
 - mh1.3a3 Record each running cost's evidence in `proposal.md`: the pricing page URL, the figure as read, the date read.
 - mh1.3b1 The price is a flat monthly rate by company size, never by scope, complexity or how many super harnesses are in the mode (the averages even out across clients).
-- mh1.3b2 Size, by the headcount in intake.md § People (UH0.5i) with its source: small under 10 [FIRM], [FIRM: small monthly rate]; midsize 10 to 100 [FIRM], [FIRM: midsize monthly rate]; enterprise over 100 [FIRM], [FIRM: enterprise monthly rate]. The term is the tier's: small 3 months; midsize and enterprise [FIRM: 3 to 6], written as one number at the STOP, never set by scope. Past the term it renews at the same monthly rate.
+- mh1.3b2 Size, by the headcount in intake.md § People (UH0.5i) with its source: small under 10 [FIRM], [FIRM: small monthly rate]; midsize 10 to 100 [FIRM], [FIRM: midsize monthly rate]; enterprise over 100 [FIRM], [FIRM: enterprise monthly rate]. The term is the tier's: small 3 months; midsize and enterprise [FIRM: 3 to 6], written as one number at the STOP, never set by scope. The term starts [FIRM: the day the contract is signed]. Past the term it renews at the same monthly rate, month to month, under the contract's § 8.
 - mh1.3b3 Running costs (the cost drivers: hosting, database, APIs, data) are listed separately, on the client's own accounts with caps; they're never part of the price.
+- mh1.3b6 Support and next builds inside a live term ([SH4](../sh4/README.md) reads them here): a fix to what was delivered [FIRM: costs nothing past the monthly rate, in either lane, while the contract runs]; a next build for a client already paying a tier [FIRM: runs inside that tier at no second price, one build at a time, the next queued behind rule 28], on a written amendment (contract template § 8b) whose term starts at its signature; a tier changes only when the headcount crosses a band, by a written amendment the client signs.
+- mh1.3b7 A next build inside a live term writes its price block as "inside the current tier (mh1.3b6)" with no figure, and its STOP sets only the amendment's term.
 - mh1.3b4 Write the price once. A combo shows the one size tier, never a second price in § Campaign or anywhere else.
 - mh1.3c1 In a combo, take SH2's asset lines into § Campaign with no price beside them.
 - mh1.3d1 Write the payment terms as [FIRM]; the builder fills them at the STOP.
@@ -33,7 +35,7 @@ STOP: the builder confirms the size tier and the term, and sets the payment term
   payment terms, the open questions with defaults; `stop-mh1.3.md` and its recap
 
 ## Exit
-- the price is one size tier, stated once, with the headcount it rests on and its source
+- the price is one size tier, stated once, with the headcount it rests on and its source; a next build inside a live term reads "inside the current tier (mh1.3b6)" with no figure
 - no `pricing.md` figure (the client's own price) appears in the proposal or its packet
 - no price is tied to scope, complexity or the number of harnesses; no per harness or ultra harness price appears
 - `ledger` ties the tier to the headcount and checks every running cost against its mh1.3a3 record (URL, figure, date), and the total foots

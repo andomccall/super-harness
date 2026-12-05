@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.4.0
+
+- SH4 Retain and expand is written: 16 steps in four mini harnesses. mh1 Handover (support terms at a builder STOP, the account map with access, five health signals and a month color rule, the cadence with daily intake), mh2 Support (daily support log, fixes through the lanes on the as-built canvas, monthly health read, check-in on the firm owner's send), mh3 Renew and expand (renewal 60 days out, expansion candidates from the client's own requests, proof and referral, the next build back to UH0.0 on the same CRM record), mh4 Learn (quarterly results, fail points, root cause, edits), and an SH4 scoreboard. SH4 alone needs a contract with a monthly tier and its support section.
+- Money stays in one copy, SH1 mh1.3b: the term start and support inside a live term as [FIRM] defaults (mh1.3b2, mh1.3b6), and a next build inside the tier with no second price (mh1.3b7). The contract template adds § 4b Support and renewal and § 8b Amendment; a next build is an amendment, never a second contract.
+- lanes.md adds Full ring as support (no price, no contract, counts for rule 28). SH2 mh3.2d and SH3 mh3.4 route the client's next build through SH4. `check-run.mjs` reads SH4 runs.
+- Agents: `scout`, `operator` and `marketer` take their SH4 steps and the Skill tool; `marketer` is files only, before and after signing; `critic` checks `<run>/sh4/`.
+- step-template.md: three lessons (name the new step in every agent, skill and device it uses; a draft diff stays in its own folder; outside-repo changes ride as exact text). The play's mh4 Exit asks for every audit command pasted as run.
+
 ## 2.3.2
 
 - The design tool is the Claude design canvas for every board, screen and mock; Figma only where a client's files already live there; never Canva (`design-rules.md` § The tool, the `design` agent, SH2 ai-media).
