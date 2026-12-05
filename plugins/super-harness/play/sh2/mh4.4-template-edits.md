@@ -5,7 +5,7 @@ the next client's short and long term lines start from a better play.
 Runs in: any mode with SH2, solo or combo. Entry: root causes written (mh4.3).
 Agent: writer `marketer` · checker `critic`
 Skills: `recap`
-STOP: you approve the diffs.
+STOP: The firm owner approves the diffs.
 
 ## Input
 - `docs/clients/<slug>/sh2/post.md` (Results, Fail points, Root cause)
@@ -17,7 +17,7 @@ STOP: you approve the diffs.
 - mh4.4c Add each base diff to the play's own mh4 queue ([../uh/play-mh4.md](../uh/play-mh4.md)), one row each, with the run and the fail point number.
 - mh4.4d Check every edited file stays under 100 lines; split one that wouldn't into sub-step files that keep their labels.
 - mh4.4e Write the STOP packet (the diffs) and render the recap with `recap` ([../uh/stop-recap.md](../uh/stop-recap.md)).
-- mh4.4f Apply the approved diffs only after your yes; log rejected ones with your reason.
+- mh4.4f Apply the approved diffs only after the firm owner's yes; log rejected ones with their reason.
 
 ## Output
 - `docs/clients/<slug>/sh2/post.md`, the Edit and Status columns filled

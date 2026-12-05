@@ -4,8 +4,7 @@ Serves: both lines in `objective.md`. Nothing gets nurtured, priced or built tow
 for someone who isn't in the CRM; this is the firm's own house first (rule 33).
 Runs in: every run, every mode, after UH0.0 (and after [Setup Code](setup-code.md) for anyone not on Claude
 Code). Entry: a name and one way to reach them, and `profile.md` from [UH0.0](uh0.0-profile.md).
-Agent: writer: the main session (needs Write for run.md and the built-in browser on
-the CRM, or `crm.md` in the run folder by default) · checker `critic`
+Agent: writer: the main session (needs Write for run.md and access to the CRM) · checker `critic`
 Skills: `crm-setup`
 STOP: none
 
@@ -22,8 +21,9 @@ before it show done with their date.
 | Contract signed | the client signs | the contract STOP |
 | Payment received | the first payment clears in billing | SH2 mh2.4, or the first invoice paid |
 
-Lost is an exit from any phase, with a reason. Payment received is tracked, not a gate
-(decisions): work doesn't wait on it unless the contract says so.
+Lost is an exit from any phase, with a reason. No deposit gate: Payment received is
+tracked, never a gate. No deposit line or clause is written unless the firm owner sets one at the price
+STOP, and work waits on payment only when the signed contract says so.
 
 ## Input
 - the lead: name, company, how they came in (source), one contact
@@ -42,21 +42,20 @@ Lost is an exit from any phase, with a reason. Payment received is tracked, not 
 - UH0.1g Make the company mod `docs/sh/<slug>.md` from the 14 audit items, each filled or "unknown", and add its row to the firm's mods table.
 - UH0.1h Write in `run.md` who will own the repo, the Vercel team and the Supabase org. A mode with no SH1 keeps the run in `docs/clients/<slug>/` for its whole life.
 
-Until the CRM has source, vertical and consent fields, they go in the next step line, as
-`crm-setup` says: `src: <how> · vertical: <x> · owner: <firm owner> · consent: <who, what, how, when>`.
-
 ## Output
 - the CRM record on its phase, `docs/clients/<slug>/run.md`, and `docs/sh/<slug>.md`
 
 ## Exit
 - one record for the company, phase set, owner set, next touch dated
-- consent filled (in its field or the next step line) or marked "no outreach yet"
+- consent filled in its fields, or marked "no outreach yet"
 - `run.md` exists, links the record, and names the repo, Vercel and Supabase owners
 - the mod exists with all 14 items filled or "unknown", and has its row in the mods table
 
-## If the CRM lacks the phase bar
+## If the CRM lacks the phase bar or the fields
 
 A CRM pipeline that holds new, nurturing, call booked, proposal, contract out, signed, lost, with
 no Payment received phase and no bar, maps:
 Prospect = new, nurturing or call booked; Proposal sent = proposal; Contract sent = contract
 out; Contract signed = signed; Payment received = the first paid invoice in billing.
+Prospect fields (source, vertical, owner, consent, recording consent, opt-out, lost reason) belong
+in real fields; a CRM without one keeps it in the next step line until the field exists.

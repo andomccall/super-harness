@@ -22,7 +22,7 @@ STOP: none (the owner approves the fine print with the contract at mh1.4)
 - mh1.1e8 Start the role by route matrix: one row per role, one column per surface, each cell see, edit or none. mh4.2 checks the live app against it.
 - mh1.1e9 Mark every access rule as enforced in the database (row level security), never only hidden on screen.
 - mh1.1e10 Draft the fine print from the fields the app actually collects: terms of use, privacy policy, disclaimers the product needs, consent at sign-up, how a user exports or deletes their data.
-- mh1.1e11 When regulated data is marked, run `compliance` on the fields, roles and fine print; log each finding and its fix.
+- mh1.1e11 When regulated data is marked, the main session runs the `compliance` checker on the fields, roles and fine print (a spawned writer can't spawn it); log each finding and its fix.
 - mh1.1e12 A build with no users writes one line: "no users", and why.
 
 ## Output

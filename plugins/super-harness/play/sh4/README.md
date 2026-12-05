@@ -6,8 +6,8 @@ Keeping and growing the client after launch: support, renewals, new builds and r
 closes the loop back to [UH0](../uh/README.md) for the next build.
 
 **Draft.** The steps aren't written yet. Nothing here runs until each mini harness below has its
-step files ([template](../step-template.md)) and the firm owner approves them at the play's own
-mh4 ([uh/play-mh4.md](../uh/play-mh4.md)).
+step files ([template](../step-template.md)) and the firm owner approves them at the play's own mh4
+([uh/play-mh4.md](../uh/play-mh4.md)).
 
 ## SH4 mh1 [draft]
 

@@ -20,10 +20,10 @@ STOP: none (the client hears it at mh1.3 with the proposal)
 - mh1.1l3 Give each parked item one line on why not now.
 - mh1.1l4 Read the order from the stage and the mode in `run.md`: when SH2 is in the mode, SH2 mh1 runs after SH1 mh1.2; only its launch (SH2 mh3) waits for the system to be live. Stage 2 does the production checklist first.
 - mh1.1l5 If the client has no CRM of their own (UH0.4b), put it in the call ([rule 33](../rules.md)).
-- mh1.1l6 Put first what moves the 90 day line in `objective.md`; only when it doesn't decide, the system goes first and site work after.
-- mh1.1l7 Name a new site asked for at intake as an SH1 build in this same proposal (mh1.2a3).
+- mh1.1l6 Order the first items by [mh1.2a2](mh1.2-concept.md).
+- mh1.1l7 Name a new site asked for at intake per [mh1.2a3](mh1.2-concept.md).
 - mh1.1l8 Write every buy verdict from mh1.1j as "buy X", not as a build.
-- mh1.1l9 When a platform is replaced, build the verdict report: `python3 ~/.claude/skills/discovery/build.py docs/clients/<slug>/discovery/engagement.json`, and publish it private. It carries no price; prices come only at the mh1.3 STOP.
+- mh1.1l9 When a platform is replaced, build the verdict report: the `discovery` skill's `build.py` on `docs/clients/<slug>/discovery/engagement.json`, and publish it private. It carries no price; prices come only at the mh1.3 STOP.
 
 ## Output
 - `scope.md` § Recommendation in the run folder; the verdict report link in `run.md` (when a
@@ -33,6 +33,6 @@ STOP: none (the client hears it at mh1.3 with the proposal)
 - one call, one sentence, at the top of the section
 - every first item names the objective line it moves
 - every parked item has a why
-- the order follows the 90 day line first, then the stage and mode rule
+- the order follows [mh1.2a2](mh1.2-concept.md) first, then the stage and mode rule
 - a client with no CRM has it in the call or a line on why not
 - the verdict report, when built, is private and shows no price

@@ -9,15 +9,19 @@ and editing, never a menu to skip from.
 
 ## Label map
 
-Discovery and design fold into UH0; UH1 and UH2 become loops.
+Pass 4: discovery and design fold into UH0; UH1 and UH2 become loops.
 
-| Old | New | File |
+| Old (pass 2) | New | File |
 |---|---|---|
 | UH1 Discovery | UH0.4 to UH0.6 | [uh/uh0-discovery.md](uh/uh0-discovery.md) |
-| UH1.1, UH1.2, UH1.3 | UH0.4, UH0.5, UH0.6 | [uh/](uh/README.md) |
+| UH1.1 Starting point | UH0.4 | [uh/uh0.4-starting-point.md](uh/uh0.4-starting-point.md) |
+| UH1.2 Intake | UH0.5 | [uh/uh0.5-intake.md](uh/uh0.5-intake.md) |
+| UH1.3 Interview | UH0.6 | [uh/uh0.6-interview.md](uh/uh0.6-interview.md) |
 | UH2 Design | UH0.7 | [uh/uh0.7-design.md](uh/uh0.7-design.md) |
 
-Sub-step letters carry over: `UH1.2q` is `UH0.5q`, `UH2j` is `UH0.7j`. From SH1, earlier:
+Sub-step letters carry over: `UH1.2q` is `UH0.5q`, `UH2j` is `UH0.7j`.
+
+Pass 2 (from SH1):
 
 | Old | New | File |
 |---|---|---|
@@ -35,18 +39,18 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 - **[unknown]:** a number not found. Never a guess.
 
 ## Terms
-- **UH, the ultra harness:** three loops, each made of micro loops. A run name, never a price:
-  the price is a flat size tier (SH1 mh1.3b).
+- **UH, the ultra harness:** three loops, each made of micro loops. A run name,
+  never a price: the price is a flat size tier (SH1 mh1.3b).
 - **UH0 Front door:** UH0.0 to UH0.7, once per client: profile, CRM, objective, run mode,
   discovery, the picked look.
 - **UH1 Win and build:** SH1 Build and SH2 Sales and marketing.
-- **UH2 Scale:** SH3 Team and scale and SH4 Retain and expand; SH4 closes back to UH0.
+- **UH2 Scale:** SH3 Team and scale and SH4 Retain and expand; SH4 closes back to UH0 for the next build.
 - **SH4 Retain and expand:** support, renewals, new builds and referrals after launch [draft].
-- **UH0 discovery:** the core every client gets once, plus each harness's add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).
+- **UH0 discovery (UH0.4 to UH0.6):** the core every client gets once, plus each harness's add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).
 - **Add-on:** a harness's own discovery files, run inside UH0 discovery only when that harness is in the mode.
 - **UH0.7 Design:** the boards and the client's pick of the look ([uh/uh0.7-design.md](uh/uh0.7-design.md)).
 - **SH, a super harness:** four mini harnesses in a ring, mh1 to mh4. SH1 Build, SH2 Sales and
-  marketing, SH3 Team and scale.
+  marketing, SH3 Team and scale, SH4 Retain and expand [draft].
 - **mh, a mini harness:** four steps, mhN.1 to mhN.4. SH1 mh1's add-on files (mh1.1e, mh1.1f,
   mh1.1i, mh1.1l) are sub-steps of mh1.1, and mh1.2c of mh1.2, never extra steps.
 - **STOP:** Show The Owner Progress. A step that's genuinely a person's ([gates.md](gates.md)).
@@ -66,4 +70,4 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 ## Shorthand
 - `mhNgo`: run that mini to its end with no check-ins; STOPs and gates still hold.
 - `SHgo`: run a whole super harness to its end the same way.
-- `Ngo` (`4go`, `go4`): take the work to ship stage N; see `~/.claude/CLAUDE.md`.
+- `Ngo` (`4go`, `go4`): take the work to ship stage N (1 Branch, 2 Push, 3 Merge, 4 Deploy).

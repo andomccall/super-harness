@@ -16,7 +16,7 @@ Engagement JSON shape:
   "total": 18,                         # optional; defaults to keep+clutter+cut count
   "keep":    [{"feat": "...", "why": "...", "signal": "..."}, ...],
   "clutter": [{"feat": "...", "why": "...", "signal": "..."}, ...],
-  "cut":     [{"feat": "...", "why": "...", "signal": "..."}, ...],
+  "deductive": [{"feat": "...", "why": "...", "signal": "..."}, ...],  # or "cut" (old name)
   "reco":    [{"title": "...", "desc": "..."}, ...],
   "next":    "One line on the next move.",
   "out":     "path/to/output.html"     # optional; defaults beside the json
@@ -37,7 +37,7 @@ def inject_fonts(html):
         with open(FONTS) as f:
             fonts = f.read()
     if "/*FONTS_HERE*/" not in html:
-        raise SystemExit("template missing /*FONTS_HERE*/ marker")
+        return html  # black and white templates use system fonts and carry no marker
     return html.replace("/*FONTS_HERE*/", fonts, 1)
 
 
@@ -68,7 +68,8 @@ def build_report(path):
     with open(REPORT_TPL) as f:
         tpl = f.read()
 
-    keep, clutter, cut = d.get("keep", []), d.get("clutter", []), d.get("cut", [])
+    keep, clutter = d.get("keep", []), d.get("clutter", [])
+    cut = d.get("deductive") or d.get("cut", [])  # "deductive" is the bucket name; "cut" kept for old files
     reco = d.get("reco", [])
     total = d.get("total", len(keep) + len(clutter) + len(cut))
 
@@ -97,6 +98,9 @@ def build_report(path):
     html = inject_fonts(html)
 
     out = d.get("out")
+    if out and not os.path.isabs(out):
+        # a relative "out" is read from the JSON's folder, so the build runs from anywhere
+        out = os.path.join(os.path.dirname(os.path.abspath(path)), out)
     if not out:
         slug = d.get("slug") or slugify(d.get("client", "client"))
         out = os.path.join(os.path.dirname(os.path.abspath(path)), f"{slug}-verdict.html")

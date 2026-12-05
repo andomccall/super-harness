@@ -31,7 +31,7 @@ deck, recap (every STOP), build-hub (SH1 mh1.4), speed-test (SH1 mh3.3, mh4.1), 
 4. SH1 mh1 Prelim: mh1.1 add-on, mh1.2 Concept, mh1.2c Verb sweep, mh1.3 Proposal
 5. SH1 mh2 Design: mh2.1 Wireframes, mh2.2 Prototype, mh2.3 Walkthrough, mh2.4 Freeze
 6. SH1 mh1.4 Contract and the Build Hub (full design comes before the contract)
-7. SH1 mh3 Dev: mh3.1 Branch, mh3.2 Push, mh3.3 Merge, mh3.4 Deploy
+7. SH1 mh3 Dev: mh3.1 Branch, mh3.2 Push, mh3.3 Merge, mh3.4 Deploy, mh3.4c As built
 8. SH1 mh4 Post: mh4.1 Code and speed sweep, mh4.2 Security, mh4.3 Post mortem, mh4.4 Upskill
 SH2 and SH3 run in the order UH0.3 declares. Report every update as the step: "UH0.5, next UH0.6".
 

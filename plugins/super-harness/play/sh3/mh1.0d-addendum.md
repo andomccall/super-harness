@@ -45,6 +45,8 @@ STOP: none; the addendum goes out on your send, and narrowing a connector is the
   the mod. A connector with write scope is used for nothing until the owner narrows it.
 - SH3 mh1.0h Name the host for SH3's routines in the mod: the machine and the account
   ([triggers.md](triggers.md)). No routine starts here.
+- SH3 mh1.0i Record in `addendum.md` the output of `git log -1 --format=%ci -- <run>/sh3/.gitignore`
+  and the addendum's send date.
 
 ## Output
 - `<run>/sh3/.gitignore`, committed
@@ -57,7 +59,8 @@ STOP: none; the addendum goes out on your send, and narrowing a connector is the
 ## Exit
 - `compliance` rejects an addendum item sent before the signature date, an item that isn't
   read-only, and an item that asks a question the add-on or the UH0 discovery core already answered
-- `ledger` rejects a `.gitignore` commit later than the addendum's send date, and any sensitive
+- `ledger` checks the mh1.0i record and rejects a `.gitignore` commit later than the addendum's
+  send date, and any sensitive
   value in a file ([data-handling.md](data-handling.md))
 - `critic` rejects a skill named in an SH3 step with no row in `dry-run.md`, and a connector
   with no proven scope in the mod

@@ -9,7 +9,7 @@ STOP: the gates, if this step hits one ([gates](../gates.md)). Merging itself is
 ([gates](../gates.md)).
 
 ## Input
-- the PR and its Preview URL, `design.md` (frozen canvas, speed budget), `verbs.md`
+- the PR and its Preview URL, `design.md` (its canvas version, frozen or the mh2.1a0 one; speed budget), `verbs.md`
 
 ## Do: verify (mh3.3a)
 - mh3.3a1 Drive the Preview in a browser at 1280 and 375: every screen and verb in the epic.

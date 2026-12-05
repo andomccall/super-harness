@@ -13,8 +13,8 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 | UH0.0 to UH0.3 | the profile, the CRM record, the objective, the run mode; the company's mod (UH0.1g) | [../uh/README.md](../uh/README.md) |
 | UH0 discovery core | discovery, once per client: code, docs, calls, live systems, the stack map, data counts, people, the interview | [../uh/uh0-discovery.md](../uh/uh0-discovery.md) |
 | SH3 mh1.0 | SH3's add-on to UH0 discovery: the org, the money and compliance pictures, today's meetings; alone, the proposal and contract | [mh1.0-entry.md](mh1.0-entry.md) |
+| UH0.7 | after the add-on, before the proposal (UH0.3 order); zero boards when SH3 runs alone, and § The look then sets the MIC page, the weekly video and training material | [../uh/uh0.7-design.md](../uh/uh0.7-design.md) |
 | SH3 mh1.0d | after the signature: sources, the addendum, the dry run, connectors, the routine host | [mh1.0d-addendum.md](mh1.0d-addendum.md) |
-| UH0.7 | the picked look, when SH3 makes anything people see (the MIC page, the weekly video, training material) | [../uh/uh0.7-design.md](../uh/uh0.7-design.md) |
 | SH3 mh1 to mh4 | the ring below | |
 
 ## Run modes
@@ -49,7 +49,7 @@ Shared inside SH3: [OMI](omi.md) (the one copy of its rule), [data handling](dat
 
 | Step | Whose | The one thing they do |
 |---|---|---|
-| mh1.0b3 (alone only) | the builder | sets the price |
+| mh1.0b3 (alone only) | the builder | confirms the tier and the term |
 | mh1.0b5 (alone only) | the client owner | signs the contract |
 | mh1.4 | the client owner | confirms the baseline is true |
 | mh2.2f | the client owner | confirms the governance table (logged; not counted as a STOP) |
@@ -64,7 +64,7 @@ line. A client STOP packet reaches the client only on your send.
 ## SH3's gates
 
 The authority for SH3 ([../gates.md](../gates.md) links here): a person's yes in chat, every
-time. Adding them to your standing rules is your call, as a diff only.
+time. Adding them to your standing rules is the firm owner's call, as a diff only.
 
 | Gate | Whose yes |
 |---|---|
@@ -78,4 +78,4 @@ time. Adding them to your standing rules is your call, as a diff only.
 
 `operator` never holds money, types an account, routing or card number, or enters a credential.
 Price: one copy, [SH1 mh1.3b](../sh1/mh1.3-proposal.md): a flat monthly rate by the size tier
-([sizes.md](sizes.md)); SH3 after month 3 is [FIRM].
+([sizes.md](sizes.md)); after the term, it renews at the same monthly rate (SH1 mh1.3b).

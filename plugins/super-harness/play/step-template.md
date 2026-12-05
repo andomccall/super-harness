@@ -41,6 +41,7 @@ STOP: none | who decides, and the one thing they do
   that calls it. Where a skill and a step differ, the step wins and the skill is the bug, fixed
   in the same pass (rule 36).
 - A rule lives in one file. Every other file links to it, never copies it.
+- An Entry may only name an output of a step that comes earlier in every mode that runs it.
 - The objective line is specific to the step, never "supports the objective".
 - No em or en dashes. Contractions fine. Light theme only for anything visual.
 
@@ -48,5 +49,12 @@ STOP: none | who decides, and the one thing they do
 
 `docs/clients/<slug>/` before signing, the client's repo after; a mode with no SH1 stays in
 `docs/clients/<slug>/` ([UH0.1h](uh/uh0.1-crm.md)). One `run.md` at its top: the mode (which
-SHs), the current step per SH, § Open questions (the only place for them, rule 14), and the
-link to `objective.md`.
+SHs), the current step per SH, § Open questions (the only place for them, rule 14), the
+link to `objective.md`, and § Step log (rule 38), one row per step run:
+
+| Date | Step | Writer | Skills called | Checker · verdict | Output |
+|---|---|---|---|---|---|
+| 2026-12-02 | UH0.7 | `design` | `directions` | `critic` · pass | `directions.md` |
+
+A row whose Writer or Skills differ from the step file says why in the Output cell (a tool the
+agent lacks, a skill that doesn't exist yet). A step re-run adds a row; nothing is edited out.

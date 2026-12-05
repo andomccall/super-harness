@@ -9,7 +9,7 @@ never rerun. Entry: the UH0 discovery core done ([uh0-discovery.md](../uh/uh0-di
 Agent: writer `operator` · checkers `critic` (the add-on, the scope), `ledger` (price math,
 the size), `compliance` (the data handling clause)
 Skills: `discovery` (Phase 1, 1b) · `crm-setup` (phase moves) · `recap`
-STOP: alone only, two: the builder sets the price (mh1.0b3), then the client owner signs (mh1.0b5)
+STOP: alone only, two: the builder confirms the tier and the term (mh1.0b3), then the client owner signs (mh1.0b5)
 
 The UH0 discovery core already holds the code, docs, calls, live systems, the stack map (books, payroll
 and HR tools included), the data counts, the people and the interview
@@ -40,12 +40,12 @@ no pay values, no statements, no IDs.
 - SH3 mh1.0a5 Write every open answer to `run.md` § Open questions, each with a default.
 
 Alone only. In a combo, the one proposal carries SH3 (scope, size, price); skip to mh1.0c.
-- SH3 mh1.0b1 Pick the size from the seat count ([sizes.md](sizes.md)).
-- SH3 mh1.0b2 Write `<run>/sh3/scope.md`: the size, the 3 month build out, the cut list, the
+- SH3 mh1.0b1 Pick the size from the headcount in `intake.md` § People ([UH0.5i](../uh/uh0.5-intake.md), [sizes.md](sizes.md)).
+- SH3 mh1.0b2 Write `<run>/sh3/scope.md`: the size, the term from SH1 mh1.3b2, the cut list, the
   running costs with their caps.
 - SH3 mh1.0b3 Price it from [SH1 mh1.3b](../sh1/mh1.3-proposal.md) only: the size tier, the one
   copy of the price. Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)); the
-  builder sets the price.
+  builder confirms the tier and the term.
 - SH3 mh1.0b4 Write `<run>/sh3/proposal.md`, then `<run>/sh3/contract.md` from the
   [contract template](../templates/contract.md), naming SH3, [data-handling.md](data-handling.md)
   and [SH3's gates](README.md#sh3s-gates). Move the CRM phase to Proposal sent, then Contract
@@ -72,7 +72,7 @@ Every mode:
   line, a ladder that is neither the company's own nor "none", and a scope with no size, cut
   list or running costs (alone)
 - `ledger` rejects a price that doesn't match SH1 mh1.3b, a second price anywhere in `sh3/`,
-  and a size that doesn't match the seat count against [sizes.md](sizes.md)
+  and a size that doesn't match the UH0.5i headcount against [sizes.md](sizes.md)
 - `compliance` rejects a contract with no SH3 data handling clause, and any sensitive value
   asked for before the signature date
 - alone: the price STOP and the signature STOP each ship a packet and a recap that matches it;

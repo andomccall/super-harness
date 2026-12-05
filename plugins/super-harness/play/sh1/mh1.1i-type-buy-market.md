@@ -23,6 +23,8 @@ STOP: none
 - mh1.1j5 Price running costs a month for buy and for build.
 - mh1.1j6 Apply the verdict rule: buy if a candidate covers 80% of the verb sweep and building gives no edge; build otherwise.
 - mh1.1j7 Mark the verdict provisional. mh1.2c re-scores it against the full verb sweep and flips it if the rule now says so.
+- mh1.1j8 Score a site on a site builder (Squarespace, Webflow, Wix) build or buy like any tool. A bought site keeps its builder and gets UH0.7 boards only if it's being redesigned.
+- mh1.1j9 Record each price's evidence in `scope.md`: the pricing page URL (or the invoice), the figure as read, the date read.
 
 ## Do: internal or go to market (mh1.1k)
 - mh1.1k1 Name it: internal (the client runs it) or go to market (the client sells it).
@@ -38,4 +40,4 @@ STOP: none
 - every candidate has a coverage percent and its misses
 - the verdict states the coverage, the edge sentence, both monthly costs, and the rule applied
 - go to market: the scan table and its search terms, or "none found" with the terms
-- `ledger` ties every price to a source (a pricing page, an invoice)
+- `ledger` checks every price against its mh1.1j9 record (URL or invoice, figure, date)

@@ -13,6 +13,7 @@ Step file (owns the shape and the exit; where they differ, the step wins): `${CL
 3. Write each answer as one line. Two kinds, both fine:
    - a number: today's baseline (or "not measured"), the target, where it's read, who reads it
    - an outcome: what's true, and the test that proves it ("Sunbase turned off", "100% of jobs in our build")
+3a. When a noun can mean two scopes ("monthly update", "my clients"), ask it as a question; don't pick one. Put every spec the owner said (length, format, language, channel) in a Test.
 4. Turn activities into results: "build a CRM" becomes "the team stops using the spreadsheet".
 5. Write what's out: things mentioned that this run won't move.
 6. Read it back; record the owner's yes with the date.

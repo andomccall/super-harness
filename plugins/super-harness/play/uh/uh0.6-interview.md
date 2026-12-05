@@ -24,6 +24,7 @@ STOP: none (the owner answers; nothing is decided here that a later STOP owns)
   - the dates that matter: launch, funding, contract end, swap day
   - what's out
   - the brand: logo, palette, type, or none (feeds [UH0.7](uh0.7-design.md))
+  - each add-on's fixed questions for the harnesses in the mode: SH2 mh1.0b to mh1.0h, SH3 mh1.0a1 to a4
 - UH0.6c Drop every question intake already answered; cite the source beside it instead.
 - UH0.6d Ask the whole list in one batch: the owner, in person or on a call.
 - UH0.6e Record each answer in the owner's words, with the date.
@@ -32,6 +33,7 @@ STOP: none (the owner answers; nothing is decided here that a later STOP owns)
 - UH0.6h For each surface out of scope, write one line why.
 - UH0.6i Give each unanswered question a default and add it to `run.md` § Open questions ([rule 14](../rules.md)); it goes to the next STOP in one batch.
 - UH0.6j Close every scope question by the contract. Anything still open then is decided by its default.
+- UH0.6k Fill each "not measured" in `objective.md` that intake or the interview now counts, with its source. A line whose number changes goes back to the owner for a dated yes before UH0.7.
 
 ## Output
 - `interview.md` in the run folder: the list, each answer with its date, the surfaces, the counts
@@ -43,3 +45,4 @@ STOP: none (the owner answers; nothing is decided here that a later STOP owns)
 - no question appears that intake already answered
 - the brand answer is recorded, or "none" (UH0.7 then uses black on white)
 - `run.md` § Open questions: every item carries a default
+- no "not measured" in `objective.md` that intake or the interview counted; a changed number has the owner's dated yes

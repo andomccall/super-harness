@@ -45,7 +45,7 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
 | mh1.3 | [Campaign](mh1.3-campaign.md) | |
 | mh1.4 | [Timeline and metrics](mh1.4-timeline-metrics.md) | client approves the campaign |
 | mh2.1 | [Pitch](mh2.1-pitch.md) | |
-| mh2.2 | [Proposal](mh2.2-proposal.md) (SH2 alone) | you set price and terms |
+| mh2.2 | [Proposal](mh2.2-proposal.md) (SH2 alone) | the firm owner sets price and terms |
 | mh2.3 | [Contract](mh2.3-contract.md) (SH2 alone) | client signs |
 | mh2.4 | [Payment and hand-off](mh2.4-payment.md) | |
 | mh3.1 | [Deliver](mh3.1-deliver.md) | |
@@ -55,7 +55,7 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
 | mh4.1 | [Results](mh4.1-results.md) | |
 | mh4.2 | [Fail points](mh4.2-fail-points.md) | |
 | mh4.3 | [Root cause](mh4.3-root-cause.md) | |
-| mh4.4 | [Template edits](mh4.4-template-edits.md) | you approve the diffs |
+| mh4.4 | [Template edits](mh4.4-template-edits.md) | the firm owner approves the diffs |
 
 ## The devices (one file each, linked from the steps that use them)
 
