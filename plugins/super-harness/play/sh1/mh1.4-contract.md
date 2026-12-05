@@ -17,6 +17,7 @@ STOP: the client signs. No code before the signature.
 ## Do: the contract (mh1.4a)
 - mh1.4a1 Write the scope, the cut list, the price and the terms in one document, from the contract template.
 - mh1.4a1b In a combo with SH2, copy `proposal.md` § Campaign into the contract's § 2b The campaign, with no price beside it.
+- mh1.4a1c For a next build inside a live term (mh1.3b7), write an amendment from the contract template's § 8b, never a second contract.
 - mh1.4a2 Attach `plan.md` and the fine print drafts for the client to approve with it.
 - mh1.4a3 Copy the price from `proposal.md` exactly; no new number appears here.
 - mh1.4a4 When the builder sends it, move the CRM to Contract sent ([UH0.1](../uh/uh0.1-crm.md)).
@@ -40,11 +41,11 @@ STOP: the client signs. No code before the signature.
 - mh1.4d1 Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)) and link it in the Build Hub.
 
 ## Output
-- `contract.md` in the run folder (§ 2b The campaign in a combo with SH2), the Build Hub link in `run.md`, `deck-product` (and
+- `contract.md` in the run folder (§ 2b The campaign in a combo with SH2), or for a next build inside a live term `amendment-YYYY-MM-DD.md` (§ 8b), the Build Hub link in `run.md`, `deck-product` (and
   `deck-investor` for go to market) linked from the Hub, the recap
 
 ## Exit
-- the contract price matches `proposal.md` (`ledger`): one size tier, stated once
+- the contract price matches `proposal.md` (`ledger`): one size tier, stated once; a next build inside a live term is an amendment (§ 8b), never a second contract
 - in a combo with SH2, § 2b matches `proposal.md` § Campaign
 - the CRM shows Contract sent, then Contract signed, each with a date
 - the Build Hub exists, has `plan.md` on Overview, and links every deck and recap

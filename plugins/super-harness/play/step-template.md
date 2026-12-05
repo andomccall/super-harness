@@ -1,6 +1,6 @@
 # The step file template
 
-Every step file in `docs/sh/uh/`, `sh1/`, `sh2/` and `sh3/` uses this shape, in this order.
+Every step file in `docs/sh/uh/`, `sh1/`, `sh2/`, `sh3/` and `sh4/` uses this shape, in this order.
 100 lines max. A step that won't fit splits into sub-step files (`mh1.1e-people-access.md`).
 Labels are addresses (rule 30): every sub-step keeps its label.
 
@@ -39,6 +39,9 @@ STOP: none | who decides, and the one thing they do
 - An Exit that depends on a later STOP sits in that STOP's step, never in the step that runs before it.
 - A decision handed to a STOP is an edit to that STOP's file and to `gates.md` in the same diff; a client's decision never rides on a STOP where the builder decides.
 - Every Serves line names the objective line it moves: short, long or both.
+- Every agent, skill and device a new step names gets that step added to its own description and scope lines in the same diff.
+- A draft harness's diff touches only its own folder until the play's mh4 STOP; a change to a live step, template, gate or agent file rides in that STOP's packet and lands in the approving commit.
+- A change to a file outside the repo (`~/.claude/agents`, skills) rides in the packet as exact before and after text in the audit file, so the checker grades the words the approving commit applies.
 - Name the agent and skills by their real names; every one named must exist. A plugin skill
   (`plugin:skill`) is named plainly once it's listed in a session; a session that lacks it says
   so in the Step log row and goes on. Check the whole run with `node play/scripts/check-run.mjs <run.md>` (in the plugin, under `${CLAUDE_PLUGIN_ROOT}`).

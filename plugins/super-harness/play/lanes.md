@@ -12,6 +12,11 @@ the item in the CRM (default: `crm.md` in the run folder).
   mh1 to mh4, with mh2 design (and UH0.7's three boards when the new surface is a site or landing page).
   On a built app, mh2 starts from the as-built canvas (mh2.1a0) and ends with the as-built pass
   at mh3.4c.
+- **Full ring as support (SH4 mh2.2c):** a bug on delivered work that needs a migration, a
+  permission or an integration runs Full ring with SH1 mh1.3 and mh1.4 replaced by one line on
+  its support log row, "support, no price, no contract" (SH1 mh1.3b6). It counts as a build for
+  [rule 28](rules.md): its own mh4.4 closes before the client's next build starts. An urgent fix inside that window
+  takes an `overrides.md` line ([sh1/mh4.4-upskill.md](sh1/mh4.4-upskill.md)).
 
 When unsure: Full ring. A company's mod can send more to Full ring, never less.
 

@@ -45,12 +45,12 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
   discovery, the picked look.
 - **UH1 Win and build:** SH1 Build and SH2 Sales and marketing.
 - **UH2 Scale:** SH3 Team and scale and SH4 Retain and expand; SH4 closes back to UH0 for the next build.
-- **SH4 Retain and expand:** support, renewals, new builds and referrals after launch [draft].
+- **SH4 Retain and expand:** support, renewals, new builds and referrals after launch.
 - **UH0 discovery (UH0.4 to UH0.6):** the core every client gets once, plus each harness's add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).
 - **Add-on:** a harness's own discovery files, run inside UH0 discovery only when that harness is in the mode.
 - **UH0.7 Design:** the boards and the client's pick of the look ([uh/uh0.7-design.md](uh/uh0.7-design.md)).
 - **SH, a super harness:** four mini harnesses in a ring, mh1 to mh4. SH1 Build, SH2 Sales and
-  marketing, SH3 Team and scale, SH4 Retain and expand [draft].
+  marketing, SH3 Team and scale, SH4 Retain and expand.
 - **mh, a mini harness:** four steps, mhN.1 to mhN.4. SH1 mh1's add-on files (mh1.1e, mh1.1f,
   mh1.1i, mh1.1l) are sub-steps of mh1.1, and mh1.2c of mh1.2, never extra steps.
 - **Price and terms:** the client's price for their own product: the model (how they charge), three rungs (Entry, Standard, Premium) each with the trade it makes, add-ons, a capped Priority, the terms, and the contract their buyers sign ([price/README.md](price/README.md)). Never the firm's price.

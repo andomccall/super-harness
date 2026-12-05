@@ -32,6 +32,9 @@ enterprise, never by scope or harness count.] [Term: N months.]
 [How it's paid: invoice through the firm's billing tool, due in [N] days.] [Any deposit: only if
 agreed here.] Running costs: [each service, who pays it, its cap].
 
+## 4b. Support and renewal
+[Support: the support terms set at the proposal STOP; requests by [CHANNEL], first reply within [N] business day(s).] [Renewal: past the term, month to month at the same rate; a tier change or a next build by written amendment.]
+
 ## 5. Ownership
 The client owns the code, designs and content made for them, from the first commit.
 {{FIRM}} keeps its own tools, templates and the Super Harness play.
@@ -47,6 +50,9 @@ exports are kept out of source control. [Any regulated data and how it's handled
 Either side may stop at any month end with [N] days' written notice. The client keeps
 everything built and paid for to that date.
 
+## 8b. Amendment (a next build, a tier change or a support term change inside a live term)
+[Amends the contract dated [DATE]: the new scope and cut list, the new tier, or the new support terms. The price stays the current tier unless the tier changes. Term: [N] months from this amendment's signature.]
+
 ## 9. Signatures
 [CLIENT SIGNER, TITLE, DATE] · {{FIRM SIGNER}}, {{FIRM}}, [DATE]
 ```
@@ -56,4 +62,6 @@ everything built and paid for to that date.
 - the objective lines match `objective.md` word for word
 - the price appears once and matches `proposal.md` (`ledger`)
 - the cut list matches `scope.md`
+- § 4b names the channel and the reply target, and states support and renewal as SH1 mh1.3b2 and mh1.3b6 set them
+- no play label (mh1.3b6, SH4, a step id) appears in the text the client signs
 - in a combo with SH2, § 2b matches `proposal.md` § Campaign

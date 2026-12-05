@@ -11,7 +11,7 @@ Index: [uh/README.md](uh/README.md).
 |---|---|---|
 | **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below |
 | **UH1 Win and build** | win the client and build the software | [SH1 Build](sh1/README.md), [SH2 Sales and marketing](sh2/README.md) |
-| **UH2 Scale** | run the organization, then keep and grow the client | [SH3 Team and scale](sh3/README.md), [SH4 Retain and expand](sh4/README.md) [draft] |
+| **UH2 Scale** | run the organization, then keep and grow the client | [SH3 Team and scale](sh3/README.md), [SH4 Retain and expand](sh4/README.md) |
 
 SH4 closes the loop back to UH0 for the next build. Each super harness runs alone or in any
 combination, declared at UH0.3. "Ultra harness" names the run, never a price.
@@ -56,7 +56,7 @@ Each is a ring of four mini harnesses, mh1 to mh4. Each runs alone or in any com
 | SH1 Build | software: prelim (after UH0 discovery and UH0.7), design, dev, post | [sh1/README.md](sh1/README.md) |
 | SH2 Sales and marketing | win the client, deliver, turn the result into the next client | [sh2/README.md](sh2/README.md) |
 | SH3 Team and scale | the organization: GCCO, money, compliance, people | [sh3/README.md](sh3/README.md) |
-| SH4 Retain and expand [draft] | keep and grow the client after launch: support, renewals, new builds, referrals | [sh4/README.md](sh4/README.md) |
+| SH4 Retain and expand | keep and grow the client after launch: support, renewals, new builds, referrals | [sh4/README.md](sh4/README.md) |
 
 ## Companies
 

@@ -23,8 +23,8 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 | 9 | Getting paid | invoicing, collections, refunds, failed payments | none | none | **gap**: SH3 closes the books but nothing builds the collection flow |
 | 10 | Customer record | one place every customer lives | rule 33, UH0.1, SH2 mh1.4 | the CRM | covered |
 | 11 | Delivery | the product or service the buyer gets | SH1 (software), SH2 mh3.1 (campaign) | the build, the delivery log | covered for software; **gap** for a service's own delivery checklist |
-| 12 | Support | how a buyer gets help | SH4 [draft] | none | **gap** until SH4 is written |
-| 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh3.3, mh3.4, SH4 [draft] | ask ledger | partial |
+| 12 | Support | how a buyer gets help | SH4 mh2 covers the firm's support to the client, not the client's own buyers | SH4 support log | **gap** for the buyer's own help desk: no step builds it |
+| 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh3.3, mh3.4, SH4 mh3 (the firm keeping and growing the client) | ask ledger, SH4 renewal | partial: the client's own buyer renewals have no step |
 | 14 | Team | who does the work, pay, hiring, onboarding | SH3 mh2.3, mh3.2 | org map, comp | covered |
 | 15 | Cadence and governance | how decisions and meetings run | SH3 mh2.1, mh2.2 (GCCO) | MIC page | covered |
 | 16 | Money | books, close, cash, margins | SH3 mh1.2, mh3.1 | money map, close packet | covered |
@@ -32,7 +32,7 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 | 18 | Stack | the tools and who pays for each | UH0.5 | stack map | covered |
 | 19 | Data and security | backups, access, offboarding | UH0.4b (read only), SH1 mh4.2 | security sweep | partial: built software only, not the client's whole stack |
 | 20 | Unit economics | cost to win a customer, lifetime value, runway | P2 (cost to deliver) | none | **gap**: no step writes it |
-| 21 | Product loop | how buyer feedback becomes the next build | SH1 mh4, rule 39 | as-built canvas | partial: SH4 [draft] owns it |
+| 21 | Product loop | how buyer feedback becomes the next build | SH1 mh4, rule 39, SH4 mh2.1 and mh3.2 | as-built canvas, SH4 support log | covered for the client's requests to the firm |
 | 22 | Know-how | the process docs someone other than the owner runs from | SH3 | none | **gap** |
 | 23 | Legal and risk | the entity, licenses, insurance, trademarks | SH3 mh1.3 (filings) | compliance map | partial |
 | 24 | Vendors | suppliers and cost of goods, for anyone who resells or ships | none | none | **gap**, only when the business has them |

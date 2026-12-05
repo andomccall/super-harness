@@ -67,7 +67,7 @@ const rows = log.split("\n").filter((l) => l.startsWith("|")).map((l) => l.split
 const head = rows.shift().map((h) => h.toLowerCase());
 const col = (name) => head.findIndex((h) => h.startsWith(name));
 const C = { step: col("step"), writer: col("writer"), skills: col("skills"), checker: col("checker") };
-const harness = /\/sh([23])\//.test(runPath) ? `sh${RegExp.$1}` : "sh1";
+const harness = /\/sh([234])\//.test(runPath) ? `sh${RegExp.$1}` : "sh1";
 
 const latest = new Map(); // step key -> misses on its latest row
 for (const r of rows.filter((r) => !/^:?-+:?$/.test(r[0]))) {

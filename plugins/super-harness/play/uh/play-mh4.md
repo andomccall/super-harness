@@ -10,11 +10,11 @@ Skills: `critic` · `observe`
 STOP: the builder approves the patch
 
 ## Input
-- the SH1, SH2 and SH3 scoreboards, every run's `upskill.md`, the play files, `.claude/agents/`
+- the SH1, SH2, SH3 and SH4 scoreboards, every run's `upskill.md`, the play files, `.claude/agents/`
   and the skills folder
 
 ## The quarterly pass
-- Score: read the SH1, SH2 and SH3 scoreboards across runs. What got slower, what keeps coming back.
+- Score: read the SH1, SH2, SH3 and SH4 scoreboards across runs. What got slower, what keeps coming back.
 - Queue: collect every mh4.4 diff the runs proposed since the last pass.
 - Critic: grade every super harness cold against the six principles:
   index files, every step tied to the
@@ -42,4 +42,5 @@ STOP: the builder approves the patch
   every named skill's lists match the step's; a mismatch is a finding, fixed before the grade is recorded
 - the grade is recorded, against the last one
 - every queued mh4.4 diff is applied, merged into another, or declined with a reason
+- every command in the audit file is pasted exactly as run, with its output
 - the builder's yes on the patch, dated
