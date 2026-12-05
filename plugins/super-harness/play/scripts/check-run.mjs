@@ -6,7 +6,8 @@
 // names the step's writer (or says "rule 38 flex"); every required skill on the step's Skills
 // line is in the Skills cell in backticks; every required checker is in the Checker cell and
 // no named checker's own last verdict is fail and the cell's last verdict is pass; a step `design` writes has both rule 40 skills. A sub-step
-// (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). Prints one line per miss
+// (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). Ids only mentioned in the
+// Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. Prints one line per miss
 // and exits 1, or prints "ok". Read only.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -81,14 +82,20 @@ for (const r of rows.filter((r) => !/^:?-+:?$/.test(r[0]))) {
     const i = parts.lastIndexOf(`\`${name}\``);
     return i < 0 ? null : ((parts[i + 1] || "").match(/\b(pass|fail)\b/gi) || []).at(-1)?.toLowerCase() || null;
   };
-  for (const [, h, raw] of cell("step").matchAll(/\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|mh\d\.\d+[a-z]*\d*)\b/gi)) {
+  // Only the steps this row logs: drop anything in parentheses, and stop at a colon or at words
+  // that point at another step ("at the mh1.3 STOP", "from mh1.2", "feeds SH1 mh2.1").
+  // "(with mh1.2c verbs)" does log mh1.2c alongside, so it's kept; an old id there with no step
+  // file is skipped rather than flagged.
+  const withIds = [...cell("step").matchAll(/\(with ([^)]*)\)/gi)].map((x) => x[1]).join(" ");
+  const logged = cell("step").replace(/\([^)]*\)/g, "").split(/:|\b(?:at the|from|feeds|for|after|before|with)\b/i)[0] + " " + withIds;
+  for (const [, h, raw] of logged.matchAll(/\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|mh\d\.\d+[a-z]*\d*)\b/gi)) {
     const id = raw.toLowerCase();
     const key = id.startsWith("uh") ? id : `${(h || harness).toLowerCase()} ${id}`;
     const s = find(key);
     const at = `${r[0]} ${raw}`;
     const miss = [];
     latest.set(key, miss);
-    if (!s) { miss.push(`${at}: no step file for ${key}`); continue; }
+    if (!s) { if (withIds.includes(raw)) latest.delete(key); else miss.push(`${at}: no step file for ${key}`); continue; }
     const writer = s.subWriters[id] || s.writer;
     if (writer && !cell("writer").includes(writer) && !/rule 38 flex/.test(cell("writer")))
       miss.push(`${at}: writer should be \`${writer}\` (${s.file}), row says "${cell("writer")}"`);
@@ -98,7 +105,7 @@ for (const r of rows.filter((r) => !/^:?-+:?$/.test(r[0]))) {
       miss.push(`${at}: checker \`${g.any.join("` or `")}\` missing`);
     for (const k of checkedBy) if (verdictOf(k) === "fail") miss.push(`${at}: \`${k}\` verdict is fail`);
     if (!verdicts.length) miss.push(`${at}: no checker verdict`);
-    else if (verdicts.at(-1).toLowerCase() !== "pass") miss.push(`${at}: last verdict is fail`);
+    else if (verdicts.at(-1).toLowerCase() !== "pass") miss.push(`${at}: last verdict is fail (a fix with no re-check is not a pass)`);
     if (s.visual && !["design:accessibility-review", "design:design-critique"].every((k) => cell("checker").includes(k)))
       miss.push(`${at}: visual check missing (rule 40: accessibility-review and design-critique)`);
   }

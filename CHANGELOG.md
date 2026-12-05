@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1
+
+- `check-run.mjs` judges only the steps a row logs: ids in parentheses (except "(with X)") or after a colon, "from", "feeds" or "at the" are mentions, not the step. A fail followed by a fix with no re-check still flags.
+
 ## 2.3.0
 
 - New agents `goals`, `build`, `db` and `review`, so SH1 mh1.2 and mh3 to mh4 have their named writer and checker in any folder, not only the firm's own repo. Rule 38 gives the lookup order: the project's `.claude/agents`, then `~/.claude/agents`, then the plugin's; with none, the step stops.
