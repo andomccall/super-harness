@@ -23,6 +23,7 @@ STOP: none
 - mh1.2c8 Write the empty, loading and broken state for every thing.
 - mh1.2c9 Write how each verb works on a phone.
 - mh1.2c10 Mark each verb in or out; every out verb goes on the cut list by name.
+- mh1.2c10a Give every front door in the plan's diagram a hand-raise row; a switched form that fed a kept system keeps feeding it.
 - mh1.2c11 Check every Rebuild row in `replacement.md` maps to a thing and its verbs.
 - mh1.2c12 Re-score build or buy (mh1.1j) against this full sweep; flip the verdict in `scope.md` if the 80% rule now says so.
 
@@ -37,3 +38,4 @@ STOP: none
 - every row names its roles and its three states
 - every out verb is on the cut list
 - the build or buy verdict in `scope.md` shows the re-score and its date
+- every front door in the plan's diagram has a hand-raise row, and every switched form that fed a kept system still feeds it

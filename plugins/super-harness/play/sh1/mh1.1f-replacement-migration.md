@@ -4,7 +4,8 @@ Serves: both lines in `objective.md`. A "turn the old system off" line (like "dr
 run 100% on our build") only lands if everything in use is rebuilt and every record moves; this
 lists both ([rule 17](../rules.md)).
 Runs in: every mode with SH1, inside UH0 discovery as SH1's add-on, when the stack map has a "replace"
-verdict. Entry: UH0.6 done; the inventory waits for the UH0.5q export and shadow notes.
+verdict. Entry: UH0.6 done; the inventory waits for the UH0.5q export and shadow notes. A spreadsheet being
+replaced: the file and its edit history are the export, with no shadow access; mh1.1f runs the day it's shared.
 Agent: writer `scout` · checker `critic`, and `ledger` on the migration costs
 Skills: `discovery` (phases 3 and 4)
 STOP: none (only the owner cuts a row, by name, inside this step)

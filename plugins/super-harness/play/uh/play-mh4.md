@@ -11,19 +11,20 @@ STOP: the builder approves the patch
 
 ## Input
 - the SH1, SH2 and SH3 scoreboards, every run's `upskill.md`, the play files, `.claude/agents/`
-  and `~/.claude/skills/`
+  and the skills folder
 
 ## The quarterly pass
 - Score: read the SH1, SH2 and SH3 scoreboards across runs. What got slower, what keeps coming back.
 - Queue: collect every mh4.4 diff the runs proposed since the last pass.
-- Critic: grade every super harness cold against the six principles
-  : index files, every step tied to the
+- Critic: grade every super harness cold against the six principles:
+  index files, every step tied to the
   objective, agent and skills named, every file under 100 lines, an output and an exit on every
   step, each harness runs alone. Plus one Company A run with numbers, checked like a real run.
 - Grep every agent and skill file for an instruction that contradicts a rule (the design agent's
   "never invent a look" once cancelled three directions).
 - Check each step's named agent and skills against what its Do lines need.
 - Any reorder updates `uh0.3-run-mode.md` § The order in the same commit; grep every place that states run order, not just the labels.
+- After any step moves, list every step whose Entry names it and walk each mode's order on paper to confirm the Entry still comes earlier.
 - Patch: rewrite to fit, as a diff. Log a line in the firm's harness change log.
 
 ## The new model pass

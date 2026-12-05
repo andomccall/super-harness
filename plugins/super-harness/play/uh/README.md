@@ -25,7 +25,6 @@ Each super harness runs alone or in any combination, in the order UH0.3 declares
 | UH0.5 Intake | [uh0.5-intake.md](uh0.5-intake.md) |
 | UH0.6 The interview | [uh0.6-interview.md](uh0.6-interview.md) |
 | UH0.7 Design: the boards and the client's pick | [uh0.7-design.md](uh0.7-design.md) |
-| Then SH1, SH2, SH3 in the UH0.3 order | [../sh1/](../sh1/README.md), [../sh2/](../sh2/README.md), [../sh3/](../sh3/README.md) |
 
 ## Used at every step
 
@@ -44,5 +43,5 @@ per harness, § Open questions) and `objective.md`. Every output a step names la
 
 ## Reporting
 
-Every update is the step with its prefix: "UH0.5, next UH0.6", "SH2 mh1.4 STOP". Never "done"
-without the step. Run local with bypass permissions; bypass never skips a STOP or a gate.
+Report as the step with its prefix, plus the ship stage once SH1 reaches mh3: "SH1 mh3.2, Push
+(2/4)". Never "done" without the step. Run local with bypass permissions; bypass never skips a STOP or a gate.

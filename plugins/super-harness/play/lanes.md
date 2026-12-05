@@ -5,9 +5,16 @@ the item in the CRM (default: `crm.md` in the run folder).
 
 - **Pilot push:** front end or cosmetic only. Copy, layout, or a button on data that already
   exists. No migration, no new permission, no integration, no automation, no new surface. After
-  approval it goes straight to SH1 mh3.
+  approval it runs SH1's short path: mh2.1a0 (the changed screens on a new version of the
+  as-built canvas), mh3.1 to mh3.4, then mh3.4c As built.
 - **Full ring:** new function, backend plus front end. Anything with a migration, a new role or
   permission, an external system, an automation or job, money, or a new surface. It runs SH1
   mh1 to mh4, with mh2 design (and UH0.7's three boards when the new surface is a site or landing page).
+  On a built app, mh2 starts from the as-built canvas (mh2.1a0) and ends with the as-built pass
+  at mh3.4c.
 
 When unsure: Full ring. A company's mod can send more to Full ring, never less.
+
+Both lanes are SH1; neither skips it. Design comes before code and the as-built check comes after
+live, in both ([rule 39](rules.md)). When the run's mode includes SH2, SH2 runs after SH1 for the
+change, the same as for a first build.

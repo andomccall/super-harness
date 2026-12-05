@@ -5,7 +5,7 @@ the client's short term number, the buyer's referrals feed the firm's long term 
 Runs in: any mode with SH2, solo or combo. Entry: a win on the record (mh3.3a opened).
 Agent: writer `marketer` · checkers `critic`, `compliance` (any referral offer to the audience)
 Skills: `crm-setup` (each referred buyer)
-STOP: none (every intro is drafted, never sent; the buyer or you send)
+STOP: none (every intro is drafted, never sent; the buyer or the firm owner sends)
 
 ## Input
 - `docs/clients/<slug>/sh2/asks.md`, `buyer.md`, `followups.md`

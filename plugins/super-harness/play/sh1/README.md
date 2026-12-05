@@ -30,7 +30,7 @@ Every run starts at [UH0](../uh/README.md), whatever the mode: the public profil
   mh2.1 to mh2.4, then mh1.4 Contract with the decks built from the frozen design. The deck
   shows screens that are already designed, so the design is what closes the deal. Still no
   code before mh1.4.
-- **Lanes:** a Full ring item runs every step below; a Pilot push item goes straight to mh3.1.
+- **Lanes:** a Full ring item runs every step below; a Pilot push item runs the short path: mh2.1a0, mh3.1 to mh3.4, then [mh3.4c As built](mh3.4c-as-built.md). Neither lane skips SH1 or design ([rule 39](../rules.md)); SH2 follows when the mode has it.
 
 ## Steps
 
@@ -40,7 +40,7 @@ Every run starts at [UH0](../uh/README.md), whatever the mode: the public profil
 | [mh1.1e People and access](mh1.1e-people-access.md) | [mh2.2 Prototype](mh2.2-prototype.md) | [mh3.2 Push](mh3.2-push.md) | [mh4.2 Security sweep](mh4.2-security-sweep.md) |
 | [mh1.1f Replacement and migration](mh1.1f-replacement-migration.md) | [mh2.3 Walkthrough](mh2.3-walkthrough.md) | [mh3.3 Merge](mh3.3-merge.md) | [mh4.3 Post mortem](mh4.3-post-mortem.md) |
 | [mh1.1i Type, buy, market](mh1.1i-type-buy-market.md) | [mh2.4 Freeze](mh2.4-freeze.md) | [mh3.4 Deploy](mh3.4-deploy.md) | [mh4.4 Upskill](mh4.4-upskill.md) |
-| [mh1.1l Recommendation](mh1.1l-recommendation.md) | | | [Scoreboard](scoreboard.md) |
+| [mh1.1l Recommendation](mh1.1l-recommendation.md) | | [mh3.4c As built](mh3.4c-as-built.md) | [Scoreboard](scoreboard.md) |
 | [mh1.2 Concept](mh1.2-concept.md), [plan template](plan-template.md) | | | |
 | [mh1.2c Verb sweep](mh1.2c-verb-sweep.md) | | | |
 | [mh1.3 Proposal](mh1.3-proposal.md) | | | |

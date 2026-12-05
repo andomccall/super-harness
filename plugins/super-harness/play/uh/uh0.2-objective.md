@@ -45,3 +45,9 @@ An outcome: "Sunbase turned off, 100% of jobs run in our build, checked on swap 
 - the owner's yes, dated
 - the STOP recap exists
 - a later step whose Serves line can't point to a line here is rejected by the checker
+- every concrete spec the owner said (a length, a format, a language, a channel) appears in a Test
+- every count's denominator is written in the Today cell
+- every line with several results, short term and long term, labels them (a), (b), so a Serves line points at one
+- on a rewrite after the owner's answer, every spec from their earlier words is still in a Test, or listed under What changed as dropped with their words for why
+- a reference adopted as a format lists its media sources and its audience; each the build can't make from a prompt is a dependency or a question; each segment's data exists for every counted client, or that client's version is a question
+- an owner's noun that can mean two scopes ("monthly update", "my clients") is a batched question, not a guess

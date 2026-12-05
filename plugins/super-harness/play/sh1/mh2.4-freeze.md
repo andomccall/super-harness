@@ -17,7 +17,7 @@ STOP: the client signs off the frozen design
 
 ## Do: the speed budget (mh2.4b)
 - mh2.4b1 Freeze the speed budget from [design rules](../design-rules.md) into `design.md`: LCP, INP, CLS on a mid range phone over 4G, and the slowest API call.
-- mh2.4b2 Write any number the builder sets differently, with his reason.
+- mh2.4b2 Write any number the builder sets differently, with their reason.
 - mh2.4b3 For a stage 2 to 5 build, record today's numbers on the live pages as the baseline with `speed-test`.
 - mh2.4b4 List the main pages the budget covers.
 
@@ -34,5 +34,6 @@ STOP: the client signs off the frozen design
 - the freeze date, the canvas version and the client's sign off are recorded
 - the speed budget lists LCP, INP, CLS and the API number, and the pages they cover
 - a changed number names who set it and why
-- the concepts canvas exists and the frozen canvas has no edit after the freeze date
+- the concepts canvas exists and the frozen canvas version has no edit after the freeze date (the
+  next build and the as-built pass make new versions; a frozen version is never edited)
 - the STOP recap exists

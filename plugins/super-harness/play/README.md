@@ -29,18 +29,6 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | UH0.4 to UH0.6 | Discovery: the starting point, intake, the interview, then each harness's add-on | [uh/uh0-discovery.md](uh/uh0-discovery.md) |
 | UH0.7 | Design: the boards, and the client picks the look | [uh/uh0.7-design.md](uh/uh0.7-design.md) |
 
-## The super harnesses
-
-Each is a ring of four mini harnesses, mh1 to mh4. Each runs alone or in any combination.
-
-| Harness | For | Index |
-|---|---|---|
-| SH1 Build | software: prelim (after UH0 discovery and UH0.7), design, dev, post | [sh1/README.md](sh1/README.md) |
-| SH2 Sales and marketing | win the client, deliver, turn the result into the next client | [sh2/README.md](sh2/README.md) |
-| SH3 Team and scale | the organization: GCCO, money, compliance, people | [sh3/README.md](sh3/README.md) |
-| SH4 Retain and expand [draft] | keep and grow the client after launch: support, renewals, new builds, referrals | [sh4/README.md](sh4/README.md) |
-
-
 ## Shared, written once
 
 | File | Holds |
@@ -57,6 +45,17 @@ Each is a ring of four mini harnesses, mh1 to mh4. Each runs alone or in any com
 | [uh/setup-code.md](uh/setup-code.md) | setting up a person on Claude Code |
 | [uh/play-mh4.md](uh/play-mh4.md) | the play's own post, and the new model pass |
 
+## The super harnesses
+
+Each is a ring of four mini harnesses, mh1 to mh4. Each runs alone or in any combination.
+
+| Harness | For | Index |
+|---|---|---|
+| SH1 Build | software: prelim (after UH0 discovery and UH0.7), design, dev, post | [sh1/README.md](sh1/README.md) |
+| SH2 Sales and marketing | win the client, deliver, turn the result into the next client | [sh2/README.md](sh2/README.md) |
+| SH3 Team and scale | the organization: GCCO, money, compliance, people | [sh3/README.md](sh3/README.md) |
+| SH4 Retain and expand [draft] | keep and grow the client after launch: support, renewals, new builds, referrals | [sh4/README.md](sh4/README.md) |
+
 ## Companies
 
 Each company runs this play plus its own mod, a short overlay file in its run folder. The run
@@ -66,3 +65,7 @@ log lives in the CRM (default: `crm.md` in the run folder).
 
 1. This file. 2. The run's `run.md` and `objective.md`. 3. The company's mod. 4. The step file
 for the step you're on, and the shared files it links. Nothing else.
+
+Then run that one step as its file says: its skills called, its writer and checker spawned, one
+row in `run.md` § Step log ([rule 38](rules.md)). One step at a time, never a batch of step files
+read and written in one pass.

@@ -9,7 +9,7 @@ Skills: `crm-setup` (reading the phase dates)
 STOP: none
 
 ## Input
-- the firm CRM record's phase dates ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md))
+- the firm's CRM record's phase dates ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md))
 - the firm's billing tool; `docs/clients/<slug>/sh2/asks.md`, `post.md`
 
 ## Do

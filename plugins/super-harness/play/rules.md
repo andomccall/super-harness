@@ -5,7 +5,7 @@ it; the detail lives there, once.
 
 1. Read the index ([README.md](README.md)), the run's `run.md` and `objective.md`, and the company mod at the start of every session.
 2. Run every step that isn't a STOP. At a STOP, write the one thing the person does and keep working on anything unblocked.
-3. Report as the step, with its prefix: "SH1 mh3.3, next mh3.4". Never "done" without the step.
+3. Report as the step with its prefix, plus the ship stage once SH1 reaches mh3: "SH1 mh3.2, Push (2/4)". Never "done" without the step.
 4. Never skip SH1 mh2. A build shipped before design still owes its three docs.
 5. Key names only in docs, never values.
 6. Every paid service gets a named spend cap the day it's wired.
@@ -38,5 +38,7 @@ it; the detail lives there, once.
 33. Your own house first: no customer-facing work at scale before the business has its own place to manage customers ([uh/uh0.1-crm.md](uh/uh0.1-crm.md) for the firm's; SH2 mh1.4 checks the client's).
 34. Every step file has an objective line, an agent, skills, an output and an exit ([step-template.md](step-template.md)). A step without them doesn't run.
 35. A STOP is skipped only with a logged override line ([uh/overrides.md](uh/overrides.md)).
-36. When a rule changes, grep every agent and skill file for the opposite instruction in the same pass. Where a skill and a step differ, the step wins and the skill is fixed.
+36. When a rule changes, grep every agent and skill file for the opposite instruction in the same pass. Where a skill and a step differ, the step wins and the skill is fixed. Grep every step's Runs in and Entry lines for the old path too.
 37. Discovery (UH0 discovery) and design (UH0.7) run once per client, before any super harness; a harness added later runs only its add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).
+38. Run a step as its file says, and prove it. Four parts hold on every run, no exceptions: (a) every STOP waits for the yes before the next step starts (an override only per rule 35); (b) each step gets its named checker right after it, before the next step, and the checker is never the writer; (c) every skill on the step's Skills line is called with the Skill tool; (d) one row per step in `run.md` § Step log. The writer is the step's named agent, with one exception: on a Pilot push, or the firm's own internal run with no client and no build price, the main session may write a step if (b) and (c) still hold, and its row says `main session (rule 38 flex)`. Client runs always use the named writer. A step with no row isn't done, and the checker rejects a step whose row shows a wrong writer, a missing skill or no checker verdict. Reading a run of step files in one pass is reading, not running ([step-template.md](step-template.md) § The run folder).
+39. Design leads every change to a built app, and the design follows the app once it's live. A new build, a Full ring item or a Pilot push on something already live starts as a new version of its canvas, drawn on the as-built version, never a fresh canvas and never code first ([sh1/mh2.1-wireframes.md](sh1/mh2.1-wireframes.md) mh2.1a0, [lanes.md](lanes.md)). After it's live, the canvas is brought to as-built and checked side by side against the live screens ([sh1/mh3.4c-as-built.md](sh1/mh3.4c-as-built.md)). An agent never asks whether to update the design: it does, first.

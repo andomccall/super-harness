@@ -8,14 +8,14 @@ Skills: `speed-test` · `engineering:tech-debt` (unverified)
 STOP: none
 
 ## Input
-- the live app and its repo, `live-vs-design.md`, `design.md` (frozen canvas, speed budget)
+- the live app and its repo, `live-vs-design.md`, `design.md` (as-built version, speed budget)
 
 ## Do: dead code (mh4.1a)
 - mh4.1a1 Run `npx knip` on the repo source (not worktrees, `node_modules` or `.next`): unused files, exports and packages.
 - mh4.1a2 Remove what it finds that nothing calls; keep a line for each kept on purpose.
 
 ## Do: drift (mh4.1b)
-- mh4.1b1 Compare every live screen against the frozen canvas, from `live-vs-design.md`.
+- mh4.1b1 Compare every live screen against the as-built canvas version (mh3.4c), from `live-vs-design.md`.
 - mh4.1b2 Fix each drift, or log it as a change the client approved.
 
 ## Do: tech debt (mh4.1c)

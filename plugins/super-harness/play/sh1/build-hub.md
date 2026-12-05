@@ -39,3 +39,8 @@ STOP: none (sharing it with the client's owner is the builder's send)
 - no key value appears anywhere; Platforms shows names only
 - every repeated row is one line at 1280 and 375 wide
 - contrast and type pass [design rules](../design-rules.md), measured
+- the Step log row lands before the republish, never after
+- a public Hub links only to published artifacts, never to repo paths or private ones
+- the Keys column shows "N planned" when the names are planned, not yet made
+- a row that spans two harnesses shows both steps
+- the run counts are numbers only, with no note on who wrote what

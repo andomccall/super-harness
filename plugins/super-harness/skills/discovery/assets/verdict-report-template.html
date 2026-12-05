@@ -82,7 +82,7 @@ section{margin-top:clamp(46px,7vw,72px);}
     <div class="tiles">
       <div class="tile t-keep"><div class="n">{{KEEP_COUNT}}</div><div class="k">Non-negotiable / keep</div></div>
       <div class="tile t-clutter"><div class="n">{{CLUTTER_COUNT}}</div><div class="k">Shadow add / clutter</div></div>
-      <div class="tile t-cut"><div class="n">{{CUT_COUNT}}</div><div class="k">Deductive / kill</div></div>
+      <div class="tile t-cut"><div class="n">{{CUT_COUNT}}</div><div class="k">Deductive / fix these</div></div>
     </div>
   </section>
 
@@ -97,24 +97,24 @@ section{margin-top:clamp(46px,7vw,72px);}
   <section>
     <p class="section-label">Question these</p>
     <div class="block">
-      <div class="block-head"><span class="chip clutter">Shadow Add</span><h2 style="margin:0;">Clutter, safe to cut or hide</h2></div>
+      <div class="block-head"><span class="chip clutter">Shadow Add</span><h2 style="margin:0;">Not adding much: keep, hide or cut is your call</h2></div>
       {{CLUTTER_ROWS}}
     </div>
   </section>
 
   <section>
-    <p class="section-label">Kill these</p>
+    <p class="section-label">Fix these</p>
     <div class="block">
-      <div class="block-head"><span class="chip cut">Deductive</span><h2 style="margin:0;">Actively costing you</h2></div>
+      <div class="block-head"><span class="chip cut">Deductive</span><h2 style="margin:0;">Costing you today: redesign or remove, your call</h2></div>
       {{CUT_ROWS}}
     </div>
   </section>
 
   <section>
-    <p class="section-label">Beyond the scope</p>
-    <h2 style="margin-top:8px;margin-bottom:8px;">Recommended, not required</h2>
+    <p class="section-label">Our recommendation</p>
+    <h2 style="margin-top:8px;margin-bottom:8px;">What we would build first</h2>
     <div class="reco">
-      <p style="margin:0;color:var(--ink-soft);">Surfaced during discovery. Not in the build we scoped. Each would make the day-to-day noticeably better. Your call whether they join the scope now.</p>
+      <p style="margin:0;color:var(--ink-soft);">From everything above, this is the order we would build in. Nothing here is priced yet; the price comes with the proposal.</p>
       <ul>
         {{RECO_ROWS}}
       </ul>
@@ -131,6 +131,6 @@ section{margin-top:clamp(46px,7vw,72px);}
 
   <div class="foot">
     <span><b>Watch Before You Build</b> &nbsp;/&nbsp; {{CLIENT}}</span>
-    <span>Discovery &middot; Phase 0</span>
+    <span>Discovery</span>
   </div>
 </div>

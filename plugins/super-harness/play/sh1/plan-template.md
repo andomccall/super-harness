@@ -2,8 +2,8 @@
 
 The whole build on one page, two columns, written by `scout` at mh1.2d from Discovery. The
 owner edits it and signs it with the contract at mh1.4. It sits at the top of the Build Hub's
-Overview ([build-hub.md](build-hub.md)). One page means one page: if it doesn't fit, the scope
-isn't clear yet.
+Overview ([build-hub.md](build-hub.md)). One page means one page: 550 words or fewer, the diagram 100
+columns or narrower. If it doesn't fit, the scope isn't clear yet.
 
 Copy this into `docs/clients/<slug>/plan.md` and fill every cell. A missing number is marked
 "[unknown]", never invented.
@@ -26,6 +26,7 @@ main tables, where files are stored, the integrations, and for a replacement the
 
 ## Exit (checked at mh1.2)
 - every cell is filled or marked "[unknown]"
+- 550 words or fewer, the diagram 100 columns or narrower
 - the two objective cells match `objective.md` exactly
 - every milestone has a date; a replacement has the rehearsal before the swap
 - every running cost names its cap or "cap unverified"

@@ -7,6 +7,14 @@ Written once here. UH0.7, SH1 mh2.1 to mh2.4 and mh3.4 link to this file.
   STOP. Boards vary layout, type and density; a brand fixes the palette, the same on every board.
 - No brand given: black on white on every board. Black on white is the default only when the client has no brand of its own.
 
+## Two tracks
+- **The client's product:** the site, app screens, prototype, mocks, campaign assets, and the
+  client's own product or investor deck. The client's picked look (UH0.7) and the client's voice.
+- **The firm's selling:** the pitch, the proposal, the design presentation (showing the UH0.7
+  boards or the frozen prototype), STOP packets, the monthly recap. The firm's voice
+  and the firm's own look (black on white when it has none). The client's boards
+  and mocks sit inside as snippets, in their own palette; the frame around them is the firm's.
+
 ## Say it once
 One price, one primary action, one list, one place for proof. A section earns its place by
 answering the reader's question at that point. No card grid where a sentence does it, no small

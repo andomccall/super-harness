@@ -10,7 +10,8 @@ STOP: none (anything public goes through the mh3.3 STOP)
 
 ## Owner
 
-The media owner is one named person: the client's admin trained in AI media, or `design` withthe firm owner. Write the owner's name in `delivered.md` before the first asset.
+The media owner is one named person: the client's admin trained in AI media, or `design` with
+the firm owner. Write the owner's name in `delivered.md` before the first asset.
 
 ## Input
 - `docs/clients/<slug>/sh2/campaign.md` (asset lines), the signed contract (the signed list)

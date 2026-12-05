@@ -7,7 +7,7 @@ marketing too.
 Runs in: every run, every mode, after UH0.3 and before [UH0.7](uh0.7-design.md). Entry: UH0.3 done.
 Agent: per step (writer `scout` on the core; each add-on names its own) · checker `critic`
 Skills: `discovery`
-STOP: none (the access asks in UH0.5q are the firm owner's sends)
+STOP: none (the access asks in UH0.5q are your sends)
 
 ## Input
 - `run.md` (the mode), `objective.md`, the company mod

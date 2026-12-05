@@ -9,7 +9,7 @@ STOP: none
 
 ## Input
 - `objective.md`; `docs/clients/<slug>/sh2/funnel-sheet.md`, `timeline.md`, `followups.md`, `asks.md`, `playbook.md`
-- the firm CRM record's phase dates ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)); the firm's billing tool
+- the firm's CRM record's phase dates ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)); the firm's billing tool
 
 ## Do
 - mh4.1a Write the campaign result: for each funnel rate and metric, its target, the actual, the gap, its source, and whether the counting held up.

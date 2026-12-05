@@ -17,8 +17,8 @@ runs [UH0 discovery](uh0-discovery.md) and [UH0.7 Design](uh0.7-design.md) first
 | Mode | When | Its UH0 discovery add-on | Its first own step after UH0.7 |
 |---|---|---|---|
 | SH1 alone | software only | SH1 mh1.1e, mh1.1f, mh1.1i | SH1 mh1.1l |
-| SH2 alone | sales and marketing, no software | SH2 mh1.0 add-on | SH2 mh1 |
-| SH3 alone | the organization, no software, no campaign | SH3 mh1.0 (mh1.0a, before the proposal: it sizes SH3) | SH3 mh1.0d addendum, then SH3 mh1 (after signing) |
+| SH2 alone | sales and marketing, no software | SH2 mh1.0 add-on | SH2 mh1.1 (mh1.0 already ran in UH0 discovery) |
+| SH3 alone | the organization, no software, no campaign | SH3 mh1.0 (mh1.0a, before the proposal: it sizes SH3) | SH3 mh1.0b (mh1.0a already ran in UH0 discovery); after signing, mh1.0d and mh1 |
 | Any combination (the ultra harness) | more than one | each harness's add-on | the order below |
 
 SH4 Retain and expand is [draft]: it can't be put in a mode until its steps are written ([../sh4/README.md](../sh4/README.md)).
@@ -41,10 +41,10 @@ SH4 Retain and expand is [draft]: it can't be put in a mode until its steps are 
 7. Each closes its own mh4.
 
 ## Do
-- UH0.3a Pick the mode from the objective: name which line (short, long or both) each chosen harness moves.
+- UH0.3a Pick the mode from the objective: name which line (short, long or both) each chosen harness moves. A harness that builds a tool doesn't move a line that's ongoing delivery: name who delivers it after mh4.
 - UH0.3b Drop a harness that moves no line; say why in one line.
 - UH0.3c Write the mode and the order into `run.md`, with the current step of each harness.
-- UH0.3d Write the UH0.7 show date into `run.md`: "with the proposal", unless the firm owner gives an earlier date.
+- UH0.3d Write the UH0.7 show date into `run.md`: at the SH2 mh1.4 STOP when SH2 is in the mode, else with the proposal (SH1 mh1.3 or SH3 mh1.0b3), unless the firm owner gives an earlier date ([UH0.7j](uh0.7-design.md)).
 
 ## Output
 - `run.md` § Mode: the harnesses, the order, the current step of each, the UH0.7 show date
@@ -53,3 +53,4 @@ SH4 Retain and expand is [draft]: it can't be put in a mode until its steps are 
 - every chosen harness names the objective line it moves
 - every harness left out has its one line why
 - `run.md` shows the current step for each, with its prefix (UH0.4, SH2 mh1.1)
+- a note that needs the firm owner goes into the next STOP's question batch with a default, never only in § Mode

@@ -3,8 +3,8 @@
 Serves: `objective.md`, the short term line. Sells the approved offer to the buyer in one
 artifact, the step that turns the plan into a signed engagement working toward the short term
 number.
-Runs in: any mode with SH2, solo or combo. The deck is made here; SH1 mh1.4c reuses it, never a
-second deck. Entry: the mh1.4 STOP cleared (or a skip line in `overrides.md`).
+Runs in: any mode with SH2, solo or combo. The pitch deck is made here; SH1 mh1.4c reuses its
+words and proof, never the deck. Entry: the mh1.4 STOP cleared (or a skip line in `overrides.md`).
 Agent: writer `design` (the deck), `marketer` (the words and the objection sheet) · checker `critic`
 Skills: `deck` · `crm-setup` (a no or a stall)
 STOP: none
@@ -15,7 +15,7 @@ STOP: none
 - the client's identity from the company mod (the firm's own deck uses the firm's brand; black on white, Geist, only if it has none)
 
 ## Do
-- mh2.1a Make one deck in the firm's own look (its brand; black on white by default): the pitch is the firm selling to the buyer, and the client's UH0.7 pick is shown with the proposal. In a combo, this deck carries the build too; no second pitch document.
+- mh2.1a Make one deck in the firm's own look (its brand; black on white by default): the pitch is the firm selling to the buyer; the client's UH0.7 pick was made at the mh1.4 STOP. In a combo, this deck carries the build too; no second pitch document.
 - mh2.1b Write what it says: the problem in the buyer's words, why now (sourced), the offer, the funnel sheet's headline (the objective and what it takes), the proof, the one ask.
 - mh2.1c Use a past client as proof only with that client's yes on record (the date and where it's filed).
 - mh2.1d Write the objection sheet: the five objections this buyer raises (from discovery and past calls), each with its answer and its proof.
@@ -27,7 +27,7 @@ STOP: none
 - `docs/clients/<slug>/sh2/objections.md`
 
 ## Exit
-- One deck; in a combo, SH1 links to this deck.
+- One pitch deck, in the firm's look; SH1 mh1.4c reuses its words and proof, never the deck.
 - The objection sheet has five rows, each with an answer and a proof.
 - Every named client used as proof has a dated yes on file.
 - No price, range or term in any mh2.1 output before the proposal STOP.

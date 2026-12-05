@@ -21,7 +21,7 @@ STOP: the client signs. No code before the signature.
 - mh1.4a3 Copy the price from `proposal.md` exactly; no new number appears here.
 - mh1.4a4 When the builder sends it, move the CRM to Contract sent ([UH0.1](../uh/uh0.1-crm.md)).
 - mh1.4a5 When the client signs, move the CRM to Contract signed, with the date.
-- mh1.4a6 Track Payment received in the CRM. It doesn't hold up work (no deposit gate) unless the signed contract says so.
+- mh1.4a6 Track Payment received in the CRM; no deposit gate ([UH0.1](../uh/uh0.1-crm.md)).
 - mh1.4a7 After the signature, move the run folder's files into the client's repo and note the move in `run.md`.
 
 ## Do: the Build Hub (mh1.4b)
@@ -29,7 +29,7 @@ STOP: the client signs. No code before the signature.
 - mh1.4b2 Share it with the client's owner once they've signed. Sharing is the builder's send.
 
 ## Do: the decks (mh1.4c)
-- mh1.4c1 When SH2 runs in this mix, reuse its pitch deck (SH2 mh2.1) as the product deck and skip to mh1.4c2. Otherwise make the product deck, 8 slides at most: the problem, the solution, the other options and why they fail, the proof, the market size, the team, how to sign up.
+- mh1.4c1 Make the product deck in the client's picked look, 8 slides at most: the problem, the solution, the other options and why they fail, the proof, the market size, the team, how to sign up. When SH2 runs in this mix, take its words and proof from the SH2 mh2.1 pitch; the pitch deck stays the firm's and isn't reused.
 - mh1.4c2 Make the investor deck only for a go to market build: the problem, the solution, why now, the market size, traction, the business model, the team, the goals and the ask.
 - mh1.4c2b Show the frozen design in the product deck: screenshots of the prototype screens (`design.md`), one per slide where it carries the point.
 - mh1.4c3 Build each deck in the picked look and the client's voice (their words from intake), one idea per slide, speaker notes on every slide, [design rules](../design-rules.md).
