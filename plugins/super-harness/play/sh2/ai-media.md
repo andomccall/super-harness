@@ -5,7 +5,7 @@ the UH0.7 pick at the running cost the proposal set, so assets ship on the timel
 Runs in: any mode with SH2, solo or combo. Used at SH2 mh3.1b; the same pipeline makes SH3's weekly
 video (SH3 mh3.2h). Entry: the signed asset list and the UH0.7 pick ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
 Agent: writer `design` · checkers `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; `compliance` for any real face or voice
-Skills: `small-business:canva-creator`
+Skills: none (layouts: [design-rules.md](../design-rules.md) § The tool)
 STOP: none (anything public goes through the mh3.3 STOP)
 
 ## Owner
@@ -24,7 +24,7 @@ the firm owner. Write the owner's name in `delivered.md` before the first asset.
 - M3 Pick the AI voices.
 - M4 Make the image packs: day in the life sets of 12, with seasonal variants.
 - M5 Animate them into intro videos, marketing shorts and training slides.
-- M6 Log each tool used and its cost against the proposal's running cost line. Tools are examples, not requirements (Midjourney, Runway, Magnific, ElevenLabs, D-ID, Figma).
+- M6 Log each tool used and its cost against the proposal's running cost line. Tools are examples, not requirements (Midjourney, Runway, Magnific, ElevenLabs, D-ID). Layouts: per [design-rules.md](../design-rules.md) § The tool.
 - M7 Make every face and voice AI made, or used with the person's written yes on file.
 
 ## Output

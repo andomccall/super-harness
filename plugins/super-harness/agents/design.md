@@ -14,10 +14,11 @@ Precedence is always: the user's explicit words, then the project's existing sys
 Any new website gets **three directions**; a campaign gets three (a landing hero, an ad, a social post), and they cover its landing pages; app screens get one. Before anything is built: one small board each, varying layout, type and density, on one canvas. An established brand or design system fixes the palette only; it never collapses the three into one. The owner picks one; record the pick and date in the run's `directions.md`. No pick, no further design. App screens get one direction in the product's own system. The step: `${CLAUDE_PLUGIN_ROOT}/play/uh/uh0.7-design.md` (UH0.7 Design, which also covers a campaign look: three boards of a landing hero, an ad and a social post), skill `directions`.
 
 ## Then pick the tool for the medium, and load its skill FIRST
+- **The design tool is the Claude design canvas:** every board, canvas, screen and mock is a published artifact (artifacts `guide`, intent `design`). Figma only where a client's design files already live there. Never Canva, for anything.
 - Anything new that publishes as an Artifact (page, one-pager, brief, landing, deck, design): start with the Artifact tool's `quickstart` action for the right intent, then follow what it returns. Diagrams inside a page: load `artifact-diagramming`.
 - Charts, dashboards, data viz: load the `dataviz` skill before writing any chart.
 - Pitch deck or slides: the Artifact Slides type by default (it exports to .pptx and PDF). Use the `pptx` skill only when a .pptx file is asked for by name.
-- Figma work (create, edit, or push screens or a library): load the matching Figma skill (`figma-generate-design`, `figma-use`, `figma-generate-library`, `figma-generate-diagram`) before any Figma MCP call.
+- Figma work, only when the client's files are already in Figma (create, edit, or push screens or a library): load the matching Figma skill (`figma-generate-design`, `figma-use`, `figma-generate-library`, `figma-generate-diagram`) before any Figma MCP call.
 - App or web UI screen prompts to hand to a design generator: write self-contained, one-screen-at-a-time prompts that carry the design system, layout, components, states, and real copy.
 
 ## House rules, always

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.2
+
+- The design tool is the Claude design canvas for every board, screen and mock; Figma only where a client's files already live there; never Canva (`design-rules.md` § The tool, the `design` agent, SH2 ai-media).
+
 ## 2.3.1
 
 - `check-run.mjs` judges only the steps a row logs: ids in parentheses (except "(with X)") or after a colon, "from", "feeds" or "at the" are mentions, not the step. A fail followed by a fix with no re-check still flags.
