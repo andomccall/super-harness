@@ -7,6 +7,11 @@ Written once here. UH0.7, SH1 mh2.1 to mh2.4 and mh3.4 link to this file.
   STOP. Boards vary layout, type and density; a brand fixes the palette, the same on every board.
 - No brand given: black on white on every board. Black on white is the default only when the client has no brand of its own.
 
+## The tool
+- Every board, canvas, screen and mock is drawn in the Claude design canvas (a published artifact,
+  the artifacts `guide` with intent `design`). Figma only where a client's design files already live
+  there. Never Canva, for anything.
+
 ## Two tracks
 - **The client's product:** the site, app screens, prototype, mocks, campaign assets, and the
   client's own product or investor deck. The client's picked look (UH0.7) and the client's voice.
