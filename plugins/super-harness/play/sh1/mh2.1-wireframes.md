@@ -5,7 +5,7 @@ build is checked against a target and no verb reaches mh3 without a control.
 Runs in: every mode with SH1, every Full ring build, and every Pilot push on a live app (a00 to
 a0d, then b1 to b3). Entry: Full ring or new build: mh1.3 STOP closed (or an override line), `directions.md`
 holds a recorded pick. Pilot push: the item approved. Runs before the contract.
-Agent: writer `design` · checker `critic`
+Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions` (the picked board as the starting style)
 STOP: none. Pilot push: none unless `run.md` records a client ask to see it.
 
@@ -40,6 +40,7 @@ version is never republished. `design.md` lives in the app's run folder.
   screen table in `design.md`; on a live app, `design.md` § Changes in this version
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - the canvas uses the picked direction's layout, type and density
 - every surface in scope has its screens at desktop and phone
 - every in scope verb has a row in the verb to screen table with a control

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.3.0
+
+- New agents `goals`, `build`, `db` and `review`, so SH1 mh1.2 and mh3 to mh4 have their named writer and checker in any folder, not only the firm's own repo. Rule 38 gives the lookup order: the project's `.claude/agents`, then `~/.claude/agents`, then the plugin's; with none, the step stops.
+- New skill `observe` for every mh4 retro, reading the run's Step log, git history and lessons.
+- Rule 40: every step the `design` agent writes gets a visual check by a session that isn't the writer (`design:accessibility-review`, `design:design-critique`, and the repo's row check where it has one), because `critic` reads words, not screens.
+- New `play/scripts/check-run.mjs`: checks a run's Step log against the step files (writer, every required skill, every checker, the last verdict, the visual check), each step judged by its latest row.
+- The `work` skill on SH1 mh3 is scoped to firms with a work queue; plain "(unverified)" marks on plugin skills are gone (each is named plainly once a session lists it).
+
 ## 2.2.1
 
 - The order (UH0.3) now matches each step's Entry: SH1's discovery add-ons (mh1.1e, f, i) run inside UH0 discovery, and UH0.7 Design waits on mh1.1i.

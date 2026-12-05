@@ -6,7 +6,7 @@ CRM screens, the campaign and the decks for the whole year.
 Runs in: every run, every mode, once per client, after UH0 discovery; again for a Full ring item that adds
 a new site (its three boards only). Entry: the UH0 discovery core done; with SH1 in the
 mode, SH1 mh1.1i done (a bought tool gets no board).
-Agent: writer `design` · checker `critic`
+Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions`
 STOP: the client picks the look. A STOP, skipped only by an override line ([overrides](overrides.md)); none when UH0.7a counts zero boards.
 When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH2 is in the mode, else with the proposal (SH1 mh1.3 or SH3 mh1.0b3), unless the firm owner wrote an earlier date in `run.md` (UH0.7j). Full SH1 design (mh2.1 to mh2.4) follows the proposal and comes before the contract.
@@ -39,6 +39,7 @@ When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH
 - `stop-uh0.7.md` and `stop-uh0.7-recap.m4a`
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - the count matches UH0.7a, counted from the mode in `run.md` and from `scope.md` and `offer.md`
   as they stand when UH0.7 runs (a file not yet written adds nothing); a count that differs fails
 - zero boards: § The look is written from the brand or black on white, with no picks and no STOP

@@ -5,7 +5,7 @@ written by one agent and checked by another against its canvas version (the froz
 Runs in: every mode with SH1, both lanes ([lanes](../lanes.md)). Entry: the mh2.4 STOP closed
 (Full ring), or mh2.1a0d done and checked by `critic` (Pilot push). No code before its canvas version.
 Agent: writer `build` (`db` for schema, RLS and seeds) · checker `review`
-Skills: `work`
+Skills: `work` (firms with a work queue; a run without one skips it and says so in the Step log)
 STOP: the gates, if this step hits one ([gates](../gates.md))
 
 ## Input

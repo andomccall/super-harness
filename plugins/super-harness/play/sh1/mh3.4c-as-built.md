@@ -4,7 +4,7 @@ Serves: the long term line in `objective.md`. Brings the design to what's live, 
 starts from the truth and never redraws a screen that already shipped.
 Runs in: every mode with SH1, both lanes, after mh3.4 on every item that went live. Entry: mh3.4
 done, `live-vs-design.md` written.
-Agent: writer `design` · checker `critic`
+Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions` (the version's look, unchanged)
 STOP: none
 
@@ -26,6 +26,7 @@ STOP: none
   in `assets/as-built/`, the links in `design.md`
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - every drift row has a call written on it
 - every changed screen has a pair row with a screenshot path that opens and a match or explained-drift mark
 - `design.md` § As built links the new version, dated on or after the live date in `run.md`

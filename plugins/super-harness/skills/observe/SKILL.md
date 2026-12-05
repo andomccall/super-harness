@@ -1,0 +1,21 @@
+---
+name: observe
+description: The observer pass for a Super Harness run, a two-sided mirror on how the run was built, not what it built. Reads the run's residue (its Step log, git history, the checker verdicts, lessons.md) and writes a dated Patterns and Gaps note. Use at SH1 mh4.3 and mh4.4, SH2 mh4.2, SH3 mh4.3, the play's own mh4, or when someone says "/observe" or "where did this run leak".
+---
+
+# Observe: the mirror on how the run was built
+
+The checkers grade the product; this grades the process. Name what worked as loudly as what
+leaked, cite evidence for every line, keep it short. No em or en dashes.
+
+## Gather
+1. The run's `run.md` § Step log. Run `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run.md>`
+   for the steps that skipped a writer, skill, checker or visual check.
+2. `git log --since=<run start>` in the build repo: reverts, repeat fixes, PRs that bounced.
+3. Every checker verdict that failed, and what fixed it.
+4. `${CLAUDE_PLUGIN_ROOT}/play/lessons.md`: a miss that reuses a lesson id is a repeat.
+
+## Write
+`observation-<YYYY-MM-DD>.md` in the run folder: Working (3), Leaks (3, each tagged
+[builder], [claude] or [shared], with its cost and evidence), One change each, and the lesson
+ids hit. Give the same in chat, highest value change first. Read only otherwise.

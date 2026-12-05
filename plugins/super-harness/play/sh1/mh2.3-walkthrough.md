@@ -3,7 +3,7 @@
 Serves: the short term line in `objective.md`. Catches what would slow adoption (a thing said twice, text too faint to
 read, a flow the client doesn't recognize) while it's still a canvas edit.
 Runs in: every mode with SH1. Entry: mh2.2 done.
-Agent: writer `design` · checker `critic`
+Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: none
 STOP: none (the client clicks through here; the sign-off is mh2.4)
 
@@ -34,6 +34,7 @@ STOP: none (the client clicks through here; the sign-off is mh2.4)
   number), § Changes (the log)
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - no screen repeats a claim, number, list or action outside a fixed bar
 - every text pair measures at least 4.5 to 1 (body) or 3 to 1 (large text, controls), with the tool named
 - body text measures at least 16px; nothing under 24px is thin

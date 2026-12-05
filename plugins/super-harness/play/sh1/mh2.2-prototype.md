@@ -3,7 +3,7 @@
 Serves: the short term line in `objective.md`. Lets the client walk the flows the 90 day line depends on before a line
 of production code, so changes cost minutes now instead of days in mh3.
 Runs in: every mode with SH1. Entry: mh2.1 done.
-Agent: writer `design` · checker `critic`
+Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: none
 STOP: none
 
@@ -23,6 +23,7 @@ STOP: none
 - the prototype (a published page), linked from `design.md` § Prototype
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - every flow in `interview.md` runs start to end with no dead link
 - no lorem ipsum, no placeholder names
 - every list shows a count matching `intake.md` or `interview.md`

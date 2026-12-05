@@ -17,12 +17,18 @@ This project runs the Super Harness play. Step files: `${CLAUDE_PLUGIN_ROOT}/pla
 | ledger | checks every number against its source |
 | compliance | checks people, filings, outbound and regulated data |
 | observer | reads how the build went, for mh4 |
+| goals | orders the epics at SH1 mh1.2 |
+| build | SH1 mh3 and mh4 code, on a branch, PR only |
+| db | schema, migrations, access policies and seeds |
+| review | checks every PR before merge |
 The checker is never the writer.
 
 ## Skills
 crm-setup (UH0.1), objective (UH0.2), discovery (UH0 discovery), directions (UH0.7), verb-sweep (SH1 mh1.2c),
 deck, recap (every STOP), build-hub (SH1 mh1.4), speed-test (SH1 mh3.3, mh4.1), funnel-sheet
-(SH2), omi-score (SH3), critic, kickoff.
+(SH2), omi-score (SH3), observe (every mh4), critic, kickoff. Visual checks (rule 40) use the
+design plugin's accessibility-review and design-critique; check a run with
+`node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs docs/clients/<slug>/run.md`.
 
 ## Step order
 1. UH0.0 Profile, UH0.1 CRM, UH0.2 Objective, UH0.3 Run mode

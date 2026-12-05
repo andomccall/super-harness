@@ -6,7 +6,7 @@ reach size the long term one.
 Runs in: any mode with SH2, solo or combo. A client who adds SH2 later runs only this add-on.
 Entry: the UH0 discovery core done ([../uh/uh0-discovery.md](../uh/uh0-discovery.md)).
 Agent: writer `marketer` · checker `critic`
-Skills: `discovery` (Phase 1, the data count) · `marketing:competitive-brief` (unverified)
+Skills: `discovery` (Phase 1, the data count) · `marketing:competitive-brief`
 STOP: none
 
 ## Input

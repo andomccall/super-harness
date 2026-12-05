@@ -5,7 +5,7 @@ the funnel's rates can be worked on stage by stage toward the short term number.
 Runs in: any mode with SH2, solo or combo. Written at SH2 mh1.3f, live at mh3.1e, read at mh3.2e,
 learned from at mh4.1d. Entry: `buyer.md` with a real three per vertical, `offer.md`.
 Agent: writer `marketer` · checkers `critic`, `compliance` (every script and sequence)
-Skills: `marketing:email-sequence` (unverified) · `small-business:outreach-composer` (unverified)
+Skills: `marketing:email-sequence` · `small-business:outreach-composer`
 STOP: none (the client approves each script and sequence before it goes live)
 
 ## Input

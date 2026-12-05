@@ -5,7 +5,7 @@ artifact, the step that turns the plan into a signed engagement working toward t
 number.
 Runs in: any mode with SH2, solo or combo. The pitch deck is made here; SH1 mh1.4c reuses its
 words and proof, never the deck. Entry: the mh1.4 STOP cleared (or a skip line in `overrides.md`).
-Agent: writer `design` (the deck), `marketer` (the words and the objection sheet) · checker `critic`
+Agent: writer `design` (the deck), `marketer` (the words and the objection sheet) · checker `critic` · visual check on the `design` part ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `deck` · `crm-setup` (a no or a stall)
 STOP: none
 
@@ -27,6 +27,7 @@ STOP: none
 - `docs/clients/<slug>/sh2/objections.md`
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - One pitch deck, in the firm's look; SH1 mh1.4c reuses its words and proof, never the deck.
 - The objection sheet has five rows, each with an answer and a proof.
 - Every named client used as proof has a dated yes on file.

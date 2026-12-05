@@ -3,8 +3,8 @@
 Serves: `objective.md`, the short term line. Ships the signed list and turns on every capture
 point and script, the work that moves the short term number from the first live day.
 Runs in: any mode with SH2, solo or combo. Entry: the contract signed; the hand-off in the client's system (mh2.4d).
-Agent: writer `marketer`; `design` (assets, the landing page in the UH0.7 pick); `build` (software) · checkers `critic`; `compliance` (anything outbound); `review` plus `/code-review` (code)
-Skills: `marketing:email-sequence` (unverified) · `small-business:speed-to-lead` (unverified) · `speed-test` (the landing page)
+Agent: writer `marketer`; `design` (assets, the landing page in the UH0.7 pick); `build` (software) · checkers `critic` · visual check on the `design` part ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; `compliance` (anything outbound); `review` plus `/code-review` (code)
+Skills: `marketing:email-sequence` · `small-business:speed-to-lead` · `speed-test` (the landing page)
 STOP: none (each script, sequence and asset still needs the client's yes before it goes live)
 
 ## Input
@@ -25,6 +25,7 @@ STOP: none (each script, sequence and asset still needs the client's yes before 
 - the updated paper test table in `offer.md`; the first replies and nurture in `capture.md`
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - The real message test has names or a sample size, and ran before launch.
 - Every deliverable traces to a signed line, and every signed line has a deliverable.
 - No capture point is live without an owner, a response time, a first reply and a nurture.

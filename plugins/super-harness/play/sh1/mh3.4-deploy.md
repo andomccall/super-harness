@@ -4,7 +4,7 @@ Serves: the short term line in `objective.md`. Puts the epic live on the client'
 they signed off, so the 90 day line is measured on the real thing.
 Runs in: every mode with SH1. Entry: mh3.3 done, the Production build started.
 Agent: writer `build` · checker `review`
-Skills: `work` (Build step 5) · `speed-test` · `verb-sweep` (the live recheck)
+Skills: `work` (firms with a work queue; a run without one skips it and says so in the Step log; its Build step 5) · `speed-test` · `verb-sweep` (the live recheck)
 STOP: the gates, if this step hits one ([gates](../gates.md)); buying the domain is the builder's money
 
 ## Input

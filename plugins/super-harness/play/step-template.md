@@ -10,7 +10,7 @@ Labels are addresses (rule 30): every sub-step keeps its label.
 Serves: short, long or both (`objective.md`). In one line: how this step moves that line, for
 this kind of build.
 Runs in: which run modes include it (alone, any combo). Entry: what must exist first.
-Agent: writer `design` · checker `critic`
+Agent: writer `design` · checker `critic` · visual check ([rule 40](rules.md)) on any step `design` writes
 Skills: `directions` · plus any named skill, real ones only
 STOP: none | who decides, and the one thing they do
 
@@ -39,8 +39,9 @@ STOP: none | who decides, and the one thing they do
 - An Exit that depends on a later STOP sits in that STOP's step, never in the step that runs before it.
 - A decision handed to a STOP is an edit to that STOP's file and to `gates.md` in the same diff; a client's decision never rides on a STOP where the builder decides.
 - Every Serves line names the objective line it moves: short, long or both.
-- Name the agent and skills by their real names; every one named must exist. A plugin skill not
-  proven in a dry run: `name (unverified)`.
+- Name the agent and skills by their real names; every one named must exist. A plugin skill
+  (`plugin:skill`) is named plainly once it's listed in a session; a session that lacks it says
+  so in the Step log row and goes on. Check the whole run with `node play/scripts/check-run.mjs <run.md>` (in the plugin, under `${CLAUDE_PLUGIN_ROOT}`).
 - The named agent has the tools its Do lines need (Write for a new file, Bash, the browser).
 - A skill holds tools and commands only. Its lists, counts and slide orders come from the step
   that calls it. Where a skill and a step differ, the step wins and the skill is the bug, fixed

@@ -4,7 +4,7 @@ Serves: the long term line in `objective.md`. Clears what slows the live app and
 isn't carried on dead code, drift and slow pages.
 Runs in: every mode with SH1. Entry: mh3.4 done, `live-vs-design.md` exists.
 Agent: writer `build` (`db` for indexes) · checker `review`
-Skills: `speed-test` · `engineering:tech-debt` (unverified)
+Skills: `speed-test` · `engineering:tech-debt`
 STOP: none
 
 ## Input

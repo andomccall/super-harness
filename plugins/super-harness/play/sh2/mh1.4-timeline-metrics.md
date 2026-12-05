@@ -5,7 +5,7 @@ on every rate, so the short term number is read at 30, 60 and 90 days, not guess
 and the timeline runs through the long term date.
 Runs in: any mode with SH2, solo or combo. Entry: mh1.3 outputs pass their Exit lines.
 Agent: writer `marketer` · checkers `critic`, `ledger` (dates and targets)
-Skills: `marketing:campaign-plan` (unverified) · `recap` (the STOP packet and audio)
+Skills: `marketing:campaign-plan` · `recap` (the STOP packet and audio)
 STOP: the client approves the campaign: they say yes to the STOP packet in writing.
 
 ## Input

@@ -4,8 +4,8 @@ Serves: `objective.md`, the short term line. Makes the campaign's images, voice 
 the UH0.7 pick at the running cost the proposal set, so assets ship on the timeline the short term number needs.
 Runs in: any mode with SH2, solo or combo. Used at SH2 mh3.1b; the same pipeline makes SH3's weekly
 video (SH3 mh3.2h). Entry: the signed asset list and the UH0.7 pick ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
-Agent: writer `design` · checkers `critic`; `compliance` for any real face or voice
-Skills: `small-business:canva-creator` (unverified)
+Agent: writer `design` · checkers `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; `compliance` for any real face or voice
+Skills: `small-business:canva-creator`
 STOP: none (anything public goes through the mh3.3 STOP)
 
 ## Owner
@@ -32,6 +32,7 @@ the firm owner. Write the owner's name in `delivered.md` before the first asset.
 - the owner, the tools and the spend per line in `delivered.md`
 
 ## Exit
+- the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - The owner is named before the first asset.
 - Every asset traces to a signed asset line.
 - Every real face or voice has a written yes on file.
