@@ -27,9 +27,9 @@ SH4 Retain and expand is [draft]: it can't be put in a mode until its steps are 
 
 ## The order
 
-1. UH0 discovery core and the add-ons in the mode.
+1. UH0 discovery core and the add-ons in the mode (SH1's: mh1.1e, f, i; UH0.7 waits on mh1.1i).
 2. UH0.7 Design.
-3. SH1 mh1.1 add-on and mh1.2 when SH1 runs; SH2 mh1 when SH2 runs (files only until signed).
+3. SH1 mh1.1l and mh1.2 when SH1 runs; SH2 mh1 when SH2 runs (files only until signed).
 4. SH2 mh2.1 the pitch when SH2 runs, then one proposal (SH1 mh1.3) for the whole mix; with SH1
    in the mix, SH1 mh2.1 to mh2.4 next, then one contract (SH1 mh1.4) for the whole mix. With no
    SH1 in the mix, the one proposal and contract come from SH2 mh2.2

@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1
+
+- The order (UH0.3) now matches each step's Entry: SH1's discovery add-ons (mh1.1e, f, i) run inside UH0 discovery, and UH0.7 Design waits on mh1.1i.
+- UH0.6 Interview: a data count only another person or session can take is named with its owner and the step that counts it.
+- SH1 mh1.1e People and access: every service role (agent, worker, feed) names its credential and scope, and a job off the platform never holds the service key. Every right the fine print offers names the mechanism that delivers it, and an employer's yes never stands in for a consent the strictest applicable law needs from each person. Three new Exit lines, including every processor named with the fields it receives.
+- Lessons L-009 to L-012.
+
 ## 2.2.0
 
 - New module, price and terms (`play/price/`): the client's own price for their own product, never the firm's. P1 competitors' public prices and the market band. P2 the model: project, custom build, subscription, retainer, usage, outcome or hybrid, with cost to deliver and value to the buyer. P3 three ways to buy (Entry, Standard, Premium), each with the trade it makes, add-on services, a capped Priority add-on and a custom quote route. P4 the terms: payment timing, commitment and cancelling, guarantee or refund, price changes, late payment. P5 the card and the contract.

@@ -41,7 +41,7 @@ STOP: none (the owner answers; nothing is decided here that a later STOP owns)
 ## Exit
 - every item has an answer or a default
 - every surface named in the global list is in or out, and each in has who, flow and views
-- every data count is a number with a source
+- every data count is a number with a source, or named with the owner and the step that counts it
 - no question appears that intake already answered
 - the brand answer is recorded, or "none" (UH0.7 then uses black on white)
 - `run.md` § Open questions: every item carries a default
