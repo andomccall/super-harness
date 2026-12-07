@@ -36,6 +36,7 @@ STOP: none | who decides, and the one thing they do
 - A file a step writes goes in that step's Output and Exit in the same diff; a mention in Input doesn't count.
 - Every Rule in a device has a matching Exit line.
 - A checker named in an Exit has that check in its own agent file, and a one-copy rule list if it checks line by line.
+- An Exit that says "before the step that needs it" names that step's label.
 - An Exit that depends on a later STOP sits in that STOP's step, never in the step that runs before it.
 - A decision handed to a STOP is an edit to that STOP's file and to `gates.md` in the same diff; a client's decision never rides on a STOP where the builder decides.
 - Every Serves line names the objective line it moves: short, long or both.

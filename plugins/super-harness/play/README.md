@@ -46,6 +46,8 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [uh/stop-recap.md](uh/stop-recap.md) | the 60 second audio recap at every STOP |
 | [uh/setup-code.md](uh/setup-code.md) | setting up a person on Claude Code |
 | [uh/play-mh4.md](uh/play-mh4.md) | the play's own post, and the new model pass |
+| [uh/business-setup.md](uh/business-setup.md) | business setup: the entity, cap table, bank account, books, Stripe, domain and email, before the step that needs each |
+| [templates/cookie-consent.md](templates/cookie-consent.md) | the cookie banner and policy for any app or site with non-essential cookies |
 | [uh/feedback-loop.md](uh/feedback-loop.md) | the feedback loop: a button in every app sends a note and screenshot to the builder's CRM, with status and replies back to the user |
 | [uh/comms-loop.md](uh/comms-loop.md) | the comms loop: every call, meeting, email and share captured, ingested, parsed, then pushed or paused for a yes |
 

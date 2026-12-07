@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.7.0
+
+- Business setup (`play/uh/business-setup.md`, business map node 25, UH0.4h): SU1 to SU9 for the entity and EIN, registrations and sales tax permits by nexus, the cap table (83(b) within 30 days of transfer, S corporation election), the bank account, books, Stripe (test mode first), the domain at Namecheap with DNS to Vercel and email with SPF, DKIM and DMARC, account ownership, and links to insurance, IP and cookies. Each piece is done or owed before a named step; forming, opening accounts, filing and going live are the client's click (gates.md).
+- Cookie consent template (`play/templates/cookie-consent.md`) and T9 in terms compliance: Accept all, Reject all and Customize at equal weight, nothing optional before a choice, Global Privacy Control honored and shown as processed, the UK DUAA 2025 exemption.
+- SH1 mh3.4a8 to a10: cookies checked live, WCAG 2.2 AA on every screen, an uptime monitor and error tracking alerting a named owner.
+- `step-template.md`: an Exit that says "before the step that needs it" names that step's label.
+
 ## 2.6.2
 
 - SH3 legal and risk (`play/sh3/legal-risk.md`, business map node 23): the entity and its good standing read from the state registry, ownership, a contracts register with renewal and notice dates on the compliance calendar, what the company owns (trademarks, domains, IP assignments), open matters, and a five row risk register; SH3 mh1.3h, quarterly at mh4.1h. Licenses and insurance stay linked to mh1.3b. Filing, signing and demands are gated.

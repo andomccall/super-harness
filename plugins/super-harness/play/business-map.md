@@ -36,6 +36,7 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 | 22 | Know-how | the process docs someone other than the owner runs from | SH3 mh2.1h ([SOP library](sh3/sop-library.md)), taught at SH3 mh3.2d | `sop-library.md` | covered (2026-12-06) |
 | 23 | Legal and risk | the entity, licenses, insurance, trademarks | SH3 mh1.3b (licenses, insurance), SH3 mh1.3h, mh4.1h ([legal and risk](sh3/legal-risk.md): entity, ownership, contracts, IP, open matters, the risk register) | compliance map, `legal-risk.md` | covered (2026-12-06) |
 | 24 | Vendors | suppliers and cost of goods, for anyone who resells or ships | SH3 mh1.2g, mh3.1g ([vendors](sh3/vendors.md)) | `vendors.md` | covered (2026-12-06), when the business has them |
+| 25 | Business setup | the entity, owners and equity, bank, books, payments, domain and email | UH0.4h ([business setup](uh/business-setup.md)) | `business-setup.md` | covered (2026-12-06) |
 
 ## The cycle: how it gets better each run
 

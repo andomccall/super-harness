@@ -18,7 +18,7 @@ STOP: none
 - mh1.2c3 Give every file thing the upload set: from files in PDF, JPEG, PNG and HEIC, from the photo library, from the camera.
 - mh1.2c4 Add AI scan where reading the file saves typing.
 - mh1.2c5 Add download, share, search and filter.
-- mh1.2c6 Give every person: invite, edit, change role, deactivate, sign in with Google, sign in with email and password, reset the password, sign out, send feedback and see its status, and every field they hold.
+- mh1.2c6 Give every person: invite, edit, change role, deactivate, sign in with Google, sign in with email and password, reset the password, sign out, send feedback and see its status, change their cookie choices, and every field they hold.
 - mh1.2c7 Name which roles can do each verb, from the role list in `people-access.md`.
 - mh1.2c8 Write the empty, loading and broken state for every thing.
 - mh1.2c9 Write how each verb works on a phone.
