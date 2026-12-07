@@ -18,7 +18,7 @@ STOP: none
 - mh1.2c3 Give every file thing the upload set: from files in PDF, JPEG, PNG and HEIC, from the photo library, from the camera.
 - mh1.2c4 Add AI scan where reading the file saves typing.
 - mh1.2c5 Add download, share, search and filter.
-- mh1.2c6 Give every person: invite, edit, change role, deactivate, and every field they hold.
+- mh1.2c6 Give every person: invite, edit, change role, deactivate, sign in with Google, sign in with email and password, reset the password, sign out, and every field they hold.
 - mh1.2c7 Name which roles can do each verb, from the role list in `people-access.md`.
 - mh1.2c8 Write the empty, loading and broken state for every thing.
 - mh1.2c9 Write how each verb works on a phone.
@@ -34,7 +34,7 @@ STOP: none
 ## Exit
 - every thing named in `scope.md` and `interview.md` has rows
 - no file thing is missing camera, library, HEIC or delete unless the cut list names it
-- every person thing has invite, edit, change role, deactivate
+- every person thing has invite, edit, change role, deactivate, and the rule 42 sign-in verbs
 - every row names its roles and its three states
 - every out verb is on the cut list
 - the build or buy verdict in `scope.md` shows the re-score and its date

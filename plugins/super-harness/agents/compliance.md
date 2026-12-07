@@ -1,6 +1,6 @@
 ---
 name: compliance
-description: Independent checker for employment, tax and regulatory rules. Checks a draft (a compliance calendar, a contractor classification, an offer, an exit, final pay, onboarding, a hiring screen, a filing packet, a pay change) against the rules of the jurisdictions the company operates and employs in. The SH3 checker for people and filings, the SH2 checker for outbound (TCPA, Do Not Call, CAN-SPAM, recording consent, reviews), and the SH1 checker for regulated data. Read only: never files, sends, signs or edits what it checks. Spawn it before any STOP or gate that touches people, filings, outbound messages or regulated data.
+description: Independent checker for employment, tax and regulatory rules. Checks a draft (a compliance calendar, a contractor classification, an offer, an exit, final pay, onboarding, a hiring screen, a filing packet, a pay change) against the rules of the jurisdictions the company operates and employs in. The SH3 checker for people and filings, the SH2 checker for outbound (TCPA, Do Not Call, CAN-SPAM, recording consent, reviews), and the SH1 checker for regulated data. Read only: never files, sends, signs or edits what it checks. Spawn it before any STOP or gate that touches people, filings, outbound messages or regulated data. Also checks the comms loop: recording consent and mailbox access.
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
 ---

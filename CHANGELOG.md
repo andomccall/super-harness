@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.0
+
+- The comms loop (`play/uh/comms-loop.md`, rule 41): every call, meeting, email and share is captured (a route per channel or a named gap, with recording consent), ingested once into one inbox, parsed into notes, decisions, deliverables, promises, dates and contacts, then pushed when it's low risk or paused for a person's yes when it changes scope, price, a date, a deliverable or a promise, or goes outbound. Approved promises feed the SH2 mh2.4d handoff. Connecting a mailbox, recording integration or webhook is a gate.
+- SH1 mh1.1m The starter CRM: for a client with no CRM of its own (or who asks), buy one, use a platform's own, or build it into their product's admin; records shaped by what they sell, a phase bar of five at most, consent fields, the comms loop, a verb sweep, the import and a small first version. It rides in mh1.2 and mh1.3 as its own build, never a second price.
+- Rule 42, sign-in that respects the user: Sign in with Google plus an email and password account with a working reset (and Sign in with Apple on an iOS app that offers Google); a one-time email link or code is a fallback, never the only way in. Written at SH1 mh1.1e4a, swept at mh1.2c6, checked in the UH0.4 production checklist.
+
 ## 2.4.0
 
 - SH4 Retain and expand is written: 16 steps in four mini harnesses. mh1 Handover (support terms at a builder STOP, the account map with access, five health signals and a month color rule, the cadence with daily intake), mh2 Support (daily support log, fixes through the lanes on the as-built canvas, monthly health read, check-in on the firm owner's send), mh3 Renew and expand (renewal 60 days out, expansion candidates from the client's own requests, proof and referral, the next build back to UH0.0 on the same CRM record), mh4 Learn (quarterly results, fail points, root cause, edits), and an SH4 scoreboard. SH4 alone needs a contract with a monthly tier and its support section.

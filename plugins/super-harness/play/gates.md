@@ -10,7 +10,7 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 |---|---|---|
 | UH0 | UH0.2 the client agrees the objective | the client (the firm owner for the firm's own runs) |
 | UH0.7 | the client picks the look | the client |
-| SH1 | mh1.3 size tier confirmed and terms set | the builder |
+| SH1 | mh1.3 size tier confirmed and terms set (a starter CRM from mh1.1m rides in it as its own build) | the builder |
 | SH1 | mh2.4 design frozen (before the contract) | the client |
 | Price and terms | P5: the client's own model, rungs, prices and terms (at SH2 mh1.4, or SH1 mh2.4 in SH1 go to market alone; never at mh1.3 or SH2 mh2.2) | the client |
 | SH1 | mh1.4 contract signed | the client |
@@ -25,6 +25,8 @@ The standing gates: spending money, production
 database migrations, moving money or any trade or transfer, publishing to an app store or a
 third party platform, sending to a customer or contact list, rotating keys or flipping a live
 integration, rewriting published history. Merging to main is normal work.
+
+Connecting a mailbox, a call recording integration or a webhook for [the comms loop](uh/comms-loop.md) is flipping a live integration: gated.
 
 SH3 adds its own people and money gates (payroll, pay changes, filings, offers, access):
 [sh3/README.md](sh3/README.md). Added to the team's own gate list as a diff only; the firm owner decides.

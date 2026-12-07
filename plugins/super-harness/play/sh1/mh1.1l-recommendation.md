@@ -19,7 +19,7 @@ STOP: none (the client hears it at mh1.3 with the proposal)
 - mh1.1l2 Name each first item and the objective line it moves, short or long.
 - mh1.1l3 Give each parked item one line on why not now.
 - mh1.1l4 Read the order from the stage and the mode in `run.md`: when SH2 is in the mode, SH2 mh1 runs after SH1 mh1.2; only its launch (SH2 mh3) waits for the system to be live. Stage 2 does the production checklist first.
-- mh1.1l5 If the client has no CRM of their own (UH0.4b), put it in the call ([rule 33](../rules.md)).
+- mh1.1l5 If the client has no CRM of their own (UH0.4b), put it in the call ([rule 33](../rules.md)); the same when the client asked for one at intake; [mh1.1m](mh1.1m-starter-crm.md) specs it next.
 - mh1.1l6 Order the first items by [mh1.2a2](mh1.2-concept.md).
 - mh1.1l7 Name a new site asked for at intake per [mh1.2a3](mh1.2-concept.md).
 - mh1.1l8 Write every buy verdict from mh1.1j as "buy X", not as a build.

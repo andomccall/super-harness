@@ -21,7 +21,7 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 | 7 | Demand | how buyers find them | SH2 mh1.3 | campaign, funnel sheet, capture table | covered |
 | 8 | Sales | how a lead becomes a signed buyer | SH2 sales playbook | `sales-playbook.md` | covered |
 | 9 | Getting paid | invoicing, collections, refunds, failed payments | none | none | **gap**: SH3 closes the books but nothing builds the collection flow |
-| 10 | Customer record | one place every customer lives | rule 33, UH0.1, SH2 mh1.4 | the CRM | covered |
+| 10 | Customer record | one place every customer lives, and every conversation with them | rule 33, UH0.1, SH2 mh1.4, SH1 mh1.1m (a starter CRM when there's none), the comms loop (rule 41) | the CRM, `comms.md` | covered |
 | 11 | Delivery | the product or service the buyer gets | SH1 (software), SH2 mh3.1 (campaign) | the build, the delivery log | covered for software; **gap** for a service's own delivery checklist |
 | 12 | Support | how a buyer gets help | SH4 mh2 covers the firm's support to the client, not the client's own buyers | SH4 support log | **gap** for the buyer's own help desk: no step builds it |
 | 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh3.3, mh3.4, SH4 mh3 (the firm keeping and growing the client) | ask ledger, SH4 renewal | partial: the client's own buyer renewals have no step |

@@ -46,6 +46,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [uh/stop-recap.md](uh/stop-recap.md) | the 60 second audio recap at every STOP |
 | [uh/setup-code.md](uh/setup-code.md) | setting up a person on Claude Code |
 | [uh/play-mh4.md](uh/play-mh4.md) | the play's own post, and the new model pass |
+| [uh/comms-loop.md](uh/comms-loop.md) | the comms loop: every call, meeting, email and share captured, ingested, parsed, then pushed or paused for a yes |
 
 ## The super harnesses
 
