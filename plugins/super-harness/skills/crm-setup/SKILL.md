@@ -1,6 +1,6 @@
 ---
 name: crm-setup
-description: Put a client or prospect into the CRM on the five phase bar, with consent and a nurture date, and make the run folder. Use at UH0.1, the first step of every Super Harness run, when someone says "add them to the CRM", "set up [client]", "new prospect", or when a phase changes (proposal sent, contract sent, signed, paid).
+description: Put a client or prospect into the CRM on the five phase bar, with consent and a nurture date, and make the run folder. Use at UH0.1, right after the UH0.0 profile on every Super Harness run, when someone says "add them to the CRM", "set up [client]", "new prospect", or when a phase changes (proposal sent, contract sent, signed, paid).
 ---
 
 # CRM setup

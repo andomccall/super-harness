@@ -48,6 +48,7 @@ Scored by [omi.md](omi.md); this is also the done-when.
 - `<run>/sh3/sop-library.md` (SH3 mh2.1h)
 - `<run>/sh3/governance.md`: the chart, the roles, the governance table, the score line
 - the confirmation line in the meeting's decision log
+- the STOP packet, `stop-mh2.1f.md`, and its recap ([stop recap](../uh/stop-recap.md))
 - call items to SH1 with a lane for any software the table needs (a governance view)
 
 ## Exit

@@ -25,7 +25,7 @@ const DIRS = ["uh", "price", "sh1", "sh2", "sh3", "sh4"];
 const HARNESS_ORDER = { UH: 0, P: 1, SH1: 2, SH2: 3, SH3: 4, SH4: 5 };
 // Files in the step folders that are not steps, each with why. Every other .md there must parse as a step.
 const NOT_STEPS = {
-  "README.md": "a folder index", "scoreboard.md": "a scoreboard the mh4 steps fill",
+  "README.md": "a folder index",
   "price/terms-compliance.md": "the rule list P4 and P5 check against", "sh1/plan-template.md": "a template mh1.2 fills",
   "uh/overrides.md": "the override log (rule 35)", "uh/uh0-discovery.md": "the index of UH0.4 to UH0.6",
 };
@@ -40,7 +40,7 @@ const SESSION_WRITERS = {
 const STOP_ELSEWHERE = { "price/p5-contract.md": "decided at SH2 mh1.4, or SH1 mh2.4 alone" };
 
 const ticks = (s) => [...(s || "").matchAll(/`([^`]+)`/g)].map((x) => x[1]);
-const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s);
+const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s) && !/\.(md|mjs|js)$/.test(s);
 const errors = [];
 const warnings = [];
 const err = (f, m) => errors.push(`${f}: ${m}`);
@@ -109,25 +109,29 @@ for (const dir of DIRS) {
   for (const f of listDir(join(SH, dir)).filter((f) => f.endsWith(".md")).sort()) {
     const path = `${dir}/${f}`;
     if (NOT_STEPS[f] || NOT_STEPS[path]) continue;
+    const board = f === "scoreboard.md"; // a board: writer, checker and Exit, rows instead of Do
     const text = readFileSync(join(SH, path), "utf8");
     if (!/^Agent:/m.test(text)) { err(path, "no Agent: line, so it isn't in the registry (a non-step goes on NOT_STEPS with why)"); continue; }
     const h1 = (text.match(/^# (.*)$/m) || [])[1] || f;
     const lab = h1.match(/^((?:SH[1-4]\s+)?(?:UH\d+(?:\.\d+)?[a-z]?|mh\d\.\d+[a-z]?|P\d))\b\s*(.*)$/);
     const harness = dir === "uh" ? "UH" : dir === "price" ? "P" : dir.toUpperCase();
     const agent = header(text, "Agent");
-    const writerPart = agent.split(/·/)[0];
-    const checkerPart = ((agent.match(/checkers?:?\s+(.*)$/i) || [])[1] || "").replace(/on the `[^`]+` part/g, "");
+    const cut = agent.search(/·\s*checkers?\b|\bcheckers?:?\s+`/i);
+    const writerPart = cut < 0 ? agent : agent.slice(0, cut);
+    const checkerPart = (cut < 0 ? "" : agent.slice(cut).replace(/^·?\s*checkers?:?\s*/i, "")).replace(/on the `[^`]+` part/g, "");
     const runsIn = header(text, "Runs in");
-    const writer = ticks(writerPart.replace(/\([^)]*\)/g, "")).filter(isName);
+    const writer = [...new Set(ticks(writerPart.replace(/\([^)]*\)/g, "")).filter(isName))];
+    const subAgents = ticks((writerPart.match(/\([^)]*\)/g) || []).join(" ")).filter(isName).filter((a) => !writer.includes(a));
     steps.push({
       path, text, harness, h1,
       label: lab ? lab[1].replace(/^SH\d\s+/, "") : null,
       name: lab ? lab[2] : h1.replace(/^SH\d\s+/, ""),
       runsIn: plain(runsIn.split(/Entry:/)[0]),
-      entry: plain(runsIn.split(/Entry:/)[1] || ""),
+      entry: plain(runsIn.split(/Entry:/)[1] || header(text, "Entry")),
+      board, subAgents,
       writer,
       writerText: writer.length ? "" : plain(writerPart.replace(/^\s*writers?:?\s*/i, "")),
-      subWriters: [...writerPart.matchAll(/\(([a-z0-9.]+):\s*`([^`]+)`\)/gi)].map((x) => `${x[1]}: ${x[2]}`),
+      subWriters: subAgents.length ? [`also ${subAgents.map((a) => "`" + a + "`").join(", ")}`] : [],
       checkers: [...new Set(ticks(checkerPart).filter(isName))],
       checkerText: plain(checkerPart),
       skills: ticks(field(text, "Skills")).filter(isName),
@@ -143,7 +147,7 @@ for (const dir of DIRS) {
     });
   }
 }
-for (const s of steps) s.design = [s.writer.includes("design") && "rule 40 (visual check)", ...ticks(field(s.text, "Design"))].filter(Boolean);
+for (const s of steps) s.design = [[...s.writer, ...s.subAgents].includes("design") && "rule 40 (visual check)", ...ticks(field(s.text, "Design"))].filter(Boolean);
 
 // Order: UH, price, SH1 to SH4; inside each, by label (mh1.2 before mh1.2c before mh1.3), devices last.
 const labelKey = (l) => (l || "~").toLowerCase().replace(/\d+/g, (d) => d.padStart(3, "0"));
@@ -157,13 +161,15 @@ for (const s of steps) {
   const { path, text } = s;
   for (const k of ["Serves", "Runs in", "Agent", "STOP"]) if (!header(text, k)) err(path, `no ${k}: line (step-template.md)`);
   if (!field(text, "Skills")) err(path, "no Skills: line (step-template.md)");
-  for (const k of ["Input", "Output", "Exit"]) if (!new RegExp(`^## ${k}\\b`, "m").test(text)) err(path, `no ## ${k} section`);
-  if (!work(text).trim()) err(path, "no work between ## Input and ## Output (## Do, or named sections)");
+  if (!s.entry) err(path, "no Entry (on the Runs in line or its own line): what must exist before this step");
+  for (const k of s.board ? ["Exit"] : ["Input", "Output", "Exit"]) if (!new RegExp(`^## ${k}\\b`, "m").test(text)) err(path, `no ## ${k} section`);
+  if (!s.board && !work(text).trim()) err(path, "no work between ## Input and ## Output (## Do, or named sections)");
   if (SESSION_WRITERS[path]) { if (s.writer.length) warn(path, "on SESSION_WRITERS but names an agent writer: take it off the list"); }
   else if (!s.writer.length) err(path, "Agent line names no writer agent (rule 38; a session writer needs a SESSION_WRITERS entry with its rule)");
-  if (!s.checkers.length && !/main session/i.test(s.checkerText)) err(path, "Agent line names no checker (the writer is never the checker)");
+  if (!s.checkers.length && !(SESSION_WRITERS[path] && /main session/i.test(s.checkerText))) err(path, "Agent line names no checker (the writer is never the checker)");
   if (/main session/i.test(s.writerText) && /main session/i.test(s.checkerText)) err(path, "the main session is both writer and checker");
-  for (const a of s.writer) if (HOME && !agents.has(a)) err(path, `writer \`${a}\` has no agent file`);
+  const agentOk = (a) => agents.has(a) || (a.startsWith("super-harness:") && (agents.has(a.slice(14)) || !HOME));
+  for (const a of [...s.writer, ...s.subAgents]) if (HOME && !agentOk(a)) err(path, `writer \`${a}\` has no agent file`);
   for (const a of s.checkers) {
     if (a.includes(":") || a.startsWith("/")) skillCheck(path, a);
     else if (HOME && !agents.has(a)) err(path, `checker \`${a}\` has no agent file`);
@@ -174,10 +180,13 @@ for (const s of steps) {
     const optional = /\bwhen\b|\bskips?\b|firms with|\bonly\b/i.test(seg);
     for (const k of ticks(seg).filter(isName)) skillCheck(path, k, optional);
   }
-  if (s.writer.includes("design") && !["design:accessibility-review", "design:design-critique"].every((k) => s.checkers.includes(k)))
+  if ([...s.writer, ...s.subAgents].includes("design") && !["design:accessibility-review", "design:design-critique"].every((k) => s.checkers.includes(k)))
     err(path, "`design` writes here, so the checkers need `design:accessibility-review` and `design:design-critique` (rule 40)");
-  if (!/^(none|the gates)\b/i.test(s.stop) && !STOP_ELSEWHERE[path] && !/stop-|recap/i.test(s.outputText))
-    err(path, "has a STOP but its Output names no STOP packet or recap (rule 19)");
+  const outNoLinks = s.outputText.replace(/\[[^\]]*\]\([^)]*\)/g, "");
+  if (!/^(none(\s+here)?\s*($|[.;,(])|the gates\b)/i.test(s.stop) && !STOP_ELSEWHERE[path]) {
+    if (!/stop-(?!recap\.md)[^`]*\.md|STOP packet/.test(outNoLinks)) err(path, "has a STOP but its Output names no STOP packet (`stop-<step>.md`, step-template.md)");
+    if (!/recap/i.test(outNoLinks)) err(path, "has a STOP but its Output names no recap (rule 19)");
+  }
   if (s.label) {
     const key = `${s.harness} ${s.label.toLowerCase()}`;
     if (seenLabels.has(key)) err(path, `label ${s.label} also in ${seenLabels.get(key)}`);
@@ -255,7 +264,7 @@ for (const h of Object.keys(HARNESS_ORDER)) {
   out.push("|---|---|---|---|---|---|---|---|---|---|---|---|---|");
   for (const s of rows) {
     const pre = h === "UH" || h === "P" ? "" : `${h} `;
-    const step = s.label ? `${pre}${s.label}` : `${pre}device`;
+    const step = s.label ? `${pre}${s.label}` : `${pre}${s.board ? "board" : "device"}`;
     const writer = (s.writer.length ? names(s.writer) : s.writerText) + (s.subWriters.length ? ` (${s.subWriters.join("; ")})` : "");
     const checkers = s.checkers.length ? names(s.checkers) : s.checkerText;
     out.push(`| ${step} | ${plain(s.name)} | [${s.path}](${s.path}) | ${s.runsIn || "none"} | ${s.entry || "none"} | ${writer} | ${checkers} | ${s.skills.length ? s.skillsText : "none"} | ${names(s.tools)} | ${names(s.templates)} | ${s.design.join(", ") || "none"} | ${s.stop || "none"} | ${names(s.outputs)} |`);
