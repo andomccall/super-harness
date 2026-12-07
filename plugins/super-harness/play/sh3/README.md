@@ -47,7 +47,7 @@ second at the OMI bar, with the day-one org chart (mh1.1) as its baseline.
 | [mh1.4 OMI baseline](mh1.4-omi-baseline.md) | | [The MIC page](mic-page.md) | |
 
 Shared inside SH3: [OMI](omi.md) (the one copy of its rule), [data handling](data-handling.md),
-[triggers](triggers.md), [sizes](sizes.md), [talent funnel](talent-funnel.md), [infinity loop](infinity-loop.md), [getting paid](getting-paid.md), [unit economics](unit-economics.md), [SOP library](sop-library.md), [buyer support](buyer-support.md), [delivery checklists](delivery-checklists.md), [vendors](vendors.md), [stack security](stack-security.md).
+[triggers](triggers.md), [sizes](sizes.md), [talent funnel](talent-funnel.md), [infinity loop](infinity-loop.md), [getting paid](getting-paid.md), [unit economics](unit-economics.md), [SOP library](sop-library.md), [buyer support](buyer-support.md), [delivery checklists](delivery-checklists.md), [vendors](vendors.md), [stack security](stack-security.md), [legal and risk](legal-risk.md).
 
 ## STOPs
 
@@ -81,6 +81,7 @@ time. Adding them to your standing rules is the firm owner's call, as a diff onl
 | Starting a scheduled routine | the builder (standing configuration) |
 | Opening a new tool's account (support, security, a password manager) | the client owner |
 | Publishing anything public (an FAQ, a help page) | the client owner |
+| Filing with a state or registry, signing a contract, or sending or answering a demand | the client owner |
 
 `operator` never holds money, types an account, routing or card number, or enters a credential.
 Price: one copy, [SH1 mh1.3b](../sh1/mh1.3-proposal.md): a flat monthly rate by the size tier

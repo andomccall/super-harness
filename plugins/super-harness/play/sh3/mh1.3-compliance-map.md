@@ -29,12 +29,19 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 - SH3 mh1.3e Put every dated row on one calendar, each with an owner and a 30 and 7 day reminder.
 
 - SH3 mh1.3f Write the [stack security](stack-security.md) map (ss1 to ss5).
+- SH3 mh1.3g For every jurisdiction in mh1.3a, confirm [terms compliance](../price/terms-compliance.md) and [outbound compliance](../sh2/outbound-compliance.md) carry its rows (auto renewal, privacy, calling and texting, recording consent). `operator` adds a missing row from the primary source, dated; `compliance` passes it before P4, P5 or any SH2 send for that state.
+- SH3 mh1.3h Write [legal and risk](legal-risk.md) lr1 to lr6.
+
 ## Output
+- `<run>/sh3/legal-risk.md` (SH3 mh1.3h)
+- the jurisdictions table in `<run>/sh3/compliance-map.md` marks each state's rows present or added (SH3 mh1.3g)
 - `<run>/sh3/stack-security.md` (SH3 mh1.3f)
 - `<run>/sh3/compliance-map.md`: jurisdictions, licenses, policies, plans, tax rows, contractors
 - `<run>/sh3/compliance-calendar.md`: every deadline, its owner, its reminders
 
 ## Exit
+- `legal-risk.md` passes its own Exit lines
+- every jurisdiction has its rows in terms compliance and outbound compliance, each with a primary source and the date read
 - `stack-security.md` passes its own Exit lines
 - `compliance` rejects a jurisdiction with no rows, a contractor with no classification basis,
   a policy or filing with no due date or owner, a tax deadline missing for a jurisdiction the

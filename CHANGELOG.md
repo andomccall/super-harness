@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.6.2
+
+- SH3 legal and risk (`play/sh3/legal-risk.md`, business map node 23): the entity and its good standing read from the state registry, ownership, a contracts register with renewal and notice dates on the compliance calendar, what the company owns (trademarks, domains, IP assignments), open matters, and a five row risk register; SH3 mh1.3h, quarterly at mh4.1h. Licenses and insurance stay linked to mh1.3b. Filing, signing and demands are gated.
+- Compliance (node 17): SH3 mh1.3g has `operator` add each jurisdiction's rows to the rule lists from the primary source, dated, and `compliance` pass them before P4, P5 or any SH2 send there. `terms-compliance.md` adds T8, state consumer privacy; `outbound-compliance.md` adds a rows by state table. Every business map node is now covered.
+
 ## 2.6.1
 
 - SH3's GCCO steps are numbered in letter order again: mh2.1 Governance, mh2.2 Cadence (files renamed, every label swapped). The work still starts with Cadence; Governance comes in second at the OMI bar, with the day-one org chart as its baseline. The first MIC page is SH3 mh2.2b.
