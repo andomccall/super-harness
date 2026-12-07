@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.1
+
+- `uh` skill: how an agent name resolves (project, then home, then the plugin; none means stop), skills called with the Skill tool, the rule 38 flex, the rule 40 visual check, the rule 35 override, and rule 30's no skipping. The Book's new Agents tab prints this skill word for word beside the registry.
+
 ## 2.8.0
 
 - Step registry (`play/step-registry.md`): one generated row per step with its file, Runs in and Entry, writer, checkers, skills, tools, templates, design, STOP and output. Built by `play/scripts/play-registry.mjs`, which also lints the play: headers and sections, an Entry on every step, agents and skills that exist, the rule 40 visual check wherever `design` writes, a STOP packet and recap for every STOP, label order and duplicates, a file read before the step that writes it, dead links and dashes. `--check` fails on a stale registry. Never edit the registry by hand.

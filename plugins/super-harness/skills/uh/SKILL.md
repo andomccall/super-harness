@@ -26,6 +26,8 @@ read its file for the sub-step's own line before saying what it is.
 - A run exists: open its `run.md`. The next step is the one it names (each step writes it, as
   UH0.4g does); if none is named, it's the registry row after the last § Step log row whose
   verdict is pass. A failed row's step runs again first. A run with no `run.md` starts at UH0.0.
+- Running a mini harness runs every step and sub-step under it, in order; a label is never a
+  menu to skip from (rule 30). A run runs only the super harnesses its mode names (UH0.3).
 - Someone names a label: that's the step. A sub-step (SH1 mh1.3b4, UH0.4h) runs from its parent
   file (mh1.3, UH0.4).
 - Every run starts at UH0.0 (the profile), then UH0.1 (the CRM record), UH0.2 (the objective).
@@ -40,8 +42,11 @@ read its file for the sub-step's own line before saying what it is.
 From the step's registry row:
 1. Read the step file.
 2. Name the writer agent and every checker agent in the row, all of them. The writer is never
-   the checker.
-3. Load each skill on its Skills line; a skill marked "(when ...)" only when that holds.
+   the checker. An agent resolves to the project's `.claude/agents/<name>.md`, then
+   `~/.claude/agents/`, then `super-harness:<name>`; with none of the three, stop and say so,
+   never an improvised writer.
+3. Call each skill on its Skills line with the Skill tool; a skill marked "(when ...)" only when
+   that holds.
 4. Open each template it names, and the design rules when the Design cell isn't "none"
    (rule 39 design first, rule 40 the visual check).
 5. Check each tool it needs is connected before starting. A missing connector is a block:
@@ -51,12 +56,15 @@ From the step's registry row:
 
 ## 3. Run it (rule 38)
 
-- The named writer agent writes the Output, line by line through the Do section. The main
-  session writes only where the step's Agent line says the main session.
+- The named writer agent writes the Output, line by line through the Do section. A session
+  writes only where the step's Agent line names one, or under the rule 38 flex (a Pilot push, or
+  the firm's own run with no client and no build price), and its row says so.
 - The named checkers check it against every Exit line. A fail goes back to the writer, then a
-  re-check. A fix with no re-check is not a pass.
+  re-check. A fix with no re-check is not a pass. Where `design` writes, a session that isn't the writer
+  runs the visual check and measures again itself (rule 40).
 - At a STOP, write the STOP packet and the recap (`recap` skill) and hand it to the person who
-  decides. Nothing past a STOP runs until they say yes.
+  decides. Nothing past a STOP runs until they say yes; only a logged override
+  line skips one (rule 35).
 - At a gate (money, a production migration, a send, a filing, a key, a live integration,
   anything public), write the exact command or diff and stop. The agent never enters a
   credential, an account number or an ID.
