@@ -27,12 +27,15 @@ client goes to SH4 mh3.2 when SH4 runs, else to SH2.
   rates in its funnel sheet, read in place, never copied into this file.
 - SH3 mh3.4d Before SH3 mh2.4 is approved, read the pipeline against last quarter and say so.
 
+- SH3 mh3.4e Write the month's buyer support numbers ([buyer support](buyer-support.md) bs7).
 ## Output
+- the month's numbers in `<run>/sh3/buyer-support.md` (SH3 mh3.4e)
 - `<run>/sh3/months/YYYY-MM.md` § Pipeline: the owner, deals by stage against each channel
   goal, the rates and where they're read from
 - drafted outreach in the run folder, waiting on the sender's yes
 
 ## Exit
+- the month's buyer support numbers carry their cause tags
 - `ledger` rejects a stage total that doesn't tie to the CRM export, and a rate that differs
   from the SH2 funnel sheet when SH2 runs
 - `critic` rejects a pipeline with no owner or two, outreach with a claim that has no source,

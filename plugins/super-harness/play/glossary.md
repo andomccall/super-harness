@@ -36,6 +36,9 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 ## The comms loop
 `CM.1` Capture, `CM.2` Ingest, `CM.3` Parse, `CM.4` Push or pause, each with sub-steps (`CM.4b`): [uh/comms-loop.md](uh/comms-loop.md). Push: filed on its own, low risk. Pause: held in a review queue for a person's yes.
 
+## The feedback loop
+`FB1` to `FB10`: [uh/feedback-loop.md](uh/feedback-loop.md). Statuses the user sees: Submitted, Viewed, In progress, Answered, Done.
+
 ## Marks
 - **[FIRM: ...]:** a value only the firm owner sets, with the default in force until they do.
 - **[CLIENT: ...]:** a value only the client gives, asked at the next STOP.

@@ -23,15 +23,21 @@ STOP: none; gates: payments and anything sent ([README.md](README.md#sh3s-gates)
   same month last year, and write which baseline was used.
 - SH3 mh3.1c Update the rolling 13-week cash forecast in the client's storage from the closed
   cash. The month's file carries runway in weeks and the lowest week, never the balance.
-- SH3 mh3.1d Stage bills for the owner and draft collection notes. Nothing is paid or sent by
+- SH3 mh3.1d Stage bills for the owner. Collection messages come from getting paid (gp7). Nothing is paid or sent by
   `operator`.
 - SH3 mh3.1e A missed month: close it with the next one and log the gap for SH3 mh4.2.
+- SH3 mh3.1f Re-run getting paid for the month (gp7): the aging, the two numbers, the staged collection messages, every account past 60 days by name.
 
+- SH3 mh3.1g Re-read cost of goods against price ([vendors](vendors.md) vd5).
 ## Output
+- the month's margin read in `<run>/sh3/vendors.md` (SH3 mh3.1g)
+- the month's re-run in `<run>/sh3/getting-paid.md` (SH3 mh3.1f)
 - `<run>/sh3/months/YYYY-MM.md` § Close: the tie-out, actuals against plan or baseline, runway,
   the staged bills and drafted notes, each waiting on its gate
 
 ## Exit
+- the month's cost of goods ties to the bills (`ledger`), when there are vendors
+- the month's getting paid re-run is written and ties to the books (`ledger`)
 - `ledger` rejects a close that doesn't tie (books to bank, AR and AP aging to the ledger),
   actuals that don't match the books, a forecast that doesn't start from the closed cash, a
   comparison with no baseline named, and a sensitive value in the file

@@ -43,7 +43,7 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 | [mh1.4 OMI baseline](mh1.4-omi-baseline.md) | | [The MIC page](mic-page.md) | |
 
 Shared inside SH3: [OMI](omi.md) (the one copy of its rule), [data handling](data-handling.md),
-[triggers](triggers.md), [sizes](sizes.md), [talent funnel](talent-funnel.md), [infinity loop](infinity-loop.md).
+[triggers](triggers.md), [sizes](sizes.md), [talent funnel](talent-funnel.md), [infinity loop](infinity-loop.md), [getting paid](getting-paid.md), [unit economics](unit-economics.md), [SOP library](sop-library.md), [buyer support](buyer-support.md), [delivery checklists](delivery-checklists.md), [vendors](vendors.md), [stack security](stack-security.md).
 
 ## STOPs
 
@@ -75,6 +75,8 @@ time. Adding them to your standing rules is the firm owner's call, as a diff onl
 | Granting or removing access to any system | the client owner, or their admin |
 | Anything sent: email, text, post, invite, outreach | the person it goes out as |
 | Starting a scheduled routine | the builder (standing configuration) |
+| Opening a new tool's account (support, security, a password manager) | the client owner |
+| Publishing anything public (an FAQ, a help page) | the client owner |
 
 `operator` never holds money, types an account, routing or card number, or enters a credential.
 Price: one copy, [SH1 mh1.3b](../sh1/mh1.3-proposal.md): a flat monthly rate by the size tier

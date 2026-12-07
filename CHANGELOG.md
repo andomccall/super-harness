@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.6.0
+
+- Eight business map gaps closed, each a device file with its hooks, Output and Exit:
+  - SH3 getting paid (node 9): the client's invoicing, collections cadence, retries against P4's late term, refunds, DSO; mapped at mh1.2f, monthly at mh3.1f.
+  - SH3 unit economics (node 20): blended CAC (channel CAC links to the funnel sheet's F10), margin per customer, months stayed (1 / churn), lifetime value, payback and the ratio, read against the objective; mh1.2f, quarterly at mh4.1e.
+  - SH3 SOP library (node 22): every recurring action ranked, one page SOPs tested by someone other than the owner; mh2.2h, re-tested at mh4.1f, taught at mh3.2d.
+  - SH2 buyer renewals (node 13): the client's own buyers on a renewal calendar, asks at 60, 30 and 7 days and a win back, the notice and cancel path from P5 checked against T4, renewal rate and revenue kept; mh3.2g.
+  - SH3 buyer support (node 12): one queue, response times, the top ten FAQ, escalation, cause tags; mh1.1g, monthly at mh3.4e.
+  - SH3 delivery checklists (node 11): one per service, from the sales to ops handoff to done, with quality checks; mh2.2i.
+  - SH3 vendors (node 24): terms, cost of goods, single points of failure, reorder points, a monthly margin read; mh1.2g and mh3.1g.
+  - SH3 stack security (node 19): two-factor and account ownership per login, a password manager, backups with restore tests, the offboarding list SH3 mh3.2f uses; mh1.3f, quarterly at mh4.1g.
+- Rule 43, the feedback loop (`play/uh/feedback-loop.md`): a feedback button on every signed-in screen sends a note and a blurred screenshot to the builder's CRM on the client's record, through a per-app key; the user sees Submitted, Viewed, In progress, Answered, Done, with replies posted on the builder's send. When the app has chat, the request opens a thread in a Feedback and bugs channel (seen by the sender, the builder and named roles), synced both ways. Designed at SH1 mh1.1e9a, tested live at mh3.4a7, read daily at SH4 mh2.1a2. Gated: the app's key and the CRM's chat write access.
+- The SH3 gates table adds opening a new tool's account and publishing anything public.
+
 ## 2.5.0
 
 - The comms loop (`play/uh/comms-loop.md`, rule 41): every call, meeting, email and share is captured (a route per channel or a named gap, with recording consent), ingested once into one inbox, parsed into notes, decisions, deliverables, promises, dates and contacts, then pushed when it's low risk or paused for a person's yes when it changes scope, price, a date, a deliverable or a promise, or goes outbound. Approved promises feed the SH2 mh2.4d handoff. Connecting a mailbox, recording integration or webhook is a gate.
