@@ -16,7 +16,7 @@ this covers everything else.
 - the stack map, `org-map.md`, `governance.md` once written, the client's admin consoles read only
 
 ## Do
-- SH3 ss1 For every login in `org-map.md` (SH3 mh1.1c; `governance.md` mh2.2e once written), write whether two-factor sign-in is on for every user and whether the company owns the account. The admin owner is read from there, never written here.
+- SH3 ss1 For every login in `org-map.md` (SH3 mh1.1c; `governance.md` mh2.1e once written), write whether two-factor sign-in is on for every user and whether the company owns the account. The admin owner is read from there, never written here.
 - SH3 ss2 Write where shared passwords live today; the fix is one password manager the company owns.
 - SH3 ss3 Write the backup for every system of record (the books, the CRM, files, email): what's backed up, how often, where, and the last time a restore was tested.
 - SH3 ss4 Write the offboarding list: every tool, in order, a leaver loses access to on their last day, so SH3 mh3.2's exits run from it.

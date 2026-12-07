@@ -9,7 +9,7 @@ Agent: writer `operator` · checkers `ledger` (every figure), `critic` (the deci
 Skills: `small-business:business-pulse` (unverified until SH3 mh1.0f)
 STOP: none; the owner makes the month's one decision at the MIC
 
-The four mh3 steps roll into one page for the Monthly Initiative Checkpoint (SH3 mh2.1b).
+The four mh3 steps roll into one page for the Monthly Initiative Checkpoint (SH3 mh2.2b).
 
 ## Input
 - `<run>/sh3/months/YYYY-MM.md` § Close, People, Compliance, Pipeline

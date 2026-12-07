@@ -17,6 +17,10 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 | SH3 mh1.0d | after the signature: sources, the addendum, the dry run, connectors, the routine host | [mh1.0d-addendum.md](mh1.0d-addendum.md) |
 | SH3 mh1 to mh4 | the ring below | |
 
+GCCO is numbered in letter order: mh2.1 Governance, mh2.2 Cadence, mh2.3 Compensation, mh2.4 OKRs.
+The work starts with Cadence (mh2.2), because the meetings frame the governance; Governance comes in
+second at the OMI bar, with the day-one org chart (mh1.1) as its baseline.
+
 ## Run modes
 
 - **SH3 alone:** the add-on carries its own `<run>/sh3/proposal.md` and `<run>/sh3/contract.md`
@@ -34,10 +38,10 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 
 ## Steps
 
-| mh1 Baseline (once) | mh2 GCCO (install order, one letter at a time) | mh3 Monthly run | mh4 Scale and learn (quarterly) |
+| mh1 Baseline (once) | mh2 GCCO (letter order; installed per omi1, one letter at a time) | mh3 Monthly run | mh4 Scale and learn (quarterly) |
 |---|---|---|---|
-| [mh1.0 Entry](mh1.0-entry.md), [mh1.0d Addendum](mh1.0d-addendum.md) | [mh2.1 Cadence](mh2.1-cadence.md) | [mh3.1 Close](mh3.1-close.md) | [mh4.1 OMI re-score](mh4.1-omi-rescore.md) |
-| [mh1.1 Org map](mh1.1-org-map.md) | [mh2.2 Governance](mh2.2-governance.md) | [mh3.2 People](mh3.2-people.md) | [mh4.2 Fail points](mh4.2-fail-points.md) |
+| [mh1.0 Entry](mh1.0-entry.md), [mh1.0d Addendum](mh1.0d-addendum.md) | [mh2.1 Governance](mh2.1-governance.md) | [mh3.1 Close](mh3.1-close.md) | [mh4.1 OMI re-score](mh4.1-omi-rescore.md) |
+| [mh1.1 Org map](mh1.1-org-map.md) | [mh2.2 Cadence](mh2.2-cadence.md) | [mh3.2 People](mh3.2-people.md) | [mh4.2 Fail points](mh4.2-fail-points.md) |
 | [mh1.2 Money map](mh1.2-money-map.md) | [mh2.3 Compensation](mh2.3-compensation.md) | [mh3.3 Compliance and tax](mh3.3-compliance-tax.md) | [mh4.3 Root cause](mh4.3-root-cause.md) |
 | [mh1.3 Compliance map](mh1.3-compliance-map.md) | [mh2.4 OKRs](mh2.4-okrs.md) | [mh3.4 The client's pipeline](mh3.4-client-pipeline.md) | [mh4.4 Edits](mh4.4-edits.md) |
 | [mh1.4 OMI baseline](mh1.4-omi-baseline.md) | | [The MIC page](mic-page.md) | |
@@ -52,7 +56,7 @@ Shared inside SH3: [OMI](omi.md) (the one copy of its rule), [data handling](dat
 | mh1.0b3 (alone only) | the builder | confirms the tier and the term |
 | mh1.0b5 (alone only) | the client owner | signs the contract |
 | mh1.4 | the client owner | confirms the baseline is true |
-| mh2.2f | the client owner | confirms the governance table (logged; not counted as a STOP) |
+| mh2.1f | the client owner | confirms the governance table (logged; not counted as a STOP) |
 | mh2.3g | the client owner | sets the compensation |
 | mh2.4g | the client owner | approves the year's target, channel goals and budget |
 | mh3.1 to mh3.4 | per the gates below | says yes to a gated action |

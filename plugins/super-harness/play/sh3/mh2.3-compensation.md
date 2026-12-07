@@ -4,7 +4,7 @@ Serves: both lines of `objective.md`. Short term: nobody's pay or incentive work
 against the 90 day line. Long term: the people who move the 12 month line are paid for it, and
 the ladder shows a hire where they can go from the first interview.
 Runs in: every mode with SH3. Entry: the OMI bar opens for the third letter ([omi.md](omi.md),
-omi5) and the governance table is confirmed (SH3 mh2.2f).
+omi5) and the governance table is confirmed (SH3 mh2.1f).
 Agent: writer `operator` · checkers `ledger` (comp math), `compliance` (pay rules),
 `critic` (the package)
 Skills: `small-business:plan-payroll` (unverified until SH3 mh1.0f) · `omi-score` · `recap`

@@ -23,7 +23,7 @@ The same ring at three depths. The headcount cutoffs, the price and the term hav
 
 | Size ([cutoffs](../sh1/mh1.3-proposal.md)) | Who runs it | Depth |
 |---|---|---|
-| Small | the owner, with their own agent after Setup Code ([setup code](../uh/setup-code.md)) | mh1; mh2.1 Cadence in full; mh2.2 Governance from the confirmed org map; mh3 as a self-run close and payroll prep; mh4 once a quarter with the firm |
+| Small | the owner, with their own agent after Setup Code ([setup code](../uh/setup-code.md)) | mh1; mh2.2 Cadence in full; mh2.1 Governance from the confirmed org map; mh3 as a self-run close and payroll prep; mh4 once a quarter with the firm |
 | Midsize | the firm runs it; the owner holds the STOPs and gates | the full ring; the firm drafts every mh3 month |
 | Enterprise | the firm sets the team up, then the team runs it | the full ring, plus each team lead gets Setup Code and runs mh3 for their own seat; mh4 rolls up at the QCA |
 

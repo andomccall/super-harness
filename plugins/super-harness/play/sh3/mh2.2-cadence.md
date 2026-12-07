@@ -1,4 +1,4 @@
-# SH3 mh2.1 Cadence
+# SH3 mh2.2 Cadence
 
 Serves: both lines of `objective.md`. Short term: the 90 day line gets read at a WTH
 every week and a MIC every month, with a decision each time. Long term: the QCA and ASR keep
@@ -21,24 +21,24 @@ every "who owns this?" surfaces on its own and goes to Governance.
 Every meeting has a fixed length, an agenda, an owner, who attends, and the one decision it
 exists to make. A meeting with no decision to make is cut. Nobody attends a meeting they add
 nothing to.
-- SH3 mh2.1a WTH, Weekly Town Hall: weekly, the week's numbers against plan and the blockers on
+- SH3 mh2.2a WTH, Weekly Town Hall: weekly, the week's numbers against plan and the blockers on
   the year's target. Draft the recurring invite and agenda; hold the first one.
-- SH3 mh2.1b MIC, Monthly Initiative Checkpoint: one fixed day a month (the last Thursday unless
+- SH3 mh2.2b MIC, Monthly Initiative Checkpoint: one fixed day a month (the last Thursday unless
   the owner names another). The closed month and pace against the year, both funnels side by
   side ([mic-page.md](mic-page.md)). Draft the invite, the agenda, the MIC page template.
   SH3 mh3 starts the month the first MIC is held.
-- SH3 mh2.1c QCA, Quarterly Capabilities Assessment: each quarter, what the team can and can't do
+- SH3 mh2.2c QCA, Quarterly Capabilities Assessment: each quarter, what the team can and can't do
   yet, the quarter's reset and theme. SH3 mh4 reports here. Book the date, write the agenda.
-- SH3 mh2.1d ASR, Annual Strategy Review: once a year, rewrites the plan. Book the date, write
+- SH3 mh2.2d ASR, Annual Strategy Review: once a year, rewrites the plan. Book the date, write
   the agenda.
-- SH3 mh2.1e Keep a decision log for each meeting. Log every "who owns this?" a meeting raises
-  as a governance gap, numbered, for SH3 mh2.2 to resolve.
-- SH3 mh2.1f Ask the owner to name the other meetings the company runs or needs (a finance
+- SH3 mh2.2e Keep a decision log for each meeting. Log every "who owns this?" a meeting raises
+  as a governance gap, numbered, for SH3 mh2.1 to resolve.
+- SH3 mh2.2f Ask the owner to name the other meetings the company runs or needs (a finance
   meeting, a partner meeting, a team's own MIC). Give each an agenda, an owner and a decision,
   and put every meeting's date for the year on one calendar by team. An owner who names none
   writes "none", and C11 is met by the calendar of the four.
-- SH3 mh2.1g Score Cadence against the checklist at every MIC; when the OMI bar opens, start
-  SH3 mh2.2.
+- SH3 mh2.2g Score Cadence against the checklist at every MIC; when the OMI bar opens, start
+  SH3 mh2.1.
 
 ## Checklist
 Scored by [omi.md](omi.md); this is also the done-when.

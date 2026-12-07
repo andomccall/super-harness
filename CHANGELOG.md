@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.1
+
+- SH3's GCCO steps are numbered in letter order again: mh2.1 Governance, mh2.2 Cadence (files renamed, every label swapped). The work still starts with Cadence; Governance comes in second at the OMI bar, with the day-one org chart as its baseline. The first MIC page is SH3 mh2.2b.
+
 ## 2.6.0
 
 - Eight business map gaps closed, each a device file with its hooks, Output and Exit:

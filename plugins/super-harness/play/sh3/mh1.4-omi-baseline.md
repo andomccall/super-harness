@@ -29,7 +29,7 @@ STOP: the client owner confirms the baseline is true
 ## Output
 - `<run>/sh3/omi-baseline.md`: each letter's items, met or not, with evidence; the score line
 - `<run>/sh3/stop-mh1.4.md` and `stop-mh1.4-recap.m4a`
-- `run.md`: SH3's current step moved to `SH3 mh2.1`
+- `run.md`: SH3's current step moved to `SH3 mh2.2`
 
 ## Exit
 - `ledger` rejects per [omi.md](omi.md), and any score that changed after the answers without

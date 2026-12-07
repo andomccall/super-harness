@@ -4,7 +4,7 @@ Serves: both lines of `objective.md`. Short term: the seats the 90 day line need
 paid right, filled and certified on time. Long term: the team the 12 month target needs is
 hired, trained and refers the next hire, without a compliance miss.
 Runs in: every mode with SH3, every month from the first MIC; payroll prep every pay period.
-Entry: the triggers in [triggers.md](triggers.md); the governance table (SH3 mh2.2) for any hire.
+Entry: the triggers in [triggers.md](triggers.md); the governance table (SH3 mh2.1) for any hire.
 Agent: writer `operator` · checkers `compliance` (offers, onboarding, exits, screening),
 `ledger` (payroll), `critic` (seats, certification)
 Skills: `small-business:payroll-prep`, `small-business:job-post-builder`,

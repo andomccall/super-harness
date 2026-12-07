@@ -4,7 +4,7 @@ Serves: both lines of `objective.md`. Short term: every job sold in the 90 days 
 same way, with no step skipped. Long term: the business delivers more jobs without the owner
 on every one.
 Runs in: every mode with SH3 for a client that delivers a service (an install, a project, a
-program, a visit), at SH3 mh2.2i, built from the SOP library. Entry: `sop-library.md` (SH3 mh2.2h).
+program, a visit), at SH3 mh2.1i, built from the SOP library. Entry: `sop-library.md` (SH3 mh2.1h).
 Agent: writer `operator` · checker `critic`
 Skills: `operations:process-doc` (unverified until SH3 mh1.0f)
 STOP: none
