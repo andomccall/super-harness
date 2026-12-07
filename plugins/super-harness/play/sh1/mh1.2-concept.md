@@ -12,7 +12,7 @@ STOP: none (the price STOP is mh1.3)
   `replacement.md` and `migration.md` (when any), `objective.md`
 
 ## Do: the package (mh1.2a)
-- mh1.2a1 Write one package, staged into epics, one line each.
+- mh1.2a1 Write one package, staged into epics, one line each. A starter CRM from [mh1.1m](mh1.1m-starter-crm.md) is its own build in the package.
 - mh1.2a2 Put first what moves the 90 day line in `objective.md`; only when it doesn't decide, the system (the CRM or the app's core) goes first and site work after.
 - mh1.2a3 A new site or full reskin is never an SH2 asset. Name who asked for it. Asked for at intake: it's an SH1 build in this same proposal; name it as its own build, with its own run through mh2 and mh3, the speed budget and the sweep. Not asked for yet: sold later at SH2 mh3.2d. Put in by the firm, not asked for by the client: named as its own line at mh1.3 that the client can decline without touching the first release; the price stays the one size tier (mh1.3b1).
 - mh1.2a4 Name a campaign landing page as an SH2 asset (SH2 mh1.3c); its form is a capture point.
@@ -40,6 +40,7 @@ STOP: none (the price STOP is mh1.3)
 - `scope.md` § Package, § Epics, § Cut list; `plan.md` in the run folder
 
 ## Exit
+- a starter CRM from mh1.1m is its own build in the package
 - epics are in one order: the first moves the 90 day line, or, when that doesn't decide, the system is first
 - a new site or reskin appears as its own build in this same proposal, not an epic inside this one
 - every epic has a writer, a checker and a lane

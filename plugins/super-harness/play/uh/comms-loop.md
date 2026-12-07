@@ -1,0 +1,54 @@
+# The comms loop: capture, ingest, parse, push or pause
+
+Serves: both lines in `objective.md`. Every call, meeting, email and share becomes notes,
+decisions, promises and next steps in the CRM without retyping, so nothing said to a client is
+lost and every promise reaches the people who keep it.
+Runs in: a client run, once: at SH1 [mh1.1m5](../sh1/mh1.1m-starter-crm.md) when it gets a starter CRM; right after SH1
+mh1.1l when it already has its own CRM (the routes go into that one); before SH2 mh1.3e in a run with
+no SH1. Routes that need code are built in SH1 mh3; in a run with no SH1 they're logged in `run.md`
+§ Open questions as owed, with the stand-in (notes by hand) until a build carries them.
+The firm's own: standing in its CRM, re-read at every play mh4 ([uh/play-mh4.md](play-mh4.md)).
+Entry: `starting-point.md` § the client's own CRM (UH0.4b), or `starter-crm.md` (mh1.1m).
+Agent: writer `scout` · checker `compliance` (recording consent, mailbox access), then `critic`
+Skills: none
+STOP: none. Connecting a mailbox, a recording integration or a webhook is a gate ([gates](../gates.md)).
+
+## Input
+- `starting-point.md` (UH0.4b), `intake.md` (the channels the business already uses), the
+  company mod
+
+## Do
+- CM.1a List every channel conversations happen on: video calls (Zoom, Google Meet, Teams), phone, in person, email, texts and DMs, forms, shared files.
+- CM.1b Give each channel one capture route, from evidence, never assumed. A working sample:
+  - Zoom: the recording webhook, plus an hourly backfill for anything missed. Transcript, summary and attendees only; the video is never downloaded.
+  - Phone and in person: the phone's call recording or a voice memo, shared to one shortcut that uploads the audio.
+  - Email: the mailboxes connected read-only (Gmail, Outlook), synced every 15 minutes.
+  - Shared files: the share notice, matched to the person who shared it.
+  - Anything else recorded on a computer: a watched drop folder that uploads each new file.
+- CM.1c Name each channel with no route as a gap with an owner (often: Google Meet, Teams and FaceTime on a laptop), or close it with a route into the same intake.
+- CM.1d Ask for recording consent per [outbound compliance](../sh2/outbound-compliance.md) § Recording consent.
+- CM.2a Send every route to one inbox in the CRM, never one per app.
+- CM.2b Store each item once, by its source id.
+- CM.2c Keep only email from people already in the CRM. A call with no match goes to Unsorted (CM.3c).
+- CM.2d Keep text and transcripts, never video. Delete audio once transcribed unless the mod says otherwise.
+- CM.2e Give every item a status that reads cold (received, transcribing, writing, ready, failed with the reason), and name the monthly spend cap for the model that parses.
+- CM.3a Write the notes: what was said, in the client's words.
+- CM.3b Pull out decisions, deliverables, promises, dates, prices mentioned and new contacts.
+- CM.3c Match the item to a client, prospect or project by its people and content; when unsure, file it to Unsorted with the reason.
+- CM.4a Push what's low risk: the notes and the item on the timeline; the next touch date and contact details where the parser writes them.
+- CM.4b Pause what changes the work: scope, a price, a date promised, a new deliverable, a promise to a customer. Each goes to a review queue with the line it came from and waits for the owner's yes.
+- CM.4c Pause everything outbound: a drafted reply or follow up is a draft until a person sends it.
+- CM.4d Send every approved promise to the sales to ops handoff (SH2 [mh2.4d](../sh2/mh2.4-payment.md)) and the project's items.
+
+## Output
+- `comms.md` in the run folder: each channel, its route, its consent, its gaps, the inbox, the
+  statuses and spend cap, what the parser pulls out, and the push and pause lists
+
+## Exit
+- every channel in CM.1a has a route or a named gap with an owner
+- every recorded channel has its consent line, and `compliance` passed it
+- one inbox; items stored once; email only from known senders; unmatched calls go to Unsorted; no video kept; the audio rule or its gap written
+- every status is named, and the monthly spend cap is named for the parsing model
+- the notes, the pulled-out items and the Unsorted rule (with a reason) are each written in `comms.md`
+- the push list holds only low-risk items; the pause list covers scope, price, dates, deliverables, customer promises and anything outbound
+- approved promises have a named path into the SH2 handoff and the project's items

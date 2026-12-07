@@ -41,6 +41,7 @@ Every run starts at [UH0](../uh/README.md), whatever the mode: the public profil
 | [mh1.1f Replacement and migration](mh1.1f-replacement-migration.md) | [mh2.3 Walkthrough](mh2.3-walkthrough.md) | [mh3.3 Merge](mh3.3-merge.md) | [mh4.3 Post mortem](mh4.3-post-mortem.md) |
 | [mh1.1i Type, buy, market](mh1.1i-type-buy-market.md) | [mh2.4 Freeze](mh2.4-freeze.md) | [mh3.4 Deploy](mh3.4-deploy.md) | [mh4.4 Upskill](mh4.4-upskill.md) |
 | [mh1.1l Recommendation](mh1.1l-recommendation.md) | | [mh3.4c As built](mh3.4c-as-built.md) | [Scoreboard](scoreboard.md) |
+| [mh1.1m Starter CRM](mh1.1m-starter-crm.md) (when the client has none) | | | |
 | [mh1.2 Concept](mh1.2-concept.md), [plan template](plan-template.md) | | | |
 | [mh1.2c Verb sweep](mh1.2c-verb-sweep.md) | | | |
 | [mh1.3 Proposal](mh1.3-proposal.md) | | | |

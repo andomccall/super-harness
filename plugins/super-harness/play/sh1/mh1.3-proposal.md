@@ -22,6 +22,7 @@ STOP: the builder confirms the size tier and the term, and sets the payment term
 - mh1.3b6 Support and next builds inside a live term ([SH4](../sh4/README.md) reads them here): a fix to what was delivered [FIRM: costs nothing past the monthly rate, in either lane, while the contract runs]; a next build for a client already paying a tier [FIRM: runs inside that tier at no second price, one build at a time, the next queued behind rule 28], on a written amendment (contract template § 8b) whose term starts at its signature; a tier changes only when the headcount crosses a band, by a written amendment the client signs.
 - mh1.3b7 A next build inside a live term writes its price block as "inside the current tier (mh1.3b6)" with no figure, and its STOP sets only the amendment's term.
 - mh1.3b4 Write the price once. A combo shows the one size tier, never a second price in § Campaign or anywhere else.
+- mh1.3b8 A starter CRM from mh1.1m is listed as its own build inside the one size tier, with its running costs on the client's accounts, never a second price.
 - mh1.3c1 In a combo, take SH2's asset lines into § Campaign with no price beside them.
 - mh1.3d1 Write the payment terms as [FIRM]; the builder fills them at the STOP.
 - mh1.3d2 Bring every item in `run.md` § Open questions with its default to the STOP in one batch.
@@ -42,4 +43,5 @@ STOP: the builder confirms the size tier and the term, and sets the payment term
 - every running cost has a cap or "cap unverified" with its billing URL, and sits outside the price
 - after the STOP, every [FIRM] mark is confirmed or changed; the term is one number of months
 - when any proposed date falls past the term, the proposal says so to the client in one line, and the packet shows the total to reach every date at the same rate
+- a starter CRM from mh1.1m appears as its own build, with no price of its own
 - the STOP recap exists; the CRM shows Proposal sent with its date once it's sent

@@ -17,7 +17,7 @@ STOP: none (sending the invoice is your click, a gate)
 - mh2.4a Draft the first invoice in the firm's billing tool, from the signed terms. In a combo, draft it once for the mix.
 - mh2.4b Hand it to the firm owner to send. They send it and connect any processor, outside the session.
 - mh2.4c When it's paid, move the CRM record to Payment received ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)). No deposit gate ([UH0.1](../uh/uh0.1-crm.md)).
-- mh2.4d Write the sales to ops hand-off: the signed scope, every promise from the pitch and the call notes, the client's contacts, the start date.
+- mh2.4d Write the sales to ops hand-off: the signed scope, every promise from the pitch and the call notes (the promises approved through the comms loop, [CM.4d](../uh/comms-loop.md)), the client's contacts, the start date.
 - mh2.4d1 Name the client's system that holds it, by name from the stack map (their CRM, project tool or the firm's CRM workspace), and move the hand-off into it.
 - mh2.4d2 Name the ops owner and set a kickoff inside `[CLIENT: days]`.
 

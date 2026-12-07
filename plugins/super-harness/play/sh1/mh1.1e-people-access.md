@@ -16,6 +16,7 @@ STOP: none (the owner approves the fine print with the contract at mh1.4)
 - mh1.1e2 If the build holds HR records, list every field (role, pay, date of birth, SSN, address, phone, email, contractor, full or part time) and who sees each.
 - mh1.1e3 Mark each sensitive field masked on screen, encrypted, and every view or change logged.
 - mh1.1e4 Write onboarding: what a new user sees from the invite to their first real action.
+- mh1.1e4a Write sign-in per [rule 42](../rules.md): Sign in with Google, plus an email and password account with a reset that works; on an iOS app that offers Google, also Sign in with Apple (App Store guideline 4.8). A one-time email link or code is a fallback, never the only way in. Name how long a session stays signed in on the same device.
 - mh1.1e5 Write how it's paid: free, card, invoice, per seat or a plan; and whether there's a trial.
 - mh1.1e6 List the roles and what each can do, one row per role.
 - mh1.1e7 Write who sees whose data: other people's entries, only their team's, or their own only.
@@ -26,10 +27,11 @@ STOP: none (the owner approves the fine print with the contract at mh1.4)
 - mh1.1e12 A build with no users writes one line: "no users", and why.
 
 ## Output
-- `people-access.md` in the run folder: team, HR fields, onboarding, payment, roles, role by
+- `people-access.md` in the run folder: team, HR fields, onboarding, sign-in, payment, roles, role by
   route matrix, fine print drafts, compliance findings
 
 ## Exit
+- sign-in offers Google and email with password (and Apple on an iOS app with Google), a one-time link only as a fallback, and the session length is written
 - every role has a row and a cell for every surface in scope
 - every service role names its credential and scope; none off the platform holds the service key
 - the fine print names every processor and every field it receives
