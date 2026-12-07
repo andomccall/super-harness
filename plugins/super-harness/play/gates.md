@@ -32,3 +32,5 @@ Issuing a client app's key to the builder's CRM, and the CRM's write access to t
 
 SH3 adds its own people and money gates (payroll, pay changes, filings, offers, access):
 [sh3/README.md](sh3/README.md). Added to the team's own gate list as a diff only; the firm owner decides.
+
+Forming or registering an entity, opening a bank account, or filing with a state or the IRS for [business setup](uh/business-setup.md) is the client's click: gated.

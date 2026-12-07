@@ -19,6 +19,9 @@ STOP: the gates, if this step hits one ([gates](../gates.md)); buying the domain
 - mh3.4a5 Re-run `verb-sweep` in the live app; every in scope verb works, or it's a scope bug logged and fixed.
 - mh3.4a6 Re-measure readability on the live pages with the mh2.3 tools.
 - mh3.4a7 Send one feedback request from the live app and watch it land in the builder's CRM, then mark it Viewed and reply; confirm both show in the app, and in its chat thread when the app has chat ([feedback loop](../uh/feedback-loop.md) FB4b).
+- mh3.4a8 In a fresh browser, confirm no optional tracker fires before a cookie choice and Reject all keeps them off ([cookie consent](../templates/cookie-consent.md)).
+- mh3.4a9 Check every screen in `design.md` against WCAG 2.2 AA beyond contrast: every control reachable and usable by keyboard, a visible focus, labels a screen reader reads, alt text on images.
+- mh3.4a10 Put an uptime monitor and error tracking on the live app, each alerting a named owner. The a9 and a10 results go in `live-vs-design.md`.
 - mh3.4b1 Run `speed-test` on the live domain for the main pages.
 - mh3.4b2 Write doc 3, `live-vs-design.md`: each live screen beside its canvas version screen (frozen, or the mh2.1a0 one), the drift, the speed numbers from the live domain.
 - mh3.4b3 Write doc 3 before the as-built pass, mh3.4c. No doc 3, no as-built pass.
@@ -30,6 +33,9 @@ STOP: the gates, if this step hits one ([gates](../gates.md)); buying the domain
   the live date in `run.md`
 
 ## Exit
+- no optional tracker fires before a cookie choice, and Reject all keeps them off (mh3.4a8)
+- every screen in `design.md` passes the keyboard, focus, label and alt text checks (mh3.4a9)
+- an uptime monitor and error tracking alert a named owner (mh3.4a10)
 - a test feedback request landed on the client's record and its Viewed status and reply showed in the app, and in its chat thread when the app has chat (mh3.4a7, FB4b)
 - the live commit matches `origin/main`, checked, not assumed
 - the domain came from the Vercel config

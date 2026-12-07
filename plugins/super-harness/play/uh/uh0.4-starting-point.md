@@ -25,12 +25,14 @@ STOP: none
   - website and CRM: what exists, where leads go today
   - accounts: who owns each login, the client or a person who might leave
   - the client's own CRM: where their prospects, proposals, contracts and orders live; spreadsheets and inboxes count as none ([rule 33](../rules.md))
+  - the business: entity and EIN on file (yes or no, never the number), cap table, business bank account, books, Stripe, domain and email, each done or missing ([business setup](business-setup.md))
   Production reads go through the database MCP or a read-only role, never the service key; row level security is read from the live database, not from migrations.
 - UH0.4c When SH1 is in the mode and the stage is 2 or above, mark each production checklist item pass or fail: in git, Preview and Production on Vercel, a database with row level security and a backup, a domain, real sign-in (Google plus email and password, never a one-time link alone, [rule 42](../rules.md)), keys out of the code, the speed budget ([design rules](../design-rules.md)), one first user signing in for real.
 - UH0.4d Record the other starting variables: who does the work (the owner with their agent, a builder, their team), the deadline that matters (launch, funding, contract end, swap day), budget and runway.
 - UH0.4e Mark regulated data yes or no (health, payments, HR, kids). Yes adds `compliance` as a checker at SH1 mh1.1e and mh4.2, and on SH3's people and filings steps.
 - UH0.4f Mark whether each person who runs the agent (the firm's team, or a client who will run their own) is on Claude Code, with the [Setup Code](setup-code.md) date. Setup Code is for them only, never a requirement for a client in SH2 or SH3 alone. It runs before UH0; a no here is a miss: run it before UH0.5 and log the miss in `run.md`. A miss holds UH0.5: `run.md` shows it as the gate, with the person's command.
-- UH0.4g Write the next step into `run.md`: UH0.5, at every stage.
+- UH0.4g Write the next step into `run.md`: UH0.4h when a setup piece is missing, otherwise UH0.5.
+- UH0.4h When any business setup piece is missing (the entity, the cap table, the bank account, the books, Stripe, the domain and email, account ownership), run [business setup](business-setup.md) SU1 to SU9; always at stage 0 and 1.
 
 ## The stages
 
@@ -48,10 +50,12 @@ before SH1 mh2.1, whatever exists: a prototype or a live app is evidence for mh2
 substitute for the canvas. A stage 3 to 5 build owes its three docs for what's already live.
 
 ## Output
+- `business-setup.md` (UH0.4h, when a piece is missing)
 - `starting-point.md` in the run folder: stage, inventory, checklist (when SH1), variables,
   regulated yes or no, Setup Code dates
 
 ## Exit
+- when a setup piece is missing, `business-setup.md` exists and passes its own Exit lines (UH0.4h)
 - the stage names its evidence line
 - every inventory line has a source or "not found"; none is from memory
 - SH1 in the mode at stage 2 and above: every checklist item marked pass or fail
