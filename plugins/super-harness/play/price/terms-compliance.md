@@ -14,6 +14,7 @@ added here in the same pass.
 | T5 | FTC Cooling-Off Rule, 16 CFR part 429 (429.0(a), as amended 2015) | a sale of $25 or more at the buyer's residence (including when the buyer invited the seller: door to door, in-home solar), or $130 or more at any other place that isn't the seller's place of business (workplace, hotel, fair) | tell the buyer orally and in writing they can cancel until midnight of the third business day; give the cancel form; refund on time after a cancel; check the state's longer window | https://www.law.cornell.edu/cfr/text/16/429.0 | 2026-12-05 |
 | T6 | Sales tax on subscriptions and software (SaaS) | a subscription or software sold into a state | taxable in some states and not others; record each state's answer from its revenue department, and say in § 2 Price who pays it | each state's revenue department | per state |
 | T7 | Refund and guarantee words | any guarantee, money back window or trial | the promise, the window and the remedy are stated as P4b wrote them; a "no refunds" line keeps "except where the law requires" | P4b; T3 to T5 for the windows the law sets | n/a |
+| T8 | State consumer privacy laws (California's CCPA as amended by the CPRA, and each state's own) | the company collects personal data from that state's residents above the statute's threshold | give the notice, the opt out, and the access and delete rights the statute sets | the state's statute | per state, added at SH3 mh1.3g |
 
 ## How `compliance` reports
 

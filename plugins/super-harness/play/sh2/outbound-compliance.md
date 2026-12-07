@@ -47,6 +47,14 @@ STOP: none (each item still needs its owner's yes before it goes)
 
 **Outside the US.** Canada (CASL) needs consent for most commercial email and text; the UK and EU need consent for most marketing email and text to individuals. `compliance` reads the country's rule before anything goes.
 
+
+## Rows by state
+
+A state's own rule (a state calling or texting law, its do not call list, its recording consent rule) gets a row here, added by `operator` at SH3 mh1.3g or the first SH2 send into that state, and passed by `compliance`.
+
+| State | Rule | What it adds to the federal rules above | Primary source | Read |
+|---|---|---|---|---|
+
 ## Output
 - the pass or fail, dated, next to the item in the run folder (`playbook.md`, `capture.md`, `reviews.md`)
 
