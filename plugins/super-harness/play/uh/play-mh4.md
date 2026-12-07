@@ -36,6 +36,7 @@ STOP: the builder approves the patch
 
 ## Output
 - `audit-<date>.md` beside the play: the grade, the gaps, the patch
+- the STOP packet and recap for the builder ([stop recap](stop-recap.md))
 
 ## Exit
 - for every step, the named agent has the tools the Do lines need (Write, Bash, browser), and
@@ -43,4 +44,4 @@ STOP: the builder approves the patch
 - the grade is recorded, against the last one
 - every queued mh4.4 diff is applied, merged into another, or declined with a reason
 - every command in the audit file is pasted exactly as run, with its output
-- the builder's yes on the patch, dated
+- the STOP recap exists, and the builder's yes on the patch, dated

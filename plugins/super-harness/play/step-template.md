@@ -13,6 +13,8 @@ Runs in: which run modes include it (alone, any combo). Entry: what must exist f
 Agent: writer `design` · checker `critic` · visual check ([rule 40](rules.md)) on any step `design` writes
 Skills: `directions` · plus any named skill, real ones only
 STOP: none | who decides, and the one thing they do
+Tools: optional: each connector or service the step needs (`Vercel`, `Plaid`); none, leave it out
+Templates: optional: each template the step fills that its body doesn't link
 
 ## Input
 - files read, by path, from the run folder
@@ -30,6 +32,7 @@ STOP: none | who decides, and the one thing they do
 ```
 
 ## Rules for writing one
+- The [registry](step-registry.md) is built from these headers by `scripts/play-registry.mjs`, which also lints the play: every file in a step folder is a step or on its named list of non-steps; headers and sections present; a writer agent named (or a session writer on its named list); a checker that isn't the writer; agents, skills and plugin skills real on this machine; rule 40 checkers when `design` writes; a STOP packet and recap in Output for every STOP (rule 19); step and sub-step labels unique and in order; no file read before the step that writes it; links resolve and no em or en dashes in any play file. Label citations no step defines are warnings. CI runs `--check --no-home` on every PR that touches the play; run it without `--no-home` locally before the PR. Ship only on "ok". Never edit `step-registry.md` by hand.
 
 - One instruction per line. A verb first. No "consider", "as needed", "where relevant".
 - Every step has an Output (a file path) and an Exit (testable checks). No exceptions.
