@@ -30,11 +30,14 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 - SH3 mh1.1f Count it: people, seats, actions, documents, logins, and how many rows have exactly
   one owner.
 
+- SH3 mh1.1g Map buyer support ([buyer support](buyer-support.md) bs1 to bs6).
 ## Output
+- `<run>/sh3/buyer-support.md` (SH3 mh1.1g)
 - `<run>/sh3/org-map.md`: seats, actions, documents, logins, the flag list, the count
 - `run.md` § Open questions: one line per flag that needs the owner's answer, with a default
 
 ## Exit
+- `buyer-support.md` passes its own Exit lines
 - `critic` rejects a row with no source, an action with no owner that isn't flagged, a ladder
   position that isn't the company's own or "none", a question the UH0 discovery core or the add-on already
   answered, and a count that doesn't match the rows

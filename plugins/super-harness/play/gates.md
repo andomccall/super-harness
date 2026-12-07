@@ -28,5 +28,7 @@ integration, rewriting published history. Merging to main is normal work.
 
 Connecting a mailbox, a call recording integration or a webhook for [the comms loop](uh/comms-loop.md) is flipping a live integration: gated.
 
+Issuing a client app's key to the builder's CRM, and the CRM's write access to the app's chat, for [the feedback loop](uh/feedback-loop.md) is flipping a live integration: gated.
+
 SH3 adds its own people and money gates (payroll, pay changes, filings, offers, access):
 [sh3/README.md](sh3/README.md). Added to the team's own gate list as a diff only; the firm owner decides.

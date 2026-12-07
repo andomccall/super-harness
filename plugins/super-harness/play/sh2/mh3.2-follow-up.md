@@ -19,11 +19,14 @@ STOP: none (the firm owner sends each follow up; setting the routine is a standi
 - mh3.2e Write each playbook stage's real rate against its target. Name the weakest stage and rework its script first.
 - mh3.2f Read the ask ledger's review count, average rating and median reply time at each follow up.
 
+- mh3.2g When the client's buyers renew, reorder or come back for service, set up [buyer renewals](buyer-renewals.md) br1 to br7 in the client's CRM.
 ## Output
+- `<run>/sh2/buyer-renewals.md` (mh3.2g, when buyers renew)
 - `docs/clients/<slug>/sh2/followups.md` (the dates, the routine's name and where it runs, and the 30, 60 and 90 day notes)
 - `docs/clients/<slug>/sh2/phase2-offer.md`
 
 ## Exit
+- when buyers renew, `buyer-renewals.md` passes its own Exit lines
 - The three dates are in the run folder and the routine (or the fallback) is named.
 - Every number has a source and a counting method; no follow up skips a funnel rate.
 - Response time comes from CRM timestamps, or says it was counted by hand and why.

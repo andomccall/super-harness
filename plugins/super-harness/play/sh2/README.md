@@ -67,6 +67,7 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
 | [Sales playbook](sales-playbook.md) | mh1.3f | mh3.1e, mh3.2e, mh4.1d |
 | [Outbound compliance](outbound-compliance.md) | the one copy | every outbound line |
 | [Ask ledger](ask-ledger.md) | mh3.3a | mh3.3, mh3.4, mh4.1 |
+| [Buyer renewals](buyer-renewals.md) | mh3.2g | the client's CRM, every month after |
 | [AI media](ai-media.md) | mh3.1b | SH3 weekly video |
 | [Scoreboard](scoreboard.md) | mh4.1c | every SH2 run |
 

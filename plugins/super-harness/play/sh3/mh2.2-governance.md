@@ -33,6 +33,8 @@ from what the Cadence meetings surface.
   the date, with a recap ([stop recap](../uh/stop-recap.md)). This doesn't wait for the next
   letter's bar; SH3 mh2.3 doesn't start before it.
 - SH3 mh2.2g Resolve every new gap the meetings log the same way, and re-score at every MIC.
+- SH3 mh2.2h Start the [SOP library](sop-library.md) from the governance table: rank the recurring actions and write the first SOPs (sop1 to sop4).
+- SH3 mh2.2i For a client that delivers a service, write its [delivery checklists](delivery-checklists.md) dc1 to dc6 from the SOP library.
 
 ## Checklist
 Scored by [omi.md](omi.md); this is also the done-when.
@@ -41,11 +43,15 @@ Scored by [omi.md](omi.md); this is also the done-when.
 - G3 every workflow, document and login on the stack map with exactly one owner
 
 ## Output
+- `<run>/sh3/delivery-checklists.md` (SH3 mh2.2i, service businesses)
+- `<run>/sh3/sop-library.md` (SH3 mh2.2h)
 - `<run>/sh3/governance.md`: the chart, the roles, the governance table, the score line
 - the confirmation line in the meeting's decision log
 - call items to SH1 with a lane for any software the table needs (a governance view)
 
 ## Exit
+- a service business has a delivery checklist per service that passes its own Exit lines
+- the SOP library lists every recurring action, ranked, and its written SOPs pass its Exit lines
 - `critic` rejects a governance item with zero or two owners, a login with no admin owner, a
   role with no boundary, a flag or gap left open with no row, and an owner confirmation logged
   before G1 to G3 were met

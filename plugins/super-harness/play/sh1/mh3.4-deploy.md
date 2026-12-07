@@ -18,6 +18,7 @@ STOP: the gates, if this step hits one ([gates](../gates.md)); buying the domain
 - mh3.4a4 Drive the live app at 1280 and 375 the way its real users will, signed in as each role.
 - mh3.4a5 Re-run `verb-sweep` in the live app; every in scope verb works, or it's a scope bug logged and fixed.
 - mh3.4a6 Re-measure readability on the live pages with the mh2.3 tools.
+- mh3.4a7 Send one feedback request from the live app and watch it land in the builder's CRM, then mark it Viewed and reply; confirm both show in the app, and in its chat thread when the app has chat ([feedback loop](../uh/feedback-loop.md) FB4b).
 - mh3.4b1 Run `speed-test` on the live domain for the main pages.
 - mh3.4b2 Write doc 3, `live-vs-design.md`: each live screen beside its canvas version screen (frozen, or the mh2.1a0 one), the drift, the speed numbers from the live domain.
 - mh3.4b3 Write doc 3 before the as-built pass, mh3.4c. No doc 3, no as-built pass.
@@ -29,6 +30,7 @@ STOP: the gates, if this step hits one ([gates](../gates.md)); buying the domain
   the live date in `run.md`
 
 ## Exit
+- a test feedback request landed on the client's record and its Viewed status and reply showed in the app, and in its chat thread when the app has chat (mh3.4a7, FB4b)
 - the live commit matches `origin/main`, checked, not assumed
 - the domain came from the Vercel config
 - every in scope verb passes in the live app, or has a logged fix

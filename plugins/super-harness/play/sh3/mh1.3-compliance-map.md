@@ -28,11 +28,14 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 - SH3 mh1.3d List every contractor with the basis for their classification.
 - SH3 mh1.3e Put every dated row on one calendar, each with an owner and a 30 and 7 day reminder.
 
+- SH3 mh1.3f Write the [stack security](stack-security.md) map (ss1 to ss5).
 ## Output
+- `<run>/sh3/stack-security.md` (SH3 mh1.3f)
 - `<run>/sh3/compliance-map.md`: jurisdictions, licenses, policies, plans, tax rows, contractors
 - `<run>/sh3/compliance-calendar.md`: every deadline, its owner, its reminders
 
 ## Exit
+- `stack-security.md` passes its own Exit lines
 - `compliance` rejects a jurisdiction with no rows, a contractor with no classification basis,
   a policy or filing with no due date or owner, a tax deadline missing for a jurisdiction the
   company employs in, and a row marked not applicable with no reason

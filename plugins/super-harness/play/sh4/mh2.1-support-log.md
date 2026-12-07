@@ -10,12 +10,13 @@ Skills: `small-business:ticket-deflector` (when a question is one the docs answe
 STOP: none; gate: every reply reaches the client on the firm owner's send, or the named person's
 
 ## Input
-- the channel from `<run>/sh4/handover.md`: the portal's call items, or the support inbox, which
+- the channel from `<run>/sh4/handover.md`: in-app feedback requests ([feedback loop](../uh/feedback-loop.md)), the portal's call items, or the support inbox, which
   the main session reads and pastes into the log (`scout` has no mail connector)
 - `handover.md` § Out of scope; [../lanes.md](../lanes.md)
 
 ## Do
 - SH4 mh2.1a Log each request the day it lands: date in, who asked, their words quoted short.
+- SH4 mh2.1a2 Open each in-app request in the CRM the day it lands, which stamps it Viewed for the user; the drafted reply posts back to the app on the builder's send.
 - SH4 mh2.1b Type each one: bug (what was delivered doesn't do what the frozen or as-built design
   shows), change (a new function, screen or integration), question, or out of scope.
 - SH4 mh2.1c Take each bug's and change's lane from the portal's call item ([../lanes.md](../lanes.md));
@@ -32,6 +33,7 @@ STOP: none; gate: every reply reaches the client on the firm owner's send, or th
 |---|---|---|---|---|---|---|---|
 
 ## Exit
+- every in-app request was opened (Viewed) the business day it landed
 - every request has a type, and every bug and change a lane
 - every first reply is dated; one past the target is marked late with the hours
 - no change row is closed as fixed under support; each points to mh3.2

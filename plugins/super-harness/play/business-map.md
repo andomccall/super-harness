@@ -20,22 +20,22 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 | 6 | Customer contract | what the buyer signs | P5 | `customer-terms.md` | new 2026-12-05 |
 | 7 | Demand | how buyers find them | SH2 mh1.3 | campaign, funnel sheet, capture table | covered |
 | 8 | Sales | how a lead becomes a signed buyer | SH2 sales playbook | `sales-playbook.md` | covered |
-| 9 | Getting paid | invoicing, collections, refunds, failed payments | none | none | **gap**: SH3 closes the books but nothing builds the collection flow |
+| 9 | Getting paid | invoicing, collections, refunds, failed payments | SH3 mh1.2f, mh3.1f ([getting paid](sh3/getting-paid.md)) | `getting-paid.md` | covered (2026-12-06) |
 | 10 | Customer record | one place every customer lives, and every conversation with them | rule 33, UH0.1, SH2 mh1.4, SH1 mh1.1m (a starter CRM when there's none), the comms loop (rule 41) | the CRM, `comms.md` | covered |
-| 11 | Delivery | the product or service the buyer gets | SH1 (software), SH2 mh3.1 (campaign) | the build, the delivery log | covered for software; **gap** for a service's own delivery checklist |
-| 12 | Support | how a buyer gets help | SH4 mh2 covers the firm's support to the client, not the client's own buyers | SH4 support log | **gap** for the buyer's own help desk: no step builds it |
-| 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh3.3, mh3.4, SH4 mh3 (the firm keeping and growing the client) | ask ledger, SH4 renewal | partial: the client's own buyer renewals have no step |
+| 11 | Delivery | the product or service the buyer gets | SH1 (software), SH2 mh3.1 (campaign), SH3 mh2.2i ([delivery checklists](sh3/delivery-checklists.md), a service's own delivery) | the build, the delivery log, `delivery-checklists.md` | covered (2026-12-06) |
+| 12 | Support | how a buyer gets help | SH3 mh1.1g, mh3.4e ([buyer support](sh3/buyer-support.md), the client's own buyers); SH4 mh2 (the firm supporting the client) | `buyer-support.md`, SH4 support log | covered (2026-12-06) |
+| 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh3.3, mh3.4, mh3.2g ([buyer renewals](sh2/buyer-renewals.md), the client's own buyers), SH4 mh3 (the firm keeping and growing the client) | ask ledger, `buyer-renewals.md`, SH4 renewal | covered (2026-12-06) |
 | 14 | Team | who does the work, pay, hiring, onboarding | SH3 mh2.3, mh3.2 | org map, comp | covered |
 | 15 | Cadence and governance | how decisions and meetings run | SH3 mh2.1, mh2.2 (GCCO) | MIC page | covered |
 | 16 | Money | books, close, cash, margins | SH3 mh1.2, mh3.1 | money map, close packet | covered |
 | 17 | Compliance | filings, outbound, data, consumer rules | SH3 mh1.3, `compliance` on SH2, P4 and P5 ([price/terms-compliance.md](price/terms-compliance.md)) | compliance map | partial: consumer terms list is new, most state rows still to add |
 | 18 | Stack | the tools and who pays for each | UH0.5 | stack map | covered |
-| 19 | Data and security | backups, access, offboarding | UH0.4b (read only), SH1 mh4.2 | security sweep | partial: built software only, not the client's whole stack |
-| 20 | Unit economics | cost to win a customer, lifetime value, runway | P2 (cost to deliver) | none | **gap**: no step writes it |
-| 21 | Product loop | how buyer feedback becomes the next build | SH1 mh4, rule 39, SH4 mh2.1 and mh3.2 | as-built canvas, SH4 support log | covered for the client's requests to the firm |
-| 22 | Know-how | the process docs someone other than the owner runs from | SH3 | none | **gap** |
+| 19 | Data and security | backups, access, offboarding | UH0.4b (read only), SH1 mh4.2 (built software), SH3 mh1.3f, mh4.1g ([stack security](sh3/stack-security.md), the whole stack) | security sweep, `stack-security.md` | covered (2026-12-06) |
+| 20 | Unit economics | cost to win a customer, lifetime value, payback | SH3 mh1.2f, mh4.1e ([unit economics](sh3/unit-economics.md)), the SH2 funnel sheet's CAC | `unit-economics.md` | covered (2026-12-06) |
+| 21 | Product loop | how buyer feedback becomes the next build | the feedback loop (rule 43: an in-app button to the builder's CRM, status back), SH1 mh4, rule 39, SH4 mh2.1 and mh3.2 | `feedback.md`, as-built canvas, SH4 support log | covered |
+| 22 | Know-how | the process docs someone other than the owner runs from | SH3 mh2.2h ([SOP library](sh3/sop-library.md)), taught at SH3 mh3.2d | `sop-library.md` | covered (2026-12-06) |
 | 23 | Legal and risk | the entity, licenses, insurance, trademarks | SH3 mh1.3 (filings) | compliance map | partial |
-| 24 | Vendors | suppliers and cost of goods, for anyone who resells or ships | none | none | **gap**, only when the business has them |
+| 24 | Vendors | suppliers and cost of goods, for anyone who resells or ships | SH3 mh1.2g, mh3.1g ([vendors](sh3/vendors.md)) | `vendors.md` | covered (2026-12-06), when the business has them |
 
 ## The cycle: how it gets better each run
 
