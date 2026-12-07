@@ -1,7 +1,7 @@
 # SH3 mh1.1 Org map
 
 Serves: both lines of `objective.md`. Short term: every action the 90 day line depends
-on has a named owner, or a flag saying it doesn't. Long term: Governance (SH3 mh2.2) starts
+on has a named owner, or a flag saying it doesn't. Long term: Governance (SH3 mh2.1) starts
 from who actually does the work, so the 12 month target isn't carried by seats nobody holds.
 Runs in: every mode with SH3. Entry: SH3 mh1.0 done; the addendum's A5, A9 and A14 answered or
 marked open.
@@ -24,7 +24,7 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 - SH3 mh1.1c List every document of record and every login on the stack map, with who owns it
   today.
 - SH3 mh1.1d Flag every row with two owners or none, numbered F1, F2 and so on. The flag list
-  feeds SH3 mh2.2 Governance.
+  feeds SH3 mh2.1 Governance.
 - SH3 mh1.1e Mark anything inferred `(inferred)` and anything waiting on an answer
   `[source needed: ...]`. Never ask the owner a question the UH0 discovery core or the add-on already answered.
 - SH3 mh1.1f Count it: people, seats, actions, documents, logins, and how many rows have exactly

@@ -16,7 +16,7 @@ already signed. Its first step, mh1.1, starts the day the run's first delivery i
 
 - SH1 in the mode: the live date in `run.md` (SH1 mh3.4).
 - SH2 without SH1: `sh2/delivered.md` (SH2 mh3.1).
-- SH3 without SH1 or SH2: the first MIC page (SH3 mh2.1).
+- SH3 without SH1 or SH2: the first MIC page (SH3 mh2.2b).
 - **SH4 alone:** a client with something live from an earlier run or from before this play, and a
   signed contract that carries a monthly tier and § 4b Support and renewal. A contract without them
   gets an amendment first (contract template § 8b, through SH1 mh1.3 and mh1.4); the client signing

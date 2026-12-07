@@ -3,7 +3,7 @@
 Serves: both lines of `objective.md`. Short term: each MIC reads the 90 day line from a
 month that's closed and ties to the bank. Long term: twelve closed months show whether the year
 target is on pace, and a cash problem shows up 13 weeks early, not on the day.
-Runs in: every mode with SH3, every month from the first MIC (SH3 mh2.1b). Entry: the trigger
+Runs in: every mode with SH3, every month from the first MIC (SH3 mh2.2b). Entry: the trigger
 in [triggers.md](triggers.md) (business day 2 after month end).
 Agent: writer `operator` · checker `ledger`
 Skills: `small-business:close-month`, `small-business:month-end-prep`,

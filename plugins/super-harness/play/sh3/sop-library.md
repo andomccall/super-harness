@@ -3,8 +3,8 @@
 Serves: both lines of `objective.md`. Short term: the work the 90 day line depends on keeps
 running when its owner is out. Long term: the company grows by people running written
 processes, not by the owner doing everything.
-Runs in: every mode with SH3, started at SH3 mh2.2h and kept at every QCA (SH3 mh4.1f).
-Entry: the governance table (SH3 mh2.2), with one owner per recurring action.
+Runs in: every mode with SH3, started at SH3 mh2.1h and kept at every QCA (SH3 mh4.1f).
+Entry: the governance table (SH3 mh2.1), with one owner per recurring action.
 Agent: writer `operator` · checker `critic`
 Skills: `operations:process-doc` (unverified until SH3 mh1.0f)
 STOP: none

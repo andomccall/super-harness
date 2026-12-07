@@ -4,7 +4,7 @@ Serves: both lines of `objective.md`. Short term: the seats the 90 day line need
 filled by a funnel with known rates, not luck. Long term: the headcount plan behind the year
 target is worked backward into ads and interviews, the way SH2 works back from the objective.
 Runs in: every mode with SH3 that hires, inside SH3 mh3.2b and mh3.2d. Entry: the seat in the
-governance table (SH3 mh2.2); the headcount plan (SH3 mh2.4a) once it exists.
+governance table (SH3 mh2.1); the headcount plan (SH3 mh2.4a) once it exists.
 Agent: writer `operator` · checkers `ledger` (rates, cost per hire), `critic` (stages,
 certification), `compliance` (screening)
 Skills: `funnel-sheet` (the method), `small-business:job-post-builder`,

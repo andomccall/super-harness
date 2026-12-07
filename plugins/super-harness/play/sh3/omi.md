@@ -17,8 +17,8 @@ The one copy of the OMI rule. Every other file links here, never restates it (ru
 - the run's `run.md`, for any scoring exception
 
 ## Do
-- SH3 omi1 Install the letters in this order, one at a time: Cadence (SH3 mh2.1), Governance
-  (mh2.2), Compensation (mh2.3), Objectives and key results (mh2.4).
+- SH3 omi1 Install the letters in this order, one at a time: Cadence (SH3 mh2.2), Governance
+  (mh2.1), Compensation (mh2.3), Objectives and key results (mh2.4).
 - SH3 omi2 Score each letter 0 to 100 against its checklist. Each item is an equal share.
 - SH3 omi3 Score each item all or nothing, unless the run's `run.md` writes otherwise, with who
   decided and the date. An item with no evidence path scores 0.
@@ -37,7 +37,7 @@ Cadence 100 and Governance 20 average 60 and still wait, because 20 is under the
 ## The checklists
 
 Each letter's checklist lives in its step file, numbered, and doubles as that step's done-when:
-[Cadence C1 to C11](mh2.1-cadence.md#checklist), [Governance G1 to G3](mh2.2-governance.md#checklist),
+[Cadence C1 to C11](mh2.2-cadence.md#checklist), [Governance G1 to G3](mh2.1-governance.md#checklist),
 [Compensation P1 to P6](mh2.3-compensation.md#checklist),
 [Objectives and key results O1 to O5](mh2.4-okrs.md#checklist). Money and compliance health
 stay in `money-map.md` and `compliance-calendar.md`; they aren't part of the OMI.

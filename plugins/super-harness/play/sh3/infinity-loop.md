@@ -4,7 +4,7 @@ Serves: both lines of `objective.md`. Short term: every touchpoint the 90 day li
 through has an owner, from the first job ad to the customer's install. Long term: managers who
 have worked the whole loop improve their own quadrant with the 12 month line in view.
 Runs in: every mode with SH3 where the company hires and sells. Entry: the governance table
-(SH3 mh2.2); the SH2 playbook when SH2 runs.
+(SH3 mh2.1); the SH2 playbook when SH2 runs.
 Agent: writer `operator` · checker `critic`
 Skills: none
 STOP: none (manager rotation is the owner's call, logged at the QCA)

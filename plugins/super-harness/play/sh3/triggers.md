@@ -3,7 +3,7 @@
 Serves: both lines of `objective.md`. Short term: the close, payroll prep and every
 filing land on their date without anyone remembering to start them. Long term: a 12 month
 target is tracked at every MIC from numbers that arrived on time.
-Runs in: every mode with SH3, from the month the MIC runs (SH3 mh2.1b). Entry: the host named
+Runs in: every mode with SH3, from the month the MIC runs (SH3 mh2.2b). Entry: the host named
 in the company's mod (SH3 mh1.0h; the mod is made at [UH0.1g](../uh/uh0.1-crm.md)).
 Agent: writer `operator` · checker `critic` (every row has its four parts)
 Skills: `schedule` or `loop` for the routine itself
@@ -12,7 +12,7 @@ STOP: none; starting a routine is a gate (the builder's yes, standing configurat
 ## Input
 - the mod's routine host: the machine and the account, named per client
 - the pay calendar (addendum A6), `<run>/sh3/compliance-calendar.md` (SH3 mh1.3), the cadence
-  (SH3 mh2.1)
+  (SH3 mh2.2)
 
 ## Do
 - SH3 tr1 Give every recurring step a row: what fires it, who approved the routine, the rule
@@ -30,7 +30,7 @@ STOP: none; starting a routine is a gate (the builder's yes, standing configurat
 | SH3 mh3.1 Close | business day 2 after month end, for the month just ended | the next run closes both months; the gap goes on the SH3 mh4.2 log |
 | SH3 mh3.2a Payroll prep | 3 business days before each pay date | flagged to the owner the same day; never run late without their yes |
 | SH3 mh3.3 Compliance | a daily read of `<run>/sh3/compliance-calendar.md`; a reminder at 30 and 7 days before each deadline | a deadline inside 7 days with no packet alerts the owner at once |
-| SH3 MIC page | the company's MIC date (SH3 mh2.1b) | written from what's closed; the MIC is never skipped for a missing number |
+| SH3 MIC page | the company's MIC date (SH3 mh2.2b) | written from what's closed; the MIC is never skipped for a missing number |
 | SH3 mh4 | the week before the QCA | the QCA runs on the last three MIC pages |
 | Year end | the January MIC: W-2s and 1099s by Jan 31, then the annual returns | alerts the owner on Jan 10 if packets aren't drafted |
 
