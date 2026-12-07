@@ -38,6 +38,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [lanes.md](lanes.md) | Pilot push and Full ring |
 | [templates/contract.md](templates/contract.md) | the one contract for any mix |
 | [templates/customer-terms.md](templates/customer-terms.md) | the contract the client's buyers sign, by price model |
+| [step-registry.md](step-registry.md) | every step in one table: writer, checkers, skills, tools, templates, design, STOP, output; generated, read it first |
 | [step-template.md](step-template.md) | the shape of every step file |
 | [design-rules.md](design-rules.md) | the look, readability, single line rows |
 | [price/README.md](price/README.md) | the client's own price and terms: market, model, three rungs, terms, the contract their buyers sign |
@@ -69,8 +70,9 @@ log lives in the CRM (default: `crm.md` in the run folder).
 
 ## Reading order for an agent
 
-1. This file. 2. The run's `run.md` and `objective.md`. 3. The company's mod. 4. The step file
-for the step you're on, and the shared files it links. Nothing else.
+1. This file. 2. [step-registry.md](step-registry.md), to find the step and what it loads. 3. The
+run's `run.md` and `objective.md`. 4. The company's mod. 5. The step file for the step you're on,
+and the shared files its registry row and its own lines link. Nothing else.
 
 Then run that one step as its file says: its skills called, its writer and checker spawned, one
 row in `run.md` § Step log ([rule 38](rules.md)). One step at a time, never a batch of step files

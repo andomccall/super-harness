@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.8.0
+
+- Step registry (`play/step-registry.md`): one generated row per step with its file, Runs in and Entry, writer, checkers, skills, tools, templates, design, STOP and output. Built by `play/scripts/play-registry.mjs`, which also lints the play: headers and sections, an Entry on every step, agents and skills that exist, the rule 40 visual check wherever `design` writes, a STOP packet and recap for every STOP, label order and duplicates, a file read before the step that writes it, dead links and dashes. `--check` fails on a stale registry. Never edit the registry by hand.
+- `uh` skill: routes any play question or client situation to its step by label from the registry, names every writer and checker, loads only what the row names, runs one step under rule 38 and logs it. Every run starts at UH0.0.
+- 12 routing evals (`evals/`) for `claude plugin eval`: new client, no entity yet, cookie banner, feedback button, first hire, label meaning, meetings, next step from the log, pitch deck, price, speed sweep and the Stripe live gate. All 12 pass with the plugin.
+- Play fixes the lint found: STOP packets and recaps on SH1 mh1.4, mh2.4, mh4.4, SH2 mh2.2, mh2.3, mh4.4, SH3 mh2.1 and the play's mh4; Entry lines on Setup Code, the Build Hub, the play's mh4 and the scoreboards; the SH1 scoreboard as a step with its own Exit; label order in SH1 mh1.3 and mh2.4.
+- `crm-setup`: runs at UH0.1, right after the UH0.0 profile.
+
 ## 2.7.0
 
 - Business setup (`play/uh/business-setup.md`, business map node 25, UH0.4h): SU1 to SU9 for the entity and EIN, registrations and sales tax permits by nexus, the cap table (83(b) within 30 days of transfer, S corporation election), the bank account, books, Stripe (test mode first), the domain at Namecheap with DNS to Vercel and email with SPF, DKIM and DMARC, account ownership, and links to insurance, IP and cookies. Each piece is done or owed before a named step; forming, opening accounts, filing and going live are the client's click (gates.md).

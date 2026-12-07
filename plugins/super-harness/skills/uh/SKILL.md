@@ -1,0 +1,83 @@
+---
+name: uh
+description: Route and run the Super Harness (the ultra harness, UH), the play for winning, building, running and keeping a client. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 mh2.1, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a pitch or proposal, a contract, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
+---
+
+# Run the UH
+
+The play is too big to read whole. Read the registry, then one step file.
+
+- Registry: `${CLAUDE_PLUGIN_ROOT}/play/step-registry.md` (one row per step: file, writer, checkers,
+  skills, tools, templates, design, STOP, output).
+- Rules: `${CLAUDE_PLUGIN_ROOT}/play/rules.md`. Gates: `${CLAUDE_PLUGIN_ROOT}/play/gates.md`.
+- Where this skill and a step file differ, the step file wins.
+
+## Reading a label (rule 30)
+
+A label is an address. `SH3 mh2.2b` reads: SH3 (the super harness: SH1 Build, SH2 Sales and
+marketing, SH3 Team and scale, SH4 Retain and expand), mh2 (mini harness 2 of 4: Prelim, Pre,
+Dev or Post for SH1, its own four phases for the others), .2 (step 2 of that mini harness),
+b (sub-step b, a Do line in that step's file). UH0.0 to UH0.7 are the front door every run
+starts with, in order; P1 to P5 are price and terms. Look the step up in the registry, then
+read its file for the sub-step's own line before saying what it is.
+
+## 1. Find the step
+
+- A run exists: open its `run.md`. The next step is the one it names (each step writes it, as
+  UH0.4g does); if none is named, it's the registry row after the last § Step log row whose
+  verdict is pass. A failed row's step runs again first. A run with no `run.md` starts at UH0.0.
+- Someone names a label: that's the step. A sub-step (SH1 mh1.3b4, UH0.4h) runs from its parent
+  file (mh1.3, UH0.4).
+- Every run starts at UH0.0 (the profile), then UH0.1 (the CRM record), UH0.2 (the objective).
+- Someone names a situation, not a label: read the registry (Read the whole file; it's small)
+  and match the Name, Runs in and Output columns, then the step files' Runs in lines, and name the step with its label before acting.
+  Examples: no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the
+  cookie consent template at SH1 mh1.1e and its live check at SH1 mh3.4a8; a price is P1 to P5.
+- Always say the step back in its full address (rule 30): "SH2 mh2.1 Pitch", never "the pitch step".
+
+## 2. Load only what the row names
+
+From the step's registry row:
+1. Read the step file.
+2. Name the writer agent and every checker agent in the row, all of them. The writer is never
+   the checker.
+3. Load each skill on its Skills line; a skill marked "(when ...)" only when that holds.
+4. Open each template it names, and the design rules when the Design cell isn't "none"
+   (rule 39 design first, rule 40 the visual check).
+5. Check each tool it needs is connected before starting. A missing connector is a block:
+   note it, and keep going on whatever doesn't need it.
+6. Read the Input files. One that doesn't exist yet means the step that writes it hasn't run:
+   stop and say which step that is.
+
+## 3. Run it (rule 38)
+
+- The named writer agent writes the Output, line by line through the Do section. The main
+  session writes only where the step's Agent line says the main session.
+- The named checkers check it against every Exit line. A fail goes back to the writer, then a
+  re-check. A fix with no re-check is not a pass.
+- At a STOP, write the STOP packet and the recap (`recap` skill) and hand it to the person who
+  decides. Nothing past a STOP runs until they say yes.
+- At a gate (money, a production migration, a send, a filing, a key, a live integration,
+  anything public), write the exact command or diff and stop. The agent never enters a
+  credential, an account number or an ID.
+
+## 4. Log it
+
+Add a row to `run.md` § Step log: date, step, writer, skills, checker with verdict, lesson id
+(when the checker left one), output. Then:
+
+```bash
+node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run folder>/run.md
+```
+
+Ship the step only on "ok". Write the next step into `run.md`.
+
+## When the play itself changes
+
+A lesson that changes a step file goes to that file as a diff, then:
+
+```bash
+node ${CLAUDE_PLUGIN_ROOT}/play/scripts/play-registry.mjs
+```
+
+It rebuilds the registry and lints the play. Never edit `step-registry.md` by hand.

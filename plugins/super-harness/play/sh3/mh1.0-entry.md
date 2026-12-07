@@ -63,7 +63,7 @@ Every mode:
 ## Output
 - `<run>/sh3/intake.md`: the add-on's answers, each beside the UH0 discovery core file it builds on
 - alone: `<run>/sh3/scope.md`, `proposal.md`, `contract.md`; `stop-mh1.0b3.md` and
-  `stop-mh1.0b5.md`, each with its `-recap.m4a`
+  `stop-mh1.0b5.md`, each with its recap (`stop-mh1.0b3-recap.m4a`, `stop-mh1.0b5-recap.m4a`)
 - `<run>/sh3/amendment.md`, when mh1.0c1 needs one
 - `run.md`: SH3's size, § Open questions, the current step; the CRM phase moved
 

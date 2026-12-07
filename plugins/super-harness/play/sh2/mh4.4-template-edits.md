@@ -20,6 +20,7 @@ STOP: The firm owner approves the diffs.
 - mh4.4f Apply the approved diffs only after the firm owner's yes; log rejected ones with their reason.
 
 ## Output
+- the STOP packet, `stop-mh4.4.md` ([stop recap](../uh/stop-recap.md))
 - `docs/clients/<slug>/sh2/post.md`, the Edit and Status columns filled
 - rows in `../uh/play-mh4.md`; `stop-mh4.4-recap.m4a`
 

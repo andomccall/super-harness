@@ -1,5 +1,12 @@
 # SH1 The scoreboard
 
+Serves: both lines of every client's `objective.md`, across runs: how fast builds ship and what keeps
+coming back, so the play's mh4 sees drift in numbers, not stories.
+Runs in: every mode with SH1. A row is added at SH1 mh4.4. Entry: `sh1-post.md` written (SH1 mh4.3).
+Agent: writer `scout` · checker `ledger` (every cell against its source)
+Skills: none
+STOP: none
+
 One row per build, added at [mh4.4](mh4.4-upskill.md) from `sh1-post.md`. It's how mh4 learns
 from numbers, not stories, and what the play's own mh4 reads each quarter
 ([play mh4](../uh/play-mh4.md)).
@@ -26,3 +33,21 @@ Every number comes from a source: git dates, the walkthrough change log, `live-v
 
 | Build | Type | Discovery to signature | Signature to live | Walkthrough changes | Verb misses live | Drift fixed | LCP first, after | Incidents, 30 days | Spend vs caps | Live to mh4.4 | Objective, 90 days |
 |---|---|---|---|---|---|---|---|---|---|---|---|
+
+## Input
+
+- `<run>/sh1-post.md` (SH1 mh4.3) and the sources named above
+
+## Do
+
+1. Add one row for the build, every cell from its source, "[unknown]" where none is found.
+2. `ledger` ties each cell to its source.
+
+## Output
+
+- one new row in this file
+
+## Exit
+
+- The build has exactly one row, and every cell names its source or reads "[unknown]".
+- `ledger` passed the row.

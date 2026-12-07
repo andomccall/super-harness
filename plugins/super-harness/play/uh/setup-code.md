@@ -3,7 +3,7 @@
 Serves: both lines in `objective.md`: no step toward either line runs for a person without a
 working Claude Code and their own accounts.
 Runs in: every mode, once per person who runs the agent (the firm's team, or a client who will run
-their own), before UH0; never a requirement for a client in SH2 or SH3 alone. No scope, no price, no client data.
+their own), before UH0; never a requirement for a client in SH2 or SH3 alone. No scope, no price, no client data. Entry: the person and their machine (Mac or Windows).
 Agent: the person's own Claude Code session · checker: the main session reads the printed checklist
 Skills: none · the prompt is the firm's Setup Code prompt
 STOP: none (the person types the two Terminal lines themselves)

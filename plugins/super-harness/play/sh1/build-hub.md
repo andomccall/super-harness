@@ -2,7 +2,7 @@
 
 Serves: both lines in `objective.md`. One shared page where the client sees every build's step
 against the plan, so progress on the short and long term lines is read, not asked about ([rule 11](../rules.md)).
-Runs in: every mode with SH1. Made at mh1.4b; updated every time a build changes step.
+Runs in: every mode with SH1. Made at mh1.4b; updated every time a build changes step. Entry: the mh1.3 STOP closed (the plan and proposal exist).
 Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `build-hub`
 STOP: none (sharing it with the client's owner is the builder's send)

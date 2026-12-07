@@ -25,6 +25,7 @@ STOP: The firm owner confirms the size tier and the term (SH1 mh1.3b2) and the p
 - mh2.2h When the firm owner sends it to the buyer, move the CRM record to Proposal sent ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)).
 
 ## Output
+- the STOP packet, `stop-mh2.2.md` ([stop recap](../uh/stop-recap.md))
 - `docs/clients/<slug>/sh2/proposal.md`; `stop-mh2.2-recap.m4a`
 
 ## Exit

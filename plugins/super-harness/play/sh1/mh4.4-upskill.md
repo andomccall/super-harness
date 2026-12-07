@@ -33,11 +33,13 @@ STOP: the builder approves the new rules
 - mh4.4d2 Apply only the diffs the builder approves; record the approval and the date.
 
 ## Output
+- the STOP packet and recap, `stop-mh4.4.md` ([stop recap](../uh/stop-recap.md))
 - `upskill.md` in the run folder: the diffs (mod, play, skills, agents) with the builder's
   verdict on each; the scoreboard row; mh4.4 closed date in `run.md`
 
 ## Exit
 - every lesson in `sh1-post.md` has a diff or a line on why not
+- the STOP recap exists
 - no play diff was applied without the builder's approval
 - the scoreboard row exists, with every column filled or "[unknown]"
 - the closed date is in `run.md`; the scoreboard shows the days from mh3.4

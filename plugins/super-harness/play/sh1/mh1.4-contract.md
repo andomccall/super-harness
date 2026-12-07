@@ -6,7 +6,8 @@ Runs in: every mode with SH1; in a combo it is the one contract for the whole mi
 [../templates/contract.md](../templates/contract.md).
 Entry: the mh1.3 STOP closed, price and terms set, and the mh2.4 STOP closed (design frozen).
 Agent: writer `scout` for the contract · `design` for the Build Hub and decks · checker
-`critic`, and `ledger` (contract price matches the proposal)
+`critic`, and `ledger` (contract price matches the proposal) · visual check on the `design` part
+([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `build-hub` · `deck` · `recap` · `crm-setup` (the phase moves)
 STOP: the client signs. No code before the signature.
 
@@ -41,6 +42,7 @@ STOP: the client signs. No code before the signature.
 - mh1.4d1 Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)) and link it in the Build Hub.
 
 ## Output
+- the STOP packet, `stop-mh1.4.md` ([stop recap](../uh/stop-recap.md))
 - `contract.md` in the run folder (§ 2b The campaign in a combo with SH2), or for a next build inside a live term `amendment-YYYY-MM-DD.md` (§ 8b), the Build Hub link in `run.md`, `deck-product` (and
   `deck-investor` for go to market) linked from the Hub, the recap
 

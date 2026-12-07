@@ -24,6 +24,7 @@ STOP: the client signs.
 - mh2.3f Render the 60 second recap at the STOP ([../uh/stop-recap.md](../uh/stop-recap.md)). The packet and audio reach the client only on your send.
 
 ## Output
+- the STOP packet, `stop-mh2.3.md` ([stop recap](../uh/stop-recap.md))
 - `docs/clients/<slug>/sh2/contract.md` (draft until signed, then the signed copy's link)
 - `stop-mh2.3-recap.m4a`
 

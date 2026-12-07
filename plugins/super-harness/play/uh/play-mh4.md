@@ -3,18 +3,18 @@
 Serves: both lines in every client's `objective.md`: a play that drifts slows every short term
 line and repeats the same misses across the long term ones.
 Runs in: every quarter, whenever a super harness is added or rewritten, and the day a new model
-ships (rule 29). Not part of a client run.
+ships (rule 29). Not part of a client run. Entry: the last audit file, and every queued mh4.4 diff.
 Agent: writer: the main session (needs Write for the audit file and Edit for the patch) ·
 checker `critic` (a checker that wrote none of the play)
 Skills: `critic` · `observe`
 STOP: the builder approves the patch
 
 ## Input
-- the SH1, SH2, SH3 and SH4 scoreboards, every run's `upskill.md`, the play files, `.claude/agents/`
+- the SH1, SH2 and SH4 scoreboards and SH3's quarter files (SH3 mh4.1), every run's `upskill.md`, the play files, `.claude/agents/`
   and the skills folder
 
 ## The quarterly pass
-- Score: read the SH1, SH2, SH3 and SH4 scoreboards across runs. What got slower, what keeps coming back.
+- Score: read the SH1, SH2 and SH4 scoreboards and SH3's quarter files (SH3 mh4.1) across runs. What got slower, what keeps coming back.
 - Queue: collect every mh4.4 diff the runs proposed since the last pass.
 - Critic: grade every super harness cold against the six principles:
   index files, every step tied to the
@@ -36,6 +36,7 @@ STOP: the builder approves the patch
 
 ## Output
 - `audit-<date>.md` beside the play: the grade, the gaps, the patch
+- the STOP packet and recap for the builder ([stop recap](stop-recap.md))
 
 ## Exit
 - for every step, the named agent has the tools the Do lines need (Write, Bash, browser), and
@@ -43,4 +44,4 @@ STOP: the builder approves the patch
 - the grade is recorded, against the last one
 - every queued mh4.4 diff is applied, merged into another, or declined with a reason
 - every command in the audit file is pasted exactly as run, with its output
-- the builder's yes on the patch, dated
+- the STOP recap exists, and the builder's yes on the patch, dated
