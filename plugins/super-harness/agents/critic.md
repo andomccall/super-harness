@@ -26,7 +26,7 @@ When you check a Super Harness step output (a run folder under `docs/clients/`, 
 file in the play (`${CLAUDE_PLUGIN_ROOT}/play/`) first and check rule 38 before the content:
 `run.md` § Step log has a row for this step, its Writer matches the step file's Agent line (or reads
 `main session (rule 38 flex)` on a Pilot push or the firm's own internal run with no client and no
-build price), the step's STOP got its yes before the next step ran, every skill on the Skills line
+build price), its Start and End are filled (rule 38e), the step's STOP got its yes before the next step ran, every skill on the Skills line
 was called, and the output path matches the step's Output. Any miss is the top finding and the
 verdict is fail, however good the content reads.
 

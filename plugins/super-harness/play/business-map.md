@@ -62,7 +62,7 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 | First pass rate: steps the checker passed on round one | every run's Step log | rises, read per 5 runs |
 | Repeat misses: the same lesson id twice | the Step logs' Lesson cells | zero; a repeat means the last edit didn't land |
 | Node lift: score after minus score before, per run | `starting-point.md`, the mh4 re-scores | every picked node up at least 1 |
-| Time per node: first Step log row to the node's last | the Step logs, each step mapped to its node through the Built by column | falls, read per 5 runs |
+| Time per node: agent minutes per node | `play/scripts/check-run.mjs --json` rows, minutes summed per node through the Built by column | falls, read per 5 runs |
 
 ## Open
 

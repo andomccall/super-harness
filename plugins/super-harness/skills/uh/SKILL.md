@@ -71,14 +71,17 @@ From the step's registry row:
 
 ## 4. Log it
 
-Add a row to `run.md` § Step log: date, step, writer, skills, checker with verdict, lesson id
-(when the checker left one), output. Then:
+Add a row to `run.md` § Step log: date, Start and End (local clock time; Start when the writer
+is spawned, End when the last checker passes), step, writer, skills, checker with verdict, lesson
+id (when the checker left one), output. A STOP's row runs from the packet reaching the person to
+their yes; a wait for an answer mid-step gets its own row, its Step starting "waiting:" (rule 38e). Then:
 
 ```bash
 node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run folder>/run.md
 ```
 
-Ship the step only on "ok". Write the next step into `run.md`.
+Ship the step only on "ok". The `time:` line under it is the run so far: wall clock, agent
+busy time and waits on a person (`--json` for analytics). Write the next step into `run.md`.
 
 ## When the play itself changes
 
