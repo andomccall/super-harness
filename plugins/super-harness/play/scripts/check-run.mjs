@@ -8,7 +8,9 @@
 // no named checker's own last verdict is fail and the cell's last verdict is pass; a step `design` writes has both rule 40 skills. A sub-step
 // (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). Ids only mentioned in the
 // Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. Prints one line per miss
-// and exits 1, or prints "ok". Read only.
+// and exits 1, or prints "ok". Every row also carries Start and End clock times (rule 38e); the
+// last lines total agent time, time waiting on a person (STOP rows) and wall clock. --json prints
+// the totals and timed rows for analytics instead. Read only.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -16,7 +18,8 @@ import { fileURLToPath } from "node:url";
 // The play sits at ../docs/sh in the firm's own repo, or one level up in the plugin (play/scripts).
 const here = dirname(fileURLToPath(import.meta.url));
 const SH = existsSync(join(here, "..", "docs", "sh")) ? join(here, "..", "docs", "sh") : join(here, "..");
-const runPath = process.argv[2];
+const json = process.argv.includes("--json");
+const runPath = process.argv.filter((a) => !a.startsWith("--"))[2];
 if (!runPath) { console.error("usage: node scripts/check-run.mjs <run.md>"); process.exit(2); }
 
 const ticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
@@ -66,13 +69,45 @@ if (!log.trim()) { console.log(`${runPath}: no § Step log (rule 38)`); process.
 const rows = log.split("\n").filter((l) => l.startsWith("|")).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
 const head = rows.shift().map((h) => h.toLowerCase());
 const col = (name) => head.findIndex((h) => h.startsWith(name));
-const C = { step: col("step"), writer: col("writer"), skills: col("skills"), checker: col("checker") };
+const C = { date: col("date"), start: col("start"), end: col("end"), step: col("step"), writer: col("writer"), skills: col("skills"), checker: col("checker") };
+const offset = (head[C.start] || "").match(/\(([^)]*)\)/)?.[1] || "";
 const harness = /\/sh([234])\//.test(runPath) ? `sh${RegExp.$1}` : "sh1";
 
 const latest = new Map(); // step key -> misses on its latest row
-for (const r of rows.filter((r) => !/^:?-+:?$/.test(r[0]))) {
+const timeMiss = [];
+const timed = [];
+let openRows = 0;
+const RULE_38E = "2026-12-07"; // rows dated before the rule aren't held to it
+const dataRows = rows.filter((r) => !/^:?-+:?$/.test(r[0]));
+const tz = /^[+-]\d{2}:\d{2}$/.test(offset) ? offset : "";
+// A time is HH:MM on the row's Date (the day of Start), or "YYYY-MM-DD HH:MM" for an End on a later day.
+const stamp = (date, v) => { const m = (v || "").match(/^~?(?:(\d{4}-\d{2}-\d{2})\s+)?(\d{1,2}):(\d{2})$/);
+  return m && +m[2] < 24 && +m[3] < 60 ? { dated: !!m[1], t: new Date(`${m[1] || date}T${m[2].padStart(2, "0")}:${m[3]}:00${tz}`).getTime() } : null; };
+const isWait = (step, writer) => /^waiting:/i.test(step) || (/\bSTOP\b/i.test(step) && /\b(yes|no)\b/i.test(step + " " + writer));
+dataRows.forEach((r, n) => {
   const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
-  if (/\byes\b/i.test(cell("step") + " " + cell("writer")) && !/\bre-?run\b/i.test(cell("step"))) continue; // records a STOP's yes
+  const date = cell("date"), step = cell("step"), at = `${date} ${step}`;
+  if (C.start < 0 || C.end < 0) return;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { timeMiss.push(`${at}: Date isn't YYYY-MM-DD (rule 38e)`); return; }
+  const needed = date >= RULE_38E;
+  const open = !cell("end") && (n === dataRows.length - 1 || /\bpending\b/i.test(cell("checker")));
+  const s = stamp(date, cell("start")), e = stamp(date, cell("end"));
+  if (!s && needed) timeMiss.push(`${at}: no Start time (rule 38e)`);
+  if (!e && needed && !open) timeMiss.push(`${at}: no End time; a step still running says "pending" in its Checker cell (rule 38e)`);
+  if (open && s) openRows++;
+  if (!s || !e) return;
+  const waiting = isWait(step, cell("writer"));
+  let minutes = (e.t - s.t) / 60000;
+  if (minutes < 0 && !e.dated) minutes += 1440;
+  if (minutes < 0 || (minutes > 720 && !waiting)) { timeMiss.push(`${at}: ${minutes < 0 ? "End before Start" : "over 12 h"}, check the times (rule 38e)`); return; }
+  timed.push({ date, start: cell("start"), end: cell("end"), startMs: s.t, minutes: Math.round(minutes), waiting, step,
+    writer: cell("writer"), estimated: /~/.test(cell("start") + cell("end")) });
+});
+if ((C.start < 0 || C.end < 0) && dataRows.some((r) => (C.date >= 0 ? r[C.date] : "") >= RULE_38E))
+  timeMiss.push("§ Step log has no Start and End columns (rule 38e, step-template.md § The run folder)");
+for (const r of dataRows) {
+  const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
+  if ((/\byes\b/i.test(cell("step") + " " + cell("writer")) || isWait(cell("step"), cell("writer"))) && !/\bre-?run\b/i.test(cell("step"))) continue; // records a STOP's answer or a wait
   const called = new Set(ticks(cell("skills")));
   const checkedBy = new Set(ticks(cell("checker")));
   const verdicts = cell("checker").match(/\b(pass|fail)\b/gi) || [];
@@ -110,6 +145,25 @@ for (const r of rows.filter((r) => !/^:?-+:?$/.test(r[0]))) {
       miss.push(`${at}: visual check missing (rule 40: accessibility-review and design-critique)`);
   }
 }
-const miss = [...latest.values()].flat();
-console.log(miss.length ? miss.join("\n") : "ok");
+const miss = [...latest.values()].flat().concat(timeMiss);
+const hm = (m) => `${Math.floor(m / 60)} h ${m % 60} m`;
+const span = (t) => [t.startMs, t.startMs + t.minutes * 60000];
+// The minutes covered by at least one row in the list (overlapping rows count once).
+const busyOf = (list) => { let total = 0, end = -Infinity;
+  for (const [a, b] of list.map(span).sort((x, y) => x[0] - y[0])) { if (b <= end) continue; total += b - Math.max(a, end); end = b; }
+  return Math.round(total / 60000); };
+const agentHours = timed.filter((t) => !t.waiting).reduce((a, t) => a + t.minutes, 0);
+const logged = busyOf(timed), wait = busyOf(timed.filter((t) => t.waiting));
+const busy = logged - wait; // a wait inside a step's span is taken out of agent time
+const wall = timed.length ? Math.round((Math.max(...timed.map((t) => span(t)[1])) - Math.min(...timed.map((t) => t.startMs))) / 60000) : 0;
+const gap = Math.max(0, wall - logged);
+const est = timed.filter((t) => t.estimated).length;
+if (json) {
+  console.log(JSON.stringify({ run: runPath, ok: !miss.length, misses: miss, offset, timedRows: timed.length, openRows, estimatedRows: est,
+    wallMinutes: wall, busyMinutes: busy, agentMinutes: agentHours, waitingMinutes: wait, unloggedMinutes: gap,
+    rows: timed.map(({ startMs, ...t }) => t) }, null, 2));
+} else {
+  console.log(miss.length ? miss.join("\n") : "ok");
+  if (timed.length) console.log(`time: ${hm(wall)} wall clock; agents busy ${hm(busy)} and did ${hm(agentHours)} of work (parallel rows add up); ${hm(wait)} waiting on a person; ${hm(gap)} with no row; ${timed.length} timed rows${est ? `, ${est} estimated (~)` : ""}${openRows ? `, ${openRows} still open` : ""}`);
+}
 process.exit(miss.length ? 1 : 0);

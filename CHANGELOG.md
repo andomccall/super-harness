@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.9.0
+
+- Time on every run (rule 38e): each Step log row from 2026-12-07 carries Start and End clock times (HH:MM, UTC offset in the header). STOP rows run from the packet to the answer; a "waiting:" row marks a wait mid-step; open rows say pending; `~` marks a backfilled time.
+- `play/scripts/check-run.mjs` fails missing or impossible times and prints a `time:` line: wall clock, agents busy, agent work (parallel rows added up), waiting on a person, and time no row covers. `--json` gives the same row by row, for analytics.
+- A fixture run (`play/scripts/fixtures/run-times.md`) and `play/scripts/test-run-times.mjs` check the math: midnight, a two-day STOP, a wait inside a step, swapped times, open rows.
+- `uh` skill and `critic` check the times; the business map's time per node reads the JSON.
+
 ## 2.8.1
 
 - `uh` skill: how an agent name resolves (project, then home, then the plugin; none means stop), skills called with the Skill tool, the rule 38 flex, the rule 40 visual check, the rule 35 override, and rule 30's no skipping. The Book's new Agents tab prints this skill word for word beside the registry.

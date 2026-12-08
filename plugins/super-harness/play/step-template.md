@@ -49,6 +49,9 @@ Templates: optional: each template the step fills that its body doesn't link
 - Name the agent and skills by their real names; every one named must exist. A plugin skill
   (`plugin:skill`) is named plainly once it's listed in a session; a session that lacks it says
   so in the Step log row and goes on. Check the whole run with `node play/scripts/check-run.mjs <run.md>` (in the plugin, under `${CLAUDE_PLUGIN_ROOT}`).
+- A change to the Step log's shape lands with a fixture run that exercises every new branch
+  (`play/scripts/fixtures/`), a grep of every `run.md`, skill and agent for the old shape, and
+  every copy of the play synced in the same diff.
 - The named agent has the tools its Do lines need (Write for a new file, Bash, the browser).
 - A skill holds tools and commands only. Its lists, counts and slide orders come from the step
   that calls it. Where a skill and a step differ, the step wins and the skill is the bug, fixed
@@ -65,9 +68,26 @@ Templates: optional: each template the step fills that its body doesn't link
 SHs), the current step per SH, § Open questions (the only place for them, rule 14), the
 link to `objective.md`, and § Step log (rule 38), one row per step run:
 
-| Date | Step | Writer | Skills called | Checker · verdict | Lesson | Output |
-|---|---|---|---|---|---|---|
-| 2026-12-02 | UH0.7 | `design` | `directions` | `critic` · pass | none | `directions.md` |
+| Date | Start (-05:00) | End (-05:00) | Step | Writer | Skills called | Checker · verdict | Lesson | Output |
+|---|---|---|---|---|---|---|---|---|
+| 2026-12-02 | 14:05 | 14:31 | UH0.7 | `design` | `directions` | `critic` · pass | none | `directions.md` |
+| 2026-12-02 | 14:32 | 15:10 | UH0.7 STOP: yes | the client | none | none | none | the picked look |
+
+Start and End are local clock time, HH:MM, with the UTC offset once in the header. Date is the
+day of Start. The main session writes the row the moment it spawns the writer (or starts the step
+itself, as at UH0.1 or under the rule 38 flex), with Start from `date +%H:%M` and End blank; it
+fills End from `date +%H:%M` in the same edit that records the last pass, after any fixes it makes
+on that pass. A STOP's row runs from when the packet or option box is sent to the person's answer;
+a wait for an answer mid-step gets its own row, its Step starting "waiting:", and a wait inside a
+step's span is taken out of agent time, not added to it. An End on a later day carries its date
+(`2026-12-06 10:00`); an End earlier than its Start with no date crossed one midnight. A step still
+running has its End blank and "pending" in its Checker cell. A time read back from a transcript or
+a commit, not logged as it happened, starts with `~` (`~14:05`). Nothing is totaled by hand:
+`play/scripts/check-run.mjs` prints the `time:` line under the misses (wall clock, the time agents were busy,
+the work agents did with parallel rows added up, the time waiting on a person, and the time no row
+covers), and `--json` gives the same, row by row, for analytics. Rows dated before 2026-12-07
+aren't held to the times; a run started before then adds the two columns at its next row and
+leaves its old rows' cells blank.
 
 A row whose Writer or Skills differ from the step file says why in the Output cell (a tool the
 agent lacks, a skill that doesn't exist yet). A step re-run adds a row; nothing is edited out.
