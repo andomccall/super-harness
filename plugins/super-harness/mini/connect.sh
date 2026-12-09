@@ -12,7 +12,9 @@
 set -eu
 KIT="$(cd "$(dirname "$0")" && pwd)"; SNAP="${MINI_SNAPSHOT:-$HOME/.mini-kit/snapshot}"
 cmd="${1:-}"; alias_="${2:-}"; [ -n "$cmd" ] && [ -n "$alias_" ] || { sed -n 2,12p "$0"; exit 1; }
-KEY=~/.ssh/${alias_}_ed25519
+# the alias's own IdentityFile when ~/.ssh/config has one, else the name `key` makes
+KEY=$(awk -v a="$alias_" 'tolower($1)=="host"{m=0; for(i=2;i<=NF;i++) if($i==a) m=1} m && tolower($1)=="identityfile"{print $2; exit}' ~/.ssh/config 2>/dev/null)
+KEY="${KEY/#\~/$HOME}"; [ -n "$KEY" ] || KEY=~/.ssh/${alias_}_ed25519
 case "$cmd" in
 key)
   [ -f "$KEY" ] || ssh-keygen -t ed25519 -N "" -C "${alias_}-operator-access" -f "$KEY" >/dev/null

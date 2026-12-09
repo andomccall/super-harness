@@ -44,3 +44,8 @@ IOS=1
 ```
 
 Run `push` again after the admin block and after the client's sign-ins. `check` at the end.
+
+A rule only one mini should carry (it names that client, say) goes on the mini as
+`~/.claude/rules/<name>.mini.md`. The snapshot never holds it, and `bootstrap.sh claude`
+imports it again after replacing `CLAUDE.md`, so a later `push` keeps it. Don't hand-edit a
+mini's `CLAUDE.md`: the next push overwrites it.
