@@ -53,6 +53,13 @@ phase_tools() {
     case $cmd in libpq) cmd=psql;; esac
     has "$cmd" || { brew install "$formula" </dev/null >/dev/null 2>&1 && echo "  installed $formula" || echo "  FAILED $formula"; }
   done < "$KIT/Brewfile"
+  # Docker for local Supabase: colima runs the engine and starts at login (brew services),
+  # so `supabase start` works after a reboot with no app to open.
+  if has colima; then
+    colima status >/dev/null 2>&1 || colima start --cpu 4 --memory 6 --vm-type vz </dev/null >/dev/null 2>&1 || echo "  FAILED colima start"
+    brew services list 2>/dev/null | grep -q '^colima *started' || brew services start colima >/dev/null 2>&1
+  fi
+  grep -q 'colima/default/docker.sock' ~/.zprofile 2>/dev/null || echo 'export DOCKER_HOST="unix://$HOME/.colima/default/docker.sock"' >> ~/.zprofile
   [ -d "/Applications/Google Chrome.app" ] || brew install --cask google-chrome 2>&1 | tail -1
   [ -d /Applications/Claude.app ] || brew install --cask claude 2>&1 | tail -1
   has vercel || npm install -g vercel@latest 2>&1 | tail -1
@@ -60,7 +67,7 @@ phase_tools() {
   mkdir -p ~/.local/bin
   [ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ] && ln -sf /Applications/Tailscale.app/Contents/MacOS/Tailscale ~/.local/bin/tailscale
   [ -d /Applications/Tailscale.app ] || human "Install Tailscale from tailscale.com/download (standalone app, not the App Store one), sign in with the account decided at mini0b, then in the admin console disable key expiry for this machine."
-  for t in git gh node pnpm supabase vercel claude direnv jq psql; do printf "  %-9s %s\n" $t "$(command -v $t >/dev/null && $t --version 2>&1 | head -1 || echo missing)"; done
+  for t in git gh node pnpm supabase vercel claude direnv jq psql docker colima; do printf "  %-9s %s\n" $t "$(command -v $t >/dev/null && $t --version 2>&1 | head -1 || echo missing)"; done
 }
 
 phase_shell() {
