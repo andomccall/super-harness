@@ -22,10 +22,12 @@ STOP: the client signs.
 - mh2.3d Write the client's consent for proof: whether the firm may name them, quote them and show results, and that each public use still needs their yes at mh3.3.
 - mh2.3e Hand the contract to the firm owner to send. On send, move the CRM record to Contract sent; on signature, to Contract signed ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)).
 - mh2.3f Render the 60 second recap at the STOP ([../uh/stop-recap.md](../uh/stop-recap.md)). The packet and audio reach the client only on your send.
+- mh2.3g After the signature, move the run folder where the [glossary](../glossary.md)'s Run folder line puts it, and note
+  the move in `run.md`.
 
 ## Output
 - the STOP packet, `stop-mh2.3.md` ([stop recap](../uh/stop-recap.md))
-- `docs/clients/<slug>/sh2/contract.md` (draft until signed, then the signed copy's link)
+- `<run>/sh2/contract.md` (draft until signed, then the signed copy's link)
 - `stop-mh2.3-recap.m4a`
 
 ## Exit

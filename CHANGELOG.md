@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.11.0
+
+- `uhgo`: one shorthand on any machine. `play/scripts/uh-scan.mjs` checks the machine and the run first (one PASS, FAIL or INFO row each): the plugin installed and current, the play readable, any user copy of a plugin skill or agent whose paths don't resolve on this machine, the archived v1 skills, the repo behind origin, the git author against the owner's email (`--git-email` or the kit's `client.env`), `run.md` and its current step, the last date of each recurring step. It also reads runs kept in the firm's `docs/clients/` and `resume.md`. Its `next:` line names the step (UH0.8 Resume, UH0.0 or the run's current step) or asks one question. The `uh` skill fixes what it can, then runs every owed and due step; STOPs and gates hold.
+- UH0.8 Resume (`play/uh/uh0.8-resume.md`): for a signed client with no run file. It writes `run.md` and `resume.md` from evidence pasted in, marks each earlier step met, past or owed by a closed table, and lists the recurring steps due. A STOP counts as met only on the decider's own words to that question; a moot client STOP goes to the firm owner. The objective carries over only with the client's dated yes; otherwise UH0.2 runs next. Rule 30: a step UH0.8 marks met or past isn't rerun. Rule 37: a resumed client owes only what UH0.8 doesn't mark met or past. UH0.1i fills the CRM for a resumed client.
+- One run folder rule, in the glossary: after signing, `run/` in the client's repo when there is one, in any mode; `<run>/sh3/` moves only when SH3 data handling dh2 allows. SH1 mh1.4a7, SH2 mh2.3g and SH3 mh1.0c4 move it.
+- Client mini kit: `snapshot.sh` leaves out the plugin's own skills and agents and the v1 skills, since a copy beats the plugin and its paths point at the operator's laptop. `bootstrap.sh` prints a FAIL when a marketplace or plugin doesn't install, where before it failed silently. `check.sh` runs the scan.
+
 ## 2.10.2
 
 - Client mini mini2: the Claude app's SSH connection uses the ssh alias `connect.sh host` writes, and a preset on it replaces the laptop's local preset for that client. `connect.sh host` prints the step.

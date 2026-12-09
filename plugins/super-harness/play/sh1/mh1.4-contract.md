@@ -24,7 +24,7 @@ STOP: the client signs. No code before the signature.
 - mh1.4a4 When the builder sends it, move the CRM to Contract sent ([UH0.1](../uh/uh0.1-crm.md)).
 - mh1.4a5 When the client signs, move the CRM to Contract signed, with the date.
 - mh1.4a6 Track Payment received in the CRM; no deposit gate ([UH0.1](../uh/uh0.1-crm.md)).
-- mh1.4a7 After the signature, move the run folder's files into the client's repo and note the move in `run.md`.
+- mh1.4a7 After the signature, move the run folder where the [glossary](../glossary.md)'s Run folder line puts it, and note the move in `run.md`.
 
 ## Do: the Build Hub (mh1.4b)
 - mh1.4b1 Make the Build Hub per [build-hub.md](build-hub.md), in the picked look (`directions.md` § The look), with `plan.md` at the top of Overview.

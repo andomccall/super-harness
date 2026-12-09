@@ -58,13 +58,22 @@ Templates: optional: each template the step fills that its body doesn't link
   in the same pass (rule 36).
 - A rule lives in one file. Every other file links to it, never copies it.
 - An Entry may only name an output of a step that comes earlier in every mode that runs it.
+- A step that marks other steps met carries a closed table, per step, of what counts as met, what
+  makes it past, and whose yes to that step's own question, and pastes the evidence into its
+  Output so a read-only checker can verify it. A step that changes where a run starts lands with
+  `uh0.3` § The order and every Runs in line that says "first" or "every run" (critic, UH0.8, 2026-12-08).
+- A step that adds a status other steps can carry (met, past, moot) updates every rule and skill
+  line that names the old statuses, in the same diff (critic, UH0.8 round 2, 2026-12-08).
+- A condition on a shared rule lands in the rule's own file, and every Do line that carries out
+  that rule links to it in the same diff (critic, UH0.8 round 3, 2026-12-08).
+- A data condition from one harness holds back that harness's subfolder, never the whole run
+  folder (critic, UH0.8 round 4, 2026-12-08).
 - The objective line is specific to the step, never "supports the objective".
 - No em or en dashes. Contractions fine. Light theme only for anything visual.
 
 ## The run folder (outputs land here)
 
-`docs/clients/<slug>/` before signing, the client's repo after; a mode with no SH1 stays in
-`docs/clients/<slug>/` ([UH0.1h](uh/uh0.1-crm.md)). One `run.md` at its top: the mode (which
+`docs/clients/<slug>/` before signing, then where the [glossary](glossary.md)'s Run folder line puts it. One `run.md` at its top: the mode (which
 SHs), the current step per SH, § Open questions (the only place for them, rule 14), the
 link to `objective.md`, and § Step log (rule 38), one row per step run:
 

@@ -32,6 +32,15 @@ with open(sys.argv[2], "w") as f:
     for p, on in s.get("enabledPlugins", {}).items():
         if on: f.write(f"plugin {p}\n")
 PY
+# The super-harness plugin's own skills and agents, and the archived v1 harness skills, never go as
+# copies: a copy in ~/.claude beats the plugin, and its paths point at this laptop. The mini
+# installs the plugin instead (plugins.txt).
+PR=$(python3 -c 'import json,os; j=json.load(open(os.path.expanduser("~/.claude/plugins/installed_plugins.json"))); print((j.get("plugins",j))["super-harness@super-harness"][0]["installPath"])' 2>/dev/null || true)
+LEFT=""
+for s in mh1 mh2 mh3 mh4 shgo $( [ -n "$PR" ] && ls "$PR/skills" ); do [ -e "$C/skills/$s" ] && rm -rf "$C/skills/$s" && LEFT="$LEFT $s"; done
+for a in $( [ -n "$PR" ] && ls "$PR/agents" ); do [ -e "$C/agents/$a" ] && rm -f "$C/agents/$a" && LEFT="$LEFT ${a%.md}"; done
+[ -n "$LEFT" ] && echo "left out (the plugin's own, or the v1 harness):$LEFT"
+[ -z "$PR" ] && echo "WARN: the super-harness plugin isn't installed here, so its skills and agents weren't filtered out"
 git config --global --list 2>/dev/null | grep -vE '^(user\.|credential|gpg|url\.|http\.|include)' | grep -E '^(core|pull|push|init|merge|rebase|fetch|diff)\.' > "$OUT/gitconfig-extra" || true
 
 # a secret anywhere stops the snapshot

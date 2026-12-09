@@ -4,7 +4,7 @@ Serves: both lines in `objective.md`. One discovery per client, before any super
 sales, marketing, the build and the org all start from the same evidence. A
 solo super harness left room for things to be left out, and discovery is critical for sales and
 marketing too.
-Runs in: every run, every mode, after UH0.3 and before [UH0.7](uh0.7-design.md). Entry: UH0.3 done.
+Runs in: every run, every mode (each part [UH0.8](uh0.8-resume.md) didn't mark met), after UH0.3 and before [UH0.7](uh0.7-design.md). Entry: UH0.3 done.
 Agent: per step (writer `scout` on the core; each add-on names its own) · checker `critic`
 Skills: `discovery`
 STOP: none (the access asks in UH0.5q are your sends)
@@ -33,7 +33,7 @@ questions join the UH0.6 batch when they're known before the call.
 
 ## Rules
 
-- One discovery per client, ever. A harness added later runs only its add-on, and refreshes the
+- One discovery per client, ever ([UH0.8](uh0.8-resume.md) marks an earlier one met by its files). A harness added later runs only its add-on, and refreshes the
   stack map rows it touches from the live systems.
 - UH0.7 starts when the core is done and, with SH1 in the mode, SH1 mh1.1i is done (a bought tool gets no board).
 

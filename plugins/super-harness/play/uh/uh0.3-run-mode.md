@@ -12,7 +12,8 @@ STOP: none (the mode is part of the proposal the client signs)
 ## Modes
 
 Any super harness alone, or any combination (decisions). Declared here, up front. Every mode
-runs [UH0 discovery](uh0-discovery.md) and [UH0.7 Design](uh0.7-design.md) first, once per client.
+runs [UH0 discovery](uh0-discovery.md) and [UH0.7 Design](uh0.7-design.md) first, once per client; a signed client
+with no run file enters at [UH0.8 Resume](uh0.8-resume.md), which marks the parts already met.
 
 | Mode | When | Its UH0 discovery add-on | Its first own step after UH0.7 |
 |---|---|---|---|
@@ -28,6 +29,8 @@ SH4 Retain and expand has no add-on and no proposal of its own; where it starts 
 
 ## The order
 
+0. A signed client with no run file: UH0.8 Resume first, then only the steps it marks owed, in
+   this order, with the recurring steps it marks due running beside them.
 1. UH0 discovery core and the add-ons in the mode (SH1's: mh1.1e, f, i; UH0.7 waits on mh1.1i).
 2. UH0.7 Design.
 3. SH1 mh1.1l and mh1.2 when SH1 runs; SH2 mh1 when SH2 runs (files only until signed).

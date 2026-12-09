@@ -64,6 +64,15 @@ echo "== claude"
 if has claude; then claude -p "reply ok" --max-turns 1 </dev/null >/tmp/.mini-claude-check 2>&1 && row PASS "claude cli signed in" "answers over ssh" || row FAIL "claude cli signed in" "$(grep -v '^Warning' /tmp/.mini-claude-check | tail -1) (claude setup-token at the screen, saved to ~/.claude-token)"; fi
 launchctl print gui/$(id -u)/mini.heartbeat >/dev/null 2>&1 && row PASS heartbeat "every 15 min to ~/mini-health" || row FAIL heartbeat "not loaded (bootstrap.sh heartbeat)"
 
+# The play: the uhgo scan from the installed plugin (plugin current, no copy pointing at the laptop,
+# the repo current and committing as the client).
+SCAN=$(python3 -c 'import json,os; j=json.load(open(os.path.expanduser("~/.claude/plugins/installed_plugins.json"))); print((j.get("plugins",j))["super-harness@super-harness"][0]["installPath"]+"/play/scripts/uh-scan.mjs")' 2>/dev/null)
+if [ -n "$SCAN" ] && [ -f "$SCAN" ] && has node; then
+  D=""; [ -f ~/mini-kit/client.env ] && D=$(. ~/mini-kit/client.env; echo "${REPO_DIR:-}")
+  OUT=$(node "$SCAN" "${D:-/tmp}" 2>&1); echo "$OUT" | grep -vE '^(next:|$)'
+  FAILS=$((FAILS + $(echo "$OUT" | grep -c '^FAIL ')))
+else echo "== play"; row FAIL "super-harness plugin" "not installed: claude plugin marketplace add andomccall/super-harness, then claude plugin install super-harness@super-harness"; fi
+
 echo "== xcode and app store"
 XS=$(xcode-select -p 2>/dev/null)
 if [ -d /Applications/Xcode.app ]; then

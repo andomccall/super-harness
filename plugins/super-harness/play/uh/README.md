@@ -4,7 +4,7 @@ Three loops, each made of micro loops. "Ultra harness" names the run, never a pr
 
 | Loop | Micro loops |
 |---|---|
-| UH0 Front door | UH0.0 to UH0.7, below, once per client |
+| UH0 Front door | UH0.0 to UH0.7, below, once per client (UH0.8 Resume for a signed client with no run file) |
 | UH1 Win and build | [SH1 Build](../sh1/README.md), [SH2 Sales and marketing](../sh2/README.md) |
 | UH2 Scale | [SH3 Team and scale](../sh3/README.md), [SH4 Retain and expand](../sh4/README.md), which closes back to UH0 |
 
@@ -25,6 +25,7 @@ Each super harness runs alone or in any combination, in the order UH0.3 declares
 | UH0.5 Intake | [uh0.5-intake.md](uh0.5-intake.md) |
 | UH0.6 The interview | [uh0.6-interview.md](uh0.6-interview.md) |
 | UH0.7 Design: the boards and the client's pick | [uh0.7-design.md](uh0.7-design.md) |
+| UH0.8 Resume: a signed client with no run file, in place of the steps it marks met or past | [uh0.8-resume.md](uh0.8-resume.md) |
 
 ## Used at every step
 
@@ -38,8 +39,7 @@ Each super harness runs alone or in any combination, in the order UH0.3 declares
 
 ## The run folder
 
-`docs/clients/<slug>/` before signing, the client's repo after (a mode with no SH1 stays in
-`docs/clients/<slug>/` for its whole life, UH0.1h). At its top: `run.md` (mode, the current step
+`docs/clients/<slug>/` before signing, then where the [glossary](../glossary.md)'s Run folder line puts it. At its top: `run.md` (mode, the current step
 per harness, § Open questions) and `objective.md`. Every output a step names lands here.
 
 ## Reporting

@@ -59,6 +59,8 @@ Every mode:
   [mh1.0d-addendum.md](mh1.0d-addendum.md) goes out until it's signed.
 - SH3 mh1.0c2 Move the CRM phase to Contract signed, with the date.
 - SH3 mh1.0c3 Write SH3's size and current step (`SH3 mh1.0d`) into `run.md`.
+- SH3 mh1.0c4 Move the run folder where the [glossary](../glossary.md)'s Run folder line puts it
+  (`sh3/` only when [data handling](data-handling.md) dh2 allows), and note the move in `run.md`.
 
 ## Output
 - `<run>/sh3/intake.md`: the add-on's answers, each beside the UH0 discovery core file it builds on

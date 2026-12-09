@@ -2,7 +2,7 @@
 
 ## Labels
 `mh1.1e` is mini harness 1, step 1, sub-step e. SH2 and SH3 labels always carry the prefix
-(`SH2 mh1.3d`), because `mh1` alone means SH1. UH steps: `UH0.0` to `UH0.7`, all inside the UH0 Front door loop
+(`SH2 mh1.3d`), because `mh1` alone means SH1. UH steps: `UH0.0` to `UH0.8`, all inside the UH0 Front door loop
 (sub-steps `UH0.4a`, `UH0.7a`). `UH1` and `UH2` are loops, never steps. Running a mini harness by name (`mh1`,
 `SH2 mh3`) runs every step and sub-step under it, in order. Labels are addresses for finding
 and editing, never a menu to skip from.
@@ -48,7 +48,8 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 - **UH, the ultra harness:** three loops, each made of micro loops. A run name,
   never a price: the price is a flat size tier (SH1 mh1.3b).
 - **UH0 Front door:** UH0.0 to UH0.7, once per client: profile, CRM, objective, run mode,
-  discovery, the picked look.
+  discovery, the picked look. UH0.8 Resume stands in for the parts already met when a signed
+  client has no run file.
 - **UH1 Win and build:** SH1 Build and SH2 Sales and marketing.
 - **UH2 Scale:** SH3 Team and scale and SH4 Retain and expand; SH4 closes back to UH0 for the next build.
 - **SH4 Retain and expand:** support, renewals, new builds and referrals after launch.
@@ -63,8 +64,8 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 - **STOP:** Show The Owner Progress. A step that's genuinely a person's ([gates.md](gates.md)).
 - **Gate:** an action no agent takes alone ([gates.md](gates.md)).
 - **Override:** a logged line that lets a STOP be skipped ([uh/overrides.md](uh/overrides.md)).
-- **Run folder:** `docs/clients/<slug>/` before signing, the client's repo after (a mode with no
-  SH1 stays in `docs/clients/<slug>/`); `run.md` and `objective.md` at its top.
+- **Run folder:** `docs/clients/<slug>/` before signing; after signing, `run/` in the client's repo when the client has one, in any mode; with no client repo it stays in `docs/clients/<slug>/`. One exception: `<run>/sh3/` moves only when [SH3 data handling](sh3/data-handling.md) dh2 allows, else it stays in `docs/clients/<slug>/sh3/`. `run.md` and
+  `objective.md` at its top.
 - **Open questions:** one place only, `run.md` § Open questions, each with a default (rule 14).
 - **Objective:** the short term and long term lines every step serves ([uh/uh0.2-objective.md](uh/uh0.2-objective.md)).
 - **Phase bar:** Prospect, Proposal sent, Contract sent, Contract signed, Payment received.
@@ -77,4 +78,5 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 ## Shorthand
 - `mhNgo`: run that mini to its end with no check-ins; STOPs and gates still hold.
 - `SHgo`: run a whole super harness to its end the same way.
+- `uhgo`: run `uh-scan.mjs` on this machine and fix each FAIL row it can (install or update the plugin, move a stale copy to `~/.claude/spares/`, pull); name the rest as blocks, and never change the git identity to clear a row. On a machine with no plugin yet, first: `claude plugin marketplace add andomccall/super-harness`, then `claude plugin install super-harness@super-harness`, in a new session after. Then run the step it names (UH0.8 Resume for a signed client with no run file, UH0.0 for a new one, else the run's current step; on "ask", one question to the person) and go on through every owed and due step like `SHgo`. STOPs and gates still hold.
 - `Ngo` (`4go`, `go4`): take the work to ship stage N (1 Branch, 2 Push, 3 Merge, 4 Deploy).
