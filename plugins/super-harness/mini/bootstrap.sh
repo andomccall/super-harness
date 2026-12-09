@@ -150,8 +150,11 @@ phase_repo() {
     local web="."; [ -f vercel.json ] || { for d in web app apps/web; do [ -f "$d/package.json" ] && web=$d && break; done; }
     [ -f .env.local ] || { (cd "$web" && vercel link --yes >/dev/null 2>&1 && vercel env pull .env.local --yes >/dev/null 2>&1 && echo "env pulled from Vercel into $web/.env.local"); }
   fi
+  # install only into a fresh checkout: npm ci deletes node_modules first, which breaks a build or
+  # session already running in this repo. Packages after that are the build's job, not the kit's.
   local pkg; for pkg in package.json web/package.json; do [ -f "$pkg" ] || continue; local d; d=$(dirname "$pkg")
-    if [ -f "$d/pnpm-lock.yaml" ]; then (cd "$d" && pnpm install --frozen-lockfile >/dev/null 2>&1 && echo "pnpm install ok in $d")
+    if [ -d "$d/node_modules" ]; then echo "node_modules already in $d: install skipped"
+    elif [ -f "$d/pnpm-lock.yaml" ]; then (cd "$d" && pnpm install --frozen-lockfile >/dev/null 2>&1 && echo "pnpm install ok in $d")
     elif [ -f "$d/package-lock.json" ]; then (cd "$d" && npm ci >/dev/null 2>&1 && echo "npm ci ok in $d"); fi; done
   git log -1 --format="repo at %h, last author %an <%ae>"
 }
