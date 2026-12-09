@@ -9,7 +9,7 @@ set up from the operator's current Claude Code setup, every login the client's.
 | `connect.sh` | the operator's laptop | `key` makes the access key and prints the client's one paste line; `host` adds the ssh alias; `push` copies kit, snapshot and `client.env` and runs bootstrap; `check` runs the check over ssh |
 | `bootstrap.sh` | the mini | phases `admin tools shell ssh repo claude heartbeat xcode check`; each skips what's done; prints the admin block and the client's sign-ins instead of doing them |
 | `check.sh` | the mini | one PASS, FAIL or INFO row per item; exits with the FAIL count |
-| `Brewfile` | the mini | git, gh, node, pnpm, supabase, direnv, jq, psql, ffmpeg, mas, xcodes (Chrome and Claude install only when missing) |
+| `Brewfile` | the mini | git, gh, node, pnpm, supabase, direnv, jq, psql, ffmpeg, mas, xcodes, docker and colima (the engine for `supabase start`, no Docker Desktop; starts at login) (Chrome and Claude install only when missing) |
 
 The order, end to end:
 

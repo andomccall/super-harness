@@ -12,5 +12,8 @@ brew "libpq"      # psql, pg_dump for database reads and backups
 brew "ffmpeg"     # screen recordings, audio recaps
 brew "mas"        # App Store installs from the command line (Xcode)
 brew "xcodes"     # Xcode versions and iOS simulator runtimes
+brew "colima"     # the Docker engine in a small VM, no Docker Desktop (no GUI, no license screen)
+brew "docker"     # docker CLI, talks to colima; `supabase start` needs it for the local database
+brew "docker-compose"
 
 # Apps (Chrome, Claude) install in bootstrap.sh only when missing, so a hand-installed app never fails the bundle.

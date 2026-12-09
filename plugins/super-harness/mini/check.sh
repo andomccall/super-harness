@@ -37,6 +37,8 @@ echo "== tools"
 has brew && row PASS brew "$(brew --version | head -1)" || row FAIL brew "not installed (admin block)"
 for t in git gh node pnpm supabase vercel claude direnv jq psql ffmpeg; do case $t in
   node|claude|pnpm|supabase|vercel|direnv|jq) tool $t --version;; psql) tool psql --version;; ffmpeg) tool ffmpeg -version;; *) tool $t --version;; esac; done
+for t in docker colima; do tool $t --version; done
+has docker && { docker info >/dev/null 2>&1 && row PASS "docker engine" "$(docker info --format '{{.ServerVersion}}' 2>/dev/null) via colima" || row FAIL "docker engine" "not running (colima start; brew services start colima)"; }
 for a in "Claude" "Google Chrome"; do [ -d "/Applications/$a.app" ] && row PASS "$a app" installed || row FAIL "$a app" missing; done
 grep -q 'direnv hook' ~/.zshrc 2>/dev/null && row PASS "direnv hook" "~/.zshrc" || row FAIL "direnv hook" "missing in ~/.zshrc"
 
