@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.2
+
+- Client mini mini2: the Claude app's SSH connection uses the ssh alias `connect.sh host` writes, and a preset on it replaces the laptop's local preset for that client. `connect.sh host` prints the step.
+
 ## 2.10.1
 
 - `snapshot.sh` never takes a `*.local.md` file or a CLAUDE.md import of one, so the operator's machine map, prices and other laptop-only notes stay off a client's mini.

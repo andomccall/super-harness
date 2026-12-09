@@ -45,7 +45,11 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
     operator.
   - mini1c Paste the operator's access line (`connect.sh key <alias>` prints it). It prints
     `MINI READY`.
-- mini2 From the laptop: `connect.sh host <alias> <tailscale-ip> <user>`, then write
+- mini2 From the laptop: `connect.sh host <alias> <tailscale-ip> <user>` writes the ssh alias
+  (Tailscale address, user, key) into `~/.ssh/config`. In the operator's Claude app, add an SSH
+  connection with that alias as its host (no URL or password is typed: the alias carries them)
+  and save a preset on it whose default folder is the repo on the mini; retire any local preset
+  for this client on the laptop. Then write
   `client.env` (CLIENT_SLUG, GIT_NAME, GIT_EMAIL, GH_USER, REPO, IOS; no secrets) and run
   `connect.sh push <alias> client.env`. Add `--strip-names` to leave out snapshot files that name
   another client. Bootstrap runs every phase it can and prints the rest.
