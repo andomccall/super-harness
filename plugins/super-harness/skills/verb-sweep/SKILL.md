@@ -16,7 +16,7 @@ Run its Do lines in order. Where this skill and the step differ, the step wins.
    roles, empty, loading, broken, phone, in or out.
 3. Fill the verbs from the step's list (mh1.2c2 to mh1.2c6), roles from `people-access.md`.
 4. Every out verb goes on `scope.md`'s cut list by name.
-5. At mh3.4, rerun against the live app: open each thing in the running app (built-in browser,
+5. At mh3.4, rerun against the live app: open each thing in the running app (Google Chrome via Claude in Chrome,
    signed in as the role) and mark each in verb as works or fails, with the date.
 
 ## Check before handing to the critic
