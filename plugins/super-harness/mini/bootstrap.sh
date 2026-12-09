@@ -112,7 +112,22 @@ phase_claude() {
   done
   if [ -f "$SNAP/claude/settings.json" ]; then
     [ -f ~/.claude/settings.json ] && cp ~/.claude/settings.json ~/.claude/settings.json.pre-kit-$TODAY
-    sed "s#__HOME__#$HOME#g" "$SNAP/claude/settings.json" > ~/.claude/settings.json
+    # merge, don't replace: the snapshot wins where both set a value, and what only this mini has
+    # (autoMode, a defaultMode its build loop needs, its own allow or deny lines) stays
+    sed "s#__HOME__#$HOME#g" "$SNAP/claude/settings.json" | python3 -c '
+import json, os, sys
+snap = json.load(sys.stdin); p = os.path.expanduser("~/.claude/settings.json")
+try: mini = json.load(open(p))
+except Exception: mini = {}
+def merge(s, m):
+    if isinstance(s, dict) and isinstance(m, dict):
+        return {**{k: v for k, v in m.items() if k not in s}, **{k: merge(v, m[k]) if k in m else v for k, v in s.items()}}
+    if isinstance(s, list) and isinstance(m, list):
+        return s + [x for x in m if x not in s]
+    return s
+json.dump(merge(snap, mini), open(p, "w"), indent=2)
+kept = sorted(k for k in mini if k not in snap)
+if kept: print("  kept mini-only settings: " + ", ".join(kept))'
   fi
   if has claude && [ -f "$SNAP/plugins.txt" ]; then
     while read -r kind a b; do case $kind in
