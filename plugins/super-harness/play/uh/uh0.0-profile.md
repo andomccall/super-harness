@@ -2,7 +2,7 @@
 
 Serves: both lines in `objective.md`, before there is one: the first call starts from what's
 public, so the meeting goes straight to what only the client knows.
-Runs in: every run, every mode, first, before the CRM record. Entry: a company name and its site
+Runs in: every run, every mode, first (unless [UH0.8](uh0.8-resume.md) marked it met or past), before the CRM record. Entry: a company name and its site
 or one public link.
 Agent: writer `scout` (public sources only; never signs in, never contacts anyone) · checker `critic`
 Skills: none (Apify actors for social counts)

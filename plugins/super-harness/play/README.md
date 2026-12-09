@@ -9,7 +9,7 @@ Index: [uh/README.md](uh/README.md).
 
 | Loop | What it does | Its micro loops |
 |---|---|---|
-| **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below |
+| **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below (UH0.8 for a signed client with no run file) |
 | **UH1 Win and build** | win the client and build the software | [SH1 Build](sh1/README.md), [SH2 Sales and marketing](sh2/README.md) |
 | **UH2 Scale** | run the organization, then keep and grow the client | [SH3 Team and scale](sh3/README.md), [SH4 Retain and expand](sh4/README.md) |
 
@@ -28,6 +28,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | UH0.3 | The run mode: which super harnesses, in what order | [uh/uh0.3-run-mode.md](uh/uh0.3-run-mode.md) |
 | UH0.4 to UH0.6 | Discovery: the starting point, intake, the interview, then each harness's add-on | [uh/uh0-discovery.md](uh/uh0-discovery.md) |
 | UH0.7 | Design: the boards, and the client picks the look | [uh/uh0.7-design.md](uh/uh0.7-design.md) |
+| UH0.8 | Resume: a signed client with no run file, marked met, past or owed from evidence | [uh/uh0.8-resume.md](uh/uh0.8-resume.md) |
 
 ## Shared, written once
 

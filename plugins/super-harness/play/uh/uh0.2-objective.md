@@ -2,7 +2,8 @@
 
 Serves: both: it writes the short term and long term lines every other step's Serves line names,
 so a step that can't say which line it moves doesn't run.
-Runs in: every run, every mode, before any super harness starts. Entry: UH0.1 done.
+Runs in: every run, every mode, before any super harness starts. Entry: UH0.1 done, or [UH0.8](uh0.8-resume.md)
+written (a resumed client's objective doesn't wait on the CRM record).
 Agent: writer `scout` · checker `critic` (and `ledger` when a line is a number)
 Skills: `objective` · `discovery` (the owner brief only) · `recap` (the STOP)
 STOP: the client agrees the objective (the firm owner for the firm's own runs)

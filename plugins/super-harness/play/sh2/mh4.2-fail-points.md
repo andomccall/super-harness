@@ -8,7 +8,7 @@ Skills: `observe` (the method only, scoped to this run)
 STOP: none
 
 ## Input
-- the run folder `docs/clients/<slug>/sh2/` (every file and its git history)
+- the run folder's `sh2/` (`<run>/sh2/`, wherever [UH0.1h](../uh/uh0.1-crm.md) puts the run; every file and its git history)
 - `run.md` § Open questions, `overrides.md`; the fail point rows seeded at mh1 with the run's known risks
 - `post.md` Results
 

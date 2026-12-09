@@ -7,7 +7,7 @@ Four mini harnesses, one file per step. This page is the index only; the detail 
 Shared rules live once: [rules](../rules.md), [gates](../gates.md), [lanes](../lanes.md),
 [design rules](../design-rules.md), [glossary](../glossary.md).
 
-## Before SH1: the UH0 Front door (UH0.0 to UH0.7)
+## Before SH1: the UH0 Front door (UH0.0 to UH0.7, or UH0.8 Resume)
 
 Every run starts at [UH0](../uh/README.md), whatever the mode: the public profile
 ([UH0.0](../uh/uh0.0-profile.md)), the client in the CRM

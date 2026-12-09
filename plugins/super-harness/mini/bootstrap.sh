@@ -129,10 +129,12 @@ json.dump(merge(snap, mini), open(p, "w"), indent=2)
 kept = sorted(k for k in mini if k not in snap)
 if kept: print("  kept mini-only settings: " + ", ".join(kept))'
   fi
-  if has claude && [ -f "$SNAP/plugins.txt" ]; then
-    while read -r kind a b; do case $kind in
-      marketplace) claude plugin marketplace add "$a" >/dev/null 2>&1 && echo "  marketplace $a";;
-      plugin) claude plugin install "$a" >/dev/null 2>&1 && echo "  plugin $a";; esac; done < "$SNAP/plugins.txt"
+  if [ -f "$SNAP/plugins.txt" ]; then
+    if has claude; then
+      while read -r kind a b; do case $kind in
+        marketplace) if claude plugin marketplace add "$a" >/dev/null 2>&1 || claude plugin marketplace update "${a##*/}" >/dev/null 2>&1; then echo "  marketplace $a"; else echo "  FAIL marketplace $a: run claude plugin marketplace add $a (is claude signed in?)"; fi;;
+        plugin) if claude plugin install "$a" >/dev/null 2>&1; then echo "  plugin $a"; else echo "  FAIL plugin $a: run claude plugin install $a (is claude signed in?)"; fi;; esac; done < "$SNAP/plugins.txt"
+    else echo "  FAIL plugins: claude isn't on PATH yet, so none installed; run bootstrap.sh claude again after tools"; fi
   fi
   echo "harness: $(ls ~/.claude/rules | grep -c '\.md$') rules, $(ls ~/.claude/agents 2>/dev/null | grep -c '\.md$') agents, $(ls ~/.claude/skills | wc -l | tr -d ' ') skills"
   human "Sign Claude in at the mini's screen: open the Claude app (Code tab) and sign in with the account decided at mini0d; then in Terminal run claude setup-token (it opens a browser to approve) and save the token it prints for ssh sessions: echo 'export CLAUDE_CODE_OAUTH_TOKEN=<token>' > ~/.claude-token; chmod 600 ~/.claude-token (the person at the mini types it). Turn on Remote Control for its sessions."

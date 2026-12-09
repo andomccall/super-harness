@@ -29,8 +29,8 @@ second at the OMI bar, with the day-one org chart (mh1.1) as its baseline.
   else SH2 mh2.2 and mh2.3). The add-on (mh1.0a) runs before that proposal; mh1.0c on runs
   after the signature.
 - **Added later:** a client already through UH0 discovery runs only the add-on, then the ring.
-- **Where the run lives:** `<run>` is `docs/clients/<slug>/`. With no SH1 there's no client
-  repo, so it stays there for its whole life. SH3's outputs land in `<run>/sh3/`; raw exports
+- **Where the run lives:** `<run>` is where the [glossary](../glossary.md)'s Run folder line puts it;
+  `<run>/sh3/` moves into a client's repo only when [data handling](data-handling.md) dh2 allows. SH3's outputs land in `<run>/sh3/`; raw exports
   only in `<run>/sh3/sources/`, git-ignored ([data handling](data-handling.md)).
 - **Open items:** one place, `run.md` § Open questions.
 - **Agents:** writer `operator` on every step. Checkers `ledger` (numbers), `compliance`

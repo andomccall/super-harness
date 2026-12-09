@@ -19,7 +19,7 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
 
 ## Run modes
 
-- **Any mode with SH2**, solo or combo: the UH0 Front door (UH0.0 to UH0.7) runs once for the client; mh1.0
+- **Any mode with SH2**, solo or combo: the UH0 Front door (UH0.0 to UH0.7, or UH0.8 Resume for a signed client with no run file) runs once for the client; mh1.0
   runs whenever SH2 is in the mix. A client who adds SH2 later runs only mh1.0.
 - **One proposal, one contract.** SH2 alone: mh2.2 and mh2.3 write `sh2/proposal.md` and
   `sh2/contract.md`. With SH1 in the mix: SH1 mh1.3 and mh1.4 write the run's one

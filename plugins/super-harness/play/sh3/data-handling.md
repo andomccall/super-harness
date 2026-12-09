@@ -18,8 +18,9 @@ STOP: none (narrowing or revoking a connector is the owner's or their admin's cl
 - SH3 dh1 Keep sources in storage the client owns: their Drive, their accounting system, their
   payroll provider.
 - SH3 dh2 Put any copy that has to sit on disk to be read in `<run>/sh3/sources/`, ignored by
-  `<run>/sh3/.gitignore`, which is committed before the first export is asked for. With no
-  SH1 there's no client repo: the run stays in `docs/clients/<slug>/` for its whole life.
+  `<run>/sh3/.gitignore`, which is committed before the first export is asked for. `<run>/sh3/`
+  moves into the client's repo only when that repo is private and every collaborator is the owner's
+  own people; else it stays in `docs/clients/<slug>/sh3/` while the rest of the run moves.
 - SH3 dh3 Cite a source by path and date in every file `operator` writes. Never copy it.
 - SH3 dh4 Write aggregates only: totals, counts, ratios, bands by label. These are field names
   only, never values: one person's pay, SSN, date of birth, home address, bank, account,

@@ -1,6 +1,6 @@
 ---
 name: uh
-description: Route and run the Super Harness (the ultra harness, UH), the play for winning, building, running and keeping a client. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 mh2.1, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a pitch or proposal, a contract, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
+description: Route and run the Super Harness (the ultra harness, UH), the play for winning, building, running and keeping a client. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "uhgo", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 mh2.1, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a pitch or proposal, a contract, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
 ---
 
 # Run the UH
@@ -17,20 +17,36 @@ The play is too big to read whole. Read the registry, then one step file.
 A label is an address. `SH3 mh2.2b` reads: SH3 (the super harness: SH1 Build, SH2 Sales and
 marketing, SH3 Team and scale, SH4 Retain and expand), mh2 (mini harness 2 of 4: Prelim, Pre,
 Dev or Post for SH1, its own four phases for the others), .2 (step 2 of that mini harness),
-b (sub-step b, a Do line in that step's file). UH0.0 to UH0.7 are the front door every run
-starts with, in order; P1 to P5 are price and terms. Look the step up in the registry, then
+b (sub-step b, a Do line in that step's file). UH0.0 to UH0.7 are the front door every new run
+starts with, in order (UH0.8 Resume stands in for what's met when a signed client has no run file); P1 to P5 are price and terms. Look the step up in the registry, then
 read its file for the sub-step's own line before saying what it is.
+
+## uhgo: scan, then run only what's due
+
+Scan this machine and the client's repo first, on any machine:
+
+```bash
+node ${CLAUDE_PLUGIN_ROOT}/play/scripts/uh-scan.mjs <client repo>
+```
+
+Fix each FAIL row it can: install or update the plugin, move a stale copy to `~/.claude/spares/`
+(never delete it), pull. Name the rest as blocks (a login, the owner's identity); never change the git identity to clear
+a row. Then run the
+step its `next:` line names (on "ask", ask the person, one question) and go on through every owed and due step, one at a time under
+rule 38. STOPs and gates still hold. A step UH0.8 marked met or past isn't rerun (rule 30).
 
 ## 1. Find the step
 
 - A run exists: open its `run.md`. The next step is the one it names (each step writes it, as
   UH0.4g does); if none is named, it's the registry row after the last § Step log row whose
-  verdict is pass. A failed row's step runs again first. A run with no `run.md` starts at UH0.0.
+  verdict is pass. A failed row's step runs again first. A run with no `run.md` starts at
+  UH0.0 for a new client, or at UH0.8 Resume for a signed client (`uh-scan.mjs` says which, or
+  asks).
 - Running a mini harness runs every step and sub-step under it, in order; a label is never a
   menu to skip from (rule 30). A run runs only the super harnesses its mode names (UH0.3).
 - Someone names a label: that's the step. A sub-step (SH1 mh1.3b4, UH0.4h) runs from its parent
   file (mh1.3, UH0.4).
-- Every run starts at UH0.0 (the profile), then UH0.1 (the CRM record), UH0.2 (the objective).
+- Every new run starts at UH0.0 (the profile), then UH0.1 (the CRM record), UH0.2 (the objective).
 - Someone names a situation, not a label: read the registry (Read the whole file; it's small)
   and match the Name, Runs in and Output columns, then the step files' Runs in lines, and name the step with its label before acting.
   Examples: no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the

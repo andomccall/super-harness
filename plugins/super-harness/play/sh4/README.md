@@ -21,14 +21,15 @@ already signed. Its first step, mh1.1, starts the day the run's first delivery i
   signed contract that carries a monthly tier and § 4b Support and renewal. A contract without them
   gets an amendment first (contract template § 8b, through SH1 mh1.3 and mh1.4); the client signing
   it is their yes to the mode. It runs UH0.0 to UH0.7 first like any mode ([rule 37](../rules.md); UH0.7
-  has zero boards unless a new screen is drawn). A client with no contract starts a new run at
+  has zero boards unless a new screen is drawn), or [UH0.8 Resume](../uh/uh0.8-resume.md) in their
+  place when the client has no run file yet. A client with no contract starts a new run at
   UH0.0 for a build, never SH4.
 
 ## Run modes
 
 - **In a combo:** declared at UH0.3. SH4 runs beside each harness's own mh4; it never replaces
   SH1 mh4.4, SH2 mh4 or SH3 mh4.
-- **Where it lives:** `<run>/sh4/` (the client's repo when SH1 runs, else `docs/clients/<slug>/`).
+- **Where it lives:** `<run>/sh4/` (the client's repo `run/` when the client has a repo, else `docs/clients/<slug>/`).
   A step that runs more than once dates its output: `renewal-YYYY-MM-DD.md`, `stop-sh4-mh3.1-YYYY-MM-DD.md`.
 - **Open items:** one place, `run.md` § Open questions.
 - **Access:** every system SH4 reads is the client's, read through access the client granted at
