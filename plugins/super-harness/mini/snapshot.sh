@@ -7,15 +7,16 @@
 #       one client name per line: lists every snapshot file that names one, so a client's mini
 #       never carries another client's name unless you choose it
 #
+# Never takes a *.local.md file (the operator's machine map, prices, anything laptop-only).
 # Takes: ~/.claude CLAUDE.md, rules, agents, skills, hooks the settings use, settings.json (home
 # path made portable), the plugin list, extra global git settings. Leaves: sessions, memory,
 # history, credentials, anything per machine. Stops if it finds anything shaped like a secret.
 set -eu
 OUT="${1:-$HOME/.mini-kit/snapshot}"; C="$OUT/claude"; NAMES_FILE="${NAMES_FILE:-$HOME/.mini-kit/client-names.txt}"
 rm -rf "$OUT"; mkdir -p "$C"
-cp ~/.claude/CLAUDE.md "$C/"
+grep -v '^@.*\.local\.md$' ~/.claude/CLAUDE.md > "$C/CLAUDE.md"   # laptop-only imports stay home
 for d in rules agents skills hooks; do
-  [ -d ~/.claude/$d ] && rsync -a --exclude '*.mini-*' --exclude '*.pre-kit-*' --exclude synced --exclude '.DS_Store' --exclude '__pycache__' ~/.claude/$d "$C/"
+  [ -d ~/.claude/$d ] && rsync -a --exclude '*.local.md' --exclude '*.mini-*' --exclude '*.pre-kit-*' --exclude synced --exclude '.DS_Store' --exclude '__pycache__' ~/.claude/$d "$C/"
 done
 python3 - "$C/settings.json" "$OUT/plugins.txt" <<'PY'
 import json, os, sys
