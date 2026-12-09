@@ -15,7 +15,7 @@ Budget: the run's frozen budget (SH1 mh2.4), else `${CLAUDE_PLUGIN_ROOT}/play/de
    npx -y lighthouse <url> --only-categories=performance --form-factor=mobile --output=json --output-path=./lh.json --quiet --chrome-flags="--headless"
    ```
    Read LCP, TBT (stands in for INP in a lab run), CLS and total bytes from the JSON.
-3. Signed-in pages: measure in the built-in browser with the operator signed in (never enter a password):
+3. Signed-in pages: measure in Google Chrome (Claude in Chrome) with the operator signed in (never enter a password):
    `performance.getEntriesByType('navigation')` and the LCP entry. If nobody's signed in, record
    it as a blocker with the one sign-in step.
 4. API: time the routes the page calls (`curl -w '%{time_total}'`), 3 runs.
