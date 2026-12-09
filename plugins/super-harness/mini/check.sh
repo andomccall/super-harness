@@ -65,6 +65,27 @@ echo "== claude"
 [ -f ~/.claude/CLAUDE.md ] && row PASS "harness" "CLAUDE.md, $(ls ~/.claude/rules 2>/dev/null | grep -c '\.md$') rules, $(ls ~/.claude/agents 2>/dev/null | grep -c '\.md$') agents, $(ls ~/.claude/skills 2>/dev/null | wc -l | tr -d ' ') skills" || row FAIL "harness" "no ~/.claude/CLAUDE.md (bootstrap.sh claude)"
 if has claude; then claude -p "reply ok" --max-turns 1 </dev/null >/tmp/.mini-claude-check 2>&1 && row PASS "claude cli signed in" "answers over ssh" || row FAIL "claude cli signed in" "$(grep -v '^Warning' /tmp/.mini-claude-check | tail -1) (claude setup-token at the screen, saved to ~/.claude-token)"; fi
 launchctl print gui/$(id -u)/mini.heartbeat >/dev/null 2>&1 && row PASS heartbeat "every 15 min to ~/mini-health" || row FAIL heartbeat "not loaded (bootstrap.sh heartbeat)"
+S=~/.claude/settings.json
+if [ -f $S ]; then python3 -c 'import json,os,sys; s=json.load(open(os.path.expanduser("~/.claude/settings.json"))); sys.exit(0 if s.get("hooks",{}).get("PreToolUse") and s.get("permissions",{}).get("deny") else 1)' \
+  && row PASS "claude settings" "kit hooks and deny list in place" || row FAIL "claude settings" "no kit hooks or deny list (bootstrap.sh claude)"
+else row FAIL "claude settings" "no ~/.claude/settings.json (bootstrap.sh claude)"; fi
+L=$(. ~/mini-kit/client.env 2>/dev/null; echo "${LOOP:-1}")
+if [ "$L" = 1 ]; then
+  has tmux || row FAIL tmux "not installed (bootstrap.sh tools)"
+  if [ -f ~/ops/build-loop/run.sh ]; then
+    T=$(tail -1 ~/ops/build-loop/progress.log 2>/dev/null | cut -c1-60)
+    tmux has-session -t build 2>/dev/null && row PASS "build loop" "tmux build up; last: ${T:-no ticks yet}" || row FAIL "build loop" "tmux session build not running (~/ops/build-loop/start.sh)"
+  else row FAIL "build loop" "not set up (bootstrap.sh loop)"; fi
+fi
+
+echo "== screen"
+[ "$(defaults -currentHost read com.apple.screensaver idleTime 2>/dev/null)" = 0 ] && row PASS "screen saver" off || row FAIL "screen saver" "on (bootstrap.sh quiet)"
+python3 - <<'WP' 2>/dev/null && row PASS "still wallpaper" "no video on login or lock" || row FAIL "still wallpaper" "aerial or default (moving) wallpaper: System Settings > Wallpaper, a still picture"
+import plistlib, os, sys
+d = plistlib.load(open(os.path.expanduser("~/Library/Application Support/com.apple.wallpaper/Store/Index.plist"), "rb"))
+a = d.get("AllSpacesAndDisplays", {})
+sys.exit(1 if [c for k in ("Linked", "Desktop") for c in a.get(k, {}).get("Content", {}).get("Choices", []) if c.get("Provider") in ("default", "com.apple.wallpaper.choice.aerials")] else 0)
+WP
 
 # The play: the uhgo scan from the installed plugin (plugin current, no copy pointing at the laptop,
 # the repo current and committing as the client).

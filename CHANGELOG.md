@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.12.0
+
+- Client mini kit: the build loop is part of the kit (`mini/loop/`, phase `loop`). The worker runs in tmux session `build`, starts at login (`mini.buildloop`), works `.claude/build-queue/` in the repo (`LOOP.md`) and stops after three quick exits, texting `OPERATOR_PHONE` when it's set. `LOOP=0` in `client.env` turns it off; a loop already set up on a mini is never replaced. `tmux` joins the Brewfile.
+- Client mini kit: phase `quiet` turns the screen saver off, and the check fails on an aerial or default wallpaper, so a build mini's login and lock screen show a still picture, not video (client-mini mini4f).
+- `check.sh` fails when `~/.claude/settings.json` lacks the kit's hooks or deny list, which a partial `bootstrap.sh claude` left unnoticed before; and reports tmux, the build loop, the screen saver and the wallpaper.
+- Client mini kit: Docker via colima in the Brewfile and `bootstrap.sh tools`, so `supabase start` works on every build machine.
+
 ## 2.11.0
 
 - `uhgo`: one shorthand on any machine. `play/scripts/uh-scan.mjs` checks the machine and the run first (one PASS, FAIL or INFO row each): the plugin installed and current, the play readable, any user copy of a plugin skill or agent whose paths don't resolve on this machine, the archived v1 skills, the repo behind origin, the git author against the owner's email (`--git-email` or the kit's `client.env`), `run.md` and its current step, the last date of each recurring step. It also reads runs kept in the firm's `docs/clients/` and `resume.md`. Its `next:` line names the step (UH0.8 Resume, UH0.0 or the run's current step) or asks one question. The `uh` skill fixes what it can, then runs every owed and due step; STOPs and gates hold.

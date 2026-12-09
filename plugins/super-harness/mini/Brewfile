@@ -8,6 +8,7 @@ brew "pnpm"
 brew "supabase/tap/supabase"
 brew "direnv"
 brew "jq"
+brew "tmux"       # the build loop runs in tmux session `build`, attachable over ssh
 brew "libpq"      # psql, pg_dump for database reads and backups
 brew "ffmpeg"     # screen recordings, audio recaps
 brew "mas"        # App Store installs from the command line (Xcode)

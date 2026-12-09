@@ -7,9 +7,10 @@ set up from the operator's current Claude Code setup, every login the client's.
 |---|---|---|
 | `snapshot.sh` | the operator's laptop | freezes `~/.claude` (CLAUDE.md, rules, agents, skills, hooks, settings, plugin list) into `~/.mini-kit/snapshot`; stops on anything shaped like a secret; lists files that name a client |
 | `connect.sh` | the operator's laptop | `key` makes the access key and prints the client's one paste line; `host` adds the ssh alias; `push` copies kit, snapshot and `client.env` and runs bootstrap; `check` runs the check over ssh |
-| `bootstrap.sh` | the mini | phases `admin tools shell ssh repo claude heartbeat xcode check`; each skips what's done; prints the admin block and the client's sign-ins instead of doing them |
+| `bootstrap.sh` | the mini | phases `admin tools shell quiet ssh repo claude heartbeat loop xcode check`; each skips what's done; prints the admin block and the client's sign-ins instead of doing them |
+| `loop/` | the mini | the build loop: `start.sh` and `run.sh` (to `~/ops/build-loop`, started at login by `mini.buildloop`), `LOOP.md` (the queue rules, into the repo's `.claude/build-queue/` when it has none), `tmux.conf` |
 | `check.sh` | the mini | one PASS, FAIL or INFO row per item; exits with the FAIL count |
-| `Brewfile` | the mini | git, gh, node, pnpm, supabase, direnv, jq, psql, ffmpeg, mas, xcodes, docker and colima (the engine for `supabase start`, no Docker Desktop; starts at login) (Chrome and Claude install only when missing) |
+| `Brewfile` | the mini | git, gh, node, pnpm, supabase, direnv, jq, tmux, psql, ffmpeg, mas, xcodes, docker and colima (the engine for `supabase start`, no Docker Desktop; starts at login) (Chrome and Claude install only when missing) |
 
 The order, end to end:
 
@@ -41,6 +42,8 @@ GH_USER=acme-jane
 REPO=acme/app
 REPO_DIR="$HOME/dev/app"
 IOS=1
+LOOP=1                    # the build loop in tmux session `build` (0: none)
+OPERATOR_PHONE=           # optional: the loop texts it on a crash or a gate
 ```
 
 Run `push` again after the admin block and after the client's sign-ins. `check` at the end.
@@ -49,3 +52,11 @@ A rule only one mini should carry (it names that client, say) goes on the mini a
 `~/.claude/rules/<name>.mini.md`. The snapshot never holds it, and `bootstrap.sh claude`
 imports it again after replacing `CLAUDE.md`, so a later `push` keeps it. Don't hand-edit a
 mini's `CLAUDE.md`: the next push overwrites it.
+
+A build mini runs quiet: `quiet` turns the screen saver off, and the check fails on an aerial or
+default wallpaper, so the login and lock screen show a still picture instead of video. Picking
+the picture is a click in System Settings > Wallpaper (macOS has no supported command for it).
+
+The build loop works `.claude/build-queue/` in the repo: `statemint pull` and other sessions drop
+handoffs in `todo/`, the worker takes the oldest, builds it, merges as the repo owner and verifies.
+A loop already set up on a mini (`~/ops/build-loop/run.sh` exists) is never replaced.

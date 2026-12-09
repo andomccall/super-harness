@@ -71,6 +71,10 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   Then `connect.sh push` again: the ssh phase adds the mini's own key to the client's GitHub, and
   the repo phase clones the repo and pulls its env from Vercel (`vercel env pull`), so no secret
   file travels from the laptop.
+- mini4f The screen, at the mini: System Settings > Wallpaper, a still picture and Show as screen
+  saver off (the kit turns the screen saver off; `check.sh` fails on a moving wallpaper).
+  Then the build loop: once Claude is signed in, `tmux attach -t build` shows the worker on the
+  queue, and `~/ops/build-loop/progress.log` gets a line each tick.
 - mini5 Xcode (iOS only): the client signs the App Store in with the Apple ID on their developer
   team, gets Xcode, opens it once, signs in under Xcode > Settings > Accounts; then mini3 again.
 - mini6 TestFlight (iOS only): the client makes a Team key in App Store Connect > Users and

@@ -6,19 +6,30 @@
 #   bash ~/mini-kit/bootstrap.sh                 every phase below, in order
 #   bash ~/mini-kit/bootstrap.sh ssh claude      only those phases
 #
-# Phases: admin tools shell ssh repo claude heartbeat xcode check
+# Phases: admin tools shell quiet ssh repo claude heartbeat loop xcode check
 # Reads: ~/mini-kit/snapshot (from snapshot.sh on the operator's laptop), ~/mini-kit/client.env
 #   client.env holds CLIENT_SLUG, GIT_NAME, GIT_EMAIL, GH_USER, REPO (owner/name), REPO_DIR (default
-#   ~/dev/<name>), IOS=1|0. No secrets.
+#   ~/dev/<name>), IOS=1|0, LOOP=1|0 (the build loop, default 1), OPERATOR_PHONE (optional: the
+#   loop texts it on a crash or a gate). No secrets.
 set -u
 KIT="$(cd "$(dirname "$0")" && pwd)"; SNAP="$KIT/snapshot"; TODAY=$(date +%Y%m%d)
 [ -f "$KIT/client.env" ] && source "$KIT/client.env"
-: "${CLIENT_SLUG:=client}" "${GIT_NAME:=}" "${GIT_EMAIL:=}" "${GH_USER:=}" "${REPO:=}" "${REPO_DIR:=}" "${IOS:=0}"
+: "${CLIENT_SLUG:=client}" "${GIT_NAME:=}" "${GIT_EMAIL:=}" "${GH_USER:=}" "${REPO:=}" "${REPO_DIR:=}" "${IOS:=0}" "${LOOP:=1}" "${OPERATOR_PHONE:=}"
 # the login PATH first, so a tool the machine already has (a node in ~/.local, say) counts as installed
 [ -f ~/.zprofile ] && source ~/.zprofile >/dev/null 2>&1
 export PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/libpq/bin"
 has() { command -v "$1" >/dev/null 2>&1; }
 say() { printf "\n== %s\n" "$*"; }
+still_wallpaper() {  # true when no aerial or default (moving) wallpaper is set for all displays
+  python3 - <<'WP' 2>/dev/null
+import plistlib, os, sys
+d = plistlib.load(open(os.path.expanduser("~/Library/Application Support/com.apple.wallpaper/Store/Index.plist"), "rb"))
+a = d.get("AllSpacesAndDisplays", {})
+moving = [c.get("Provider") for k in ("Linked", "Desktop") for c in a.get(k, {}).get("Content", {}).get("Choices", [])
+          if c.get("Provider") in ("default", "com.apple.wallpaper.choice.aerials")]
+sys.exit(1 if moving else 0)
+WP
+}
 HUMAN=()  # steps only a person can do, printed at the end
 human() { HUMAN+=("$*"); }
 
@@ -83,6 +94,14 @@ phase_shell() {
   git config --global init.defaultBranch main; git config --global pull.rebase false
   [ -f "$SNAP/gitconfig-extra" ] && while IFS='=' read -r k v; do [ -n "$k" ] && git config --global "$k" "$v"; done < "$SNAP/gitconfig-extra"
   echo "git author: $(git config --global user.name) <$(git config --global user.email)>"
+}
+
+phase_quiet() {
+  say "quiet screen (no video on the login and lock screen)"
+  # a build mini has no one watching it: the aerial screen saver and wallpaper only burn GPU and
+  # download video. Screen saver off is a user setting, so it works over ssh.
+  defaults -currentHost write com.apple.screensaver idleTime -int 0 && echo "screen saver: off"
+  still_wallpaper && echo "wallpaper: still" || human "Wallpaper, at the mini (or over Screen Sharing): System Settings > Wallpaper, pick a still picture (Pictures or Colors), not a Landscape, Cityscape, Underwater or Earth aerial, and turn off Show as screen saver. The login and lock screen then stop playing video."
 }
 
 phase_ssh() {
@@ -200,6 +219,38 @@ PL
   else echo "loads at the next sign-in at the screen (no GUI session yet)"; fi
 }
 
+phase_loop() {
+  say "build loop"
+  [ "$LOOP" = 1 ] || { echo "LOOP=0 in client.env: skipped"; return; }
+  has tmux || { echo "tmux missing: run bootstrap.sh tools first"; return; }
+  local dir="${REPO_DIR:-$HOME/dev/${REPO#*/}}"; [ -d "$dir/.git" ] || { echo "no repo at $dir yet: run bootstrap.sh repo first"; return; }
+  [ -f ~/.tmux.conf ] || cp "$KIT/loop/tmux.conf" ~/.tmux.conf
+  # the queue lives in the repo, untracked; a LOOP.md already there is the build's own and stays
+  mkdir -p "$dir/.claude/build-queue"/{todo,doing,done,blocked}
+  [ -f "$dir/.claude/build-queue/LOOP.md" ] || fill "$KIT/loop/LOOP.md" > "$dir/.claude/build-queue/LOOP.md"
+  # a loop already running here (its own scripts, its own LaunchAgent) is never replaced
+  if [ -f ~/ops/build-loop/run.sh ]; then echo "~/ops/build-loop already set up: left as it is"
+  else
+    mkdir -p ~/ops/build-loop ~/Library/LaunchAgents
+    fill "$KIT/loop/start.sh" > ~/ops/build-loop/start.sh; fill "$KIT/loop/run.sh" > ~/ops/build-loop/run.sh
+    chmod +x ~/ops/build-loop/*.sh
+    local plist=~/Library/LaunchAgents/mini.buildloop.plist
+    cat > $plist <<PL
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>mini.buildloop</string>
+<key>ProgramArguments</key><array><string>/bin/zsh</string><string>$HOME/ops/build-loop/start.sh</string></array>
+<key>RunAtLoad</key><true/>
+</dict></plist>
+PL
+    launchctl bootstrap gui/$(id -u) $plist 2>/dev/null || launchctl load $plist 2>/dev/null
+    echo "build loop: tmux session build, window worker (tmux attach -t build)"
+  fi
+  human "Build loop: the worker needs Claude signed in (the Claude step above). Once it is, tmux attach -t build, window worker: it should say it's working the queue, and ~/ops/build-loop/progress.log gets a line each tick. A lapsed login stops it: /login there, then ~/ops/build-loop/run.sh."
+}
+fill() { sed -e "s#__REPO_DIR__#${REPO_DIR:-$HOME/dev/${REPO#*/}}#g" -e "s#__GIT_NAME__#${GIT_NAME:-the repo owner}#g" -e "s#__OPERATOR_PHONE__#${OPERATOR_PHONE}#g" "$1"; }
+
 phase_xcode() {
   say "xcode, app store connect"
   [ "$IOS" = 1 ] || { echo "IOS=0 in client.env: skipped"; return; }
@@ -213,7 +264,7 @@ phase_xcode() {
 
 phase_check() { say "check"; bash "$KIT/check.sh" ${GH_USER:+--gh-user "$GH_USER"} ${GIT_EMAIL:+--git-email "$GIT_EMAIL"} $( [ "$IOS" = 1 ] && echo --ios ); }
 
-PHASES=("$@"); [ ${#PHASES[@]} = 0 ] && PHASES=(admin tools shell ssh repo claude heartbeat xcode check)
+PHASES=("$@"); [ ${#PHASES[@]} = 0 ] && PHASES=(admin tools shell quiet ssh repo claude heartbeat loop xcode check)
 for p in "${PHASES[@]}"; do "phase_$p"; done
 if [ ${#HUMAN[@]} -gt 0 ]; then
   say "only a person can do these (the client signs in; nobody pastes a password or key into chat)"
