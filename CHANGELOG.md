@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.0
+
+- Client mini (`play/uh/client-mini.md`): the client's own Mac mini as the build machine, after SH1 mh1.4 and before mh3.1. Decisions at stage 0 (hardware, whose tailnet, the macOS account, the Claude account, iOS and the Apple Developer membership, spend), the client's 20 minutes at the screen, the admin block, the sign-ins, Xcode and a TestFlight key that lets Xcode manage signing in the cloud. The agent never types a password, Apple ID, code or key.
+- `mini/` scripts: `snapshot.sh` freezes the operator's Claude Code setup (stops on anything shaped like a secret, lists files naming a client), `connect.sh` makes the access key, the ssh alias and pushes the kit, `bootstrap.sh` runs phases that each skip what's done and installs only missing tools (a machine's own node is never replaced), `check.sh` prints PASS or FAIL per item.
+- Logins that work over ssh: gh with a file token, Supabase and Claude tokens in mode 600 files, since the keychain opens only in the GUI session. Env comes from `vercel env pull` as the client, so no secret file travels from the laptop. A heartbeat writes `~/mini-health/heartbeat.json` every 15 minutes.
+
 ## 2.9.0
 
 - Time on every run (rule 38e): each Step log row from 2026-12-07 carries Start and End clock times (HH:MM, UTC offset in the header). STOP rows run from the packet to the answer; a "waiting:" row marks a wait mid-step; open rows say pending; `~` marks a backfilled time.

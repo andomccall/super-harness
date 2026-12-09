@@ -34,6 +34,7 @@ const SESSION_WRITERS = {
   "uh/uh0.1-crm.md": "rule 38: needs the signed-in browser on the firm's CRM",
   "uh/play-mh4.md": "rule 38: the play's own mh4, checked by a critic that wrote none of it",
   "uh/setup-code.md": "the person's own Claude Code session runs it; the main session reads its checklist",
+  "uh/client-mini.md": "rule 38: runs over ssh on the client's machine; check.sh is the checker",
   "uh/stop-recap.md": "the step's own writer writes its recap",
 };
 // A STOP decided at another step's STOP: no packet or recap here.
