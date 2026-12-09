@@ -1,0 +1,16 @@
+# Client build mini: the tools every build needs. `brew bundle --file Brewfile` installs what's missing.
+tap "supabase/tap"
+
+brew "git"
+brew "gh"
+brew "node"
+brew "pnpm"
+brew "supabase/tap/supabase"
+brew "direnv"
+brew "jq"
+brew "libpq"      # psql, pg_dump for database reads and backups
+brew "ffmpeg"     # screen recordings, audio recaps
+brew "mas"        # App Store installs from the command line (Xcode)
+brew "xcodes"     # Xcode versions and iOS simulator runtimes
+
+# Apps (Chrome, Claude) install in bootstrap.sh only when missing, so a hand-installed app never fails the bundle.

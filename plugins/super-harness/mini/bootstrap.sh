@@ -1,0 +1,192 @@
+#!/bin/bash
+# bootstrap.sh: set up a client's build mini from the kit. Safe to run again: each phase skips
+# what's already done. Never types a password, never signs in; it prints the admin block and the
+# client's sign-in steps instead.
+#
+#   bash ~/mini-kit/bootstrap.sh                 every phase below, in order
+#   bash ~/mini-kit/bootstrap.sh ssh claude      only those phases
+#
+# Phases: admin tools shell ssh repo claude heartbeat xcode check
+# Reads: ~/mini-kit/snapshot (from snapshot.sh on the operator's laptop), ~/mini-kit/client.env
+#   client.env holds CLIENT_SLUG, GIT_NAME, GIT_EMAIL, GH_USER, REPO (owner/name), REPO_DIR (default
+#   ~/dev/<name>), IOS=1|0. No secrets.
+set -u
+KIT="$(cd "$(dirname "$0")" && pwd)"; SNAP="$KIT/snapshot"; TODAY=$(date +%Y%m%d)
+[ -f "$KIT/client.env" ] && source "$KIT/client.env"
+: "${CLIENT_SLUG:=client}" "${GIT_NAME:=}" "${GIT_EMAIL:=}" "${GH_USER:=}" "${REPO:=}" "${REPO_DIR:=}" "${IOS:=0}"
+# the login PATH first, so a tool the machine already has (a node in ~/.local, say) counts as installed
+[ -f ~/.zprofile ] && source ~/.zprofile >/dev/null 2>&1
+export PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/libpq/bin"
+has() { command -v "$1" >/dev/null 2>&1; }
+say() { printf "\n== %s\n" "$*"; }
+HUMAN=()  # steps only a person can do, printed at the end
+human() { HUMAN+=("$*"); }
+
+phase_admin() {
+  say "admin: what needs the Mac password"
+  local need=0 b=""
+  has brew || { need=1; b+='NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'$'\n'; }
+  pmset -g | grep -qE '^ sleep +0' && pmset -g | grep -qE 'autorestart +1' && pmset -g | grep -qE '^ disksleep +0' || { need=1; b+='sudo pmset -a sleep 0 disksleep 0 displaysleep 10 autorestart 1 womp 1'$'\n'; }
+  nc -z -G 2 127.0.0.1 22 >/dev/null 2>&1 || { need=1; b+='sudo systemsetup -f -setremotelogin on'$'\n'; }
+  nc -z -G 2 127.0.0.1 5900 >/dev/null 2>&1 || { need=1; b+='sudo launchctl enable system/com.apple.screensharing; sudo launchctl bootstrap system /System/Library/LaunchDaemons/com.apple.screensharing.plist'$'\n'; }
+  [ "$(defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null)" = 0 ] || { need=1; b+='sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates -bool false; sudo defaults write /Library/Preferences/com.apple.SoftwareUpdate CriticalUpdateInstall -bool true'$'\n'; }
+  if [ -d /Applications/Xcode.app ]; then
+    xcode-select -p 2>/dev/null | grep -q Xcode.app || { need=1; b+='sudo xcode-select -s /Applications/Xcode.app/Contents/Developer && sudo xcodebuild -license accept && sudo xcodebuild -runFirstLaunch'$'\n'; }
+    [ "$(xcrun simctl list runtimes 2>/dev/null | grep -c '^iOS')" -ge 1 ] || { need=1; b+='sudo xcodebuild -downloadPlatform iOS'$'\n'; }
+  fi
+  if [ $need = 1 ]; then
+    { echo 'sudo -v && \'; printf '%s' "$b" | sed 's/$/ \&\& \\/'; echo 'echo "ADMIN BLOCK DONE"'; } > "$KIT/admin-block.sh"
+    human "Paste the admin block at the mini (or over Screen Sharing) in Terminal, then type the Mac password once:\n   bash ~/mini-kit/admin-block.sh\n   It prints ADMIN BLOCK DONE. Then run bootstrap.sh again. (Remote Login on a new macOS may also need Terminal in System Settings > Privacy > Full Disk Access; if systemsetup refuses, switch on General > Sharing > Remote Login by hand.)"
+    echo "wrote $KIT/admin-block.sh:"; cat "$KIT/admin-block.sh"
+  else echo "nothing needs the password"; fi
+}
+
+phase_tools() {
+  say "tools"
+  has brew || { echo "brew missing: run the admin block first"; return; }
+  # install only what's missing: a tool already on the machine (another node, a hand-installed CLI)
+  # is never replaced, so a running build keeps the versions it was built on
+  local line cmd formula
+  while read -r line; do
+    case "$line" in tap\ *) brew tap "$(echo "$line" | cut -d'"' -f2)" </dev/null >/dev/null 2>&1; continue;; brew\ *) ;; *) continue;; esac
+    formula=$(echo "$line" | cut -d'"' -f2); cmd=${formula##*/}
+    case $cmd in libpq) cmd=psql;; esac
+    has "$cmd" || { brew install "$formula" </dev/null >/dev/null 2>&1 && echo "  installed $formula" || echo "  FAILED $formula"; }
+  done < "$KIT/Brewfile"
+  [ -d "/Applications/Google Chrome.app" ] || brew install --cask google-chrome 2>&1 | tail -1
+  [ -d /Applications/Claude.app ] || brew install --cask claude 2>&1 | tail -1
+  has vercel || npm install -g vercel@latest 2>&1 | tail -1
+  has claude || curl -fsSL https://claude.ai/install.sh | bash 2>&1 | tail -2
+  mkdir -p ~/.local/bin
+  [ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ] && ln -sf /Applications/Tailscale.app/Contents/MacOS/Tailscale ~/.local/bin/tailscale
+  [ -d /Applications/Tailscale.app ] || human "Install Tailscale from tailscale.com/download (standalone app, not the App Store one), sign in with the account decided at mini0b, then in the admin console disable key expiry for this machine."
+  for t in git gh node pnpm supabase vercel claude direnv jq psql; do printf "  %-9s %s\n" $t "$(command -v $t >/dev/null && $t --version 2>&1 | head -1 || echo missing)"; done
+}
+
+phase_shell() {
+  say "shell"
+  touch ~/.zprofile ~/.zshrc
+  grep -q 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+  grep -q '.local/bin' ~/.zprofile || echo 'export PATH="$HOME/.local/bin:/opt/homebrew/opt/libpq/bin:$PATH"' >> ~/.zprofile
+  # file-based logins: the keychain only opens in the GUI session, never over ssh
+  grep -q 'supabase-token' ~/.zprofile || echo '[ -f ~/.supabase-token ] && source ~/.supabase-token' >> ~/.zprofile
+  grep -q 'claude-token' ~/.zprofile || echo '[ -f ~/.claude-token ] && source ~/.claude-token' >> ~/.zprofile
+  grep -q 'direnv hook' ~/.zshrc || echo 'eval "$(direnv hook zsh)"' >> ~/.zshrc
+  if [ -n "$GIT_EMAIL" ]; then git config --global user.name "$GIT_NAME"; git config --global user.email "$GIT_EMAIL"; fi
+  git config --global init.defaultBranch main; git config --global pull.rebase false
+  [ -f "$SNAP/gitconfig-extra" ] && while IFS='=' read -r k v; do [ -n "$k" ] && git config --global "$k" "$v"; done < "$SNAP/gitconfig-extra"
+  echo "git author: $(git config --global user.name) <$(git config --global user.email)>"
+}
+
+phase_ssh() {
+  say "ssh"
+  mkdir -p ~/.ssh && chmod 700 ~/.ssh
+  [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -N "" -C "$(scutil --get LocalHostName) $CLIENT_SLUG build mini" -f ~/.ssh/id_ed25519 >/dev/null
+  if ! grep -q '^Host github.com' ~/.ssh/config 2>/dev/null; then
+    printf 'Host github.com\n  IdentityFile ~/.ssh/id_ed25519\n  IdentitiesOnly yes\n  AddKeysToAgent yes\n' >> ~/.ssh/config; chmod 600 ~/.ssh/config; fi
+  ssh-keyscan -t ed25519 github.com 2>/dev/null >> ~/.ssh/known_hosts; sort -u -o ~/.ssh/known_hosts ~/.ssh/known_hosts
+  if ssh -o BatchMode=yes -o ConnectTimeout=8 -T git@github.com 2>&1 | grep -q "successfully authenticated"; then echo "github over ssh: ok"
+  elif gh api user >/dev/null 2>&1; then
+    gh ssh-key add ~/.ssh/id_ed25519.pub --title "$(scutil --get LocalHostName) build mini" 2>&1 | tail -1 \
+      || human "GitHub ssh: at the mini, as the client, run gh auth refresh -h github.com -s admin:public_key (it shows a code; the client approves it in their own browser), then run bootstrap.sh ssh again. It adds this mini's key to their account."
+  else human "Sign gh in as the client first (see logins), then run bootstrap.sh ssh again."; fi
+  # the operator's access key, from the snapshot
+  [ -f "$SNAP/authorized_keys" ] && while read -r line; do [ -n "$line" ] && { grep -qF "$line" ~/.ssh/authorized_keys 2>/dev/null || echo "$line" >> ~/.ssh/authorized_keys; }; done < "$SNAP/authorized_keys"
+  chmod 600 ~/.ssh/authorized_keys 2>/dev/null; true
+}
+
+phase_claude() {
+  say "claude harness"
+  [ -d "$SNAP/claude" ] || { echo "no snapshot at $SNAP/claude: run snapshot.sh on the laptop and push the kit"; return; }
+  mkdir -p ~/.claude
+  for item in CLAUDE.md rules agents skills hooks; do
+    [ -e "$SNAP/claude/$item" ] || continue
+    if [ -e ~/.claude/$item ] && ! diff -rq "$SNAP/claude/$item" ~/.claude/$item >/dev/null 2>&1; then
+      cp -R ~/.claude/$item ~/.claude/$item.pre-kit-$TODAY 2>/dev/null; fi
+    if [ -d "$SNAP/claude/$item" ]; then mkdir -p ~/.claude/$item; rsync -a "$SNAP/claude/$item/" ~/.claude/$item/; else cp "$SNAP/claude/$item" ~/.claude/$item; fi
+  done
+  if [ -f "$SNAP/claude/settings.json" ]; then
+    [ -f ~/.claude/settings.json ] && cp ~/.claude/settings.json ~/.claude/settings.json.pre-kit-$TODAY
+    sed "s#__HOME__#$HOME#g" "$SNAP/claude/settings.json" > ~/.claude/settings.json
+  fi
+  if has claude && [ -f "$SNAP/plugins.txt" ]; then
+    while read -r kind a b; do case $kind in
+      marketplace) claude plugin marketplace add "$a" >/dev/null 2>&1 && echo "  marketplace $a";;
+      plugin) claude plugin install "$a" >/dev/null 2>&1 && echo "  plugin $a";; esac; done < "$SNAP/plugins.txt"
+  fi
+  echo "harness: $(ls ~/.claude/rules | grep -c '\.md$') rules, $(ls ~/.claude/agents 2>/dev/null | grep -c '\.md$') agents, $(ls ~/.claude/skills | wc -l | tr -d ' ') skills"
+  human "Sign Claude in at the mini's screen: open the Claude app (Code tab) and sign in with the account decided at mini0d; then in Terminal run claude setup-token (it opens a browser to approve) and save the token it prints for ssh sessions: echo 'export CLAUDE_CODE_OAUTH_TOKEN=<token>' > ~/.claude-token; chmod 600 ~/.claude-token (the person at the mini types it). Turn on Remote Control for its sessions."
+}
+
+phase_repo() {
+  say "repo"
+  [ -n "$REPO" ] || { echo "REPO unset in client.env: skipped"; return; }
+  gh api user >/dev/null 2>&1 || { echo "gh not signed in: skipped"; return; }
+  local dir="${REPO_DIR:-$HOME/dev/${REPO#*/}}"; mkdir -p ~/dev
+  [ -d "$dir/.git" ] || git clone "git@github.com:$REPO.git" "$dir" 2>&1 | tail -1 || gh repo clone "$REPO" "$dir"
+  cd "$dir" || return
+  # env from Vercel itself, as the client: nothing secret travels from the laptop
+  if vercel whoami >/dev/null 2>&1; then
+    local web="."; [ -f vercel.json ] || { for d in web app apps/web; do [ -f "$d/package.json" ] && web=$d && break; done; }
+    [ -f .env.local ] || { (cd "$web" && vercel link --yes >/dev/null 2>&1 && vercel env pull .env.local --yes >/dev/null 2>&1 && echo "env pulled from Vercel into $web/.env.local"); }
+  fi
+  local pkg; for pkg in package.json web/package.json; do [ -f "$pkg" ] || continue; local d; d=$(dirname "$pkg")
+    if [ -f "$d/pnpm-lock.yaml" ]; then (cd "$d" && pnpm install --frozen-lockfile >/dev/null 2>&1 && echo "pnpm install ok in $d")
+    elif [ -f "$d/package-lock.json" ]; then (cd "$d" && npm ci >/dev/null 2>&1 && echo "npm ci ok in $d"); fi; done
+  git log -1 --format="repo at %h, last author %an <%ae>"
+}
+
+phase_heartbeat() {
+  say "heartbeat"
+  mkdir -p ~/mini-health ~/Library/LaunchAgents
+  cat > ~/mini-health/heartbeat.sh <<'HB'
+#!/bin/bash
+# writes ~/mini-health/heartbeat.json; the operator's laptop reads it over ssh
+source ~/.zprofile >/dev/null 2>&1
+ok() { "$@" >/dev/null 2>&1 && echo true || echo false; }
+printf '{"at":"%s","host":"%s","uptime":"%s","disk_free_gb":%s,"gh":%s,"supabase":%s,"vercel":%s,"github_ssh":%s}\n' \
+  "$(date -u +%FT%TZ)" "$(scutil --get LocalHostName)" "$(uptime | sed 's/.*up \([^,]*\),.*/\1/')" "$(df -g / | awk 'NR==2{print $4}')" \
+  "$(ok gh api user)" "$(ok supabase projects list)" "$(ok vercel whoami)" \
+  "$(ssh -o BatchMode=yes -o ConnectTimeout=8 -T git@github.com 2>&1 | grep -q successfully && echo true || echo false)" > ~/mini-health/heartbeat.json
+HB
+  chmod +x ~/mini-health/heartbeat.sh
+  local plist=~/Library/LaunchAgents/mini.heartbeat.plist
+  cat > $plist <<PL
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>Label</key><string>mini.heartbeat</string>
+<key>ProgramArguments</key><array><string>/bin/bash</string><string>$HOME/mini-health/heartbeat.sh</string></array>
+<key>StartInterval</key><integer>900</integer><key>RunAtLoad</key><true/>
+<key>StandardErrorPath</key><string>$HOME/mini-health/heartbeat.err</string>
+</dict></plist>
+PL
+  launchctl bootout gui/$(id -u) $plist >/dev/null 2>&1
+  launchctl bootstrap gui/$(id -u) $plist 2>/dev/null || launchctl load $plist 2>/dev/null
+  sleep 3
+  if launchctl print gui/$(id -u)/mini.heartbeat >/dev/null 2>&1; then echo "loaded: $(cat ~/mini-health/heartbeat.json 2>/dev/null)"
+  else echo "loads at the next sign-in at the screen (no GUI session yet)"; fi
+}
+
+phase_xcode() {
+  say "xcode, app store connect"
+  [ "$IOS" = 1 ] || { echo "IOS=0 in client.env: skipped"; return; }
+  [ -d /Applications/Xcode.app ] || human "Xcode: at the mini, open the App Store signed in with the client's Apple ID (the one on their Apple Developer team), get Xcode, open it once. Then run bootstrap.sh admin."
+  mkdir -p ~/.appstoreconnect/private_keys && chmod 700 ~/.appstoreconnect ~/.appstoreconnect/private_keys
+  [ -f ~/.appstoreconnect/asc.env ] || printf '# App Store Connect API key ids (not secret). The .p8 sits in private_keys/, mode 600.\nASC_KEY_ID=\nASC_ISSUER_ID=\nASC_TEAM_ID=\n' > ~/.appstoreconnect/asc.env
+  ls ~/.appstoreconnect/private_keys/AuthKey_*.p8 >/dev/null 2>&1 \
+    || human "TestFlight key: the client (Account Holder or Admin) makes a Team key in App Store Connect > Users and Access > Integrations > App Store Connect API, role Admin, downloads AuthKey_<id>.p8 once, and drops it at the mini into ~/.appstoreconnect/private_keys/ (Finder, Go to Folder). They type the Key ID, Issuer ID and Team ID into ~/.appstoreconnect/asc.env. Nobody pastes the .p8 into chat."
+  chmod 600 ~/.appstoreconnect/private_keys/*.p8 2>/dev/null; true
+}
+
+phase_check() { say "check"; bash "$KIT/check.sh" ${GH_USER:+--gh-user "$GH_USER"} ${GIT_EMAIL:+--git-email "$GIT_EMAIL"} $( [ "$IOS" = 1 ] && echo --ios ); }
+
+PHASES=("$@"); [ ${#PHASES[@]} = 0 ] && PHASES=(admin tools shell ssh repo claude heartbeat xcode check)
+for p in "${PHASES[@]}"; do "phase_$p"; done
+if [ ${#HUMAN[@]} -gt 0 ]; then
+  say "only a person can do these (the client signs in; nobody pastes a password or key into chat)"
+  i=1; for h in "${HUMAN[@]}"; do printf "%d. %b\n" $i "$h"; i=$((i+1)); done
+  if ! gh api user >/dev/null 2>&1 || ! supabase projects list >/dev/null 2>&1 || ! vercel whoami >/dev/null 2>&1; then
+    printf "%d. %b\n" $i "Logins, at the mini, as the client (each prints a code or opens a browser; the client approves in their own account):\n   gh auth login --hostname github.com --git-protocol ssh --web --insecure-storage   (insecure-storage: a file token, so it works over ssh)\n   supabase login   then save the token for ssh sessions: echo 'export SUPABASE_ACCESS_TOKEN=<token>' > ~/.supabase-token; chmod 600 ~/.supabase-token (the client types it)\n   vercel login\n   Trap: a browser already signed in as the operator links the mini to the wrong account. Use a Chrome profile that's the client's."
+  fi
+fi

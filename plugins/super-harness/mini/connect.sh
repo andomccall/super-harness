@@ -1,0 +1,45 @@
+#!/bin/bash
+# connect.sh: the operator's laptop side of a client mini. Run on the laptop.
+#
+#   bash connect.sh key  <alias>                       make the access key; print the line the client pastes
+#   bash connect.sh host <alias> <tailscale-ip> <user> add the ssh alias to ~/.ssh/config, test it
+#   bash connect.sh push <alias> <client.env> [--strip-names]
+#                                                      copy the kit, the snapshot and client.env, run bootstrap
+#   bash connect.sh check <alias>                      run check.sh on the mini, read its heartbeat
+#
+# --strip-names: before pushing, drop every snapshot file that names a client listed in
+# ~/.mini-kit/client-names.txt other than this one (CLIENT_SLUG in client.env).
+set -eu
+KIT="$(cd "$(dirname "$0")" && pwd)"; SNAP="${MINI_SNAPSHOT:-$HOME/.mini-kit/snapshot}"
+cmd="${1:-}"; alias_="${2:-}"; [ -n "$cmd" ] && [ -n "$alias_" ] || { sed -n 2,12p "$0"; exit 1; }
+KEY=~/.ssh/${alias_}_ed25519
+case "$cmd" in
+key)
+  [ -f "$KEY" ] || ssh-keygen -t ed25519 -N "" -C "${alias_}-operator-access" -f "$KEY" >/dev/null
+  echo "The client pastes this in Terminal at the mini (one line). It prints MINI READY:"
+  echo
+  echo "mkdir -p ~/.ssh && chmod 700 ~/.ssh && echo \"$(cat "$KEY.pub")\" >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys && echo \"MINI READY: \$(scutil --get LocalHostName) \$(whoami)\""
+  ;;
+host)
+  ip="${3:?tailscale ip}"; user="${4:?mac user}"
+  grep -q "^Host $alias_\$" ~/.ssh/config 2>/dev/null || printf '\nHost %s\n  HostName %s\n  User %s\n  IdentityFile %s\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n' "$alias_" "$ip" "$user" "$KEY" >> ~/.ssh/config
+  ssh -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new "$alias_" 'echo "connected: $(scutil --get LocalHostName) as $(whoami)"'
+  ;;
+push)
+  envf="${3:?client.env}"; [ -d "$SNAP" ] || bash "$KIT/snapshot.sh" "$SNAP"
+  stage=$(mktemp -d); rsync -a "$KIT/" "$stage/"; rsync -a "$SNAP/" "$stage/snapshot/"; cp "$envf" "$stage/client.env"
+  cp "$KEY.pub" "$stage/snapshot/authorized_keys"
+  if [ "${4:-}" = "--strip-names" ] && [ -f ~/.mini-kit/client-names.txt ]; then
+    slug=$(. "$envf"; echo "${CLIENT_SLUG:-}")
+    while read -r n; do [ -z "$n" ] && continue; echo "$n" | grep -qi -- "$slug" && continue
+      grep -rIilw -- "$n" "$stage/snapshot/claude" 2>/dev/null | while read -r f; do echo "stripped ($n): ${f#$stage/snapshot/}"; rm -f "$f"; done
+    done < ~/.mini-kit/client-names.txt
+  fi
+  rsync -a --delete "$stage/" "$alias_:mini-kit/"; rm -rf "$stage"
+  ssh -t "$alias_" 'bash ~/mini-kit/bootstrap.sh'
+  ;;
+check)
+  ssh "$alias_" 'bash ~/mini-kit/check.sh $( . ~/mini-kit/client.env 2>/dev/null; [ -n "${GH_USER:-}" ] && echo --gh-user $GH_USER; [ -n "${GIT_EMAIL:-}" ] && echo --git-email $GIT_EMAIL; [ "${IOS:-0}" = 1 ] && echo --ios ); echo; echo heartbeat: $(cat ~/mini-health/heartbeat.json 2>/dev/null || echo none)'
+  ;;
+*) sed -n 2,12p "$0"; exit 1;;
+esac

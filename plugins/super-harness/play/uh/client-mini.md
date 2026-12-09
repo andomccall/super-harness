@@ -1,0 +1,94 @@
+# Client mini: the build machine a client owns
+
+Serves: both lines in `objective.md`: every build step after SH1 mh2.4 runs on a machine whose
+every login is the client's, always on, reachable from anywhere, so a build never waits on the
+operator's laptop and the handover is the machine itself.
+Runs in: any mode with SH1, once per client, after the SH1 mh1.4 STOP and before SH1 mh3.1; again
+whenever the operator's setup changes (a new snapshot) or the machine is replaced. Entry: the
+client's Mac mini, at the client's site with a screen for the first hour, and `business-setup.md`
+(SU8: the client's accounts).
+Agent: the operator's main session, over ssh from the laptop · checkers `critic` (reads `check.sh` output, every row PASS, and the account owners in `run.md`)
+Skills: none · tools: `mini/` in this plugin (`snapshot.sh`, `connect.sh`, `bootstrap.sh`, `check.sh`, `Brewfile`)
+STOP: none; gates: buying the mini, the battery backup and the Apple Developer membership (client's
+money); every sign-in (the client's own click, in their own browser profile). The agent never types
+a password, an Apple ID, a code or a key, and never reads the App Store Connect key file.
+
+## Input
+- `business-setup.md` (SU8): the client's company email, GitHub account or org, Vercel team,
+  Supabase org and, for an iOS build, Apple Developer team
+- the operator's laptop with this plugin and a snapshot (`snapshot.sh`)
+
+## Do
+- mini0 Decide at stage 0 and write in `run.md`, each with its owner:
+  - mini0a Hardware: Apple silicon, 16 GB memory, 512 GB disk at least for an iOS build (Xcode
+    and simulators take 40 GB; a 256 GB mini fills up), wired network, a battery backup. The
+    client buys it.
+  - mini0b Tailscale: the client's own tailnet, signed in with the company account (Google or
+    Microsoft, whichever runs their email), and the machine shared into the operator's tailnet.
+    Trap: signing in with a personal or the operator's account puts the machine in the wrong
+    owner's network.
+  - mini0c The macOS account: admin, short name `<slug>`, password in the client's password
+    manager. Apple ID at setup: skip it (it ties the machine to a person). FileVault on: after a
+    long power cut someone signs in once at the screen or over Screen Sharing.
+  - mini0d The Claude account the mini's sessions run on (the operator's plan, or the client's
+    when they pay for it) and who pays for it.
+  - mini0e iOS or not: an iOS build needs the client's Apple Developer membership (99 USD a
+    year; an organization needs a D-U-N-S number, which takes up to two weeks, so start it here)
+    and the operator added in App Store Connect as Admin or App Manager.
+  - mini0f Spend: every meter this machine adds goes in the spend inventory with its cap (rule
+    "name the meter"): Apple Developer, the Claude plan, Vercel and Supabase plans, Tailscale.
+- mini1 At the mini, the client (about 20 minutes):
+  - mini1a Setup assistant per mini0c. System Settings > General > Sharing: Remote Login on
+    (only this user), Screen Sharing on.
+  - mini1b Install Tailscale from tailscale.com/download (the standalone app), sign in per
+    mini0b; in the admin console, disable key expiry for this machine and share it to the
+    operator.
+  - mini1c Paste the operator's access line (`connect.sh key <alias>` prints it). It prints
+    `MINI READY`.
+- mini2 From the laptop: `connect.sh host <alias> <tailscale-ip> <user>`, then write
+  `client.env` (CLIENT_SLUG, GIT_NAME, GIT_EMAIL, GH_USER, REPO, IOS; no secrets) and run
+  `connect.sh push <alias> client.env`. Add `--strip-names` to leave out snapshot files that name
+  another client. Bootstrap runs every phase it can and prints the rest.
+- mini3 The admin block: the client (or the operator over Screen Sharing, with the client typing
+  the password) runs `bash ~/mini-kit/admin-block.sh` once. It installs Homebrew, sets power
+  (never sleep, restart after a power cut, wake on network), Remote Login and Screen Sharing,
+  turns off automatic macOS installs (security fixes stay on), and selects Xcode, accepts its
+  license, runs its first launch and downloads the iOS simulator when Xcode is there. Then
+  `connect.sh push` again.
+- mini4 Logins at the mini, as the client, in a Chrome profile that's the client's (trap: a
+  browser signed in as the operator links the wrong account):
+  - mini4a `gh auth login --hostname github.com --git-protocol ssh --web --insecure-storage`.
+    The file token works over ssh; the keychain opens only in the GUI session.
+  - mini4b `supabase login`, then the client saves the token to `~/.supabase-token` (mode 600)
+    for ssh sessions.
+  - mini4c `vercel login`.
+  - mini4d The Claude app (Code tab) and `claude` in Terminal, per mini0d; Remote Control on.
+  - mini4e Claude in Chrome in the client's Chrome profile, for verification in a real browser.
+  Then `connect.sh push` again: the ssh phase adds the mini's own key to the client's GitHub, and
+  the repo phase clones the repo and pulls its env from Vercel (`vercel env pull`), so no secret
+  file travels from the laptop.
+- mini5 Xcode (iOS only): the client signs the App Store in with the Apple ID on their developer
+  team, gets Xcode, opens it once, signs in under Xcode > Settings > Accounts; then mini3 again.
+- mini6 TestFlight (iOS only): the client makes a Team key in App Store Connect > Users and
+  Access > Integrations > App Store Connect API, role Admin (it lets Xcode manage signing in the
+  cloud, so no certificate lives in a keychain), downloads `AuthKey_<id>.p8` once and drops it at
+  the mini into `~/.appstoreconnect/private_keys/`; they type the Key ID, Issuer ID and Team ID
+  into `~/.appstoreconnect/asc.env`. Builds archive and upload with
+  `xcodebuild -allowProvisioningUpdates -authenticationKeyPath ... -authenticationKeyID ...
+  -authenticationKeyIssuerID ...` and an export options file with `destination` upload. Prove it
+  with one build to internal testers before the first external tester.
+- mini7 `connect.sh check <alias>`: every row PASS, the heartbeat JSON fresh. Record the date,
+  the snapshot's `taken-at` and the alias in `run.md`.
+
+## Output
+- the mini, passing `check.sh`; its alias, Tailscale name and account owners in `run.md`;
+  `~/mini-health/heartbeat.json` refreshed every 15 minutes
+
+## Exit
+- `check.sh` prints READY (with `--ios` for an iOS build)
+- every login on the mini is the client's (`check.sh --gh-user --git-email`), and none of the
+  operator's
+- `run.md` names, for each account on the mini, its owner and where its cap is set
+- no password, key, token or Apple ID was typed or read by the agent
+- handover or offboarding: the client removes the operator's line from `~/.ssh/authorized_keys`
+  and the share from their tailnet; nothing else changes hands

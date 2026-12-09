@@ -33,6 +33,7 @@ Each super harness runs alone or in any combination, in the order UH0.3 declares
 | [stop-recap.md](stop-recap.md) | every STOP ships a packet and a 60 second audio recap |
 | [overrides.md](overrides.md) | a STOP is skipped on purpose |
 | [setup-code.md](setup-code.md) | a person isn't on Claude Code yet (runs once, before UH0) |
+| [client-mini.md](client-mini.md) | a client's own build machine, after SH1 mh1.4 and before mh3.1 (scripts in `mini/`) |
 | [play-mh4.md](play-mh4.md) | each quarter, on a new super harness, and on a new model |
 
 ## The run folder
