@@ -105,6 +105,11 @@ phase_claude() {
       cp -R ~/.claude/$item ~/.claude/$item.pre-kit-$TODAY 2>/dev/null; fi
     if [ -d "$SNAP/claude/$item" ]; then mkdir -p ~/.claude/$item; rsync -a "$SNAP/claude/$item/" ~/.claude/$item/; else cp "$SNAP/claude/$item" ~/.claude/$item; fi
   done
+  # rules only this mini keeps (rules/*.mini.md, written on the mini, never in the snapshot): the
+  # snapshot's CLAUDE.md just replaced the old one, so import them again
+  for f in ~/.claude/rules/*.mini.md; do [ -e "$f" ] || continue
+    r="@rules/$(basename "$f")"; grep -qxF "$r" ~/.claude/CLAUDE.md || { echo "$r" >> ~/.claude/CLAUDE.md; echo "  kept mini-only rule $r"; }
+  done
   if [ -f "$SNAP/claude/settings.json" ]; then
     [ -f ~/.claude/settings.json ] && cp ~/.claude/settings.json ~/.claude/settings.json.pre-kit-$TODAY
     sed "s#__HOME__#$HOME#g" "$SNAP/claude/settings.json" > ~/.claude/settings.json
