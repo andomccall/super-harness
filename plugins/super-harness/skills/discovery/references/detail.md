@@ -17,7 +17,7 @@ commission lines in one day; nearly everything that broke, broke on volume.)
 ## Phase 1b: the surfaces table
 
 The first CRM ran lead nurture as one line process for everyone; the rep view surfaced
-only in design on later builds. CR Private Homes had it from day one.
+only in design on later builds. A later build had it from day one.
 
 | Surface | Who | Default view |
 |---|---|---|

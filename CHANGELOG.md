@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.10.1
+
+- `snapshot.sh` never takes a `*.local.md` file or a CLAUDE.md import of one, so the operator's machine map, prices and other laptop-only notes stay off a client's mini.
+- Discovery detail: no client named.
+
 ## 2.10.0
 
 - Client mini (`play/uh/client-mini.md`): the client's own Mac mini as the build machine, after SH1 mh1.4 and before mh3.1. Decisions at stage 0 (hardware, whose tailnet, the macOS account, the Claude account, iOS and the Apple Developer membership, spend), the client's 20 minutes at the screen, the admin block, the sign-ins, Xcode and a TestFlight key that lets Xcode manage signing in the cloud. The agent never types a password, Apple ID, code or key.
