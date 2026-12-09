@@ -24,6 +24,10 @@ host)
   ip="${3:?tailscale ip}"; user="${4:?mac user}"
   grep -q "^Host $alias_\$" ~/.ssh/config 2>/dev/null || printf '\nHost %s\n  HostName %s\n  User %s\n  IdentityFile %s\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n' "$alias_" "$ip" "$user" "$KEY" >> ~/.ssh/config
   ssh -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new "$alias_" 'echo "connected: $(scutil --get LocalHostName) as $(whoami)"'
+  echo
+  echo "Claude app on this laptop: add an SSH connection named $alias_ with host $alias_ (the alias"
+  echo "above; it already carries the Tailscale address, user and key, so no URL or password is"
+  echo "typed). Then save a preset on it with the repo folder on the mini as its default folder."
   ;;
 push)
   envf="${3:?client.env}"; [ -d "$SNAP" ] || bash "$KIT/snapshot.sh" "$SNAP"
