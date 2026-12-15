@@ -34,6 +34,18 @@ agents, skills, step order, STOPs, gates and run folder layout.
 The CRM defaults to a `crm.md` file in each run folder; name your own CRM in `AGENTS.md`.
 Designs use the client's brand, and black on white only when there is none.
 
+## The hook
+
+`plugins/super-harness/hooks/register.tsx` is a Claude Code mod. It does three things and nothing else:
+
+- registers the `/hygiene-panel` command;
+- when that command runs, opens a pane named Hygiene and reads one local file,
+  `~/.hygiene/progress.json`, every 2 seconds, stopping after 30 minutes with no change;
+- draws that file's modules and decision list in the pane.
+
+It sends nothing off the machine, runs no commands and changes no files. The file it reads is
+written by the hygiene skill's `progress.py` during a run.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

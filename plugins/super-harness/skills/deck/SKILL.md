@@ -1,6 +1,6 @@
 ---
 name: deck
-description: Make a deck for a Super Harness run: your firm's pitch (SH2 mh2.1, the operator's voice, black on white, the client's mocks as snippets), or the client's own product deck (and investor deck for a go to market build) in the client's picked look (SH1 mh1.4c). 8 slides at most. Use when the operator asks for "the deck", "a pitch", "product deck" or "investor deck".
+description: "Make a deck for a Super Harness run: your firm's pitch (SH2 mh2.1, the operator's voice, black on white, the client's mocks as snippets), or the client's own product deck (and investor deck for a go to market build) in the client's picked look (SH1 mh1.4c). 8 slides at most. Use when the operator asks for \"the deck\", \"a pitch\", \"product deck\" or \"investor deck\"."
 ---
 
 # Decks

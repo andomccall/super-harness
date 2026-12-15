@@ -1,6 +1,6 @@
 ---
 name: directions
-description: Make the design directions a client picks from before anything is designed or built: three boards for each new website or landing page, three for a campaign look (landing hero, an ad, a social post), one for app screens. Use at UH0.7 Design, or whenever someone asks for a site, a landing page, a campaign look, "a few looks", "options" or "versions" of a page.
+description: "Make the design directions a client picks from before anything is designed or built: three boards for each new website or landing page, three for a campaign look (landing hero, an ad, a social post), one for app screens. Use at UH0.7 Design, or whenever someone asks for a site, a landing page, a campaign look, \"a few looks\", \"options\" or \"versions\" of a page."
 ---
 
 # Directions

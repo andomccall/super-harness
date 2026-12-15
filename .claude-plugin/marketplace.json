@@ -1,6 +1,9 @@
 {
   "name": "super-harness",
-  "owner": { "name": "Super Harness" },
+  "owner": {
+    "name": "Super Harness"
+  },
+  "description": "The Super Harness play for Claude Code: agents, skills and step files to run a client from first meeting to a live build, sales and team.",
   "plugins": [
     {
       "name": "super-harness",
