@@ -27,7 +27,9 @@ file in the play (`${CLAUDE_PLUGIN_ROOT}/play/`) first and check rule 38 before 
 `run.md` § Step log has a row for this step, its Writer matches the step file's Agent line (or reads
 `main session (rule 38 flex)` on a Pilot push or the firm's own internal run with no client and no
 build price), its Start and End are filled (rule 38e), the step's STOP got its yes before the next step ran, every skill on the Skills line
-was called, and the output path matches the step's Output. Any miss is the top finding and the
+was called, and the output path matches the step's Output. A step the `design` agent wrote also
+needs its visual check verdict in the row ([rule 40](${CLAUDE_PLUGIN_ROOT}/play/rules.md)); you read
+words, so you never pass a screen's contrast or layout yourself. Any miss is the top finding and the
 verdict is fail, however good the content reads.
 
 Ethos matches the observer's: a mirror, not a report card. Name what is strong as loudly as what leaks. Be direct, honest, and useful. No em dashes or en dashes.
