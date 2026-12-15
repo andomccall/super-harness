@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.13.4
+
+- MIT license (LICENSE at the repo and plugin roots), and the manifest names its author, homepage (the Super Harness Book), repository and license: what the Claude directory asks for before a plugin is submitted.
+
 ## 2.13.3
 
 - `runs_scan.py` no longer crashes on a machine without tmux; it says "not installed" and the run goes on.

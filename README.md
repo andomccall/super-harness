@@ -33,3 +33,7 @@ agents, skills, step order, STOPs, gates and run folder layout.
 
 The CRM defaults to a `crm.md` file in each run folder; name your own CRM in `AGENTS.md`.
 Designs use the client's brand, and black on white only when there is none.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

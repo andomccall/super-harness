@@ -14,6 +14,13 @@ const PANE = {
   },
 } as const
 
+const RUN_PANEL = {
+  command: 'hygiene-panel',
+  args: '',
+  origin: { kind: 'composer' },
+  presentation: { isFullscreen: false, columns: 100 },
+} as const
+
 const RUN = JSON.stringify({
   status: 'done',
   started: '2026-12-15T10:00:00-06:00',
@@ -35,11 +42,11 @@ test('/hygiene-panel opens the panel and there is no band above the prompt', asy
     opened.push(e.id)
     return { value: { isPlaced: true } }
   })
-  on('clock.every', () => ({ value: { cancel: () => {} } }))
+  mock.clock(on)
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
 
-  const r = await $.command.run({ command: 'hygiene-panel' })
+  const r = await $.command.run(RUN_PANEL)
   expect(opened).toEqual(['hygiene'])
   expect(r.text).toContain('Hygiene panel')
 })
@@ -68,7 +75,7 @@ test('an open panel picks up a run started after it opened', async ($, on) => {
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
-  await $.command.run({ command: 'hygiene-panel' })
+  await $.command.run(RUN_PANEL)
   await clock.advance(2000) // the old run still reads done: the panel keeps watching
 
   file = RUN.replaceAll('"status":"done"', '"status":"running"').replace('2026-12-15T10:00:00-06:00', '2026-12-16T09:00:00-06:00')
