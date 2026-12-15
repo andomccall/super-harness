@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write ~/.hygiene/progress.json, which the Hygiene panel reads.
 
-progress.py start [modules...]      all eight when none given; every module queued
+progress.py start [modules...]      all nine when none given; every module queued
 progress.py begin <module>          that module running
 progress.py end <module> [--found N] [--fixed TEXT] [--open N]
 progress.py done [--decisions FILE] one decision per line
@@ -18,6 +18,7 @@ CHECKS = {
     "skills": "length, one job, use, dead paths",
     "crm": "unused features, client asks not reconciled",
     "prompts": "sessions with no goal, token burn, loops",
+    "focus": "locked goals, intake, operator queue, WIP, session sprawl",
 }
 
 

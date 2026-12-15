@@ -7,7 +7,7 @@ Runs in: not part of a client run; on any machine running the play (the laptop a
 mini), on command (`/hygiene`, or the Book's Hygiene button), and at every play mh4 (uh/play-mh4.md).
 Entry: this plugin installed on the machine, and the newest `~/.hygiene/` file when
 one exists.
-Agent: writers `operator` (space, runs, files), `observer` (memory, agents, skills, prompts), `scout` (crm), each module run from the hygiene skill · checker `critic` (the decision list and every proposal)
+Agent: writers `operator` (space, runs, files), `observer` (memory, agents, skills, prompts, focus), `scout` (crm), each module run from the hygiene skill · checker `critic` (the decision list and every proposal)
 Skills: `hygiene` · `sh-propose` (when a finding changes the play itself)
 STOP: none; gates: everything outside a module's safe list, as the skill's Rules 2, 3 and 5 name
 it (backups, data, anything a session may be using, production, a schedule, a key, a deletion the
@@ -22,7 +22,7 @@ deny list blocks). Each goes on the decision list for the operator's yes.
 - HH2 Write `progress.json` (`scripts/progress.py start`) so the Hygiene panel shows
   each module queued.
 - HH3 Run each module asked for, in the skill's order: space, runs, files, memory, agents,
-  skills, crm, prompts. The writer named in the Agent line for that module reads its file in
+  skills, crm, prompts, focus. The writer named in the Agent line for that module reads its file in
   `skills/hygiene/modules/` and runs it; `progress.py begin` and `end` around each one.
 - HH4 Act on each module's safe list without asking; measure before and after.
 - HH5 Put everything else on one numbered decision list: what, size or count,

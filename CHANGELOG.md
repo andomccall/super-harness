@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.14.0
+
+- Hygiene gets a ninth module, `focus`: builds with no locked goal, asks from calls built without a goal check, the operator's approval queue, WIP lists nobody walks (scattered tables, Active over 15, rows over 14 days), session sprawl, scheduled runs that make work, and aging PRs. `focus_scan.py` counts it per build from each STATUS.md on origin/main and `gh`. First laptop run: State Mint 52 WIP rows, 47 on the operator, 20 older than 14 days.
+
 ## 2.13.6
 
 - Plugin icon: the State Mint wordmark (STATE over MINT, each line the same width) in Micro 5, black on white, 1024 px square, at `.claude-plugin/icon.png`.
