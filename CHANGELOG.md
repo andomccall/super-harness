@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.13.6
+
+- Plugin icon: the State Mint wordmark (STATE over MINT, each line the same width) in Micro 5, black on white, 1024 px square, at `.claude-plugin/icon.png`.
+
 ## 2.13.5
 
 - The client mini kit moves out of the plugin to `mini/` at the repo root. It reads the Claude token and installs into `~/.claude`, which the Claude directory refuses inside a plugin, and only the operator needs it. `play/uh/client-mini.md` now says to run it from a clone of this repo; the scripts find their own folder, so nothing else changed.
