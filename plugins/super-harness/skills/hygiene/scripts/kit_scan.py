@@ -36,6 +36,14 @@ def front(txt):
     m = re.match(r"---\n(.*?)\n---", txt, re.S)
     return m.group(1) if m else ""
 
+def other_machine(txt, p):
+    """True when the paragraph holding p says it belongs to another machine."""
+    i = txt.find(p)
+    start = txt.rfind("\n\n", 0, i)
+    para = txt[start if start >= 0 else 0:i].lower()
+    return any(k in para for k in ("on the mini", "on each mini", "on a mini", "on the minis"))
+
+
 def lint(pats, kind):
     print(f"\n## {kind}\n\n| file | lines | frontmatter gaps | dead paths |\n|---|---|---|---|")
     for pat in pats:
@@ -53,6 +61,10 @@ def lint(pats, kind):
                     continue  # a path with a space in it (~/dev/State Mint/...)
                 if "<" in p2 or "*" in p2 or "$" in p2 or "YYYY" in p2 or ".hygiene" in p2 or "sh-inbox" in p2:
                     continue
+                if p2.endswith(("-", "_")) and os.path.isdir(os.path.dirname(p2)):
+                    continue  # a file name prefix a skill writes to (observation-<date>.md)
+                if other_machine(t, p):
+                    continue  # a path in a section about another machine ("On the mini")
                 if not os.path.exists(p2):
                     dead.append(p.replace(H, "~"))
             flag = f"**{n}**" if n > 100 else str(n)

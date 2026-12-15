@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.13.3
+
+- `runs_scan.py` no longer crashes on a machine without tmux; it says "not installed" and the run goes on.
+- `kit_scan.py` stops flagging two kinds of paths that aren't dead: a file name prefix a skill writes to (`observation-`), and a path in a paragraph about the minis ("On the mini"). The laptop's skill rows went from 6 to 2, both real.
+
 ## 2.13.2
 
 - `critic` checks that a step the `design` agent wrote carries its rule 40 visual check verdict (it reads words, so it never passes a screen itself). Carried from the operator's local copy before it was retired.
