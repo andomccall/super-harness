@@ -3,7 +3,8 @@ name: sh-sync
 description: >-
   On the hub (the operator's own machine, the only one that pushes to the play's repo),
   collect the change proposals every node filed with `sh-propose`, apply them on one branch,
-  have `critic` check them, merge, release, and update the plugin on every node. Use when
+  have `critic` check them, open the PR for the play mh4 STOP, and after the yes update the
+  plugin on every node. Use when
   someone says "/sh-sync", "sync the nodes", "pull the proposals", "update the playbook from
   the minis".
 ---
