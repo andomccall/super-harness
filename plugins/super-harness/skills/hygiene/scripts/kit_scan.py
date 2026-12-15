@@ -20,6 +20,18 @@ for root in sys.argv[1:]:
     AG.append(f"{root}/agents/*.md")
 PATH = re.compile(r"(~/[\w./-]+|/Users/[\w./-]+)")
 
+def extends(txt, p):
+    """True when p, run on past spaces to its closing quote or line end, is a real path."""
+    for m in re.finditer(re.escape(p), txt):
+        tail = re.match(r"[^`'\"\n)]*", txt[m.end():]).group(0)
+        words = tail.split(" ")
+        for k in range(len(words), 0, -1):
+            cand = os.path.expanduser((p + " ".join(words[:k])).rstrip(".,"))
+            if " " in cand and os.path.exists(cand):
+                return True
+    return False
+
+
 def front(txt):
     m = re.match(r"---\n(.*?)\n---", txt, re.S)
     return m.group(1) if m else ""
@@ -37,7 +49,9 @@ def lint(pats, kind):
             dead = []
             for p in set(PATH.findall(t)):
                 p2 = os.path.expanduser(p.rstrip(".,)`'\""))
-                if "<" in p2 or "*" in p2 or "$" in p2 or "YYYY" in p2 or "hygiene-log" in p2 or "sh-inbox" in p2:
+                if not os.path.exists(p2) and extends(t, p):
+                    continue  # a path with a space in it (~/dev/State Mint/...)
+                if "<" in p2 or "*" in p2 or "$" in p2 or "YYYY" in p2 or ".hygiene" in p2 or "sh-inbox" in p2:
                     continue
                 if not os.path.exists(p2):
                     dead.append(p.replace(H, "~"))
