@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Lint skills, agents and memory. Read only.
+
+Usage: kit_scan.py [plugin root ...]
+Skills and agents: lines (flag over 100), frontmatter name/description present,
+paths they mention that don't exist. Memory: index orphans both ways, missing
+frontmatter, files over 40 lines.
+"""
+import glob, os, re, sys
+
+H = os.path.expanduser("~")
+SK = [f"{H}/.claude/skills/*/SKILL.md", f"{H}/dev/*/.claude/skills/*/SKILL.md",
+      f"{H}/.claude/plugins/marketplaces/super-harness/plugins/*/skills/*/SKILL.md"]
+AG = [f"{H}/.claude/agents/*.md", f"{H}/dev/*/.claude/agents/*.md",
+      f"{H}/.claude/plugins/marketplaces/super-harness/plugins/*/agents/*.md"]
+# Extra roots (a plugin checkout, e.g. the super-harness repo's plugins/super-harness)
+for root in sys.argv[1:]:
+    root = os.path.abspath(os.path.expanduser(root))
+    SK.append(f"{root}/skills/*/SKILL.md")
+    AG.append(f"{root}/agents/*.md")
+PATH = re.compile(r"(~/[\w./-]+|/Users/[\w./-]+)")
+
+def front(txt):
+    m = re.match(r"---\n(.*?)\n---", txt, re.S)
+    return m.group(1) if m else ""
+
+def lint(pats, kind):
+    print(f"\n## {kind}\n\n| file | lines | frontmatter gaps | dead paths |\n|---|---|---|---|")
+    for pat in pats:
+        for f in sorted(glob.glob(pat)):
+            if os.path.basename(f).startswith("_"):
+                continue
+            t = open(f, errors="ignore").read()
+            n = t.count("\n")
+            fm = front(t)
+            gaps = [k for k in ("name:", "description:") if k not in fm]
+            dead = []
+            for p in set(PATH.findall(t)):
+                p2 = os.path.expanduser(p.rstrip(".,)`'\""))
+                if "<" in p2 or "*" in p2 or "$" in p2 or "YYYY" in p2 or "hygiene-log" in p2 or "sh-inbox" in p2:
+                    continue
+                if not os.path.exists(p2):
+                    dead.append(p.replace(H, "~"))
+            flag = f"**{n}**" if n > 100 else str(n)
+            if n > 100 or gaps or dead:
+                print(f"| {f.replace(H, '~')} | {flag} | {', '.join(gaps) or '-'} | {', '.join(sorted(dead)[:4]) or '-'} |")
+
+lint(SK, "Skills (only rows with a finding)")
+lint(AG, "Agents (only rows with a finding)")
+
+print("\n## Memory\n\n| project | files | not in index | index to missing | no frontmatter | over 40 lines |\n|---|---|---|---|---|---|")
+for d in sorted(glob.glob(f"{H}/.claude/projects/*/memory")):
+    files = {os.path.basename(f) for f in glob.glob(f"{d}/*.md")} - {"MEMORY.md"}
+    idx = open(f"{d}/MEMORY.md", errors="ignore").read() if os.path.exists(f"{d}/MEMORY.md") else ""
+    linked = set(re.findall(r"\]\(([^)]+\.md)\)", idx))
+    txt = {f: open(f"{d}/{f}", errors="ignore").read() for f in files}
+    nofm = [f for f in files if not txt[f].startswith("---")]
+    big = [f for f in files if txt[f].count("\n") > 40]
+    proj = d.split("/projects/")[1].split("/")[0]
+    print(f"| {proj} | {len(files)} | {len(files - linked)} | {len(linked - files)} | {len(nofm)} | {len(big)} |")

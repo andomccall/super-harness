@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.13.0
+
+- The hygiene harness (HH): `hygiene` skill, eight modules (space, runs, files, memory, agents, skills, crm, prompts) and four read-only scripts, with a device step `play/uh/hygiene.md` naming the writer per module (`operator` space, runs and files; `observer` memory, agents, skills and prompts; `scout` crm) and `critic` on the decision list. Logs go to each machine's `~/.claude/hygiene-log/`, never into the plugin. `kit_scan.py` takes plugin roots to lint a checkout.
+- Hub and spoke: `sh-propose` files a play change on any node as `~/.sh-inbox/YYYY-MM-DD-<slug>.md` (no push, no credentials); `sh-sync` on the hub collects them over ssh, applies them on one branch, has `critic` check them, ships, marks each done on its node and updates the plugin there. The play's own mh4 runs both.
+- The Hygiene button: a purple button above the prompt (white label, 8.7 to 1) runs the hygiene skill and opens a panel fed by `progress.json` (`scripts/progress.py`): module, what it checks, status, found, fixed, open, then the decision list. `/hygiene-panel` reopens it.
+- `uh` skill under 100 lines (110 before), nothing dropped.
+
 ## 2.12.0
 
 - Client mini kit: the build loop is part of the kit (`mini/loop/`, phase `loop`). The worker runs in tmux session `build`, starts at login (`mini.buildloop`), works `.claude/build-queue/` in the repo (`LOOP.md`) and stops after three quick exits, texting `OPERATOR_PHONE` when it's set. `LOOP=0` in `client.env` turns it off; a loop already set up on a mini is never replaced. `tmux` joins the Brewfile.

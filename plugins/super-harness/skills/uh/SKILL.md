@@ -14,26 +14,23 @@ The play is too big to read whole. Read the registry, then one step file.
 
 ## Reading a label (rule 30)
 
-A label is an address. `SH3 mh2.2b` reads: SH3 (the super harness: SH1 Build, SH2 Sales and
-marketing, SH3 Team and scale, SH4 Retain and expand), mh2 (mini harness 2 of 4: Prelim, Pre,
-Dev or Post for SH1, its own four phases for the others), .2 (step 2 of that mini harness),
-b (sub-step b, a Do line in that step's file). UH0.0 to UH0.7 are the front door every new run
-starts with, in order (UH0.8 Resume stands in for what's met when a signed client has no run file); P1 to P5 are price and terms. Look the step up in the registry, then
-read its file for the sub-step's own line before saying what it is.
+A label is an address: `SH3 mh2.2b` is SH3 (SH1 Build, SH2 Sales and marketing, SH3 Team and
+scale, SH4 Retain and expand), mh2 (mini harness 2 of 4: Prelim, Pre, Dev or Post for SH1, its own
+four phases for the others), step .2, sub-step b (a Do line in that step's file). UH0.0 to UH0.7
+are the front door every new run starts with, in order (UH0.8 Resume stands in for what's met when
+a signed client has no run file); P1 to P5 are price and terms; HH is the hygiene harness. Look the
+step up in the registry, then read its file for the sub-step's own line before saying what it is.
 
 ## uhgo: scan, then run only what's due
 
 Scan this machine and the client's repo first, on any machine:
-
-```bash
-node ${CLAUDE_PLUGIN_ROOT}/play/scripts/uh-scan.mjs <client repo>
-```
+`node ${CLAUDE_PLUGIN_ROOT}/play/scripts/uh-scan.mjs <client repo>`.
 
 Fix each FAIL row it can: install or update the plugin, move a stale copy to `~/.claude/spares/`
-(never delete it), pull. Name the rest as blocks (a login, the owner's identity); never change the git identity to clear
-a row. Then run the
-step its `next:` line names (on "ask", ask the person, one question) and go on through every owed and due step, one at a time under
-rule 38. STOPs and gates still hold. A step UH0.8 marked met or past isn't rerun (rule 30).
+(never delete it), pull. Name the rest as blocks (a login, the owner's identity); never change
+the git identity to clear a row. Then run the step its `next:` line names (on "ask", ask the
+person, one question) and go on through every owed and due step, one at a time under rule 38.
+STOPs and gates still hold. A step UH0.8 marked met or past isn't rerun (rule 30).
 
 ## 1. Find the step
 
@@ -90,21 +87,12 @@ From the step's registry row:
 Add a row to `run.md` § Step log: date, Start and End (local clock time; Start when the writer
 is spawned, End when the last checker passes), step, writer, skills, checker with verdict, lesson
 id (when the checker left one), output. A STOP's row runs from the packet reaching the person to
-their yes; a wait for an answer mid-step gets its own row, its Step starting "waiting:" (rule 38e). Then:
-
-```bash
-node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run folder>/run.md
-```
-
-Ship the step only on "ok". The `time:` line under it is the run so far: wall clock, agent
+their yes; a wait for an answer mid-step gets its own row, its Step starting "waiting:" (rule 38e).
+Then run `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run folder>/run.md`. Ship the step only on "ok". The `time:` line under it is the run so far: wall clock, agent
 busy time and waits on a person (`--json` for analytics). Write the next step into `run.md`.
 
 ## When the play itself changes
 
-A lesson that changes a step file goes to that file as a diff, then:
-
-```bash
-node ${CLAUDE_PLUGIN_ROOT}/play/scripts/play-registry.mjs
-```
-
-It rebuilds the registry and lints the play. Never edit `step-registry.md` by hand.
+A lesson that changes a step file goes to that file as a diff, then rebuild the registry and
+lint the play with `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/play-registry.mjs`. Never edit
+`step-registry.md` by hand. On a node (not the hub), write it with `sh-propose` instead.
