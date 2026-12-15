@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.13.2
+
+- `critic` checks that a step the `design` agent wrote carries its rule 40 visual check verdict (it reads words, so it never passes a screen itself). Carried from the operator's local copy before it was retired.
+- Discovery reads the operator's own `~/.claude/pricing-examples.local.md` when the machine keeps one.
+
 ## 2.13.1
 
 - Hygiene logs and `progress.json` move to `~/.hygiene/`: a headless run was refused writing under `~/.claude/` (a sensitive path), so its log never landed.
