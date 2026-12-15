@@ -1,0 +1,58 @@
+# The hygiene harness (HH): what a slammed operator stops updating
+
+Serves: both lines in `objective.md`, on every run at once: a machine with room on its disk, no
+loop spinning unwatched, agents and skills each mapped to one job, and client asks that reach
+the CRM, so the next build step never waits on clutter.
+Runs in: not part of a client run; on any machine running the play (the laptop and every client
+mini), on command (`/hygiene`, or the Hygiene button), and at every play mh4 (uh/play-mh4.md).
+Entry: this plugin installed on the machine, and the newest `~/.claude/hygiene-log/` file when
+one exists.
+Agent: writers `operator` (space, runs, files), `observer` (memory, agents, skills, prompts), `scout` (crm), each module run from the hygiene skill · checker `critic` (the decision list and every proposal)
+Skills: `hygiene` · `sh-propose` (when a finding changes the play itself)
+STOP: none; gates: every deletion outside a module's safe list, unloading or scheduling a job,
+anything that touches production, a key or a client's data. Each goes on the decision list for
+the operator's yes; the agent never routes around the deny list.
+
+## Input
+- the newest `~/.claude/hygiene-log/YYYY-MM-DD.md` and any `pending-*.md` beside it
+- this machine: disk, schedulers, `~/.claude/` (agents, skills, memory, transcripts), `~/dev`
+
+## Do
+- HH1 Read the newest log first and re-check every deferred line before anything new.
+- HH2 Write `progress.json` (`scripts/progress.py start`) so the Hygiene button's panel shows
+  each module queued.
+- HH3 Run each module asked for, in the skill's order: space, runs, files, memory, agents,
+  skills, crm, prompts. The writer named in the Agent line for that module reads its file in
+  `skills/hygiene/modules/` and runs it; `progress.py begin` and `end` around each one.
+- HH4 Act on each module's safe list without asking; measure before and after.
+- HH5 Put everything else on one numbered decision list: what, size or count,
+  recommendation, why.
+- HH6 For each finding that changes the play (a step file, an agent or a skill in this
+  plugin), write one proposal with `sh-propose`; never edit the installed plugin.
+- HH7 Hand the decision list and the proposals to `critic`; a fail goes back to the writer,
+  then a re-check.
+- HH8 Append the run to `~/.claude/hygiene-log/YYYY-MM-DD.md` and close `progress.json`
+  (`progress.py done --decisions <file>`).
+
+## Rules
+- No finding without a number (GB, rows, days, tokens, lines).
+- No customer name in the report, the log or a proposal.
+- A leftover names the run that left it and the fix for its cleanup.
+
+## Output
+- `~/.claude/hygiene-log/YYYY-MM-DD.md`: before and after numbers, auto-fixed, decided,
+  deferred
+- `~/.claude/hygiene-log/progress.json`: each module's status, found, fixed, open, and the
+  decision list
+- `~/.sh-inbox/YYYY-MM-DD-<slug>.md`: one per play-level finding (`sh-propose`)
+
+## Exit
+- Every module asked for has a row in the log with found, fixed and open, each a number.
+- Every deferred line from the last log is re-checked: closed, or carried with its age.
+- Nothing outside a safe list was deleted, unloaded or scheduled without a logged yes.
+- No customer name appears in the log, the decision list or a proposal.
+- Every leftover names the run that left it and its cleanup fix.
+- Every play-level finding has its own `~/.sh-inbox/` proposal; the plugin's files are
+  unchanged on this machine.
+- `progress.json` reads `done` with one row per module run.
+- `critic` passed the decision list and every proposal.

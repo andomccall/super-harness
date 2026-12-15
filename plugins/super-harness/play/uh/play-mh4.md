@@ -6,7 +6,7 @@ Runs in: every quarter, whenever a super harness is added or rewritten, and the 
 ships (rule 29). Not part of a client run. Entry: the last audit file, and every queued mh4.4 diff.
 Agent: writer: the main session (needs Write for the audit file and Edit for the patch) ·
 checker `critic` (a checker that wrote none of the play)
-Skills: `critic` · `observe`
+Skills: `critic` · `observe` · `hygiene` · `sh-sync`
 STOP: the builder approves the patch
 
 ## Input
@@ -15,7 +15,8 @@ STOP: the builder approves the patch
 
 ## The quarterly pass
 - Score: read the SH1, SH2 and SH4 scoreboards and SH3's quarter files (SH3 mh4.1) across runs. What got slower, what keeps coming back.
-- Queue: collect every mh4.4 diff the runs proposed since the last pass.
+- Queue: collect every mh4.4 diff the runs proposed since the last pass, and every node's `sh-propose` file (`sh-sync`).
+- Hygiene: run `/hygiene skills agents` ([the hygiene harness](hygiene.md)) on the hub; its findings join the queue.
 - Critic: grade every super harness cold against the six principles:
   index files, every step tied to the
   objective, agent and skills named, every file under 100 lines, an output and an exit on every
