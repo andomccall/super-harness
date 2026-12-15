@@ -3,7 +3,8 @@
 ## 2.13.3
 
 - `runs_scan.py` no longer crashes on a machine without tmux; it says "not installed" and the run goes on.
-- `kit_scan.py` stops flagging two kinds of paths that aren't dead: a file name prefix a skill writes to (`observation-`), and a path in a paragraph about the minis ("On the mini"). The laptop's skill rows went from 6 to 2, both real.
+- `kit_scan.py` stops calling two kinds of paths dead: a file name prefix a skill writes to (`observation-`) is skipped, and a path labeled for another machine (on its line, its paragraph's first line or the heading above: "On the mini" on the laptop, "laptop only" on a mini) is listed as "(other machine)". On the laptop, 4 false dead paths went away; the zlocal skill's 2 mini paths now read "(other machine)".
+- The purple Hygiene button moves out of the chat into the Super Harness Book, beside Install, Setup Code and Agents: it copies the run prompt. The plugin keeps `/hygiene-panel`, which opens the progress pane and now keeps reading progress.json while open, so a run pasted in after it opened still shows.
 
 ## 2.13.2
 

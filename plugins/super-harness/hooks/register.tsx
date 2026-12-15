@@ -3,14 +3,10 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { HygieneProgress } from '../types'
 
-// The Hygiene button: a purple button in the band above the prompt. A press runs the
-// hygiene skill on this machine and opens a panel fed by the progress.json it writes
-// (skills/hygiene/scripts/progress.py).
+// The Hygiene panel: `/hygiene-panel` opens a pane fed by the progress.json a hygiene run
+// writes (skills/hygiene/scripts/progress.py). The run itself starts from the Super Harness
+// Book's purple Hygiene button, which copies the prompt; nothing sits above the prompt.
 const PANE = 'hygiene'
-const PURPLE = '#6B21A8' // white label on it: 8.7 to 1 (4.5 needed)
-const GLOW = '#A855F7'
-const RUN_PROMPT =
-  'Run the hygiene harness on this machine: the super-harness:hygiene skill, all eight modules, writing progress.json as each module starts and ends.'
 const IDLE: HygieneProgress = { status: 'idle', modules: [], decisions: [] }
 const progress = atom({ plugin: 'super-harness', key: 'progress' } as const, IDLE, {
   shape: 'hygiene-progress-1',
@@ -18,13 +14,12 @@ const progress = atom({ plugin: 'super-harness', key: 'progress' } as const, IDL
 const COLS = { module: 10, checks: 44, status: 9, found: 7, fixed: 9, open: 6 }
 
 type Timer = { cancel: () => void }
-// `since`: the `started` stamp of the run on screen when the button was pressed. The poll
-// stops only on a `done` from a newer run, so a finished run's file never ends it early.
-const live: { file: string; lastText: string; poll: Timer | undefined; since: string | undefined } = {
+// The run starts from a prompt pasted in (the Book's Hygiene button), so the panel can't
+// know when one begins: once open it keeps reading the small progress file every 2 seconds.
+const live: { file: string; lastText: string; poll: Timer | undefined } = {
   file: '',
   lastText: '',
   poll: undefined,
-  since: undefined,
 }
 
 async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
@@ -53,13 +48,7 @@ async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
 function watch($: EngineInterface): void {
   if (live.poll) return
   live.poll = $.clock.every(2000, async () => {
-    const status = await refresh($)
-    const started = (await read($, progress)).started
-    const isNewRun = live.since === undefined || started !== live.since
-    if (status === 'done' && isNewRun && live.poll) {
-      live.poll.cancel()
-      live.poll = undefined
-    }
+    await refresh($)
   })
 }
 
@@ -80,43 +69,6 @@ export const register: Register = on => {
     await $.ui.open({ id: PANE, title: 'Hygiene' })
 
     return { text: 'Hygiene panel opened.' }
-  })
-
-  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
-    if (e.props.hasSurvey) return next(e)
-    const { Box, Button, Text } = $.ui.resolve(e)
-    const p = await read($, progress)
-    const done = p.modules.filter(m => m.status === 'done').length
-    const note =
-      p.status === 'running'
-        ? `running, ${done} of ${p.modules.length} modules done`
-        : p.status === 'done'
-          ? `last run ${(p.updated ?? '').slice(0, 10)}: ${p.decisions.length} decisions`
-          : ''
-
-    return (
-      <Box flexDirection="row" gap={1} alignItems="center">
-        <Box backgroundColor={PURPLE} borderStyle="round" borderColor={GLOW} paddingX={1}>
-          <Button
-            key="hygiene"
-            label="Hygiene"
-            onPress={async () => {
-              await $.ui.open({ id: PANE, title: 'Hygiene' })
-              if (p.status !== 'running') {
-                live.since = p.started ?? ''
-                void $.prompt.submit({ text: RUN_PROMPT }).catch(() => $.ui.toast("Hygiene: could not start the run"))
-              }
-              watch($)
-            }}
-          >
-            <Text color="#FFFFFF" bold>
-              Hygiene
-            </Text>
-          </Button>
-        </Box>
-        {note !== '' && <Text dimColor>{note}</Text>}
-      </Box>
-    )
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {

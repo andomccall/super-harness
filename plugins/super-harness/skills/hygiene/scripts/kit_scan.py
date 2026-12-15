@@ -36,12 +36,34 @@ def front(txt):
     m = re.match(r"---\n(.*?)\n---", txt, re.S)
     return m.group(1) if m else ""
 
+LAPTOP = os.path.exists(os.path.join(H, ".claude/rules/machines.local.md"))  # the hub keeps the machine map
+MINI_KEYS = ("on the mini", "on each mini", "on the minis")
+
+
 def other_machine(txt, p):
-    """True when the paragraph holding p says it belongs to another machine."""
-    i = txt.find(p)
-    start = txt.rfind("\n\n", 0, i)
-    para = txt[start if start >= 0 else 0:i].lower()
-    return any(k in para for k in ("on the mini", "on each mini", "on a mini", "on the minis"))
+    """True when every place p appears is labeled for a machine this isn't.
+
+    The label is read from the line itself, the first line of its paragraph and the
+    nearest heading above: "On the mini" when this is the laptop, "laptop only" on a mini.
+    """
+    keys = MINI_KEYS if LAPTOP else ("laptop only",)
+    lines = txt.split("\n")
+    hits = [n for n, l in enumerate(lines) if p in l]
+    if not hits:
+        return False
+    for n in hits:
+        ctx = [lines[n]]
+        k = n
+        while k > 0 and lines[k - 1].strip():
+            k -= 1
+        ctx.append(lines[k])
+        for h in range(n, -1, -1):
+            if lines[h].startswith("#"):
+                ctx.append(lines[h])
+                break
+        if not any(key in c.lower() for c in ctx for key in keys):
+            return False
+    return True
 
 
 def lint(pats, kind):
@@ -64,7 +86,8 @@ def lint(pats, kind):
                 if p2.endswith(("-", "_")) and os.path.isdir(os.path.dirname(p2)):
                     continue  # a file name prefix a skill writes to (observation-<date>.md)
                 if other_machine(t, p):
-                    continue  # a path in a section about another machine ("On the mini")
+                    dead.append(p.replace(H, "~") + " (other machine)")
+                    continue
                 if not os.path.exists(p2):
                     dead.append(p.replace(H, "~"))
             flag = f"**{n}**" if n > 100 else str(n)
