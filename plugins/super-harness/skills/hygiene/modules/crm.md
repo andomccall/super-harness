@@ -27,8 +27,9 @@ Sources, newest first, since the last hygiene log (or 14 days):
 - Mailbox: client emails and Zoom clip mails (`outlook_email_search`).
 - Call notes and recordings (Zoom connector, `docs/meetings/`).
 - The in-app feedback table (`select id, created_at, status from feedback`).
-- The intake ledger (`origin/main:docs/intake/README.md`) and the build queue
-  (`.claude/build-queue/{todo,doing,blocked,done}`).
+- The client repo's intake ledger (one INT row per ask) and build queue
+  (`.claude/build-queue/`), where it keeps them, read from `origin/main`. A repo without one:
+  say so, and check the other sources against the CRM's own records only.
 
 For each ask, find its trail: email or call, then an INT row, then a build-queue file,
 then a PR, then merged and deployed, then the INT status and the feedback row closed.
@@ -36,7 +37,7 @@ Flag every broken link:
 
 | Break | Meaning | Move to |
 |---|---|---|
-| Email or clip with an ask, no INT row (search by internetMessageId) | Never logged | Priority: log it with /ego or /zgo |
+| Email or clip with an ask, no INT row (search by internetMessageId) | Never logged | Priority: log it as an INT row |
 | Feedback row open, no INT row | Never triaged | Priority |
 | INT `accepted`, its PR merged and deployed, status not `built` | Shipped, ledger stale | Archive: set `built`, name the PR |
 | INT `new` or `queued` over 7 days | Stalled | Priority, or archive with a reason |

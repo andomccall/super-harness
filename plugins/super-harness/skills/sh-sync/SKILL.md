@@ -22,7 +22,9 @@ counts too. A node that doesn't answer in 10 seconds is a block: note it, go on.
 ## 2. Collect
 
 For each node: `ssh <node> 'ls ~/.sh-inbox/*.md 2>/dev/null'`, then `scp` each new file to
-`~/.sh-inbox/from/<node>/` here. None anywhere: say so and stop.
+`~/.sh-inbox/from/<node>/` here. Skip any `<node>/<file>` already in the hub's
+`~/.sh-inbox/applied.log` (applied before, its move to `done/` failed): just retry the move.
+None anywhere: say so and stop.
 
 ## 3. Apply on one branch
 
@@ -36,12 +38,16 @@ or a rule: set it aside with the reason; never force it.
 - `node plugins/super-harness/play/scripts/play-registry.mjs` when the play changed: "ok".
 - `python3 plugins/super-harness/skills/hygiene/scripts/kit_scan.py plugins/super-harness`:
   no new skill or agent over 100 lines, no dead path.
-- Spawn `critic` on the diff and the proposals: a fail goes back to step 3 for that proposal.
+- Spawn `critic` on the diff and the proposals: a fail goes back to step 3 for that proposal,
+  twice at most; a third fail sets it aside with the critic's reason.
 
 ## 5. Ship
 
 CHANGELOG entry (one line per proposal, with its node), patch version bump in
-`plugin.json`, commit, push, PR, merge, as the repo owner (the operator's shipping rules).
+`plugin.json`, commit, push and open the PR as the repo owner. The diff rides in the play's
+mh4 STOP packet (`play/uh/play-mh4.md`): merge only on the builder's yes to it, named in the
+PR. A headless run stops at the open PR. After the merge, append `<node>/<file>` per applied
+proposal to `~/.sh-inbox/applied.log`.
 
 ## 6. Close the loop on each node
 

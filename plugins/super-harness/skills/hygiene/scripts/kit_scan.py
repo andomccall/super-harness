@@ -37,7 +37,7 @@ def lint(pats, kind):
             dead = []
             for p in set(PATH.findall(t)):
                 p2 = os.path.expanduser(p.rstrip(".,)`'\""))
-                if "<" in p2 or "*" in p2 or "$" in p2 or "YYYY" in p2 or "hygiene-log" in p2:
+                if "<" in p2 or "*" in p2 or "$" in p2 or "YYYY" in p2 or "hygiene-log" in p2 or "sh-inbox" in p2:
                     continue
                 if not os.path.exists(p2):
                     dead.append(p.replace(H, "~"))

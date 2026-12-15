@@ -1,4 +1,4 @@
-import { expect, test } from 'claude-code/testing'
+import { expect, mock, test } from 'claude-code/testing'
 
 const BAND = {
   plugin: 'super-harness',
@@ -72,4 +72,36 @@ test('the panel shows each module and the decisions', async ($, on) => {
     expect((await ui.find({ type: 'Text', text: /simulators/ }))?.text).toContain('10G')
     await ui.unmount()
   }
+})
+
+test('a press after a finished run keeps polling until the new run is done', async ($, on) => {
+  let file = RUN
+  let reads = 0
+  const clock = mock.clock(on)
+  on('command.register', () => ({ value: { command: 'hygiene-panel' } }))
+  on('env.get', () => ({ value: '/home/op' }))
+  on('fs.read', () => {
+    reads += 1
+    return { value: file }
+  })
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('prompt.submit', (_, e) => ({ text: e.text }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  await $.session.start({ cwd: '/', surface: 'desktop', isInteractive: true })
+
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop' })
+  await ui.press({ key: 'hygiene' })
+  await ui.unmount()
+
+  await clock.advance(2000) // the old run's file still says done: keep polling
+  await clock.advance(2000)
+  const whileWaiting = reads
+  expect(whileWaiting).toBeGreaterThanOrEqual(2)
+
+  file = RUN.replace('2026-12-15T10:00:00-06:00', '2026-12-16T09:00:00-06:00')
+  await clock.advance(2000) // the new run is done: the poll stops
+  const atDone = reads
+  expect(atDone).toBe(whileWaiting + 1)
+  await clock.advance(6000)
+  expect(reads).toBe(atDone)
 })

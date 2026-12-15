@@ -18,10 +18,13 @@ const progress = atom({ plugin: 'super-harness', key: 'progress' } as const, IDL
 const COLS = { module: 10, checks: 44, status: 9, found: 7, fixed: 9, open: 6 }
 
 type Timer = { cancel: () => void }
-const live: { file: string; lastText: string; poll: Timer | undefined } = {
+// `since`: the `started` stamp of the run on screen when the button was pressed. The poll
+// stops only on a `done` from a newer run, so a finished run's file never ends it early.
+const live: { file: string; lastText: string; poll: Timer | undefined; since: string | undefined } = {
   file: '',
   lastText: '',
   poll: undefined,
+  since: undefined,
 }
 
 async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
@@ -50,7 +53,10 @@ async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
 function watch($: EngineInterface): void {
   if (live.poll) return
   live.poll = $.clock.every(2000, async () => {
-    if ((await refresh($)) === 'done' && live.poll) {
+    const status = await refresh($)
+    const started = (await read($, progress)).started
+    const isNewRun = live.since === undefined || started !== live.since
+    if (status === 'done' && isNewRun && live.poll) {
       live.poll.cancel()
       live.poll = undefined
     }
@@ -97,6 +103,7 @@ export const register: Register = on => {
             onPress={async () => {
               await $.ui.open({ id: PANE, title: 'Hygiene' })
               if (p.status !== 'running') {
+                live.since = p.started ?? ''
                 void $.prompt.submit({ text: RUN_PROMPT }).catch(() => $.ui.toast("Hygiene: could not start the run"))
               }
               watch($)

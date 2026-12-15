@@ -9,9 +9,9 @@ Entry: this plugin installed on the machine, and the newest `~/.claude/hygiene-l
 one exists.
 Agent: writers `operator` (space, runs, files), `observer` (memory, agents, skills, prompts), `scout` (crm), each module run from the hygiene skill · checker `critic` (the decision list and every proposal)
 Skills: `hygiene` · `sh-propose` (when a finding changes the play itself)
-STOP: none; gates: every deletion outside a module's safe list, unloading or scheduling a job,
-anything that touches production, a key or a client's data. Each goes on the decision list for
-the operator's yes; the agent never routes around the deny list.
+STOP: none; gates: everything outside a module's safe list, as the skill's Rules 2, 3 and 5 name
+it (backups, data, anything a session may be using, production, a schedule, a key, a deletion the
+deny list blocks). Each goes on the decision list for the operator's yes.
 
 ## Input
 - the newest `~/.claude/hygiene-log/YYYY-MM-DD.md` and any `pending-*.md` beside it
@@ -35,9 +35,8 @@ the operator's yes; the agent never routes around the deny list.
   (`progress.py done --decisions <file>`).
 
 ## Rules
-- No finding without a number (GB, rows, days, tokens, lines).
-- No customer name in the report, the log or a proposal.
-- A leftover names the run that left it and the fix for its cleanup.
+- The skill's Rules (`skills/hygiene/SKILL.md` § Rules) hold for every module; each has its Exit
+  line below.
 
 ## Output
 - `~/.claude/hygiene-log/YYYY-MM-DD.md`: before and after numbers, auto-fixed, decided,
@@ -45,6 +44,7 @@ the operator's yes; the agent never routes around the deny list.
 - `~/.claude/hygiene-log/progress.json`: each module's status, found, fixed, open, and the
   decision list
 - `~/.sh-inbox/YYYY-MM-DD-<slug>.md`: one per play-level finding (`sh-propose`)
+- `~/.claude/hygiene-log/pending-YYYY-MM-DD.md`: a headless run's decision list
 
 ## Exit
 - Every module asked for has a row in the log with found, fixed and open, each a number.
@@ -55,4 +55,6 @@ the operator's yes; the agent never routes around the deny list.
 - Every play-level finding has its own `~/.sh-inbox/` proposal; the plugin's files are
   unchanged on this machine.
 - `progress.json` reads `done` with one row per module run.
+- Every finding carries a number (Rule 1), and the before and after are measured.
+- A headless run acted on safe lists only and left its decision list in `pending-YYYY-MM-DD.md`.
 - `critic` passed the decision list and every proposal.

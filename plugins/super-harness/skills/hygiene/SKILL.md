@@ -51,10 +51,12 @@ Argument: module names, or none for all eight in order. Each module is a file in
 
 Before the first module, write `~/.claude/hygiene-log/progress.json`; rewrite it as
 each module starts and ends (`python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/progress.py`
-does it: `start <modules...>`, `begin <module>`, `end <module> --found N --fixed "3.4G" --open N`,
-`done`). Shape: `{"status": "running"|"done", "started": ISO, "modules": [{"module",
-"checks", "status": "queued"|"running"|"done", "found", "fixed", "open"}], "decisions":
-["1. ..."]}`. `done` also takes `--decisions <file>`: one line per decision.
+does it: `start <modules...>`, `begin <module>`, `end <module> --found 4 --fixed "3.4G" --open 1`,
+`done`). Shape: `{"status": "idle"|"running"|"done", "started": ISO, "updated": ISO,
+"modules": [{"module", "checks", "status": "queued"|"running"|"done", "found", "fixed",
+"open"}], "decisions": ["1. ..."]}`; every module field is a string, `started` is the run's id
+(the panel waits for a new one after a press). `done` also takes `--decisions <file>`: one
+line per decision.
 
 ## Output
 

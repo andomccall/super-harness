@@ -43,6 +43,6 @@ STOP: the builder approves the patch
 - for every step, the named agent has the tools the Do lines need (Write, Bash, browser), and
   every named skill's lists match the step's; a mismatch is a finding, fixed before the grade is recorded
 - the grade is recorded, against the last one
-- every queued mh4.4 diff is applied, merged into another, or declined with a reason
+- every queued mh4.4 diff, `sh-propose` file and hygiene finding is applied, merged into another, or declined with a reason
 - every command in the audit file is pasted exactly as run, with its output
 - the STOP recap exists, and the builder's yes on the patch, dated
