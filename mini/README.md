@@ -1,6 +1,6 @@
 # Client mini kit
 
-Scripts for [play/uh/client-mini.md](../play/uh/client-mini.md): a Mac mini the client owns,
+Scripts for [play/uh/client-mini.md](../plugins/super-harness/play/uh/client-mini.md): a Mac mini the client owns,
 set up from the operator's current Claude Code setup, every login the client's.
 
 | File | Runs on | Does |
