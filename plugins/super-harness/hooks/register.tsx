@@ -15,11 +15,14 @@ const COLS = { module: 10, checks: 44, status: 9, found: 7, fixed: 9, open: 6 }
 
 type Timer = { cancel: () => void }
 // The run starts from a prompt pasted in (the Book's Hygiene button), so the panel can't
-// know when one begins: once open it keeps reading the small progress file every 2 seconds.
-const live: { file: string; lastText: string; poll: Timer | undefined } = {
+// know when one begins: once open it reads the small progress file every 2 seconds, and
+// stops after 30 minutes with no change (`/hygiene-panel` starts it again).
+const IDLE_TICKS = 900
+const live: { file: string; lastText: string; poll: Timer | undefined; idle: number } = {
   file: '',
   lastText: '',
   poll: undefined,
+  idle: 0,
 }
 
 async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
@@ -34,6 +37,7 @@ async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
   }
   if (text !== live.lastText) {
     live.lastText = text
+    live.idle = 0
     try {
       const next = JSON.parse(text) as HygieneProgress
       await update($, progress, () => ({ ...IDLE, ...next }))
@@ -46,9 +50,15 @@ async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
 }
 
 function watch($: EngineInterface): void {
+  live.idle = 0
   if (live.poll) return
   live.poll = $.clock.every(2000, async () => {
     await refresh($)
+    live.idle += 1
+    if (live.idle >= IDLE_TICKS && live.poll) {
+      live.poll.cancel()
+      live.poll = undefined
+    }
   })
 }
 
@@ -85,7 +95,7 @@ export const register: Register = on => {
     )
 
     if (p.modules.length === 0) {
-      return <Text>No hygiene run on this machine yet. Press Hygiene to start one.</Text>
+      return <Text>No hygiene run on this machine yet. Start one from the Book's Hygiene button.</Text>
     }
 
     return (
