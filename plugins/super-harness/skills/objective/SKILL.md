@@ -1,6 +1,6 @@
 ---
 name: objective
-description: Set a client run's objective before any super harness starts: a short term (about 90 days) and a long term (up to 12 months) line, each a number with a baseline or a plain outcome with its test. Use at UH0.2, when the operator says "what's the goal", "set the objective", "3 month and 1 year", or when a step can't say what it serves.
+description: "Set a client run's objective before any super harness starts: a short term (about 90 days) and a long term (up to 12 months) line, each a number with a baseline or a plain outcome with its test. Use at UH0.2, when the operator says \"what's the goal\", \"set the objective\", \"3 month and 1 year\", or when a step can't say what it serves."
 ---
 
 # The objective
