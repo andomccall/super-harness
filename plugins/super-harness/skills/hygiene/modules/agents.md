@@ -33,13 +33,24 @@ Read each file's frontmatter (`name`, `description`, `tools`) and body for the r
    the runs module): name the agent and add the cleanup line to its file.
 9. **Generalists.** An agent whose description would match most requests, or that names
    no lane, no owned paths and no skills it calls. Count them: the share of agents that
-   are generalist is the headline number (an earlier audit found close to half). Also
+   are generalist is the headline number. Also
    count spawns of the built-in `general-purpose` and `claude` agents from transcripts:
    each one is a task no specialist was mapped to. For each, propose the specialist it
    should have been, or a new one.
 10. **Skills mapped.** Every specialist names the skills it calls (`super-harness:critic`,
    `intake`, `numbers`) and when. An agent with no skills named, or naming one that
    doesn't exist, is a finding. Output a matrix: agent by skill.
+11. **Tools fit the step.** Each step that names the agent: its Do lines need tools the
+   agent has (Write for a new file, Bash, Skill to call a skill, the browser). A writer
+   without Write, or an agent told to call skills without the Skill tool, is a finding.
+12. **Writes stay in its lane.** Every Output path the agent writes is inside the repo or
+   run folder its step names, never `~/` or another repo.
+13. **Available where it runs.** Every agent a step names resolves on the machine that
+   runs the step (project, then `~/.claude/agents/`, then the plugin). Repo-only agents a
+   plugin step names, and two copies of one agent that differ (diff them), are findings.
+14. **No stale marks, and the right checker.** No "(NEW)" or "(unverified)" beside an
+   agent or skill name (agents read it as leave to skip). A step whose output is visual
+   has a visual checker (rule 40), not only `critic`.
 
 ## 3. Output
 
