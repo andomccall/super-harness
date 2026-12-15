@@ -8,7 +8,7 @@ whenever the operator's setup changes (a new snapshot) or the machine is replace
 client's Mac mini, at the client's site with a screen for the first hour, and `business-setup.md`
 (SU8: the client's accounts).
 Agent: the operator's main session, over ssh from the laptop · checkers `critic` (reads `check.sh` output, every row PASS, and the account owners in `run.md`)
-Skills: none · tools: `mini/` in this plugin (`snapshot.sh`, `connect.sh`, `bootstrap.sh`, `check.sh`, `Brewfile`)
+Skills: none · tools: the mini kit, `mini/` at the root of the [super-harness repo](https://github.com/andomccall/super-harness/tree/main/mini), kept outside the plugin so the plugin ships no machine setup scripts; clone the repo on the laptop and run them from there (`snapshot.sh`, `connect.sh`, `bootstrap.sh`, `check.sh`, `Brewfile`)
 STOP: none; gates: buying the mini, the battery backup and the Apple Developer membership (client's
 money); every sign-in (the client's own click, in their own browser profile). The agent never types
 a password, an Apple ID, a code or a key, and never reads the App Store Connect key file.

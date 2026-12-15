@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.13.5
+
+- The client mini kit moves out of the plugin to `mini/` at the repo root. It reads the Claude token and installs into `~/.claude`, which the Claude directory refuses inside a plugin, and only the operator needs it. `play/uh/client-mini.md` now says to run it from a clone of this repo; the scripts find their own folder, so nothing else changed.
+
 ## 2.13.4
 
 - MIT license (LICENSE at the repo and plugin roots), and the manifest names its author, homepage (the Super Harness Book), repository and license: what the Claude directory asks for before a plugin is submitted.
