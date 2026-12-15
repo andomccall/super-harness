@@ -2,7 +2,7 @@
 
 Serves: both lines in `objective.md`, on every run at once: a machine with room on its disk, no
 loop spinning unwatched, agents and skills each mapped to one job, and client asks that reach
-the CRM, so the next build step never waits on clutter.
+the CRM, and each build aimed at a locked goal with one go window, so the next build step never waits on clutter.
 Runs in: not part of a client run; on any machine running the play (the laptop and every client
 mini), on command (`/hygiene`, or the Book's Hygiene button), and at every play mh4 (uh/play-mh4.md).
 Entry: this plugin installed on the machine, and the newest `~/.hygiene/` file when
@@ -57,4 +57,5 @@ deny list blocks). Each goes on the decision list for the operator's yes.
 - `progress.json` reads `done` with one row per module run.
 - Every finding carries a number (Rule 1), and the before and after are measured.
 - A headless run acted on safe lists only and left its decision list in `pending-YYYY-MM-DD.md`.
+- Focus: every build has a goal row and a go-window count, each a number, named by alias.
 - `critic` passed the decision list and every proposal.
