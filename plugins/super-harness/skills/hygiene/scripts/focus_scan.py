@@ -10,7 +10,7 @@ operator/active, stale rows, PRs, PRs >7d, gated PRs >2d.
 STATUS shape it reads: `## Locked goals`, then `### Active` and `### Parked` tables
 with columns item | who | unblocks | added.
 """
-import argparse, datetime, glob, json, os, re, subprocess, sys
+import argparse, datetime, glob, hashlib, json, os, re, subprocess, sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--operator", default=os.environ.get("HYGIENE_OPERATOR", ""))
@@ -46,14 +46,12 @@ def age(iso):
 
 repos = a.repos or sorted(os.path.dirname(p) for p in glob.glob(os.path.expanduser("~/dev/*/.git")))
 print("build | fetched | goal | goal dated | wip tables | rows | active | operator/active | stale | PRs | PRs >7d | gated >2d")
-n = 0
 for repo in repos:
     base = os.path.basename(repo)
     if base in alias:
         name = alias[base]
     else:
-        n += 1
-        name = f"build-{n}"
+        name = "build-" + hashlib.sha1(base.encode()).hexdigest()[:4]
         print(f"key: {name} = {base}", file=sys.stderr)
     fetched = "ok" if sh(["git", "fetch", "-q", "origin"], repo)[0] else "FAILED"
     ok, head = sh(["git", "symbolic-ref", "--short", "refs/remotes/origin/HEAD"], repo)
@@ -71,10 +69,10 @@ for repo in repos:
             section = l
             in_goal = bool(re.match(r"^#+ Locked goals?", l))
             goal = "yes" if in_goal or goal == "yes" else goal
-        if in_goal and re.search(r"\d{4}-\d{2}-\d{2}", l) and "(Ando" not in l and not l.startswith("#"):
+        if in_goal and re.search(r"\d{4}-\d{2}-\d{2}", l) and not (a.operator and f"({a.operator}" in l) and not l.startswith("#"):
             dated = "yes"
-        if l.startswith("| Item") or l.startswith("| WIP item"):
-            if "WIP" in section or "Active" in section or "Parked" in section or l.startswith("| WIP item"):
+        if re.match(r"\|\s*(WIP )?item\b", l, re.I):
+            if "WIP" in section or "Active" in section or "Parked" in section or re.match(r"\|\s*WIP item", l, re.I):
                 tables, in_wip = tables + 1, True
             continue
         if in_wip and not l.startswith("|"):

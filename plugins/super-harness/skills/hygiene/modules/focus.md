@@ -10,8 +10,8 @@ builds with no goal.
 ## The STATUS shape it reads
 
 `## Locked goals` (one to three goals, each with a date and its next action), then
-`## WIP list`, with `### Active` (cap 15) and `### Parked` tables, columns item | who |
-unblocks | added. A build in another shape is a Category 4 finding.
+`## WIP list`, with `### Active` (cap 15) and `### Parked` tables, header exactly
+`| Item | Who | Unblocks | Added |`. A build in another shape is a Category 4 finding.
 
 ## 1. Measure (read only)
 
