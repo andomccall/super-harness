@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write ~/.claude/hygiene-log/progress.json, which the Hygiene button's panel reads.
+"""Write ~/.hygiene/progress.json, which the Hygiene button's panel reads.
 
 progress.py start [modules...]      all eight when none given; every module queued
 progress.py begin <module>          that module running
@@ -8,7 +8,7 @@ progress.py done [--decisions FILE] one decision per line
 """
 import argparse, datetime, json, os
 
-PATH = os.path.expanduser("~/.claude/hygiene-log/progress.json")
+PATH = os.path.expanduser("~/.hygiene/progress.json")
 CHECKS = {
     "space": "disk hogs, caches, worktrees, scratch DBs, VM disks, dumps",
     "runs": "auto runs, one-shots still loaded, leftovers, builds that shouldn't run",

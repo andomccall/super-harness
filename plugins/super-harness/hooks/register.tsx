@@ -29,7 +29,7 @@ const live: { file: string; lastText: string; poll: Timer | undefined; since: st
 
 async function refresh($: EngineInterface): Promise<HygieneProgress['status']> {
   if (!live.file) {
-    live.file = `${(await $.env.get('HOME')) ?? ''}/.claude/hygiene-log/progress.json`
+    live.file = `${(await $.env.get('HOME')) ?? ''}/.hygiene/progress.json`
   }
   let text = ''
   try {

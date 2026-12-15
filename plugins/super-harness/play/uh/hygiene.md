@@ -5,7 +5,7 @@ loop spinning unwatched, agents and skills each mapped to one job, and client as
 the CRM, so the next build step never waits on clutter.
 Runs in: not part of a client run; on any machine running the play (the laptop and every client
 mini), on command (`/hygiene`, or the Hygiene button), and at every play mh4 (uh/play-mh4.md).
-Entry: this plugin installed on the machine, and the newest `~/.claude/hygiene-log/` file when
+Entry: this plugin installed on the machine, and the newest `~/.hygiene/` file when
 one exists.
 Agent: writers `operator` (space, runs, files), `observer` (memory, agents, skills, prompts), `scout` (crm), each module run from the hygiene skill · checker `critic` (the decision list and every proposal)
 Skills: `hygiene` · `sh-propose` (when a finding changes the play itself)
@@ -14,7 +14,7 @@ it (backups, data, anything a session may be using, production, a schedule, a ke
 deny list blocks). Each goes on the decision list for the operator's yes.
 
 ## Input
-- the newest `~/.claude/hygiene-log/YYYY-MM-DD.md` and any `pending-*.md` beside it
+- the newest `~/.hygiene/YYYY-MM-DD.md` and any `pending-*.md` beside it
 - this machine: disk, schedulers, `~/.claude/` (agents, skills, memory, transcripts), `~/dev`
 
 ## Do
@@ -31,7 +31,7 @@ deny list blocks). Each goes on the decision list for the operator's yes.
   plugin), write one proposal with `sh-propose`; never edit the installed plugin.
 - HH7 Hand the decision list and the proposals to `critic`; a fail goes back to the writer,
   then a re-check.
-- HH8 Append the run to `~/.claude/hygiene-log/YYYY-MM-DD.md` and close `progress.json`
+- HH8 Append the run to `~/.hygiene/YYYY-MM-DD.md` and close `progress.json`
   (`progress.py done --decisions <file>`).
 
 ## Rules
@@ -39,12 +39,12 @@ deny list blocks). Each goes on the decision list for the operator's yes.
   line below.
 
 ## Output
-- `~/.claude/hygiene-log/YYYY-MM-DD.md`: before and after numbers, auto-fixed, decided,
+- `~/.hygiene/YYYY-MM-DD.md`: before and after numbers, auto-fixed, decided,
   deferred
-- `~/.claude/hygiene-log/progress.json`: each module's status, found, fixed, open, and the
+- `~/.hygiene/progress.json`: each module's status, found, fixed, open, and the
   decision list
 - `~/.sh-inbox/YYYY-MM-DD-<slug>.md`: one per play-level finding (`sh-propose`)
-- `~/.claude/hygiene-log/pending-YYYY-MM-DD.md`: a headless run's decision list
+- `~/.hygiene/pending-YYYY-MM-DD.md`: a headless run's decision list
 
 ## Exit
 - Every module asked for has a row in the log with found, fixed and open, each a number.

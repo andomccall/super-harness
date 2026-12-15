@@ -49,7 +49,7 @@ Argument: module names, or none for all eight in order. Each module is a file in
 
 ## Progress (the Hygiene button's panel reads it)
 
-Before the first module, write `~/.claude/hygiene-log/progress.json`; rewrite it as
+Before the first module, write `~/.hygiene/progress.json`; rewrite it as
 each module starts and ends (`python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/progress.py`
 does it: `start <modules...>`, `begin <module>`, `end <module> --found 4 --fixed "3.4G" --open 1`,
 `done`). Shape: `{"status": "idle"|"running"|"done", "started": ISO, "updated": ISO,
@@ -66,12 +66,12 @@ line per decision.
 4. A finding that changes the play itself (a step file, an agent or a skill in this
    plugin): call the `sh-propose` skill, one proposal each. On the hub it becomes a PR
    at the next `sh-sync`; never edit the installed plugin's files.
-5. Append the run to `~/.claude/hygiene-log/YYYY-MM-DD.md` (this machine's log, never
+5. Append the run to `~/.hygiene/YYYY-MM-DD.md` (this machine's log, never
    inside the plugin): before/after numbers, auto-fixed, decided, deferred. The next run
    reads the newest log first and re-checks what was deferred.
 
 ## Headless (scheduled) runs
 
-Safe list only, then write the decision list to `~/.claude/hygiene-log/pending-YYYY-MM-DD.md`
+Safe list only, then write the decision list to `~/.hygiene/pending-YYYY-MM-DD.md`
 and raise it next session. Alert (texting rule) only when disk is under 30G free or a
 one-shot job that writes to production is still loaded.

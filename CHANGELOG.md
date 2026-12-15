@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.13.1
+
+- Hygiene logs and `progress.json` move to `~/.hygiene/`: a headless run was refused writing under `~/.claude/` (a sensitive path), so its log never landed.
+- `kit_scan.py` follows a path with a space in it (`~/dev/<Two Words>/...`) instead of flagging it dead: 23 false dead paths on the first laptop run.
+
 ## 2.13.0
 
 - The hygiene harness (HH): `hygiene` skill, eight modules (space, runs, files, memory, agents, skills, crm, prompts) and four read-only scripts, with a device step `play/uh/hygiene.md` naming the writer per module (`operator` space, runs and files; `observer` memory, agents, skills and prompts; `scout` crm) and `critic` on the decision list. Logs go to each machine's `~/.claude/hygiene-log/`, never into the plugin. `kit_scan.py` takes plugin roots to lint a checkout.
