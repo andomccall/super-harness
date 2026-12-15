@@ -2,19 +2,21 @@
 name: hygiene
 description: >-
   The hygiene harness (HH): one on-command audit of everything a consultant stops
-  updating when slammed. Eight modules: space, runs (auto runs and leftovers), files,
+  updating when slammed. Nine modules: space, runs (auto runs and leftovers), files,
   memory, agents, skills, crm (unused features, client asks not reconciled with the
-  CRM), and prompts (sessions with no clear goal, token burn, prompt and skill fixes).
+  CRM), prompts (sessions with no clear goal, token burn, prompt and skill fixes), and
+  focus (no locked goal, asks built without a check, the operator's queue, WIP lists
+  nobody walks, session sprawl, auto runs that make work, aging PRs).
   Use when someone types /hygiene (optionally module names, e.g. "/hygiene space runs"),
   pastes the Book's Hygiene prompt, or says "hygiene", "clean up", "free up space", "audit my
   agents/skills/memory", "crm hygiene", "token audit", "where are my tokens going",
-  "what's stale".
+  "what's stale", "we're drifting", "focus audit", "audit my sessions".
 ---
 
 # Hygiene harness
 
 The play step: `${CLAUDE_PLUGIN_ROOT}/play/uh/hygiene.md` (who runs and checks each module).
-Argument: module names, or none for all eight in order. Each module is a file in
+Argument: module names, or none for all nine in order. Each module is a file in
 `modules/` (under 100 lines, read it before running it). Scripts in
 `${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/` do the counting; you do the judgment.
 
@@ -28,6 +30,7 @@ Argument: module names, or none for all eight in order. Each module is a file in
 | skills | over 100 lines, more than one job, unused, dead paths | `modules/skills.md` |
 | crm | features nobody uses (cut list), client asks shipped but not reconciled | `modules/crm.md` |
 | prompts | sessions with no goal, token burn, loops; prompt and skill fixes | `modules/prompts.md` |
+| focus | no locked goal, intake with no check, the operator's queue, unwalked WIP, session sprawl, auto runs that make work, aging PRs | `modules/focus.md` |
 
 ## Rules (every module)
 
