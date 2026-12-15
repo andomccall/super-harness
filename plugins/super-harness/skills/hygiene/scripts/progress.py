@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write ~/.hygiene/progress.json, which the Hygiene button's panel reads.
+"""Write ~/.hygiene/progress.json, which the Hygiene panel reads.
 
 progress.py start [modules...]      all eight when none given; every module queued
 progress.py begin <module>          that module running

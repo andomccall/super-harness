@@ -6,7 +6,7 @@ description: >-
   memory, agents, skills, crm (unused features, client asks not reconciled with the
   CRM), and prompts (sessions with no clear goal, token burn, prompt and skill fixes).
   Use when someone types /hygiene (optionally module names, e.g. "/hygiene space runs"),
-  presses the Hygiene button, or says "hygiene", "clean up", "free up space", "audit my
+  pastes the Book's Hygiene prompt, or says "hygiene", "clean up", "free up space", "audit my
   agents/skills/memory", "crm hygiene", "token audit", "where are my tokens going",
   "what's stale".
 ---
@@ -47,7 +47,7 @@ Argument: module names, or none for all eight in order. Each module is a file in
 7. **Fix the cause, not only the pile.** A leftover means some run doesn't clean up:
    name the run and fix or list the cleanup (trap on exit, ignore step, schedule).
 
-## Progress (the Hygiene button's panel reads it)
+## Progress (the Hygiene panel reads it)
 
 Before the first module, write `~/.hygiene/progress.json`; rewrite it as
 each module starts and ends (`python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/progress.py`

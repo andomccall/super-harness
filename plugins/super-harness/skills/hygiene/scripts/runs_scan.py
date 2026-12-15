@@ -60,5 +60,9 @@ for f in sorted(glob.glob(os.path.expanduser("~/Library/LaunchAgents/*.plist")))
     print(f"| {label} | {st if st else 'no'} | {runs} | {cmd} | {size(log)}, {age(log)} | {'; '.join(flags) or '-'} |")
 
 for name, cmd in (("crontab", ["crontab", "-l"]), ("tmux", ["tmux", "ls"])):
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    print(f"\n{name}: {(r.stdout or r.stderr).strip() or 'none'}")
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        out = (r.stdout or r.stderr).strip() or "none"
+    except FileNotFoundError:
+        out = "not installed"
+    print(f"\n{name}: {out}")

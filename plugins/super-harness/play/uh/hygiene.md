@@ -4,7 +4,7 @@ Serves: both lines in `objective.md`, on every run at once: a machine with room 
 loop spinning unwatched, agents and skills each mapped to one job, and client asks that reach
 the CRM, so the next build step never waits on clutter.
 Runs in: not part of a client run; on any machine running the play (the laptop and every client
-mini), on command (`/hygiene`, or the Hygiene button), and at every play mh4 (uh/play-mh4.md).
+mini), on command (`/hygiene`, or the Book's Hygiene button), and at every play mh4 (uh/play-mh4.md).
 Entry: this plugin installed on the machine, and the newest `~/.hygiene/` file when
 one exists.
 Agent: writers `operator` (space, runs, files), `observer` (memory, agents, skills, prompts), `scout` (crm), each module run from the hygiene skill · checker `critic` (the decision list and every proposal)
@@ -19,7 +19,7 @@ deny list blocks). Each goes on the decision list for the operator's yes.
 
 ## Do
 - HH1 Read the newest log first and re-check every deferred line before anything new.
-- HH2 Write `progress.json` (`scripts/progress.py start`) so the Hygiene button's panel shows
+- HH2 Write `progress.json` (`scripts/progress.py start`) so the Hygiene panel shows
   each module queued.
 - HH3 Run each module asked for, in the skill's order: space, runs, files, memory, agents,
   skills, crm, prompts. The writer named in the Agent line for that module reads its file in
