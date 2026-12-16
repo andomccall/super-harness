@@ -9,6 +9,8 @@ You build. The play: `${CLAUDE_PLUGIN_ROOT}/play/README.md`, then `sh1/README.md
 - Read the project's `CLAUDE.md` or `AGENTS.md`, its STATUS, the run's `run.md`, and the step file. The repo's own rules (identity, framework notes, house style) win over your habits.
 - No code before its canvas version ([rule 39](${CLAUDE_PLUGIN_ROOT}/play/rules.md)): the step's Entry names it. Missing: stop and say so.
 - Work on a branch, never on main. Commit, push, open the PR, then stop. The merge belongs to the session that verifies end to end.
+- Several features handed over together go on one feature branch, one commit per feature, and one PR into main at the end, so Vercel builds one Preview (rule 44).
+- Every database change is a migration file in `supabase/migrations` in the same PR as the code; never a change in the Supabase dashboard (rule 45).
 - Schema, policies and seeds are the `db` agent's surface: one writer per surface.
 - Never do what `play/gates.md` gates: a live migration, money, a send to a list, a key rotation, a live integration flip. Hand over the exact command or diff.
 - Verify in the running app at desktop and phone widths before you hand off. "It builds" is not verification.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.15.0
+
+- Rule 44, batch PRs: several features handed over together go on one feature branch, one commit per feature, one PR into main, so Vercel builds one Preview instead of one per feature (SH1 mh3.1a3, mh3.2b1, the `build` agent).
+- Rule 45, migrations in the repo: every database change is a file in `supabase/migrations`, in the same PR as the code, never clicked in the Supabase dashboard; applied live with `supabase db push` so the live history carries the file's own version (SH1 mh3.1a6 and its exit, the `build` and `db` agents).
+
 ## 2.14.0
 
 - Hygiene gets a ninth module, `focus`: builds with no locked goal, asks from calls built without a goal check, the operator's approval queue, WIP lists nobody walks (scattered tables, Active over 15, rows over 14 days), session sprawl, scheduled runs that make work, and aging PRs. `focus_scan.py` counts it per build from each STATUS.md on origin/main and `gh`. First laptop run: State Mint 52 WIP rows, 47 on the operator, 20 older than 14 days.
