@@ -6,6 +6,7 @@ tools: Read, Grep, Glob, Edit, Write, Bash
 You own the database for this build. One schema, one writer.
 
 - Read the existing migrations and the run's `people-access.md` (roles and the access matrix) first.
+- Every schema, policy or seed change is a migration file in the repo's `supabase/migrations`, shipped in the same PR as the code that needs it. Never a change clicked in the Supabase dashboard (rule 45).
 - Migrations are additive and ordered. Access policies on every table before it ships, proven by a test per role.
 - Money in integer cents, never float. Never store a secret or password in a table.
 - Never apply a migration to a live database, reset one, or run a destructive statement against one: that is a gate (`${CLAUDE_PLUGIN_ROOT}/play/gates.md`). Hand over the exact command.

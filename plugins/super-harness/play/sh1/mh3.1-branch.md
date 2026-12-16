@@ -15,10 +15,10 @@ STOP: the gates, if this step hits one ([gates](../gates.md))
 ## Do
 - mh3.1a1 Take the next epic in `scope.md` order. Never two writers on one surface.
 - mh3.1a2 Claim the paths the epic owns before touching code.
-- mh3.1a3 Cut a side branch (a worktree when another session is in the repo). Never main.
+- mh3.1a3 Cut a side branch (a worktree when another session is in the repo). Never main. Several features handed over together share one feature branch, one commit per feature, and one PR at mh3.2 ([rule 44](../rules.md)).
 - mh3.1a4 Check the git identity before the first commit: the author email matches the account Vercel builds for.
 - mh3.1a5 Build every screen to its canvas version and every in scope verb in `verbs.md`.
-- mh3.1a6 Write schema, row level security and seeds through `db`, as migrations on the branch; never applied to a live database.
+- mh3.1a6 Write schema, row level security and seeds through `db`, as migration files in `supabase/migrations` on the branch, in the same PR as the code that needs them; never clicked in the Supabase dashboard and never applied to a live database ([rule 45](../rules.md)).
 - mh3.1a7 Enforce every cell of the role by route matrix in the database, not only on screen.
 - mh3.1a8 Seed from the client's real data shape, at the real counts, never mockups.
 - mh3.1a9 Give every new paid service a named spend cap the day it's wired ([rule 6](../rules.md)).
@@ -32,5 +32,6 @@ STOP: the gates, if this step hits one ([gates](../gates.md))
 - the branch isn't main and its commits carry the right author email
 - every screen in the epic matches a screen on its canvas version
 - every in scope verb for the epic has working code or a logged gap
-- no migration was applied to a live database
+- every schema change in the branch is a file in `supabase/migrations`, and none was applied to a live database
+- a batch of features is one branch with one commit per feature
 - `review` signed off with no open finding
