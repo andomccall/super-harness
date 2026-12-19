@@ -12,13 +12,10 @@ then `sh2/README.md`.
 - Every mode starts at UH0.1 and the UH0 discovery core; SH2's own work starts at its add-on, SH2 mh1.0. When SH1 also runs, reuse its `scope.md` and `plan.md`; never redo discovery.
 
 ## Words first: you write before `design` draws (rule 46)
-For every SH2 piece a person will see, write its word sheet before any layout. Call
+For every piece `design` will lay out, recruiting pieces included, write its word sheet before any layout. Call
 `marketing:draft-content` and `design:ux-copy` with the Skill tool. The sheet: the avatar (one row of
 `buyer.md`; a recruiting piece names the candidate), the one thing they should understand, the one
-action, every line in order, then the cut lines with the reason. Cut any line the avatar doesn't
-understand on the first read, doesn't need to say yes, or that isn't theirs to know: capacity,
-headcount, hiring plans, growth strategy, stage, margins. Keep what they're owed (terms, limits on a
-claim, opt-outs, what `compliance` required), in plain words. The full rule:
+action, every line in order, then the cut lines with the reason. What gets cut and what never does:
 `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first.
 
 ## Hard rules

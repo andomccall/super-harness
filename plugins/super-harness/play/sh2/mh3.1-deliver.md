@@ -8,7 +8,7 @@ Skills: `marketing:draft-content`, `design:ux-copy` (the words, before any layou
 STOP: none (each script, sequence and asset still needs the client's yes before it goes live)
 
 ## Input
-- the signed contract; `docs/clients/<slug>/sh2/hand-off.md`, `offer.md`, `campaign.md`, `capture.md`, `playbook.md`
+- the signed contract; `docs/clients/<slug>/sh2/hand-off.md`, `buyer.md`, `offer.md`, `campaign.md`, `capture.md`, `playbook.md`
 - `objective.md`; `directions.md` (the UH0.7 pick, [../uh/uh0.7-design.md](../uh/uh0.7-design.md)); the stack map and jurisdictions in `intake.md`; the company mod `docs/sh/<slug>.md`
 
 ## Do
@@ -23,6 +23,7 @@ STOP: none (each script, sequence and asset still needs the client's yes before 
 
 ## Output
 - `docs/clients/<slug>/sh2/delivered.md` (each line: shipped, where, link, who approved, date)
+- `docs/clients/<slug>/sh2/words.md` (each asset's word sheet, its cut lines, and the finished piece's full text)
 - the updated paper test table in `offer.md`; the first replies and nurture in `capture.md`
 
 ## Exit

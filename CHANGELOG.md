@@ -2,7 +2,7 @@
 
 ## 2.16.0
 
-- Rule 46, words first: in SH2, the `marketer` agent writes every piece's words for one named avatar, with `marketing:draft-content` and `design:ux-copy`, before `design` lays anything out. `design` adds no lines of its own. Details the avatar doesn't need, and anything about the business's internal state, are cut; terms and limits on a claim stay. `critic` reads the finished piece as the avatar (design rules § Words first; SH2 mh1.3, mh2.1, mh3.1, AI media; UH0.7 campaign boards; the `design`, `marketer` and `critic` agents; the `deck` and `directions` skills). The registry lint fails an SH2 step where `design` writes without `marketer` and the copy skills.
+- Rule 46, words first: in SH2, and on recruiting pieces in any harness, the `marketer` agent writes every piece's words for one named avatar, with `marketing:draft-content` and `design:ux-copy`, before `design` lays anything out. `design` adds no lines of its own. Details the avatar doesn't need, and anything about the business's internal state, are cut; terms and limits on a claim stay. `critic` reads the finished piece as the avatar (design rules § Words first; SH2 mh1.3, mh2.1, mh3.1, AI media; UH0.7 campaign boards; the `design`, `marketer` and `critic` agents; the `deck` and `directions` skills). The registry lint fails an SH2 step where `design` writes without `marketer` and the copy skills.
 
 ## 2.15.0
 

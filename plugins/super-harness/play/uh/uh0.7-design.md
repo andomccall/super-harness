@@ -13,14 +13,14 @@ When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH
 
 ## Input
 - `interview.md` (brand, surfaces), `intake.md` (their site, their words), `scope.md` § Build or
-  buy (when SH1), `offer.md` (when SH2, once it exists), `run.md` (mode, the show date),
+  buy (when SH1), `offer.md` and `buyer.md` (when SH2, once they exist), `run.md` (mode, the show date),
   [design rules](../design-rules.md)
 
 ## Do
 - UH0.7a Count the boards: three for each new site; with SH2 in the mode, three for the campaign look, which covers every campaign landing page (a landing page never gets its own three); one for app screens; none for a bought tool. A mode with no site, campaign or app has zero boards: write § The look from the brand (or black on white) and there is no STOP here.
 - UH0.7b Take the palette from the brand, the same on every board. No brand: black on white on every board.
 - UH0.7c Site boards: the hero, one proof section, the lead form.
-- UH0.7d Campaign boards: one landing page hero, one ad, one social post. `marketer` writes their words first, for one audience row of `buyer.md` ([rule 46](../rules.md)); the same words sit on all three boards, so the client picks a look, not a headline.
+- UH0.7d Campaign boards: one landing page hero, one ad, one social post. `marketer` writes their words first, for one audience row of `buyer.md`, or, before SH2 mh1.1 has run, the audience named in `interview.md`, marked draft ([rule 46](../rules.md)); the same words sit on all three boards, so the client picks a look, not a headline.
 - UH0.7e App board: the main list, one record, one form.
 - UH0.7f Use real copy from `intake.md` and `interview.md` on every board. No placeholder text.
 - UH0.7g Name each board's layout, type family and density. Any two boards in a set differ on at least two of the three. Color alone never makes a new direction.
@@ -35,7 +35,8 @@ When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH
 
 ## Output
 - `directions.md` in the run folder: the boards (links), each board's layout, type, density,
-  contrast and type numbers, the picks, who picked, the date, § The look
+  contrast and type numbers, the picks, who picked, the date, § The look;
+  the campaign boards' word sheet, its cut lines and the finished text
 - `stop-uh0.7.md` and `stop-uh0.7-recap.m4a`
 
 ## Exit

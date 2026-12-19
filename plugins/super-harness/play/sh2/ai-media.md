@@ -14,12 +14,12 @@ The media owner is one named person: the client's admin trained in AI media, or 
 the firm owner. Write the owner's name in `delivered.md` before the first asset.
 
 ## Input
-- `docs/clients/<slug>/sh2/campaign.md` (asset lines), the signed contract (the signed list)
+- `docs/clients/<slug>/sh2/buyer.md`, `campaign.md` (asset lines), the signed contract (the signed list)
 - `directions.md` (the UH0.7 pick); the company mod `docs/sh/<slug>.md` (logo, palette, type, voice)
 - each person's written yes for any real face or voice
 
 ## Do
-- M0 Words first ([rule 46](../rules.md)): `marketer` writes each script, caption and on-screen line for one audience row of `buyer.md` before any image, voice or video is made.
+- M0 Words first ([rule 46](../rules.md)): `marketer` writes each script, caption and on-screen line for one audience row of `buyer.md` (SH3's weekly video: the role being trained) before any image, voice or video is made.
 - M1 Lock the brand assets from the UH0.7 pick: logo, palette, type, the voice. No new look here.
 - M2 Define the on-screen characters: the team, ops, the customers and their settings, the product. (Not the avatar of rule 46, who is the person the piece is for.)
 - M3 Pick the AI voices.
@@ -30,6 +30,7 @@ the firm owner. Write the owner's name in `delivered.md` before the first asset.
 
 ## Output
 - the media files in `docs/clients/<slug>/sh2/assets/`, each linked from its line in `delivered.md`
+- `docs/clients/<slug>/sh2/words.md` (each asset's word sheet, its cut lines, and the finished piece's full text)
 - the owner, the tools and the spend per line in `delivered.md`
 
 ## Exit
