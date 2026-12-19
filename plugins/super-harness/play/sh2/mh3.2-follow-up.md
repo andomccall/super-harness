@@ -3,7 +3,7 @@
 Serves: `objective.md`, both lines. Reads the funnel at 30, 60 and 90 days so the short term
 number is steered while there's time, and drafts the phase 2 offer that carries the long term one.
 Runs in: any mode with SH2, solo or combo. Entry: launch day (mh3.1 shipped).
-Agent: writer `marketer` · checkers `critic`, `ledger` (every rate and number)
+Agent: writer `marketer` · checkers `critic`, `ledger` (every rate and number), `compliance` (every message, rule 47)
 Skills: `schedule` or the scheduled tasks connector's `create_scheduled_task`, for the routine
 STOP: none (the firm owner sends each follow up; setting the routine is a standing config change, so the firm owner says yes first)
 

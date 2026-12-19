@@ -19,7 +19,8 @@ the step differ, the step wins.
 
 1. Read the run's `objective.md`, `plan.md`, `scope.md` and `directions.md`.
 2. For the pitch, get the word sheet first: the `marketer` agent writes every slide line and note for the
-   buyer in `buyer.md` (rule 46, `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first). No sheet, no slides.
+   buyer in `buyer.md` (rule 46, `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first). `compliance` reads
+   the sheet next (rule 47). No sheet, no slides.
 3. Artifact `quickstart`, intent slides, in the look the table gives the deck.
 4. Build the calling step's slide list, one idea per slide, 8 slides at most, real content,
    speaker notes on every slide. Snippets of the client's boards or prototype are screenshots,

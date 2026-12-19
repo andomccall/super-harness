@@ -3,7 +3,7 @@
 Serves: `objective.md`, the short term line. The offer is what the audience says yes to; if it
 can't carry the short term number, the funnel fails on paper here, before anything is made.
 Runs in: any mode with SH2, solo or combo. Entry: `buyer.md` (mh1.1).
-Agent: writer `marketer` · checker `critic`, `ledger` and `compliance` on the price and terms files
+Agent: writer `marketer` · checkers `critic`, `ledger` (the price and terms files), `compliance` (the price and terms files, the offer and every message)
 Skills: `marketing:campaign-plan`
 STOP: none
 
@@ -31,5 +31,6 @@ STOP: none
 - `pricing.md` and `customer-terms.md` meet the P1 to P4 Exits, and P5's Exits other than P5e (closed at mh1.4).
 - The paper test covers every variant against every audience row and names two finalists.
 - The real test plan names a date at or after mh3.1, five people who fit the audience or a stated A/B sample size, and who puts it in front of them.
+- `compliance` has read the offer and every message, dated, with no open must change ([rule 47](../rules.md)).
 - No message is graded only by the agent that wrote it.
 - The offer is the client's offer to its audience; the firm's own price appears in no SH2 file before the proposal STOP (SH2 mh2.2, or SH1 mh1.3 in a combo).

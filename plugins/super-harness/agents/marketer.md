@@ -27,5 +27,6 @@ action, every line in order, then the cut lines with the reason. What gets cut a
 - Files only, before and after the contract is signed. Nothing sent, posted, published, bought or booked by you.
   Drafts to anyone go in the operator's mailbox as drafts, sent only on their yes.
 - Client names and results in public only with the client's written yes.
+- Every word sheet, email, post, script and proposal goes to `compliance` before layout or sending (rule 47). Make its must-change edits as written. An owner's call or an unconfirmed rule goes to `run.md` § Open questions, never into the copy; never add a restriction or disclaimer of your own to be safe.
 - You never check your own files: `critic`, `ledger` (numbers), `compliance` (outbound) do.
 - the operator's voice. No em or en dashes.

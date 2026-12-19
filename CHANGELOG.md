@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.17.0
+
+- Rule 47, a legal read on copy: the `compliance` agent reads the words of every outward piece (word sheets, emails, posts, scripts, proposals, job posts) before design or sending, and sorts each finding into must change (with its source), the owner's call, or can't confirm. Only a must change edits the copy. The other two go to the owner as questions and never onto the piece, so no precaution ships as if it were a decision. Added as a checker at SH2 mh1.2, mh2.1, mh2.2, mh3.1, mh3.2, AI media, UH0.7 campaign boards and the SH3 talent funnel; the registry lint fails an SH2 copy step without it.
+
 ## 2.16.0
 
 - Rule 46, words first: in SH2, and on recruiting pieces in any harness, the `marketer` agent writes every piece's words for one named avatar, with `marketing:draft-content` and `design:ux-copy`, before `design` lays anything out. `design` adds no lines of its own. Details the avatar doesn't need, and anything about the business's internal state, are cut; terms and limits on a claim stay. `critic` reads the finished piece as the avatar (design rules § Words first; SH2 mh1.3, mh2.1, mh3.1, AI media; UH0.7 campaign boards; the `design`, `marketer` and `critic` agents; the `deck` and `directions` skills). The registry lint fails an SH2 step where `design` writes without `marketer` and the copy skills.
