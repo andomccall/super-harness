@@ -37,12 +37,20 @@ recruiting piece names the candidate the same way.
    guarantees" beside pay or results, opt-outs, and anything `compliance` required. Say it once, in
    plain words, with no internal detail. If dropping an internal detail would leave a claim
    misleading, change the claim or state the assumption.
-5. **`design` sets the words as written.** A line that doesn't fit goes back to `marketer` to
+5. **`compliance` reads the word sheet** before layout (rule 47). Each finding is one of three:
+   - **Must change:** a law or a platform's rule, with its primary source and the exact new line. `marketer` makes the change.
+   - **The owner's call:** lawful either way, or a business choice (who to hire, which states, what to
+     offer). It goes to `run.md` § Open questions with no default, never onto the piece. The session
+     running the step asks the owner that day, and the piece isn't sent or published until they answer.
+   - **Can't confirm:** says what's missing and who can answer. Same place, never onto the piece.
+   Nobody adds a restriction, an exclusion or a disclaimer to be safe. Not sure it's required: ask.
+6. **`design` sets the words as written.** A line that doesn't fit goes back to `marketer` to
    shorten. `design` never writes filler, a label, a footnote or a caption of its own. It then copies the
    finished piece's full text, notes and fine print included, under the word sheet.
-6. **`critic` reads the rendered text** as the avatar, speaker notes and fine print included: what
+7. **`critic` reads the rendered text** as the avatar, speaker notes and fine print included: what
    is it, is it for me, what do I do next, and which lines weren't for me. Any line in that last
-   answer comes out before the visual check (rule 40).
+   answer comes out before the visual check (rule 40). A line that changed after step 5 and makes a
+   claim, states a term or names who can apply goes back to `compliance`.
 
 ## Say it once
 One price, one primary action, one list, one place for proof. A section earns its place by

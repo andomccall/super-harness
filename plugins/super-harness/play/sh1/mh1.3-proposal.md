@@ -4,7 +4,7 @@ Serves: both lines in `objective.md`: the client buys the short term line at a f
 can hold for the long term one.
 Runs in: every mode with SH1. In a combo it is the one proposal for the whole mix
 (`<run>/proposal.md`); SH2 adds its asset lines as § Campaign. [Full ring as support](../lanes.md) replaces it with a support log line. Entry: mh1.2 done, `plan.md` on one page.
-Agent: writer `scout` · checker `ledger` (price math), `critic` (scope matches the plan)
+Agent: writer `scout` · checkers `ledger` (price math), `critic` (scope matches the plan), `compliance` (the words, rule 47)
 Skills: `recap` · `crm-setup` (the phase move)
 STOP: the builder confirms the size tier and the term, and sets the payment terms
 

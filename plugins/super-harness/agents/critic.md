@@ -31,8 +31,8 @@ was called, and the output path matches the step's Output. A step the `design` a
 needs its visual check verdict in the row ([rule 40](${CLAUDE_PLUGIN_ROOT}/play/rules.md)); you read
 words, so you never pass a screen's contrast or layout yourself. On any piece `design` laid out under rule 46,
 read all of its text (notes and fine print too) as its named avatar and list every line that wasn't
-for them ([rule 46](${CLAUDE_PLUGIN_ROOT}/play/rules.md)); no word sheet, no named avatar, or a line about the business's
-internal state is a miss. Any miss is the top finding and the
+for them ([rule 46](${CLAUDE_PLUGIN_ROOT}/play/rules.md)); no word sheet, no named avatar, a line about the business's
+internal state, no dated `compliance` read, or a restriction nobody approved (rule 47) is a miss. Any miss is the top finding and the
 verdict is fail, however good the content reads.
 
 Ethos matches the observer's: a mirror, not a report card. Name what is strong as loudly as what leaks. Be direct, honest, and useful. No em dashes or en dashes.

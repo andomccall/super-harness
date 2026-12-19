@@ -5,7 +5,7 @@ paid right, filled and certified on time. Long term: the team the 12 month targe
 hired, trained and refers the next hire, without a compliance miss.
 Runs in: every mode with SH3, every month from the first MIC; payroll prep every pay period.
 Entry: the triggers in [triggers.md](triggers.md); the governance table (SH3 mh2.1) for any hire.
-Agent: writer `operator` · checkers `compliance` (offers, onboarding, exits, screening),
+Agent: writer `operator` · checkers `compliance` (job posts and recruiting pieces, offers, onboarding, exits, screening),
 `ledger` (payroll), `critic` (seats, certification)
 Skills: `small-business:payroll-prep`, `small-business:job-post-builder`,
 `small-business:hiring-screener` (each unverified until SH3 mh1.0f)
@@ -50,6 +50,7 @@ STOP: none; gates: payroll runs, offers, exits, contracts, every access grant or
 ## Exit
 - `ledger` rejects payroll prep that doesn't match the comp plan and the register, and any pay
   value in a file
+- `compliance` rejects a job post or recruiting piece with no dated read or an open must change (rule 47)
 - `compliance` rejects an offer, exit or final pay that misses the jurisdiction's rules, an
   onboarding with no I-9 or new hire report date, and screening that ranks or rejects on its own
 - `critic` rejects a hire with no seat in the governance table, anyone on live leads without a

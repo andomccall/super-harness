@@ -5,7 +5,7 @@ objective and sets a month by month plan that reaches toward the long term one.
 Runs in: SH2 alone. With SH1 in the mix this step doesn't run: SH1 mh1.3 writes the one
 proposal at <run>/proposal.md (writer scout); marketer adds the SH2 asset lines as § Campaign
 and writes no sh2/proposal.md. Entry: `pitch.md` (mh2.1).
-Agent: writer `marketer` · checkers `critic` (words), `ledger` (price math)
+Agent: writer `marketer` · checkers `critic` (words), `ledger` (price math), `compliance` (the words, rule 47)
 Skills: `small-business:proposal-builder` · `recap` · `crm-setup` (the phase move)
 STOP: The firm owner confirms the size tier and the term (SH1 mh1.3b2) and the payment method and schedule, in chat.
 

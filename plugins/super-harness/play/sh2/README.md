@@ -30,6 +30,7 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
   for its offer lives in `pricing.md` ([../price/README.md](../price/README.md)) and its terms in `customer-terms.md`.
 - **One look:** SH2 never runs its own design pick; every asset uses the UH0.7 pick.
 - **Words first:** `marketer` writes every piece's words for one avatar before `design` lays it out ([../rules.md](../rules.md) rule 46, [../design-rules.md](../design-rules.md) § Words first).
+- **Legal read:** `compliance` reads the words before design or sending; what it can't settle goes to the owner, never onto the piece ([../rules.md](../rules.md) rule 47).
 - **Open items:** one place, `run.md` § Open questions ([../rules.md](../rules.md) rule 14).
 - **Skipping a STOP:** one line in the run's `overrides.md` ([../uh/overrides.md](../uh/overrides.md)).
   No line, no skip. Every STOP ships the recap ([../uh/stop-recap.md](../uh/stop-recap.md)); a
@@ -73,4 +74,4 @@ reaches. mh2 sells to the buyer; the funnel is the audience's.
 | [Scoreboard](scoreboard.md) | mh4.1c | every SH2 run |
 
 Writer `marketer` unless a step says otherwise; checkers `critic`, `ledger` (numbers),
-`compliance` (outbound); code to `review` plus `/code-review`. Outputs: `docs/clients/<slug>/sh2/`.
+`compliance` (outbound, and the words of every outward piece); code to `review` plus `/code-review`. Outputs: `docs/clients/<slug>/sh2/`.

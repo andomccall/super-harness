@@ -20,7 +20,7 @@ Run its Do lines in order. Where this skill and the step differ, the step wins.
    - type: grotesk · serif display · monospace · humanist sans · condensed
    - density: airy · balanced · packed
    Campaign boards: `marketer` writes the words first and all three boards carry the same ones
-   (rule 46, `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first).
+   (rule 46, `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first), then `compliance` reads them (rule 47).
 4. Build every board on ONE design canvas (Artifact `quickstart`, intent design), real content,
    desktop frame, body 16px, contrast 4.5 to 1 (`${CLAUDE_PLUGIN_ROOT}/play/design-rules.md`).
 5. Under each board, one line: who it suits and what it trades.

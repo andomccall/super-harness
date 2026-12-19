@@ -6,7 +6,7 @@ target is worked backward into ads and interviews, the way SH2 works back from t
 Runs in: every mode with SH3 that hires, inside SH3 mh3.2b and mh3.2d. Entry: the seat in the
 governance table (SH3 mh2.1); the headcount plan (SH3 mh2.4a) once it exists.
 Agent: writer `operator` · checkers `ledger` (rates, cost per hire), `critic` (stages,
-certification), `compliance` (screening)
+certification), `compliance` (screening, and every job post and recruiting piece, rule 47)
 Skills: `funnel-sheet` (the method), `small-business:job-post-builder`,
 `small-business:hiring-screener` (each unverified until SH3 mh1.0f)
 STOP: none; gates: offers and access grants
@@ -37,4 +37,5 @@ before passing their certification.
   passed row in `certifications.md`
 - `ledger` rejects a rate that doesn't tie to the tracker, and backward math that doesn't reach
   the headcount plan
+- `compliance` rejects a job post or recruiting piece with no dated read or an open must change (rule 47)
 - `compliance` rejects screening that ranks or rejects a candidate on its own
