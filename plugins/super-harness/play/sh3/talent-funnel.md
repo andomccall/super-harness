@@ -37,4 +37,5 @@ before passing their certification.
   passed row in `certifications.md`
 - `ledger` rejects a rate that doesn't tie to the tracker, and backward math that doesn't reach
   the headcount plan
+- `compliance` rejects a job post or recruiting piece with no dated read or an open must change (rule 47)
 - `compliance` rejects screening that ranks or rejects a candidate on its own

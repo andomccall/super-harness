@@ -40,7 +40,8 @@ recruiting piece names the candidate the same way.
 5. **`compliance` reads the word sheet** before layout (rule 47). Each finding is one of three:
    - **Must change:** a law or a platform's rule, with its primary source and the exact new line. `marketer` makes the change.
    - **The owner's call:** lawful either way, or a business choice (who to hire, which states, what to
-     offer). It goes to `run.md` § Open questions and the owner, never onto the piece.
+     offer). It goes to `run.md` § Open questions with no default, never onto the piece. The session
+     running the step asks the owner that day, and the piece isn't sent or published until they answer.
    - **Can't confirm:** says what's missing and who can answer. Same place, never onto the piece.
    Nobody adds a restriction, an exclusion or a disclaimer to be safe. Not sure it's required: ask.
 6. **`design` sets the words as written.** A line that doesn't fit goes back to `marketer` to

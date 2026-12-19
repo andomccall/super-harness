@@ -5,7 +5,7 @@ a set time, so no 90 day sale turns into a refund or a bad review. Long term: wh
 for becomes the next fix and the next build.
 Runs in: every mode with SH3, mapped at SH3 mh1.1g and read every month at SH3 mh3.4e. Entry:
 `org-map.md` (SH3 mh1.1); the stack map (UH0.5).
-Agent: writer `operator` · checker `critic`
+Agent: writer `operator` · checkers `critic`, `compliance` (the FAQ and saved replies, rule 47)
 Skills: `small-business:ticket-deflector` (unverified until SH3 mh1.0f)
 STOP: none; gates: anything sent to a buyer, publishing the FAQ, a new support tool's account
 

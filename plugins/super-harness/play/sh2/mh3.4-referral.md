@@ -3,7 +3,7 @@
 Serves: `objective.md`, both lines. Turns a happy client into the next one: the audience's referrals feed
 the client's short term number, the buyer's referrals feed the firm's long term pipeline.
 Runs in: any mode with SH2, solo or combo. Entry: a win on the record (mh3.3a opened).
-Agent: writer `marketer` · checkers `critic`, `compliance` (any referral offer to the audience)
+Agent: writer `marketer` · checkers `critic`, `compliance` (every ask and intro, any referral offer)
 Skills: `crm-setup` (each referred buyer)
 STOP: none (every intro is drafted, never sent; the buyer or the firm owner sends)
 

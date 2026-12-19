@@ -5,7 +5,8 @@ on one pipeline with one owner and read at every MIC. Long term: every channel g
 target (SH3 mh2.4c) is tracked against a real pipeline, at the rates the SH2 playbook proves.
 Runs in: every mode with SH3, every month from the first MIC. Entry: the client's CRM, read
 access proven (SH3 mh1.0g); the channel goals once SH3 mh2.4 is approved.
-Agent: writer `operator` · checkers `ledger` (totals, rates), `critic` (claims, owners)
+Agent: writer `operator` · checkers `ledger` (totals, rates), `critic` (claims, owners),
+`compliance` (the outreach words, rule 47)
 Skills: `small-business:grow-pipeline`, `small-business:lead-triage`,
 `small-business:reactivate` (each unverified until SH3 mh1.0f) · `funnel-sheet` (read only)
 STOP: none; gate: anything sent goes out as the person it's from, on their send

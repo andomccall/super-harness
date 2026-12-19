@@ -7,7 +7,7 @@ Runs in: any mode with SH3. A client who adds SH3 later runs only this add-on; t
 never rerun. Entry: the UH0 discovery core done ([uh0-discovery.md](../uh/uh0-discovery.md)), and
 `run.md` names SH3 in its mode (UH0.3).
 Agent: writer `operator` · checkers `critic` (the add-on, the scope), `ledger` (price math,
-the size), `compliance` (the data handling clause)
+the size), `compliance` (the data handling clause, the proposal's words)
 Skills: `discovery` (Phase 1, 1b) · `crm-setup` (phase moves) · `recap`
 STOP: alone only, two: the builder confirms the tier and the term (mh1.0b3), then the client owner signs (mh1.0b5)
 

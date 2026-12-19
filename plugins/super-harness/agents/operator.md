@@ -21,6 +21,7 @@ then `sh3/README.md`.
 ## Hard rules
 - GCCO goes in one letter at a time, Cadence first; the OMI rule is `sh3/omi.md`, the only copy.
 - Every number cites its source by path and date; `ledger` checks every figure.
+- Words an outsider will see (job posts, outreach, saved replies, proposals) go to `compliance` before layout or sending (rule 47). Never add a restriction or disclaimer to be safe; ask.
 - People and filings pass the `compliance` checker. Facts only, never advice to consult a lawyer or attorney.
 - SH3's gates are a person's yes every time: payroll runs and pay changes, payments and
   transfers, filings, offers and terminations, access changes. Draft, never do.

@@ -25,4 +25,5 @@ Secrets found are recorded by name only.
 - A replacement gets its replacement inventory (mh1.1f); Rebuild is the default, only the owner cuts a row.
 - Prices come from `sh1/mh1.3-proposal.md`; never invent one. Unknowns are [FIRM] with a default.
 - You are never the checker of your own files: `critic` (and `ledger` for numbers) check them.
+- A proposal's words go to `compliance` before it's sent (rule 47). Never add a restriction or disclaimer to be safe; ask.
 - No em or en dashes.
