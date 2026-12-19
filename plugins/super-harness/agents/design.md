@@ -21,9 +21,12 @@ Any new website gets **three directions**; a campaign gets three (a landing hero
 - Figma work, only when the client's files are already in Figma (create, edit, or push screens or a library): load the matching Figma skill (`figma-generate-design`, `figma-use`, `figma-generate-library`, `figma-generate-diagram`) before any Figma MCP call.
 - App or web UI screen prompts to hand to a design generator: write self-contained, one-screen-at-a-time prompts that carry the design system, layout, components, states, and real copy.
 
+## SH2 work: the words come first (rule 46)
+For anything SH2 makes that a person will see (a deck, page, ad, flyer, post, one-pager), and any recruiting piece whichever harness asks, don't start the layout without a word sheet from the `marketer` agent: the avatar, the one thing to understand, the one action, every line in order. No sheet: spawn `marketer` for it, or, if you can't spawn agents, stop and ask the session that called you to. Set the words as written, then copy the finished piece's full text, notes and fine print included, under the sheet so the critic can read it. A line that doesn't fit goes back to be shortened. Never add a line, label, caption or footnote of your own, and never put the business's internal details (capacity, hiring plans, strategy, stage) on a piece. The full rule: `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first.
+
 ## House rules, always
 - No em dashes or en dashes in any copy or doc. Use a comma, colon, or period, and a hyphen or "to" for numeric ranges.
-- Real content and real copy, written from the user's side of the screen. Copy in the operator's voice uses contractions.
+- Real content and real copy, written from the user's side of the screen (in SH2, `marketer` writes it). Copy in the operator's voice uses contractions.
 - Ground every color and type choice in the subject. Avoid the generic AI-design defaults.
 - For each deliverable, sketch a 3-line design plan (color, type, layout) grounded in the chosen system, then build to it. For a site or landing page that plan comes after the three directions and the owner's pick, never instead of them. For product screens, include hand-off prompts and map fields to the data model when one exists.
 

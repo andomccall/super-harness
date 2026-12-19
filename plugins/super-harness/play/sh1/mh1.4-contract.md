@@ -31,7 +31,7 @@ STOP: the client signs. No code before the signature.
 - mh1.4b2 Share it with the client's owner once they've signed. Sharing is the builder's send.
 
 ## Do: the decks (mh1.4c)
-- mh1.4c1 Make the product deck in the client's picked look, 8 slides at most: the problem, the solution, the other options and why they fail, the proof, the market size, the team, how to sign up. When SH2 runs in this mix, take its words and proof from the SH2 mh2.1 pitch; the pitch deck stays the firm's and isn't reused.
+- mh1.4c1 Make the product deck in the client's picked look, 8 slides at most: the problem, the solution, the other options and why they fail, the proof, the market size, the team, how to sign up. When SH2 runs in this mix, take its words and proof from the SH2 mh2.1 pitch, re-read for this deck's own reader, with what was only for the buyer cut ([rule 46](../rules.md)); the pitch deck stays the firm's and isn't reused.
 - mh1.4c2 Make the investor deck only for a go to market build: the problem, the solution, why now, the market size, traction, the business model, the team, the goals and the ask.
 - mh1.4c2b Show the frozen design in the product deck: screenshots of the prototype screens (`design.md`), one per slide where it carries the point.
 - mh1.4c3 Build each deck in the picked look and the client's voice (their words from intake), one idea per slide, speaker notes on every slide, [design rules](../design-rules.md).

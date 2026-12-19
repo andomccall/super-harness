@@ -4,15 +4,16 @@ Serves: `objective.md`, the short term line. Ships the signed list and turns on 
 point and script, the work that moves the short term number from the first live day.
 Runs in: any mode with SH2, solo or combo. Entry: the contract signed; the hand-off in the client's system (mh2.4d).
 Agent: writer `marketer`; `design` (assets, the landing page in the UH0.7 pick); `build` (software) · checkers `critic` · visual check on the `design` part ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; `compliance` (anything outbound); `review` plus `/code-review` (code)
-Skills: `marketing:email-sequence` · `small-business:speed-to-lead` · `speed-test` (the landing page)
+Skills: `marketing:draft-content`, `design:ux-copy` (the words, before any layout) · `marketing:email-sequence` · `small-business:speed-to-lead` · `speed-test` (the landing page)
 STOP: none (each script, sequence and asset still needs the client's yes before it goes live)
 
 ## Input
-- the signed contract; `docs/clients/<slug>/sh2/hand-off.md`, `offer.md`, `campaign.md`, `capture.md`, `playbook.md`
+- the signed contract; `docs/clients/<slug>/sh2/hand-off.md`, `buyer.md`, `offer.md`, `campaign.md`, `capture.md`, `playbook.md`
 - `objective.md`; `directions.md` (the UH0.7 pick, [../uh/uh0.7-design.md](../uh/uh0.7-design.md)); the stack map and jurisdictions in `intake.md`; the company mod `docs/sh/<slug>.md`
 
 ## Do
 - mh3.1a Run the real message test from `offer.md` (was mh1.2d): five people who fit the audience, put in front of it by the client, read each finalist and say back what it offers; or a live A/B test with its sample size stated. Record each answer in the paper test table. Pick the winner.
+- mh3.1b0 Words first ([rule 46](../rules.md)): for each asset and the landing page, `marketer` writes a word sheet for one audience row of `buyer.md`, carrying the winning message from mh3.1a, before `design` starts it.
 - mh3.1b Work the deliverable list in order. Images, voice and video come through [ai-media.md](ai-media.md), in the UH0.7 pick. Close each line with what shipped, where, and the link.
 - mh3.1c Build the landing page in the UH0.7 pick; no new directions. Build it through SH1 mh2 and mh3 (a canvas before code, `review` plus `/code-review`, checked in a browser), or the lite path declared in `run.md`.
 - mh3.1d Turn on every capture point: draft each first reply and nurture in the client's voice, `compliance` re-passes it for the jurisdictions in `intake.md` ([../uh/uh0.5-intake.md](../uh/uh0.5-intake.md)) or on the lead list, the client approves it, then it's set in the system the [capture table](capture-table.md) names.
@@ -22,10 +23,12 @@ STOP: none (each script, sequence and asset still needs the client's yes before 
 
 ## Output
 - `docs/clients/<slug>/sh2/delivered.md` (each line: shipped, where, link, who approved, date)
+- `docs/clients/<slug>/sh2/words.md` (each asset's word sheet, its cut lines, and the finished piece's full text)
 - the updated paper test table in `offer.md`; the first replies and nurture in `capture.md`
 
 ## Exit
 - the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
+- Every asset and page has a word sheet naming its avatar, its text matches the sheet, and `critic` found no line that wasn't for that avatar ([rule 46](../rules.md)).
 - The real message test has names or a sample size, and ran before launch.
 - Every deliverable traces to a signed line, and every signed line has a deliverable.
 - No capture point is live without an owner, a response time, a first reply and a nurture.

@@ -17,7 +17,7 @@ STOP: none
 ## Do
 - mh1.3a Write the pillars, three at most.
 - mh1.3b Write the channels in order: owned, then earned, then paid. Name the launch moment.
-- mh1.3c Write the asset list as lines (A1, A2...): each with an owner, a "needs whose yes" column, and the timeline line it serves. Cover every timeline line so mh2 scopes a closed list.
+- mh1.3c Write the asset list as lines (A1, A2...): each with its avatar (one row of `buyer.md`, [rule 46](../rules.md)), an owner, a "needs whose yes" column, and the timeline line it serves. Cover every timeline line so mh2 scopes a closed list.
 - mh1.3c1 Check every name and mark used (word marks and artwork) against the USPTO register (tmsearch.uspto.gov), or the register of the country the campaign runs in. Record the classes searched, each live hit, and a verdict (clear, unclear, conflict). A search only: nothing is filed.
 - mh1.3c2 A campaign landing page is one asset line, drafted on the UH0.7 campaign boards as made (`directions.md`) and finalized in the look picked at the mh1.4 STOP. No second set of directions. It's built through SH1 mh2 and mh3, or the lite path declared in `run.md` (below). Its form is a capture point in mh1.3e.
 - mh1.3c3 Put no new site or full reskin on the asset list ([SH1 mh1.2a3](../sh1/mh1.2-concept.md)).
@@ -29,7 +29,7 @@ STOP: none
 ## The lite path for a landing page
 
 Declared in `run.md` when SH1 isn't in the mix: `design` builds the page in the UH0.7 pick as a
-static page at mh3.1c, in the client's own site tool from the stack map, and checks it in a
+static page at mh3.1c, from `marketer`'s word sheet ([rule 46](../rules.md)), in the client's own site tool from the stack map, and checks it in a
 browser at 1280 and 375, with `speed-test` and the readability numbers, before it goes live.
 
 ## Output
@@ -37,7 +37,7 @@ browser at 1280 and 375, with `speed-test` and the readability numbers, before i
 - `docs/clients/<slug>/sh2/funnel-sheet.md`, `capture.md`, `playbook.md`
 
 ## Exit
-- Every timeline line has an asset; every asset has an owner and a "needs whose yes".
+- Every timeline line has an asset; every asset has one avatar, an owner and a "needs whose yes".
 - The trademark table names the register, the classes and a verdict for every name and mark used.
 - Any use of someone else's mark, artwork or likeness has a permission step in front of it.
 - A landing page line names the UH0.7 campaign boards (finalized after the mh1.4 pick) and its path (SH1 mh2 and mh3, or the declared lite path); no file holds a second set of directions.

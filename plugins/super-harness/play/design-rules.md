@@ -20,6 +20,30 @@ Written once here. UH0.7, SH1 mh2.1 to mh2.4 and mh3.4 link to this file.
   and the firm's own look (black on white when it has none). The client's boards
   and mocks sit inside as snippets, in their own palette; the frame around them is the firm's.
 
+## Words first (every SH2 piece, and recruiting pieces in any harness, rule 46)
+The avatar is the one person a piece is for: one row of `buyer.md`, the buyer or an audience row. A
+recruiting piece names the candidate the same way.
+
+1. **`marketer` writes the words** before any layout, and calls `marketing:draft-content` (the
+   message) and `design:ux-copy` (headlines, buttons, labels, fine print). It hands `design` a word
+   sheet: the avatar, the one thing they should understand, the one action, then every line in order.
+2. **Each line passes three questions, or it's cut.** Does this avatar understand it on the first
+   read? Do they need it to say yes? Is it theirs to know? Cut lines go in a short list under the
+   word sheet with the reason, so nobody adds them back.
+3. **Never on the piece:** capacity, headcount, hiring plans, growth strategy, company stage,
+   margins, or a note meant for the team. A recruiting piece names the open role and nothing past it.
+   How the work gets done goes in only when it's part of the approved offer.
+4. **Never cut for tone:** what the avatar is owed. Price terms, limits on a claim, "projections, not
+   guarantees" beside pay or results, opt-outs, and anything `compliance` required. Say it once, in
+   plain words, with no internal detail. If dropping an internal detail would leave a claim
+   misleading, change the claim or state the assumption.
+5. **`design` sets the words as written.** A line that doesn't fit goes back to `marketer` to
+   shorten. `design` never writes filler, a label, a footnote or a caption of its own. It then copies the
+   finished piece's full text, notes and fine print included, under the word sheet.
+6. **`critic` reads the rendered text** as the avatar, speaker notes and fine print included: what
+   is it, is it for me, what do I do next, and which lines weren't for me. Any line in that last
+   answer comes out before the visual check (rule 40).
+
 ## Say it once
 One price, one primary action, one list, one place for proof. A section earns its place by
 answering the reader's question at that point. No card grid where a sentence does it, no small

@@ -183,6 +183,10 @@ for (const s of steps) {
   }
   if ([...s.writer, ...s.subAgents].includes("design") && !["design:accessibility-review", "design:design-critique"].every((k) => s.checkers.includes(k)))
     err(path, "`design` writes here, so the checkers need `design:accessibility-review` and `design:design-critique` (rule 40)");
+  if (path.startsWith("sh2/") && [...s.writer, ...s.subAgents].includes("design")) {
+    if (![...s.writer, ...s.subAgents].includes("marketer")) err(path, "`design` writes here, so `marketer` must be on the Agent line for the words (rule 46)");
+    if (!["marketing:draft-content", "design:ux-copy"].every((k) => ticks(field(text, "Skills")).includes(k))) err(path, "`design` writes here, so Skills needs `marketing:draft-content` and `design:ux-copy` (rule 46)");
+  }
   const outNoLinks = s.outputText.replace(/\[[^\]]*\]\([^)]*\)/g, "");
   if (!/^(none(\s+here)?\s*($|[.;,(])|the gates\b)/i.test(s.stop) && !STOP_ELSEWHERE[path]) {
     if (!/stop-(?!recap\.md)[^`]*\.md|STOP packet/.test(outNoLinks)) err(path, "has a STOP but its Output names no STOP packet (`stop-<step>.md`, step-template.md)");
