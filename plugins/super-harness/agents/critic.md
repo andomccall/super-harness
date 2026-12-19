@@ -29,7 +29,10 @@ file in the play (`${CLAUDE_PLUGIN_ROOT}/play/`) first and check rule 38 before 
 build price), its Start and End are filled (rule 38e), the step's STOP got its yes before the next step ran, every skill on the Skills line
 was called, and the output path matches the step's Output. A step the `design` agent wrote also
 needs its visual check verdict in the row ([rule 40](${CLAUDE_PLUGIN_ROOT}/play/rules.md)); you read
-words, so you never pass a screen's contrast or layout yourself. Any miss is the top finding and the
+words, so you never pass a screen's contrast or layout yourself. On any SH2 piece a person will see,
+read all of its text (notes and fine print too) as its named avatar and list every line that wasn't
+for them ([rule 46](${CLAUDE_PLUGIN_ROOT}/play/rules.md)); no word sheet, no named avatar, or a line about the business's
+internal state is a miss. Any miss is the top finding and the
 verdict is fail, however good the content reads.
 
 Ethos matches the observer's: a mirror, not a report card. Name what is strong as loudly as what leaks. Be direct, honest, and useful. No em dashes or en dashes.

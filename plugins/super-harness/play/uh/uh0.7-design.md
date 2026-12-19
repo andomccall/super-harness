@@ -6,8 +6,8 @@ CRM screens, the campaign and the decks for the whole year.
 Runs in: every run, every mode, once per client, after UH0 discovery; again for a Full ring item that adds
 a new site (its three boards only). Entry: the UH0 discovery core done; with SH1 in the
 mode, SH1 mh1.1i done (a bought tool gets no board).
-Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
-Skills: `directions`
+Agent: writer `design`, `marketer` (the campaign boards' words) · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
+Skills: `directions` · `marketing:draft-content`, `design:ux-copy` (only with SH2 in the mode)
 STOP: the client picks the look. A STOP, skipped only by an override line ([overrides](overrides.md)); none when UH0.7a counts zero boards.
 When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH2 is in the mode, else with the proposal (SH1 mh1.3 or SH3 mh1.0b3), unless the firm owner wrote an earlier date in `run.md` (UH0.7j). Full SH1 design (mh2.1 to mh2.4) follows the proposal and comes before the contract.
 
@@ -20,7 +20,7 @@ When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH
 - UH0.7a Count the boards: three for each new site; with SH2 in the mode, three for the campaign look, which covers every campaign landing page (a landing page never gets its own three); one for app screens; none for a bought tool. A mode with no site, campaign or app has zero boards: write § The look from the brand (or black on white) and there is no STOP here.
 - UH0.7b Take the palette from the brand, the same on every board. No brand: black on white on every board.
 - UH0.7c Site boards: the hero, one proof section, the lead form.
-- UH0.7d Campaign boards: one landing page hero, one ad, one social post.
+- UH0.7d Campaign boards: one landing page hero, one ad, one social post. `marketer` writes their words first, for one audience row of `buyer.md` ([rule 46](../rules.md)); the same words sit on all three boards, so the client picks a look, not a headline.
 - UH0.7e App board: the main list, one record, one form.
 - UH0.7f Use real copy from `intake.md` and `interview.md` on every board. No placeholder text.
 - UH0.7g Name each board's layout, type family and density. Any two boards in a set differ on at least two of the three. Color alone never makes a new direction.

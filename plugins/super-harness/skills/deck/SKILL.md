@@ -18,13 +18,15 @@ the step differ, the step wins.
 ## How
 
 1. Read the run's `objective.md`, `plan.md`, `scope.md` and `directions.md`.
-2. Artifact `quickstart`, intent slides, in the look the table gives the deck.
-3. Build the calling step's slide list, one idea per slide, 8 slides at most, real content,
+2. For the pitch, get the word sheet first: the `marketer` agent writes every slide line and note for the
+   buyer in `buyer.md` (rule 46, `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first). No sheet, no slides.
+3. Artifact `quickstart`, intent slides, in the look the table gives the deck.
+4. Build the calling step's slide list, one idea per slide, 8 slides at most, real content,
    speaker notes on every slide. Snippets of the client's boards or prototype are screenshots,
    one per slide where they carry the point.
-4. **No price, range or term on any slide before the proposal STOP** (SH1 mh1.3). After it, the
+5. **No price, range or term on any slide before the proposal STOP** (SH1 mh1.3). After it, the
    price appears once and matches `proposal.md`.
-5. Link the deck from `run.md` and the Build Hub Overview.
-6. Private until the operator shares it; a deck reaches the client only on their send.
+6. Link the deck from `run.md` and the Build Hub Overview.
+7. Private until the operator shares it; a deck reaches the client only on their send.
 
 No em or en dashes. the operator's voice for the pitch.
