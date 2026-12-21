@@ -23,6 +23,9 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   - mini0a Hardware: Apple silicon, 16 GB memory, 512 GB disk at least for an iOS build (Xcode
     and simulators take 40 GB; a 256 GB mini fills up), wired network, a battery backup. The
     client buys it.
+    An Intel mini works: Homebrew no longer installs there, so `bootstrap.sh` puts the tools in
+    `~/.local` from official x86_64 builds. macOS support for Intel is ending, so Apple silicon
+    stays the default.
   - mini0b Tailscale: the client's own tailnet, signed in with the company account (Google or
     Microsoft, whichever runs their email), and the machine shared into the operator's tailnet.
     Trap: signing in with a personal or the operator's account puts the machine in the wrong
