@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.17.1
+
+- The client mini kit sets up an Intel Mac, where Homebrew no longer installs. On `x86_64` (Rosetta excluded), `bootstrap.sh` leaves Homebrew out of the admin block and installs node LTS, pnpm, vercel, Claude Code, gh, supabase, direnv and jq from official x86_64 builds into `~/.local`, no sudo. `check.sh` shows brew, psql, ffmpeg, docker and colima as INFO there, with Docker Desktop for Intel as the route to `supabase start`. client-mini.md mini0a: an Intel mini works, Apple silicon stays the default. Tested on timo-mini: tool rows all PASS or INFO.
+
 ## 2.17.0
 
 - Rule 47, a legal read on copy: the `compliance` agent reads the words of every outward piece (word sheets, emails, posts, scripts, proposals, job posts) before design or sending, and sorts each finding into must change (with its source), the owner's call, or can't confirm. Only a must change edits the copy. The other two go to the owner as questions and never onto the piece, so no precaution ships as if it were a decision. Added as a checker at SH2 mh1.2, mh2.1, mh2.2, mh3.1, mh3.2, AI media, UH0.7 campaign boards, SH1 mh1.3 and the SH3 people, talent funnel, buyer support, pipeline and entry steps. The session running the step asks the owner that day, and the piece waits for the answer. The registry lint fails a copy step without the checker.

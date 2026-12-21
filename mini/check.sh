@@ -10,6 +10,8 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/libpq/bin:$PAT
 FAILS=0
 row() { printf "%-5s %-26s %s\n" "$1" "$2" "$3"; [ "$1" = FAIL ] && FAILS=$((FAILS+1)); return 0; }
 has() { command -v "$1" >/dev/null 2>&1; }
+INTEL=0; [ "$(uname -m)" = x86_64 ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" != 1 ] && INTEL=1
+DD="Intel: not in the kit; if a build needs supabase start, the client installs Docker Desktop for Intel (GUI)"
 tool() { if has "$1"; then row PASS "$1" "$("$@" 2>&1 | head -1)"; else row FAIL "$1" "not installed (bootstrap.sh tools)"; fi; }
 
 echo "== machine"
@@ -34,11 +36,14 @@ U=$(defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyIns
 [ "$U" = 0 ] && row PASS "no surprise macOS installs" "auto install off, security fixes on" || row FAIL "no surprise macOS installs" "macOS may install and reboot on its own (admin block)"
 
 echo "== tools"
-has brew && row PASS brew "$(brew --version | head -1)" || row FAIL brew "not installed (admin block)"
-for t in git gh node pnpm supabase vercel claude direnv jq psql ffmpeg; do case $t in
-  node|claude|pnpm|supabase|vercel|direnv|jq) tool $t --version;; psql) tool psql --version;; ffmpeg) tool ffmpeg -version;; *) tool $t --version;; esac; done
-for t in docker colima; do tool $t --version; done
-has docker && { docker info >/dev/null 2>&1 && row PASS "docker engine" "$(docker info --format '{{.ServerVersion}}' 2>/dev/null) via colima" || row FAIL "docker engine" "not running (colima start; brew services start colima)"; }
+if has brew; then row PASS brew "$(brew --version | head -1)"
+elif [ $INTEL = 1 ]; then row INFO brew "Intel mac: no Homebrew; tools in ~/.local (bootstrap.sh tools)"
+else row FAIL brew "not installed (admin block)"; fi
+for t in git gh node pnpm supabase vercel claude direnv jq; do tool $t --version; done
+# psql, ffmpeg, docker, colima: Homebrew only, so on Intel they're INFO when missing
+for t in psql ffmpeg docker colima; do V=--version; [ $t = ffmpeg ] && V=-version
+  if [ $INTEL = 1 ] && ! has $t; then row INFO $t "$DD"; else tool $t $V; fi; done
+has docker && { docker info >/dev/null 2>&1 && row PASS "docker engine" "$(docker info --format '{{.ServerVersion}}' 2>/dev/null)" || row FAIL "docker engine" "not running ($( [ $INTEL = 1 ] && echo 'open Docker Desktop' || echo 'colima start; brew services start colima'))"; }
 for a in "Claude" "Google Chrome"; do [ -d "/Applications/$a.app" ] && row PASS "$a app" installed || row FAIL "$a app" missing; done
 grep -q 'direnv hook' ~/.zshrc 2>/dev/null && row PASS "direnv hook" "~/.zshrc" || row FAIL "direnv hook" "missing in ~/.zshrc"
 

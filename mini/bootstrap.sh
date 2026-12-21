@@ -19,6 +19,9 @@ KIT="$(cd "$(dirname "$0")" && pwd)"; SNAP="$KIT/snapshot"; TODAY=$(date +%Y%m%d
 [ -f ~/.zprofile ] && source ~/.zprofile >/dev/null 2>&1
 export PATH="$PATH:$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/libpq/bin"
 has() { command -v "$1" >/dev/null 2>&1; }
+# Intel Mac: Homebrew no longer installs there ("only supported on Apple Silicon"), so tools come
+# from official x86_64 builds into ~/.local instead. Rosetta reports x86_64 too, so ask the chip.
+INTEL=0; [ "$(uname -m)" = x86_64 ] && [ "$(sysctl -n hw.optional.arm64 2>/dev/null)" != 1 ] && INTEL=1
 say() { printf "\n== %s\n" "$*"; }
 still_wallpaper() {  # true when no aerial or default (moving) wallpaper is set for all displays
   python3 - <<'WP' 2>/dev/null
@@ -36,7 +39,7 @@ human() { HUMAN+=("$*"); }
 phase_admin() {
   say "admin: what needs the Mac password"
   local need=0 b=""
-  has brew || { need=1; b+='NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'$'\n'; }
+  [ $INTEL = 1 ] || has brew || { need=1; b+='NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'$'\n'; }
   pmset -g | grep -qE '^ sleep +0' && pmset -g | grep -qE 'autorestart +1' && pmset -g | grep -qE '^ disksleep +0' || { need=1; b+='sudo pmset -a sleep 0 disksleep 0 displaysleep 10 autorestart 1 womp 1'$'\n'; }
   nc -z -G 2 127.0.0.1 22 >/dev/null 2>&1 || { need=1; b+='sudo systemsetup -f -setremotelogin on'$'\n'; }
   nc -z -G 2 127.0.0.1 5900 >/dev/null 2>&1 || { need=1; b+='sudo launchctl enable system/com.apple.screensharing; sudo launchctl bootstrap system /System/Library/LaunchDaemons/com.apple.screensharing.plist'$'\n'; }
@@ -54,6 +57,7 @@ phase_admin() {
 
 phase_tools() {
   say "tools"
+  [ $INTEL = 1 ] && { tools_intel; return; }
   has brew || { echo "brew missing: run the admin block first"; return; }
   # install only what's missing: a tool already on the machine (another node, a hand-installed CLI)
   # is never replaced, so a running build keeps the versions it was built on
@@ -81,10 +85,44 @@ phase_tools() {
   for t in git gh node pnpm supabase vercel claude direnv jq psql docker colima; do printf "  %-9s %s\n" $t "$(command -v $t >/dev/null && $t --version 2>&1 | head -1 || echo missing)"; done
 }
 
+# Intel: official x86_64 builds into ~/.local, no sudo, no Homebrew. Installs only what's missing.
+# No psql, ffmpeg, docker or colima here: if a build needs `supabase start`, the client installs
+# Docker Desktop for Intel (a GUI app) at the mini.
+tools_intel() {
+  local B=~/.local/bin T v u; mkdir -p "$B" ~/.local/opt; T=$(mktemp -d)
+  gh_asset() { curl -fsSL "https://api.github.com/repos/$1/releases/latest" | python3 -c "
+import json,sys,re
+for a in json.load(sys.stdin)['assets']:
+  if re.search(r'$2', a['name']): print(a['browser_download_url']); break"; }
+  for f in ~/.zprofile ~/.zshrc; do grep -q '.local/bin' "$f" 2>/dev/null || echo 'export PATH="$HOME/.local/bin:$PATH"' >> "$f"; done
+  if ! has node; then  # node LTS from nodejs.org
+    v=$(curl -fsSL https://nodejs.org/dist/index.json | python3 -c "import json,sys; print(next(r['version'] for r in json.load(sys.stdin) if r['lts']))")
+    curl -fsSL "https://nodejs.org/dist/$v/node-$v-darwin-x64.tar.gz" | tar xz -C ~/.local/opt && rm -rf ~/.local/opt/node && mv ~/.local/opt/node-$v-darwin-x64 ~/.local/opt/node
+    for x in node npm npx corepack; do [ -e ~/.local/opt/node/bin/$x ] && ln -sf ~/.local/opt/node/bin/$x "$B/$x"; done
+  fi
+  # global npm packages land in ~/.local (no sudo). Node 25 and later ship no corepack, so pnpm comes from npm.
+  has npm && npm config set prefix ~/.local >/dev/null 2>&1
+  has pnpm || npm i -g pnpm >/dev/null 2>&1
+  has vercel || npm i -g vercel >/dev/null 2>&1
+  has claude || curl -fsSL https://claude.ai/install.sh | bash >/dev/null 2>&1
+  has gh || { u=$(gh_asset cli/cli 'macOS_amd64\.zip$') && curl -fsSL "$u" -o "$T/gh.zip" && (cd "$T" && unzip -q gh.zip && cp gh_*/bin/gh "$B/gh"); }
+  has supabase || { u=$(gh_asset supabase/cli 'darwin_amd64\.tar\.gz$') && curl -fsSL "$u" | tar xz -C "$B" supabase; }
+  has direnv || { u=$(gh_asset direnv/direnv 'darwin-amd64$') && curl -fsSL "$u" -o "$B/direnv" && chmod +x "$B/direnv"; }
+  has jq || { u=$(gh_asset jqlang/jq 'jq-macos-amd64$') && curl -fsSL "$u" -o "$B/jq" && chmod +x "$B/jq"; }  # macOS 15 ships /usr/bin/jq
+  xattr -dr com.apple.quarantine ~/.local 2>/dev/null; rm -rf "$T"
+  [ -d "/Applications/Google Chrome.app" ] || human "Intel mini: install Google Chrome from google.com/chrome at the mini (no Homebrew here)."
+  [ -d /Applications/Claude.app ] || human "Intel mini: install the Claude app from claude.ai/download at the mini (no Homebrew here)."
+  [ -x /Applications/Tailscale.app/Contents/MacOS/Tailscale ] && ln -sf /Applications/Tailscale.app/Contents/MacOS/Tailscale "$B/tailscale"
+  [ -d /Applications/Tailscale.app ] || human "Install Tailscale from tailscale.com/download (standalone app, not the App Store one), sign in with the account decided at mini0b, then in the admin console disable key expiry for this machine."
+  [ "$LOOP" = 1 ] && ! has tmux && human "Intel mini: the build loop needs tmux, which has no official Intel build without Homebrew. Set LOOP=0 in client.env, or install tmux by hand (MacPorts, sudo port install tmux) and run bootstrap.sh loop."
+  echo "Intel mac: tools from official x86_64 builds in ~/.local (no Homebrew). psql, ffmpeg and docker are left out: for supabase start, the client installs Docker Desktop for Intel."
+  for t in git gh node pnpm supabase vercel claude direnv jq; do printf "  %-9s %s\n" $t "$(command -v $t >/dev/null && $t --version 2>&1 | head -1 || echo missing)"; done
+}
+
 phase_shell() {
   say "shell"
   touch ~/.zprofile ~/.zshrc
-  grep -q 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+  [ $INTEL = 1 ] || grep -q 'brew shellenv' ~/.zprofile || echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
   grep -q '.local/bin' ~/.zprofile || echo 'export PATH="$HOME/.local/bin:/opt/homebrew/opt/libpq/bin:$PATH"' >> ~/.zprofile
   # file-based logins: the keychain only opens in the GUI session, never over ssh
   grep -q 'supabase-token' ~/.zprofile || echo '[ -f ~/.supabase-token ] && source ~/.supabase-token' >> ~/.zprofile
