@@ -91,6 +91,42 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
 - mini7 `connect.sh check <alias>`: every row PASS, the heartbeat JSON fresh. Record the date,
   the snapshot's `taken-at` and the alias in `run.md`.
 
+## Reaching a mini from the laptop
+Every session on a mini starts from the operator's laptop, over Tailscale and ssh. The same
+steps hold for a client's mini and for the operator's own (below).
+- ra1 One ssh alias per mini, `<slug>-mini`, in the laptop's `~/.ssh/config`, written by
+  `connect.sh host`: the Tailscale address, the mini's macOS user, the key. The map of alias,
+  user and owner for every mini lives on the laptop only, in `~/.claude/rules/machines.local.md`;
+  `snapshot.sh` never copies a `*.local.md`, so no mini learns about another.
+- ra2 Check the mini is online before starting a session on it. Claude Duet on the laptop shows
+  which of the operator's devices are online for a remote Claude Code session; the tailnet shows
+  the same with `tailscale status` (with the standalone app and no CLI on the path, run
+  `/Applications/Tailscale.app/Contents/MacOS/Tailscale status`). Then
+  `ssh <alias> 'scutil --get LocalHostName'` proves the login. Offline after a power cut: the mini
+  restarts on its own (mini3), but FileVault waits for a sign-in at the screen or over Screen
+  Sharing.
+- ra3 Start the session from the Claude app's SSH connection on the alias, with the preset whose
+  default folder is the repo on the mini (mini2). One machine runs a build's sessions; retire the
+  laptop's local preset for it.
+- ra4 Before any commit or push from a mini session: `scutil --get LocalHostName` and
+  `git config user.email`, so the work lands as that machine's owner.
+- ra5 Every step handed to the operator to run names its terminal first: `LTT` for the laptop,
+  `<CLIENT>-MMT` for a client's mini, `<NAME>-MMT` for the operator's own.
+
+## The operator's own mini
+The operator's own builds get a mini too, with the same kit: one machine per owner, so the
+laptop never holds a client's login and a client's mini never holds the operator's.
+- om1 Tailscale: the operator's own tailnet, signed in with the operator's account. Nothing is
+  shared, since the laptop is in the same tailnet.
+- om2 Every login on it is the operator's: `client.env` carries the operator's GIT_NAME,
+  GIT_EMAIL and GH_USER, and mini4 runs with the operator signing in. No client's repo or login
+  ever goes on it.
+- om3 mini1 to mini7 run as written, with the operator in the client's seat. `connect.sh check`
+  passes the same way.
+- om4 Moving a build there from the laptop: clone it on the mini (the repo phase), pull its env
+  from Vercel, switch the build's preset to the mini's SSH connection, and from then on run its
+  sessions there.
+
 ## Output
 - the mini, passing `check.sh`; its alias, Tailscale name and account owners in `run.md`;
   `~/mini-health/heartbeat.json` refreshed every 15 minutes
