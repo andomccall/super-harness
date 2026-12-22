@@ -44,5 +44,5 @@ per harness, § Open questions) and `objective.md`. Every output a step names la
 
 ## Reporting
 
-Report as the step with its prefix, plus the ship stage once SH1 reaches mh3: "SH1 mh3.2, Push
-(2/4)". Never "done" without the step. Run local with bypass permissions; bypass never skips a STOP or a gate.
+Report as the step with its prefix, plus the ship stage (0 to 4, [glossary](../glossary.md)) on every
+finish, handoff or status: "SH1 mh3.2, Push (2/4)". Never "done" without the step and the stage. Run local with bypass permissions; bypass never skips a STOP or a gate.

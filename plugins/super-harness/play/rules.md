@@ -5,7 +5,7 @@ it; the detail lives there, once.
 
 1. Read the index ([README.md](README.md)), the run's `run.md` and `objective.md`, and the company mod at the start of every session.
 2. Run every step that isn't a STOP. At a STOP, write the one thing the person does and keep working on anything unblocked.
-3. Report as the step with its prefix, plus the ship stage once SH1 reaches mh3: "SH1 mh3.2, Push (2/4)". Never "done" without the step.
+3. Report as the step with its prefix, plus the ship stage ([glossary.md](glossary.md)) on every finish, handoff or status: "SH1 mh3.2, Push (2/4)"; before code, "(0/4)". Never "done" without the step and the stage.
 4. Never skip SH1 mh2. A build shipped before design still owes its three docs.
 5. Key names only in docs, never values.
 6. Every paid service gets a named spend cap the day it's wired.
