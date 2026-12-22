@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.0
+
+- Tailscale ownership and client access, client-mini.md ts1 to ts5: a client's mini joins the client's own tailnet, signed in by the client, so nothing moves at handover; the client shares that one machine to the operator (Machines, the machine's menu, **Share**, by email or invite link), which reaches only that machine and can't connect back. The client is never added as a user on the operator's tailnet; when they need remote access to a mini still on it, the operator shares that one machine to them and they use Screen Sharing as their own macOS user. A mini that started on the operator's tailnet moves to the client's before handover, a step the client signs in for. Revoking a share: **Revoke invite**. Labels checked against Tailscale's sharing docs; the default access policy and the macOS app's sign-out wording are marked unconfirmed. The operator's own mini is never shared to a client.
+
 ## 2.19.0
 
 - One name per mini: know the login and you know every name. The computer name, local host name, host name, Tailscale machine name and ssh alias are all `<login>-mini`, or `MINI_NAME` in `client.env` when the login can't be the slug (a login is never renamed: that moves its home folder). The admin block renames the machine with `scutil`; `check.sh` fails `one name` and `tailscale name` until they match; `connect.sh host` notes an alias that doesn't follow the rule; `connect.sh screen <alias>` opens Screen Sharing as the mini's login. client-mini.md § One name per mini, nm1 to nm4. First check on the three minis: one already matched on Tailscale, none on all three local names.
