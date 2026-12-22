@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.18.0
+
+- Efficiency chapter, `play/efficiency.md`: batch features onto one branch and one PR (rule 44), and an ignored build step that builds `main` always and a side branch only on a `[preview]` commit, so a batch gets at most one Preview. The trade-off is stated: each PR is bigger and slower to process, and the operator measures throughput as roughly doubled. An urgent fix ships alone. Rule 27, SH1 mh3.2b2 and mh3.3 now ask for a Preview only on a PR that touches a page; the `build` agent and the hygiene `runs` module point at the chapter.
+- Remote access, `play/uh/client-mini.md`: ra1 to ra5 reach any mini from the laptop (one ssh alias per mini over Tailscale, an online check in Claude Duet or `tailscale status`, sessions from the Claude app's SSH connection, an identity check before a push, the terminal named on every handed step), and om1 to om4 set up the operator's own mini on the operator's own tailnet, every login the operator's. The kit README points at both.
+- Ship stages 0 to 4 in the glossary (stage 0 Discovery, scope, design was missing), and rule 3 names the stage on every finish, handoff or status, not only from SH1 mh3.
+
 ## 2.17.1
 
 - The client mini kit sets up an Intel Mac, where Homebrew no longer installs. On `x86_64` (Rosetta excluded), `bootstrap.sh` leaves Homebrew out of the admin block and installs node LTS, pnpm, vercel, Claude Code, gh, supabase, direnv and jq from official x86_64 builds into `~/.local`, no sudo. `check.sh` shows brew, psql, ffmpeg, docker and colima as INFO there, with Docker Desktop for Intel as the route to `supabase start`. client-mini.md mini0a: an Intel mini works, Apple silicon stays the default. Tested on timo-mini: tool rows all PASS or INFO.
