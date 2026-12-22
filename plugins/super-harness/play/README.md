@@ -39,6 +39,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [lanes.md](lanes.md) | Pilot push and Full ring |
 | [templates/contract.md](templates/contract.md) | the one contract for any mix |
 | [templates/customer-terms.md](templates/customer-terms.md) | the contract the client's buyers sign, by price model |
+| [efficiency.md](efficiency.md) | fewer PRs, builds and tokens: batch features onto one PR, build a Preview only when someone will look at it, and when not to batch |
 | [step-registry.md](step-registry.md) | every step in one table: writer, checkers, skills, tools, templates, design, STOP, output; generated, read it first |
 | [step-template.md](step-template.md) | the shape of every step file |
 | [design-rules.md](design-rules.md) | the look, readability, single line rows |

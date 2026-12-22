@@ -2,7 +2,7 @@
 
 Serves: both lines in `objective.md`. Lands only what was seen working and inside the speed budget, so every
 release moves the 90 day line without slowing what's already live.
-Runs in: every mode with SH1. Entry: mh3.2 done, the Preview answers.
+Runs in: every mode with SH1. Entry: mh3.2 done, the Preview answers (or the PR touches no page; [efficiency.md](../efficiency.md)).
 Agent: writer `build` · checker `review` plus `/code-review`
 Skills: `speed-test` · `work` (firms with a work queue; a run without one skips it and says so in the Step log)
 STOP: the gates, if this step hits one ([gates](../gates.md)). Merging itself is normal work
