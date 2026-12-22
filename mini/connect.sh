@@ -6,12 +6,16 @@
 #   bash connect.sh push <alias> <client.env> [--strip-names]
 #                                                      copy the kit, the snapshot and client.env, run bootstrap
 #   bash connect.sh check <alias>                      run check.sh on the mini, read its heartbeat
+#   bash connect.sh screen <alias>                     open Screen Sharing on the mini, as its login
+#
+# One name per mini: the alias, the computer name, the local host name, the host name and the
+# Tailscale machine name are all <login>-mini (or MINI_NAME in client.env), the login its short name.
 #
 # --strip-names: before pushing, drop every snapshot file that names a client listed in
 # ~/.mini-kit/client-names.txt other than this one (CLIENT_SLUG in client.env).
 set -eu
 KIT="$(cd "$(dirname "$0")" && pwd)"; SNAP="${MINI_SNAPSHOT:-$HOME/.mini-kit/snapshot}"
-cmd="${1:-}"; alias_="${2:-}"; [ -n "$cmd" ] && [ -n "$alias_" ] || { sed -n 2,12p "$0"; exit 1; }
+cmd="${1:-}"; alias_="${2:-}"; [ -n "$cmd" ] && [ -n "$alias_" ] || { sed -n 2,16p "$0"; exit 1; }
 # the alias's own IdentityFile when ~/.ssh/config has one, else the name `key` makes
 KEY=$(awk -v a="$alias_" 'tolower($1)=="host"{m=0; for(i=2;i<=NF;i++) if($i==a) m=1} m && tolower($1)=="identityfile"{print $2; exit}' ~/.ssh/config 2>/dev/null)
 KEY="${KEY/#\~/$HOME}"; [ -n "$KEY" ] || KEY=~/.ssh/${alias_}_ed25519
@@ -24,6 +28,7 @@ key)
   ;;
 host)
   ip="${3:?tailscale ip}"; user="${4:?mac user}"
+  [ "$alias_" = "$user-mini" ] || echo "note: the alias $alias_ isn't $user-mini; the mini's names follow MINI_NAME=$alias_ in client.env, or rename the alias"
   grep -q "^Host $alias_\$" ~/.ssh/config 2>/dev/null || printf '\nHost %s\n  HostName %s\n  User %s\n  IdentityFile %s\n  IdentitiesOnly yes\n  ServerAliveInterval 30\n' "$alias_" "$ip" "$user" "$KEY" >> ~/.ssh/config
   ssh -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new "$alias_" 'echo "connected: $(scutil --get LocalHostName) as $(whoami)"'
   echo
@@ -45,7 +50,12 @@ push)
   ssh -t "$alias_" 'bash ~/mini-kit/bootstrap.sh'
   ;;
 check)
-  ssh "$alias_" 'bash ~/mini-kit/check.sh $( . ~/mini-kit/client.env 2>/dev/null; [ -n "${GH_USER:-}" ] && echo --gh-user $GH_USER; [ -n "${GIT_EMAIL:-}" ] && echo --git-email $GIT_EMAIL; [ "${IOS:-0}" = 1 ] && echo --ios ); echo; echo heartbeat: $(cat ~/mini-health/heartbeat.json 2>/dev/null || echo none)'
+  ssh "$alias_" 'bash ~/mini-kit/check.sh $( . ~/mini-kit/client.env 2>/dev/null; [ -n "${MINI_NAME:-}" ] && echo --name $MINI_NAME; [ -n "${GH_USER:-}" ] && echo --gh-user $GH_USER; [ -n "${GIT_EMAIL:-}" ] && echo --git-email $GIT_EMAIL; [ "${IOS:-0}" = 1 ] && echo --ios ); echo; echo heartbeat: $(cat ~/mini-health/heartbeat.json 2>/dev/null || echo none)'
   ;;
-*) sed -n 2,12p "$0"; exit 1;;
+screen)
+  hn=$(ssh -G "$alias_" | awk '$1=="hostname"{print $2}'); u=$(ssh -G "$alias_" | awk '$1=="user"{print $2}')
+  echo "Screen Sharing: $alias_ ($u at $hn). The Mac password for $u is the one it asks for."
+  open "vnc://$u@$hn"
+  ;;
+*) sed -n 2,16p "$0"; exit 1;;
 esac

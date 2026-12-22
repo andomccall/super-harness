@@ -30,8 +30,9 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
     Microsoft, whichever runs their email), and the machine shared into the operator's tailnet.
     Trap: signing in with a personal or the operator's account puts the machine in the wrong
     owner's network.
-  - mini0c The macOS account: admin, short name `<slug>`, password in the client's password
-    manager. Apple ID at setup: skip it (it ties the machine to a person). FileVault on: after a
+  - mini0c The macOS account: admin, short name `<slug>`, full name the company's (it's what
+    the login screen shows), password in the client's password manager. The machine takes one
+    name from it, `<slug>-mini`, used everywhere (§ One name per mini). Apple ID at setup: skip it (it ties the machine to a person). FileVault on: after a
     long power cut someone signs in once at the screen or over Screen Sharing.
   - mini0d The Claude account the mini's sessions run on (the operator's plan, or the client's
     when they pay for it) and who pays for it.
@@ -41,7 +42,8 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   - mini0f Spend: every meter this machine adds goes in the spend inventory with its cap (rule
     "name the meter"): Apple Developer, the Claude plan, Vercel and Supabase plans, Tailscale.
 - mini1 At the mini, the client (about 20 minutes):
-  - mini1a Setup assistant per mini0c. System Settings > General > Sharing: Remote Login on
+  - mini1a Setup assistant per mini0c. Setup names the computer after the full name ("Owner's
+    Mac mini"); the admin block (mini3) renames it to `<slug>-mini`. System Settings > General > Sharing: Remote Login on
     (only this user), Screen Sharing on.
   - mini1b Install Tailscale from tailscale.com/download (the standalone app), sign in per
     mini0b; in the admin console, disable key expiry for this machine and share it to the
@@ -112,6 +114,31 @@ steps hold for a client's mini and for the operator's own (below).
   `git config user.email`, so the work lands as that machine's owner.
 - ra5 Every step handed to the operator to run names its terminal first: `LTT` for the laptop,
   `<CLIENT>-MMT` for a client's mini, `<NAME>-MMT` for the operator's own.
+
+## One name per mini
+Know the login and you know every name. With the login short name `<slug>`:
+
+| Where | Name |
+|---|---|
+| macOS login (short name) | `<slug>` |
+| Computer Name (Screen Sharing's list, Finder) | `<slug>-mini` |
+| Local Hostname (`<slug>-mini.local` on the same network) | `<slug>-mini` |
+| HostName (the shell prompt) | `<slug>-mini` |
+| Tailscale machine name | `<slug>-mini` |
+| ssh alias on the laptop | `<slug>-mini` |
+| Terminal label in handed steps | `<SLUG>-MMT` |
+
+- nm1 Pick the slug before setup: short, lowercase, no spaces, the client's (or the operator's
+  own mini's) name. An existing login keeps its short name; renaming a macOS account moves its
+  home folder and breaks the repo, tokens and build loop on it. When the slug can't be the login,
+  set `MINI_NAME` in `client.env` and every row below follows it.
+- nm2 The admin block (mini3) sets Computer Name, Local Hostname and HostName with `scutil`;
+  `check.sh` fails `one name` until all three match.
+- nm3 Tailscale: rename the machine before signing in and it takes the name; signed in already,
+  rename it in the admin console (Machines, the machine, Edit machine name). `check.sh` fails
+  `tailscale name` until it matches.
+- nm4 Screen Sharing from the laptop: `connect.sh screen <alias>` opens it on the alias's
+  Tailscale address as the login; the password it asks for is that login's Mac password.
 
 ## The operator's own mini
 The operator's own builds get a mini too, with the same kit: one machine per owner, so the
