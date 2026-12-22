@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.20.1
+
+- client-mini.md ts1 matches how minis are run: every mini sits on the operator's own tailnet while the operator runs it, signed in with the operator's own account, never a seat on the client's email domain (a second tailnet to manage, and the client's email admin can take it away). It moves to the client's tailnet only at handover or when the client wants their own (ts4), done at the mini, since switching accounts cuts the Tailscale path; Tailscale's docs name no console transfer between tailnets. ts2 now covers a mini already on the client's tailnet.
+
 ## 2.20.0
 
 - Tailscale ownership and client access, client-mini.md ts1 to ts5: a client's mini joins the client's own tailnet, signed in by the client, so nothing moves at handover; the client shares that one machine to the operator (Machines, the machine's menu, **Share**, by email or invite link), which reaches only that machine and can't connect back. The client is never added as a user on the operator's tailnet; when they need remote access to a mini still on it, the operator shares that one machine to them and they use Screen Sharing as their own macOS user. A mini that started on the operator's tailnet moves to the client's before handover, a step the client signs in for. Revoking a share: **Revoke invite**. Labels checked against Tailscale's sharing docs; the default access policy and the macOS app's sign-out wording are marked unconfirmed. The operator's own mini is never shared to a client.
