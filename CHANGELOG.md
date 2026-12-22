@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.19.0
+
+- One name per mini: know the login and you know every name. The computer name, local host name, host name, Tailscale machine name and ssh alias are all `<login>-mini`, or `MINI_NAME` in `client.env` when the login can't be the slug (a login is never renamed: that moves its home folder). The admin block renames the machine with `scutil`; `check.sh` fails `one name` and `tailscale name` until they match; `connect.sh host` notes an alias that doesn't follow the rule; `connect.sh screen <alias>` opens Screen Sharing as the mini's login. client-mini.md § One name per mini, nm1 to nm4. First check on the three minis: one already matched on Tailscale, none on all three local names.
+
 ## 2.18.0
 
 - Efficiency chapter, `play/efficiency.md`: batch features onto one branch and one PR (rule 44), and an ignored build step that builds `main` always and a side branch only on a `[preview]` commit, so a batch gets at most one Preview. The trade-off is stated: each PR is bigger and slower to process, and the operator measures throughput as roughly doubled. An urgent fix ships alone. Rule 27, SH1 mh3.2b2 and mh3.3 now ask for a Preview only on a PR that touches a page; the `build` agent and the hygiene `runs` module point at the chapter.
