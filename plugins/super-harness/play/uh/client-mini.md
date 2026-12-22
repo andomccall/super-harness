@@ -27,9 +27,9 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
     `~/.local` from official x86_64 builds. macOS support for Intel is ending, so Apple silicon
     stays the default.
   - mini0b Tailscale: the client's own tailnet, signed in with the company account (Google or
-    Microsoft, whichever runs their email), and the machine shared into the operator's tailnet.
-    Trap: signing in with a personal or the operator's account puts the machine in the wrong
-    owner's network.
+    Microsoft, whichever runs their email), and the machine shared into the operator's tailnet
+    (§ Tailscale: who owns the mini, who reaches it). Trap: signing in with a personal or the
+    operator's account puts the machine in the wrong owner's network.
   - mini0c The macOS account: admin, short name `<slug>`, full name the company's (it's what
     the login screen shows), password in the client's password manager. The machine takes one
     name from it, `<slug>-mini`, used everywhere (§ One name per mini). Apple ID at setup: skip it (it ties the machine to a person). FileVault on: after a
@@ -47,7 +47,7 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
     (only this user), Screen Sharing on.
   - mini1b Install Tailscale from tailscale.com/download (the standalone app), sign in per
     mini0b; in the admin console, disable key expiry for this machine and share it to the
-    operator.
+    operator (ts2).
   - mini1c Paste the operator's access line (`connect.sh key <alias>` prints it). It prints
     `MINI READY`.
 - mini2 From the laptop: `connect.sh host <alias> <tailscale-ip> <user>` writes the ssh alias
@@ -140,11 +140,46 @@ Know the login and you know every name. With the login short name `<slug>`:
 - nm4 Screen Sharing from the laptop: `connect.sh screen <alias>` opens it on the alias's
   Tailscale address as the login; the password it asks for is that login's Mac password.
 
+## Tailscale: who owns the mini, who reaches it
+Tailscale is one of the client's logins, like GitHub or Vercel: one machine per owner, so
+nothing moves at handover.
+- ts1 Ownership: a client's mini joins the client's own Tailscale account (their own tailnet;
+  sharing works on every plan, the free one included), signed in by the client in Tailscale's
+  own flow. The client is its Owner. The operator's own mini stays on the operator's tailnet.
+- ts2 The operator's access: the client shares that one machine into the operator's tailnet.
+  In the client's admin console: Machines, the machine's menu, **Share**. On **Share by email**
+  the client adds the operator's email and selects **Share**; or on **Copy invite link**,
+  **Copy share link**, sent by hand (it works like a password; unused links expire after 30
+  days). The operator accepts with the operator's own Tailscale account, as Owner or Admin of
+  that tailnet, and the mini shows up beside the operator's own machines. A share reaches that
+  one machine and nothing else, and a shared machine takes incoming connections but can't
+  start one, so the mini can't reach the operator's laptop.
+- ts3 The client's own remote access: never add the client as a user on the operator's
+  tailnet. A member reaches machines as the tailnet's access policy allows, and a policy that
+  lets every user reach every device would hand them the operator's laptop and the operator's
+  own mini (whether a new tailnet's default policy allows all is not confirmed against
+  Tailscale's docs; don't rely on it). On the client's own tailnet they already reach the mini.
+  If the mini is still on the operator's tailnet (ts4), the operator shares that one machine to
+  the client the same way as ts2, and the client accepts with their own Tailscale account. Then
+  Screen Sharing on the mini (System Settings, General, Sharing, Screen Sharing, mini1a) and the
+  client connects with `vnc://<slug>-mini` (or its Tailscale address) as their own macOS user;
+  the operator uses `connect.sh screen <alias>` (nm4).
+- ts4 A mini that started on the operator's tailnet moves to the client's before handover, as a
+  step the client signs in for, never one Claude does: the client makes their own Tailscale
+  account if they have none, then at the mini signs the Tailscale app out and back in with that
+  account (the app's menu wording for this isn't confirmed against Tailscale's docs; follow the
+  app). They disable key expiry, rename the machine `<slug>-mini` (nm3) and share it back to the
+  operator (ts2). The operator removes the old entry from the operator's Machines page, then
+  updates the alias's `HostName` in `~/.ssh/config` to the new Tailscale address and runs
+  `connect.sh check <alias>`.
+- ts5 Removing a share: Machines, the machine, **Share**, the share's menu, **Revoke invite**;
+  it also ends a share already accepted. A new one needs a new invite.
+
 ## The operator's own mini
 The operator's own builds get a mini too, with the same kit: one machine per owner, so the
 laptop never holds a client's login and a client's mini never holds the operator's.
 - om1 Tailscale: the operator's own tailnet, signed in with the operator's account. Nothing is
-  shared, since the laptop is in the same tailnet.
+  shared, since the laptop is in the same tailnet, and it's never shared to a client (ts3).
 - om2 Every login on it is the operator's: `client.env` carries the operator's GIT_NAME,
   GIT_EMAIL and GH_USER, and mini4 runs with the operator signing in. No client's repo or login
   ever goes on it.
@@ -164,5 +199,7 @@ laptop never holds a client's login and a client's mini never holds the operator
   operator's
 - `run.md` names, for each account on the mini, its owner and where its cap is set
 - no password, key, token or Apple ID was typed or read by the agent
+- the mini is on the client's own tailnet (ts1), shared to the operator (ts2); `run.md` names
+  the tailnet's owner. A mini still on the operator's tailnet owes ts4 before handover
 - handover or offboarding: the client removes the operator's line from `~/.ssh/authorized_keys`
-  and the share from their tailnet; nothing else changes hands
+  and revokes the share (ts5); nothing else changes hands
