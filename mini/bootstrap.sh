@@ -39,6 +39,9 @@ human() { HUMAN+=("$*"); }
 phase_admin() {
   say "admin: what needs the Mac password"
   local need=0 b=""
+  local n="${MINI_NAME:-$(whoami)-mini}"
+  [ "$(scutil --get ComputerName 2>/dev/null)" = "$n" ] && [ "$(scutil --get LocalHostName 2>/dev/null)" = "$n" ] && [ "$(scutil --get HostName 2>/dev/null)" = "$n" ] \
+    || { need=1; b+="sudo scutil --set ComputerName $n; sudo scutil --set LocalHostName $n; sudo scutil --set HostName $n"$'\n'; }
   [ $INTEL = 1 ] || has brew || { need=1; b+='NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"'$'\n'; }
   pmset -g | grep -qE '^ sleep +0' && pmset -g | grep -qE 'autorestart +1' && pmset -g | grep -qE '^ disksleep +0' || { need=1; b+='sudo pmset -a sleep 0 disksleep 0 displaysleep 10 autorestart 1 womp 1'$'\n'; }
   nc -z -G 2 127.0.0.1 22 >/dev/null 2>&1 || { need=1; b+='sudo systemsetup -f -setremotelogin on'$'\n'; }

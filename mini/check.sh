@@ -1,10 +1,10 @@
 #!/bin/bash
 # check.sh: is this Mac mini ready to run a client's builds? Read only; changes nothing.
-# Run on the mini:  bash ~/mini-kit/check.sh [--gh-user NAME] [--git-email EMAIL] [--ios]
+# Run on the mini:  bash ~/mini-kit/check.sh [--gh-user NAME] [--git-email EMAIL] [--ios] [--name MINI_NAME]
 # Prints one row per item (PASS, FAIL or INFO) and exits with the FAIL count.
-GH_USER=""; GIT_EMAIL=""; IOS=0
+GH_USER=""; GIT_EMAIL=""; IOS=0; NAME=""
 while [ $# -gt 0 ]; do case "$1" in
-  --gh-user) GH_USER="$2"; shift 2;; --git-email) GIT_EMAIL="$2"; shift 2;; --ios) IOS=1; shift;; *) shift;; esac; done
+  --gh-user) GH_USER="$2"; shift 2;; --git-email) GIT_EMAIL="$2"; shift 2;; --ios) IOS=1; shift;; --name) NAME="$2"; shift 2;; *) shift;; esac; done
 [ -f ~/.zprofile ] && source ~/.zprofile >/dev/null 2>&1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/opt/homebrew/opt/libpq/bin:$PATH"
 FAILS=0
@@ -16,6 +16,9 @@ tool() { if has "$1"; then row PASS "$1" "$("$@" 2>&1 | head -1)"; else row FAIL
 
 echo "== machine"
 row INFO host "$(scutil --get LocalHostName) / $(whoami) / macOS $(sw_vers -productVersion)"
+N="${NAME:-$(whoami)-mini}"; CN=$(scutil --get ComputerName 2>/dev/null); LH=$(scutil --get LocalHostName 2>/dev/null); HN=$(scutil --get HostName 2>/dev/null)
+[ "$CN" = "$N" ] && [ "$LH" = "$N" ] && [ "$HN" = "$N" ] && row PASS "one name" "$N (computer, local host, host name; login $(whoami))" \
+  || row FAIL "one name" "want $N; computer '$CN', local host '$LH', host '${HN:-not set}' (admin block)"
 id -Gn | tr ' ' '\n' | grep -qx admin && row PASS "admin account" "$(whoami)" || row FAIL "admin account" "$(whoami) is not an admin (Xcode and power settings need one)"
 FREE=$(df -g / | awk 'NR==2{print $4}'); [ "$FREE" -ge 60 ] && row PASS "disk free" "${FREE} GB" || row FAIL "disk free" "${FREE} GB (keep 60+; Xcode and simulators take 40)"
 row INFO filevault "$(fdesetup status 2>&1 | head -1) (on: someone signs in once after a long power cut)"
@@ -31,6 +34,8 @@ TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
 if [ -x "$TS" ]; then
   ST=$("$TS" status --json 2>/dev/null | /usr/bin/python3 -c 'import json,sys; d=json.load(sys.stdin); s=d.get("Self",{}); print(d.get("BackendState","?"), s.get("DNSName","?"), (s.get("TailscaleIPs") or ["?"])[0], "key-expiry:", s.get("KeyExpiry","disabled"))' 2>/dev/null)
   echo "$ST" | grep -q '^Running' && row PASS tailscale "$ST" || row FAIL tailscale "${ST:-not signed in} (sign in from the menu bar icon)"
+  TN=$(echo "$ST" | awk '{print $2}' | cut -d. -f1)
+  [ "$TN" = "$N" ] && row PASS "tailscale name" "$TN" || row FAIL "tailscale name" "${TN:-?}, want $N (admin console > Machines > the machine > Edit machine name)"
 else row FAIL tailscale "app not installed (tailscale.com/download)"; fi
 U=$(defaults read /Library/Preferences/com.apple.SoftwareUpdate AutomaticallyInstallMacOSUpdates 2>/dev/null)
 [ "$U" = 0 ] && row PASS "no surprise macOS installs" "auto install off, security fixes on" || row FAIL "no surprise macOS installs" "macOS may install and reboot on its own (admin block)"

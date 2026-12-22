@@ -6,7 +6,7 @@ set up from the operator's current Claude Code setup, every login the client's.
 | File | Runs on | Does |
 |---|---|---|
 | `snapshot.sh` | the operator's laptop | freezes `~/.claude` (CLAUDE.md, rules, agents, skills, hooks, settings, plugin list) into `~/.mini-kit/snapshot`; stops on anything shaped like a secret; lists files that name a client |
-| `connect.sh` | the operator's laptop | `key` makes the access key and prints the client's one paste line; `host` adds the ssh alias; `push` copies kit, snapshot and `client.env` and runs bootstrap; `check` runs the check over ssh |
+| `connect.sh` | the operator's laptop | `key` makes the access key and prints the client's one paste line; `host` adds the ssh alias; `push` copies kit, snapshot and `client.env` and runs bootstrap; `check` runs the check over ssh; `screen` opens Screen Sharing as the mini's login |
 | `bootstrap.sh` | the mini | phases `admin tools shell quiet ssh repo claude heartbeat loop xcode check`; each skips what's done; prints the admin block and the client's sign-ins instead of doing them |
 | `loop/` | the mini | the build loop: `start.sh` and `run.sh` (to `~/ops/build-loop`, started at login by `mini.buildloop`), `LOOP.md` (the queue rules, into the repo's `.claude/build-queue/` when it has none), `tmux.conf` |
 | `check.sh` | the mini | one PASS, FAIL or INFO row per item; exits with the FAIL count |
@@ -42,13 +42,18 @@ GH_USER=acme-jane
 REPO=acme/app
 REPO_DIR="$HOME/dev/app"
 IOS=1
+MINI_NAME=                # optional: the one name for the mini (default <login>-mini)
 LOOP=1                    # the build loop in tmux session `build` (0: none)
 OPERATOR_PHONE=           # optional: the loop texts it on a crash or a gate
 ```
 
 Run `push` again after the admin block and after the client's sign-ins. `check` at the end.
 
-The operator's own mini uses the same kit and the same four commands, with the operator's own
+One name per mini: the login is `<slug>`, and the computer name, local host name, host name,
+Tailscale machine name and ssh alias are all `<slug>-mini` (or `MINI_NAME`). The admin block
+renames the machine; `check.sh` fails `one name` and `tailscale name` until they match.
+
+The operator's own mini uses the same kit and the same commands, with the operator's own
 identity in `client.env` and the operator's own tailnet (client-mini.md § The operator's own
 mini). Before starting a session on any mini, check it's online in Claude Duet or with
 `tailscale status`, then `ssh <alias> 'scutil --get LocalHostName'` (client-mini.md § Reaching a
