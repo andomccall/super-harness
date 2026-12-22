@@ -48,6 +48,12 @@ OPERATOR_PHONE=           # optional: the loop texts it on a crash or a gate
 
 Run `push` again after the admin block and after the client's sign-ins. `check` at the end.
 
+The operator's own mini uses the same kit and the same four commands, with the operator's own
+identity in `client.env` and the operator's own tailnet (client-mini.md § The operator's own
+mini). Before starting a session on any mini, check it's online in Claude Duet or with
+`tailscale status`, then `ssh <alias> 'scutil --get LocalHostName'` (client-mini.md § Reaching a
+mini from the laptop).
+
 A rule only one mini should carry (it names that client, say) goes on the mini as
 `~/.claude/rules/<name>.mini.md`. The snapshot never holds it, and `bootstrap.sh claude`
 imports it again after replacing `CLAUDE.md`, so a later `push` keeps it. Don't hand-edit a

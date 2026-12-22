@@ -39,6 +39,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [lanes.md](lanes.md) | Pilot push and Full ring |
 | [templates/contract.md](templates/contract.md) | the one contract for any mix |
 | [templates/customer-terms.md](templates/customer-terms.md) | the contract the client's buyers sign, by price model |
+| [efficiency.md](efficiency.md) | fewer PRs, builds and tokens: batch features onto one PR, build a Preview only when someone will look at it, and when not to batch |
 | [step-registry.md](step-registry.md) | every step in one table: writer, checkers, skills, tools, templates, design, STOP, output; generated, read it first |
 | [step-template.md](step-template.md) | the shape of every step file |
 | [design-rules.md](design-rules.md) | the look, readability, single line rows |
@@ -47,7 +48,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [uh/overrides.md](uh/overrides.md) | how a STOP gets skipped on purpose |
 | [uh/stop-recap.md](uh/stop-recap.md) | the 60 second audio recap at every STOP |
 | [uh/setup-code.md](uh/setup-code.md) | setting up a person on Claude Code |
-| [uh/client-mini.md](uh/client-mini.md) | setting up the client's own build machine |
+| [uh/client-mini.md](uh/client-mini.md) | setting up the client's own build machine, the operator's own mini, and reaching any mini from the laptop (Tailscale, ssh, Claude Duet) |
 | [uh/play-mh4.md](uh/play-mh4.md) | the play's own post, and the new model pass |
 | [uh/business-setup.md](uh/business-setup.md) | business setup: the entity, cap table, bank account, books, Stripe, domain and email, before the step that needs each |
 | [templates/cookie-consent.md](templates/cookie-consent.md) | the cookie banner and policy for any app or site with non-essential cookies |

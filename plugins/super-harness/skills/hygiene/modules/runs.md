@@ -47,7 +47,7 @@ Each Vercel project on a repo needs an ignored build step. For each `vercel.json
 of `main` commits: how many builds it skips. A project with no ignore step that builds
 on every push of another app is a finding with the replay count.
 (2026-12-13, on one client build: half of Vercel spend was preview build minutes, from
-two apps with no ignore step.)
+two apps with no ignore step.) The default script is in `play/efficiency.md` ef5.
 
 ## 5. Report
 

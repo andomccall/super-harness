@@ -15,7 +15,7 @@ STOP: the gates, if this step hits one ([gates](../gates.md))
 - mh3.2a2 Push the branch at its first commit. An ordinary push; never a force push over an existing remote ref.
 - mh3.2a3 Check `git ls-remote origin <branch>` matches local HEAD.
 - mh3.2b1 Open one PR to main per branch, so a batch of features gets one Preview build ([rule 44](../rules.md)): what the epic does, the canvas screens it builds, the verbs it covers, `review`'s findings and fixes.
-- mh3.2b2 Wait for the Preview build to finish and record its URL in the PR and `run.md`.
+- mh3.2b2 A PR that touches a page: push the `[preview]` commit ([efficiency.md](../efficiency.md) ef6), wait for that Preview build to finish and record its URL in the PR and `run.md`. A PR that touches no page builds no Preview; `run.md` says so.
 - mh3.2b3 A Preview that doesn't build: check the source (remote, ref, author) before the surface.
 - mh3.2b4 Move the build's row on the Build Hub to Push.
 
@@ -25,5 +25,5 @@ STOP: the gates, if this step hits one ([gates](../gates.md))
 ## Exit
 - the remote ref matches local HEAD
 - the PR is open against main and its body lists screens, verbs and review findings
-- the Preview URL answers (checked with `curl`, a 200)
+- the Preview URL answers (checked with `curl`, a 200), or `run.md` says the PR touches no page
 - the Build Hub row shows the step
