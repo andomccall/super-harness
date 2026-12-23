@@ -37,7 +37,10 @@ host)
   echo "typed). Then save a preset on it with the repo folder on the mini as its default folder."
   ;;
 push)
-  envf="${3:?client.env}"; [ -d "$SNAP" ] || bash "$KIT/snapshot.sh" "$SNAP"
+  envf="${3:?client.env}"
+  if [ "${4:-}" = "--strip-names" ] && [ ! -s ~/.mini-kit/client-names.txt ]; then
+    echo "stopped: --strip-names needs ~/.mini-kit/client-names.txt (one client name per line); nothing was pushed"; exit 1; fi
+  [ -d "$SNAP" ] || bash "$KIT/snapshot.sh" "$SNAP"
   stage=$(mktemp -d); rsync -a "$KIT/" "$stage/"; rsync -a "$SNAP/" "$stage/snapshot/"; cp "$envf" "$stage/client.env"
   cp "$KEY.pub" "$stage/snapshot/authorized_keys"
   if [ "${4:-}" = "--strip-names" ] && [ -f ~/.mini-kit/client-names.txt ]; then

@@ -4,7 +4,10 @@
 
 - client-mini.md matches the Book's Remote Access page (v6.1). mini1a: the machine is renamed before Tailscale and Claude sign in; Screen Sharing and File Sharing go on through the i button, open to all users of the Mac, not only administrators; full disk access for all users only on a mini with one owner; Remote Login stays limited to the one login that runs Claude. Labels checked against Apple's Mac User Guide.
 - Remote Control and Claude Duet, mini4d and ra2: the "Continue and start new sessions" setting, the Folders list, Claude in Login Items, then the Duet steps (the laptop icon at the bottom right, scroll to the bottom, click the machine, new session), the way in without Duet, and what to check when a machine isn't listed. A table names the four doors into a mini and what each needs.
-- `check.sh` gets a `file sharing` row (port 445). A mini set up before this version shows NOT READY until File Sharing is on.
+- `check.sh` gets a `file sharing` row (port 445), and its sharing rows say that who is allowed isn't checked. After the next `connect.sh push`, a mini without File Sharing shows NOT READY until it's on.
+- A client's mini on the operator's tailnet is tagged and closed off (ts1a). Tailscale's default policy lets every device reach every other, so an untagged mini could reach the operator's laptop and other clients' minis. ts3 no longer calls that default unconfirmed.
+- Order and handover: the Folders list and the laptop preset come after the repo is cloned (mini4f); the ssh token has its own step (mini4d3) and is left out of `claude remote-control`, which refuses it; mini2 covers Tailscale on the laptop and a fresh snapshot; handover signs the operator's Claude account out. Exit tests the screen and files as a login that isn't an administrator.
+- The kit: `push --strip-names` stops when the client name list is missing instead of skipping silently, and bootstrap's own check honors `MINI_NAME`.
 - Corrected: after a restart with FileVault on, someone types the password at the screen. The step used to say Screen Sharing would do, but remote doors may be shut until then.
 
 ## 2.20.1
@@ -84,7 +87,7 @@
 ## 2.12.0
 
 - Client mini kit: the build loop is part of the kit (`mini/loop/`, phase `loop`). The worker runs in tmux session `build`, starts at login (`mini.buildloop`), works `.claude/build-queue/` in the repo (`LOOP.md`) and stops after three quick exits, texting `OPERATOR_PHONE` when it's set. `LOOP=0` in `client.env` turns it off; a loop already set up on a mini is never replaced. `tmux` joins the Brewfile.
-- Client mini kit: phase `quiet` turns the screen saver off, and the check fails on an aerial or default wallpaper, so a build mini's login and lock screen show a still picture, not video (client-mini mini4f).
+- Client mini kit: phase `quiet` turns the screen saver off, and the check fails on an aerial or default wallpaper, so a build mini's login and lock screen show a still picture, not video (client-mini mini4g).
 - `check.sh` fails when `~/.claude/settings.json` lacks the kit's hooks or deny list, which a partial `bootstrap.sh claude` left unnoticed before; and reports tmux, the build loop, the screen saver and the wallpaper.
 - Client mini kit: Docker via colima in the Brewfile and `bootstrap.sh tools`, so `supabase start` works on every build machine.
 

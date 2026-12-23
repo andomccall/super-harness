@@ -58,19 +58,27 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
     - mini1a3 Remote Login (ssh): click i, turn it on, set **Allow access for** to **Only these
       users**, with just the login that runs Claude. It stays narrow: it's a command line.
     - mini1a4 All users means every account on this Mac, each with its own password, never the
-      public. Guest access stays off, and no port is opened on the router: Tailscale is the way in.
+      public. Give each a real password. Another person's login is a Standard account under System
+      Settings > Users & Groups. It gets screen and files only: ssh and Claude sessions run as the
+      one login that runs Claude. Guest access stays off, and no port is opened on the router:
+      Tailscale is the way in.
   - mini1b Install Tailscale from tailscale.com/download (the standalone app), sign in per
-    mini0b; in the operator's admin console, disable key expiry for this machine (ts1).
+    mini0b. In the operator's admin console: Machines, the machine's menu, **Disable key
+    expiry**. A client's mini also gets its tag there (ts1a), before anyone else has a login on it.
   - mini1c Paste the operator's access line (`connect.sh key <alias>` prints it). It prints
     `MINI READY`.
-- mini2 From the laptop: `connect.sh host <alias> <tailscale-ip> <user>` writes the ssh alias
-  (Tailscale address, user, key) into `~/.ssh/config`. In the operator's Claude app, add an SSH
-  connection with that alias as its host (no URL or password is typed: the alias carries them)
-  and save a preset on it whose default folder is the repo on the mini; retire any local preset
-  for this client on the laptop. Then write
-  `client.env` (CLIENT_SLUG, GIT_NAME, GIT_EMAIL, GH_USER, REPO, IOS; no secrets) and run
-  `connect.sh push <alias> client.env`. Add `--strip-names` to leave out snapshot files that name
-  another client. Bootstrap runs every phase it can and prints the rest.
+- mini2 From the laptop, in the kit's `mini/` folder:
+  - mini2a Install Tailscale on the laptop too, signed in to the same tailnet. Read the mini's
+    100.x.y.z address in the admin console, under Machines.
+  - mini2b List your clients in `~/.mini-kit/client-names.txt`, one per line, then run
+    `bash snapshot.sh`. Run it again before any later push: `push` sends the snapshot it finds,
+    however old.
+  - mini2c `connect.sh host <alias> <tailscale-ip> <user>` writes the ssh alias (Tailscale address,
+    user, key) into `~/.ssh/config`.
+  - mini2d Write `client.env` (CLIENT_SLUG, GIT_NAME, GIT_EMAIL, GH_USER, REPO, REPO_DIR, IOS, and
+    MINI_NAME when nm1 needs it; no secrets) and run `connect.sh push <alias> client.env`. A
+    client's mini always gets `--strip-names`, which leaves out snapshot files that name another
+    client. Bootstrap runs every phase it can and prints the rest.
 - mini3 The admin block: the client (or the operator over Screen Sharing, with the client typing
   the password) runs `bash ~/mini-kit/admin-block.sh` once. It installs Homebrew, sets power
   (never sleep, restart after a power cut, wake on network), Remote Login and Screen Sharing,
@@ -87,18 +95,26 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   - mini4d The Claude app (Code tab) and `claude` in Terminal, per mini0d. Then Remote Control,
     the switch that lets a phone or another computer start work here:
     - mini4d1 Claude app > Settings > Claude Code (Code in some versions): set "Use Remote Control
-      from your phone and other devices" to **Continue and start new sessions**. No dropdown: run
-      `claude remote-control` in the repo folder and leave it running. On a Team or Enterprise
-      plan an owner turns Remote Control on for the organization first.
-    - mini4d2 In the **Folders** list there, add the repo folder and any other folder sessions
-      start in. Only folders you trust.
-    - mini4d3 Leave the Claude app open, and add Claude to System Settings > General > Login
+      from your phone and other devices" to **Continue and start new sessions**. On a Team or
+      Enterprise plan an owner turns Remote Control on for the organization first.
+    - mini4d2 Leave the Claude app open, and add Claude to System Settings > General > Login
       Items, so it's back after a restart.
+    - mini4d3 For ssh sessions: `claude setup-token` in Terminal, and the person at the mini saves
+      the token it prints to `~/.claude-token` (mode 600), as bootstrap prints it.
   - mini4e Claude in Chrome in the client's Chrome profile, for verification in a real browser.
   Then `connect.sh push` again: the ssh phase adds the mini's own key to the client's GitHub, and
   the repo phase clones the repo and pulls its env from Vercel (`vercel env pull`), so no secret
   file travels from the laptop.
-- mini4f The screen, at the mini: System Settings > Wallpaper, a still picture and Show as screen
+- mini4f Once the repo is on the mini:
+  - mini4f1 At the mini, Claude app > Settings > Claude Code: in the **Folders** list, add the repo
+    folder and any other folder sessions start in. Only folders you trust.
+  - mini4f2 No dropdown at mini4d1: in Terminal, in the repo folder, run `claude auth login` once,
+    then `env -u CLAUDE_CODE_OAUTH_TOKEN claude remote-control`, and leave it running. The ssh
+    token from mini4d3 can't open Remote Control, so it's left out of that one command.
+  - mini4f3 On the laptop, in the operator's Claude app, add an SSH connection with the alias as its
+    host (no URL or password is typed: the alias carries them) and save a preset on it whose
+    default folder is the repo on the mini. Retire any local preset for this client.
+- mini4g The screen, at the mini: System Settings > Wallpaper, a still picture and Show as screen
   saver off (the kit turns the screen saver off; `check.sh` fails on a moving wallpaper).
   Then the build loop: once Claude is signed in, `tmux attach -t build` shows the worker on the
   queue, and `~/ops/build-loop/progress.log` gets a line each tick.
@@ -126,30 +142,34 @@ same steps hold for a client's mini and for the operator's own (below).
 | File Sharing | drag files on and off in Finder: Go > Connect to Server, `smb://<slug>-mini` | Tailscale, mini1a2 |
 | SSH | run commands, push the snapshot | Tailscale, mini1a3 |
 
+If a name doesn't resolve, use the mini's 100.x.y.z address in its place.
+
 - ra1 One ssh alias per mini, `<slug>-mini`, in the laptop's `~/.ssh/config`, written by
   `connect.sh host`: the Tailscale address, the mini's macOS user, the key. The map of alias,
   user and owner for every mini lives on the laptop only, in `~/.claude/rules/machines.local.md`;
   `snapshot.sh` never copies a `*.local.md`, so no mini learns about another.
 - ra2 Start a session from Claude Duet, on a phone or laptop signed in to the mini's Claude
-  account (mini0d). It needs Remote Control on (mini4d), not Tailscale:
+  account (mini0d). It needs Remote Control on (mini4d), not Tailscale. The session runs as the Mac login
+  with the Claude app open, whoever starts it:
   - ra2a Open Claude Duet and click the laptop icon at the bottom right.
   - ra2b Scroll to the bottom: the machines with remote access are listed there, the active ones
     showing.
   - ra2c Click the machine, `<slug>-mini`.
   - ra2d Pick the project folder, start a new session and type the work. It runs on the mini, so
     the laptop can close.
-  - ra2e No Duet (it needs a paid plan, and its Mac app needs Apple silicon): in the Claude phone
-    app open Code and tap the mini under Devices, or at claude.ai/code pick it in the environment
+  - ra2e No Duet Mac app (it needs Apple silicon): the phone app or claude.ai/duet. No Duet at all
+    (it needs a paid plan and isn't in every country): in the Claude phone app open Code and tap the mini under Devices, or at claude.ai/code pick it in the environment
     selector.
   - ra2f Not in the list? Check in order: the mini is awake and online, the Claude app is open on
-    it, both ends use the same Claude account, mini4d1 is set, the folder is in mini4d2's list.
+    it, both ends use the same Claude account, mini4d1 is set, the folder is in
+    mini4f1's list.
   - ra2g For the other doors, check the tailnet first: `tailscale status` (with the standalone app
     and no CLI on the path, `/Applications/Tailscale.app/Contents/MacOS/Tailscale status`). Then
     `ssh <alias> 'scutil --get LocalHostName'` proves the login. Offline after a power cut: the
     mini restarts on its own (mini3), but FileVault waits for the password at the screen, and
     until then every door may be shut.
 - ra3 Or start it from the Claude app's SSH connection on the alias, with the preset whose
-  default folder is the repo on the mini (mini2). One machine runs a build's sessions; retire the
+  default folder is the repo on the mini (mini4f3). One machine runs a build's sessions; retire the
   laptop's local preset for it.
 - ra4 Before any commit or push from a mini session: `scutil --get LocalHostName` and
   `git config user.email`, so the work lands as that machine's owner.
@@ -172,10 +192,9 @@ Know the login and you know every name. With the login short name `<slug>`:
 - nm1 Pick the slug before setup: short, lowercase, no spaces, the client's (or the operator's
   own mini's) name. An existing login keeps its short name; renaming a macOS account moves its
   home folder and breaks the repo, tokens and build loop on it. When the slug can't be the login,
-  set `MINI_NAME` in `client.env` and every row below follows it.
-- nm2 mini1a sets Computer Name, Local Hostname and HostName with `scutil`, and the admin block
-  (mini3) sets any that were missed;
-  `check.sh` fails `one name` until all three match.
+  set `MINI_NAME` in `client.env` and every row in the table but the macOS login follows it.
+- nm2 mini1a sets Computer Name, Local Hostname and HostName with `scutil`, and the admin block (mini3)
+  sets any that were missed; `check.sh` fails `one name` until all three match.
 - nm3 Tailscale: rename the machine before signing in and it takes the name; signed in already,
   rename it in the admin console (Machines, the machine, Edit machine name). `check.sh` fails
   `tailscale name` until it matches.
@@ -191,6 +210,24 @@ remote access of their own on their own account.
   account in Tailscale's own flow (at the mini, or by the person there). Never a seat on the
   client's email domain: that's a second tailnet to manage, and it isn't the operator's to keep.
   `run.md` names the tailnet and its owner.
+  - ts1a A client's mini on that tailnet gets the same default reach, and the client is an admin on
+    it. So the operator closes it off first, in the admin console under Access controls: a tag for
+    the minis, and grants that let members' devices reach them while a tagged mini starts nothing.
+    These replace any allow-all rule (`"src": ["*"]`) under `acls` or `grants`; an allow-all left in
+    place undoes them.
+
+    ```json
+    "tagOwners": { "tag:client-mini": ["autogroup:admin"] },
+    "grants": [
+      { "src": ["autogroup:member"], "dst": ["*"], "ip": ["*"] },
+      { "src": ["autogroup:shared"], "dst": ["tag:client-mini"], "ip": ["tcp:5900", "tcp:445"] }
+    ]
+    ```
+
+    The second grant is what lets a person the mini is shared to (ts3) reach its screen and files.
+    Then Machines, the mini's menu, **Edit tags**, `tag:client-mini`. Prove it from the mini:
+    `nc -z -G 3 <the laptop's 100.x address> 22` fails, and `connect.sh check` from the laptop
+    still works.
 - ts2 A mini on the client's own tailnet (after ts4, or a client who runs one already): the
   client shares that one machine into the operator's tailnet. In the client's admin console:
   Machines, the machine's menu, **Share**. On **Share by email** the client adds the operator's
@@ -200,10 +237,8 @@ remote access of their own on their own account.
   A share reaches that one machine and nothing else, and a shared machine takes incoming
   connections but can't start one, so the mini can't reach the operator's laptop.
 - ts3 The client's own remote access: never add the client as a user on the operator's
-  tailnet. A member reaches machines as the tailnet's access policy allows, and a policy that
-  lets every user reach every device would hand them the operator's laptop and every other
-  client's mini (whether a new tailnet's default policy allows all is not confirmed against
-  Tailscale's docs; don't rely on it). Share that one machine to the client the same way as ts2,
+  tailnet. A new tailnet's default policy lets every device reach every other, so a member would
+  reach the operator's laptop and every other client's mini. Share that one machine to the client the same way as ts2,
   and the client accepts with their own Tailscale account. Then Screen Sharing on the mini
   (System Settings, General, Sharing, Screen Sharing, mini1a) and the client connects with
   `vnc://<slug>-mini` (or its Tailscale address) as their own macOS user; the operator uses
@@ -245,7 +280,11 @@ aside, ts1).
 - `check.sh` prints READY (with `--ios` for an iOS build)
 - a session started from Claude Duet or the Claude app (ra2) names the right machine and git email
 - every login on the mini is the client's (`check.sh --gh-user --git-email`), and none of the
-  operator's, Tailscale aside while the operator runs it (ts1)
+  operator's, except Tailscale while the operator runs it (ts1) and Claude when mini0d says so
+- from another network (a phone's hotspot), `vnc://<slug>-mini` and `smb://<slug>-mini` open as a
+  login that isn't an administrator, when the mini has one. `check.sh` sees an open port, not who
+  is let in
+- after a restart and the password at the screen, all four doors come back
 - `run.md` names, for each account on the mini, its owner and where its cap is set
 - no password, key, token or Apple ID was typed or read by the agent
 - the mini is on the operator's tailnet (ts1), or the client's and shared to the operator (ts2);
@@ -253,4 +292,5 @@ aside, ts1).
   tailnet (ts4)
 - handover or offboarding: the client removes the operator's line from `~/.ssh/authorized_keys`;
   a mini on the operator's tailnet moves to the client's (ts4), one on the client's has its share
-  revoked (ts5); nothing else changes hands
+  revoked (ts5). If the operator's Claude account ran it (mini0d), sign it out of the Claude app
+  and the CLI, delete `~/.claude-token`, and the client signs in with their own

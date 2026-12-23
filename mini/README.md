@@ -51,8 +51,8 @@ OPERATOR_PHONE=           # optional: the loop texts it on a crash or a gate
 Run `push` again after the admin block and after the client's sign-ins. `check` at the end.
 
 One name per mini: the login is `<slug>`, and the computer name, local host name, host name,
-Tailscale machine name and ssh alias are all `<slug>-mini` (or `MINI_NAME`). The admin block
-renames the machine; `check.sh` fails `one name` and `tailscale name` until they match.
+Tailscale machine name and ssh alias are all `<slug>-mini` (or `MINI_NAME`). mini1a renames
+the machine, and the admin block catches a miss; `check.sh` fails `one name` and `tailscale name` until they match.
 
 The operator's own mini uses the same kit and the same commands, with the operator's own
 identity in `client.env` and the operator's own tailnet (client-mini.md § The operator's own
