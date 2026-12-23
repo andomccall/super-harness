@@ -9,7 +9,7 @@
 # Phases: admin tools shell quiet ssh repo claude heartbeat loop xcode check
 # Reads: ~/mini-kit/snapshot (from snapshot.sh on the operator's laptop), ~/mini-kit/client.env
 #   client.env holds CLIENT_SLUG, GIT_NAME, GIT_EMAIL, GH_USER, REPO (owner/name), REPO_DIR (default
-#   ~/dev/<name>), IOS=1|0, LOOP=1|0 (the build loop, default 1), OPERATOR_PHONE (optional: the
+#   ~/dev/<name>), MINI_NAME (optional: the one name, default <login>-mini), IOS=1|0, LOOP=1|0 (the build loop, default 1), OPERATOR_PHONE (optional: the
 #   loop texts it on a crash or a gate). No secrets.
 set -u
 KIT="$(cd "$(dirname "$0")" && pwd)"; SNAP="$KIT/snapshot"; TODAY=$(date +%Y%m%d)
@@ -204,7 +204,7 @@ if kept: print("  kept mini-only settings: " + ", ".join(kept))'
     else echo "  FAIL plugins: claude isn't on PATH yet, so none installed; run bootstrap.sh claude again after tools"; fi
   fi
   echo "harness: $(ls ~/.claude/rules | grep -c '\.md$') rules, $(ls ~/.claude/agents 2>/dev/null | grep -c '\.md$') agents, $(ls ~/.claude/skills | wc -l | tr -d ' ') skills"
-  human "Sign Claude in at the mini's screen: open the Claude app (Code tab) and sign in with the account decided at mini0d; then in Terminal run claude setup-token (it opens a browser to approve) and save the token it prints for ssh sessions: echo 'export CLAUDE_CODE_OAUTH_TOKEN=<token>' > ~/.claude-token; chmod 600 ~/.claude-token (the person at the mini types it). Turn on Remote Control for its sessions."
+  human "Sign Claude in at the mini's screen: open the Claude app (Code tab) and sign in with the account decided at mini0d; then in Terminal run claude setup-token (it opens a browser to approve) and save the token it prints for ssh sessions: echo 'export CLAUDE_CODE_OAUTH_TOKEN=<token>' > ~/.claude-token; chmod 600 ~/.claude-token (the person at the mini types it). Then Remote Control, in the Claude app: Settings > Claude Code, set Use Remote Control from your phone and other devices to Continue and start new sessions, add Claude to System Settings > General > Login Items, and once the repo is cloned add its folder to the Folders list."
 }
 
 phase_repo() {
@@ -303,7 +303,7 @@ phase_xcode() {
   chmod 600 ~/.appstoreconnect/private_keys/*.p8 2>/dev/null; true
 }
 
-phase_check() { say "check"; bash "$KIT/check.sh" ${GH_USER:+--gh-user "$GH_USER"} ${GIT_EMAIL:+--git-email "$GIT_EMAIL"} $( [ "$IOS" = 1 ] && echo --ios ); }
+phase_check() { say "check"; bash "$KIT/check.sh" ${GH_USER:+--gh-user "$GH_USER"} ${GIT_EMAIL:+--git-email "$GIT_EMAIL"} ${MINI_NAME:+--name "$MINI_NAME"} $( [ "$IOS" = 1 ] && echo --ios ); }
 
 PHASES=("$@"); [ ${#PHASES[@]} = 0 ] && PHASES=(admin tools shell quiet ssh repo claude heartbeat loop xcode check)
 for p in "${PHASES[@]}"; do "phase_$p"; done

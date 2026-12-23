@@ -21,15 +21,16 @@ N="${NAME:-$(whoami)-mini}"; CN=$(scutil --get ComputerName 2>/dev/null); LH=$(s
   || row FAIL "one name" "want $N; computer '$CN', local host '$LH', host '${HN:-not set}' (admin block)"
 id -Gn | tr ' ' '\n' | grep -qx admin && row PASS "admin account" "$(whoami)" || row FAIL "admin account" "$(whoami) is not an admin (Xcode and power settings need one)"
 FREE=$(df -g / | awk 'NR==2{print $4}'); [ "$FREE" -ge 60 ] && row PASS "disk free" "${FREE} GB" || row FAIL "disk free" "${FREE} GB (keep 60+; Xcode and simulators take 40)"
-row INFO filevault "$(fdesetup status 2>&1 | head -1) (on: someone signs in once after a long power cut)"
+row INFO filevault "$(fdesetup status 2>&1 | head -1) (on: after any restart, someone types the password at the screen)"
 
 echo "== power and remote access"
 P=$(pmset -g)
 echo "$P" | grep -qE '^ sleep +0' && row PASS "never sleeps" "sleep 0" || row FAIL "never sleeps" "$(echo "$P" | grep -E '^ sleep' | tr -s ' ') (admin block)"
 echo "$P" | grep -qE 'autorestart +1' && row PASS "restart after power cut" "autorestart 1" || row FAIL "restart after power cut" "autorestart 0 (admin block)"
 echo "$P" | grep -qE '^ disksleep +0' && row PASS "disk never sleeps" "disksleep 0" || row FAIL "disk never sleeps" "$(echo "$P" | grep disksleep | tr -s ' ') (admin block)"
-nc -z -G 2 127.0.0.1 22 >/dev/null 2>&1 && row PASS "remote login (ssh)" "port 22 open" || row FAIL "remote login (ssh)" "off (admin block)"
-nc -z -G 2 127.0.0.1 5900 >/dev/null 2>&1 && row PASS "screen sharing" "port 5900 open" || row FAIL "screen sharing" "off (admin block)"
+nc -z -G 2 127.0.0.1 22 >/dev/null 2>&1 && row PASS "remote login (ssh)" "port 22 open (who is allowed: mini1a3)" || row FAIL "remote login (ssh)" "off (admin block, then client-mini.md mini1a3)"
+nc -z -G 2 127.0.0.1 5900 >/dev/null 2>&1 && row PASS "screen sharing" "port 5900 open (who is allowed isn't checked: mini1a1)" || row FAIL "screen sharing" "off (at the mini: System Settings > General > Sharing > Screen Sharing, i button; client-mini.md mini1a1)"
+nc -z -G 2 127.0.0.1 445 >/dev/null 2>&1 && row PASS "file sharing" "port 445 open (who is allowed isn't checked: mini1a2)" || row FAIL "file sharing" "off (at the mini: System Settings > General > Sharing > File Sharing, i button; client-mini.md mini1a2)"
 TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
 if [ -x "$TS" ]; then
   ST=$("$TS" status --json 2>/dev/null | /usr/bin/python3 -c 'import json,sys; d=json.load(sys.stdin); s=d.get("Self",{}); print(d.get("BackendState","?"), s.get("DNSName","?"), (s.get("TailscaleIPs") or ["?"])[0], "key-expiry:", s.get("KeyExpiry","disabled"))' 2>/dev/null)
