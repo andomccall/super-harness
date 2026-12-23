@@ -33,7 +33,8 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   - mini0c The macOS account: admin, short name `<slug>`, full name the company's (it's what
     the login screen shows), password in the client's password manager. The machine takes one
     name from it, `<slug>-mini`, used everywhere (§ One name per mini). Apple ID at setup: skip it (it ties the machine to a person). FileVault on: after a
-    long power cut someone signs in once at the screen or over Screen Sharing.
+    restart someone types the password at the screen, and until then every remote door may be
+    shut. Name who can walk up to it.
   - mini0d The Claude account the mini's sessions run on (the operator's plan, or the client's
     when they pay for it) and who pays for it.
   - mini0e iOS or not: an iOS build needs the client's Apple Developer membership (99 USD a
@@ -43,8 +44,21 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
     "name the meter"): Apple Developer, the Claude plan, Vercel and Supabase plans, Tailscale.
 - mini1 At the mini, the client (about 20 minutes):
   - mini1a Setup assistant per mini0c. Setup names the computer after the full name ("Owner's
-    Mac mini"); the admin block (mini3) renames it to `<slug>-mini`. System Settings > General > Sharing: Remote Login on
-    (only this user), Screen Sharing on.
+    Mac mini"); rename it before Tailscale and Claude sign in, since both pick up the machine's
+    name. In Terminal, typing the Mac password: `sudo scutil --set ComputerName <slug>-mini`, then
+    the same for `LocalHostName` and `HostName` (the admin block, mini3, catches a miss). Then
+    System Settings > General > Sharing, the i button beside each:
+    - mini1a1 Screen Sharing: turn Remote Management off first if it's on (the two can't run
+      together). Click i, turn it on, set **Allow access for** to **All users**, Done. Trap: on
+      **Only these users** with just administrators listed, every other login is refused.
+    - mini1a2 File Sharing: click i, turn it on. Any login on the mini can connect; only
+      administrators see the whole disk. **Allow full disk access for all users** goes on only
+      when the mini has one owner and every login on it is theirs. Otherwise leave it off, add
+      the one folder under Shared Folders (+), then each person beside it with Read & Write. Done.
+    - mini1a3 Remote Login (ssh): click i, turn it on, set **Allow access for** to **Only these
+      users**, with just the login that runs Claude. It stays narrow: it's a command line.
+    - mini1a4 All users means every account on this Mac, each with its own password, never the
+      public. Guest access stays off, and no port is opened on the router: Tailscale is the way in.
   - mini1b Install Tailscale from tailscale.com/download (the standalone app), sign in per
     mini0b; in the operator's admin console, disable key expiry for this machine (ts1).
   - mini1c Paste the operator's access line (`connect.sh key <alias>` prints it). It prints
@@ -70,7 +84,16 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   - mini4b `supabase login`, then the client saves the token to `~/.supabase-token` (mode 600)
     for ssh sessions.
   - mini4c `vercel login`.
-  - mini4d The Claude app (Code tab) and `claude` in Terminal, per mini0d; Remote Control on.
+  - mini4d The Claude app (Code tab) and `claude` in Terminal, per mini0d. Then Remote Control,
+    the switch that lets a phone or another computer start work here:
+    - mini4d1 Claude app > Settings > Claude Code (Code in some versions): set "Use Remote Control
+      from your phone and other devices" to **Continue and start new sessions**. No dropdown: run
+      `claude remote-control` in the repo folder and leave it running. On a Team or Enterprise
+      plan an owner turns Remote Control on for the organization first.
+    - mini4d2 In the **Folders** list there, add the repo folder and any other folder sessions
+      start in. Only folders you trust.
+    - mini4d3 Leave the Claude app open, and add Claude to System Settings > General > Login
+      Items, so it's back after a restart.
   - mini4e Claude in Chrome in the client's Chrome profile, for verification in a real browser.
   Then `connect.sh push` again: the ssh phase adds the mini's own key to the client's GitHub, and
   the repo phase clones the repo and pulls its env from Vercel (`vercel env pull`), so no secret
@@ -93,20 +116,39 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   the snapshot's `taken-at` and the alias in `run.md`.
 
 ## Reaching a mini from the laptop
-Every session on a mini starts from the operator's laptop, over Tailscale and ssh. The same
-steps hold for a client's mini and for the operator's own (below).
+Four doors into the same machine, each its own switch, so one can work while another is off. The
+same steps hold for a client's mini and for the operator's own (below).
+
+| Door | Use it to | Needs |
+|---|---|---|
+| Remote Control (Claude Duet) | start and run Claude Code sessions from a phone, browser or laptop | the Claude app open on the mini, mini4d; no Tailscale |
+| Screen Sharing | see the screen and click: `connect.sh screen <alias>` or `vnc://<slug>-mini` | Tailscale, mini1a1 |
+| File Sharing | drag files on and off in Finder: Go > Connect to Server, `smb://<slug>-mini` | Tailscale, mini1a2 |
+| SSH | run commands, push the snapshot | Tailscale, mini1a3 |
+
 - ra1 One ssh alias per mini, `<slug>-mini`, in the laptop's `~/.ssh/config`, written by
   `connect.sh host`: the Tailscale address, the mini's macOS user, the key. The map of alias,
   user and owner for every mini lives on the laptop only, in `~/.claude/rules/machines.local.md`;
   `snapshot.sh` never copies a `*.local.md`, so no mini learns about another.
-- ra2 Check the mini is online before starting a session on it. Claude Duet on the laptop shows
-  which of the operator's devices are online for a remote Claude Code session; the tailnet shows
-  the same with `tailscale status` (with the standalone app and no CLI on the path, run
-  `/Applications/Tailscale.app/Contents/MacOS/Tailscale status`). Then
-  `ssh <alias> 'scutil --get LocalHostName'` proves the login. Offline after a power cut: the mini
-  restarts on its own (mini3), but FileVault waits for a sign-in at the screen or over Screen
-  Sharing.
-- ra3 Start the session from the Claude app's SSH connection on the alias, with the preset whose
+- ra2 Start a session from Claude Duet, on a phone or laptop signed in to the mini's Claude
+  account (mini0d). It needs Remote Control on (mini4d), not Tailscale:
+  - ra2a Open Claude Duet and click the laptop icon at the bottom right.
+  - ra2b Scroll to the bottom: the machines with remote access are listed there, the active ones
+    showing.
+  - ra2c Click the machine, `<slug>-mini`.
+  - ra2d Pick the project folder, start a new session and type the work. It runs on the mini, so
+    the laptop can close.
+  - ra2e No Duet (it needs a paid plan, and its Mac app needs Apple silicon): in the Claude phone
+    app open Code and tap the mini under Devices, or at claude.ai/code pick it in the environment
+    selector.
+  - ra2f Not in the list? Check in order: the mini is awake and online, the Claude app is open on
+    it, both ends use the same Claude account, mini4d1 is set, the folder is in mini4d2's list.
+  - ra2g For the other doors, check the tailnet first: `tailscale status` (with the standalone app
+    and no CLI on the path, `/Applications/Tailscale.app/Contents/MacOS/Tailscale status`). Then
+    `ssh <alias> 'scutil --get LocalHostName'` proves the login. Offline after a power cut: the
+    mini restarts on its own (mini3), but FileVault waits for the password at the screen, and
+    until then every door may be shut.
+- ra3 Or start it from the Claude app's SSH connection on the alias, with the preset whose
   default folder is the repo on the mini (mini2). One machine runs a build's sessions; retire the
   laptop's local preset for it.
 - ra4 Before any commit or push from a mini session: `scutil --get LocalHostName` and
@@ -131,7 +173,8 @@ Know the login and you know every name. With the login short name `<slug>`:
   own mini's) name. An existing login keeps its short name; renaming a macOS account moves its
   home folder and breaks the repo, tokens and build loop on it. When the slug can't be the login,
   set `MINI_NAME` in `client.env` and every row below follows it.
-- nm2 The admin block (mini3) sets Computer Name, Local Hostname and HostName with `scutil`;
+- nm2 mini1a sets Computer Name, Local Hostname and HostName with `scutil`, and the admin block
+  (mini3) sets any that were missed;
   `check.sh` fails `one name` until all three match.
 - nm3 Tailscale: rename the machine before signing in and it takes the name; signed in already,
   rename it in the admin console (Machines, the machine, Edit machine name). `check.sh` fails
@@ -200,6 +243,7 @@ aside, ts1).
 
 ## Exit
 - `check.sh` prints READY (with `--ios` for an iOS build)
+- a session started from Claude Duet or the Claude app (ra2) names the right machine and git email
 - every login on the mini is the client's (`check.sh --gh-user --git-email`), and none of the
   operator's, Tailscale aside while the operator runs it (ts1)
 - `run.md` names, for each account on the mini, its owner and where its cap is set

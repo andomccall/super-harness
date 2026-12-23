@@ -204,7 +204,7 @@ if kept: print("  kept mini-only settings: " + ", ".join(kept))'
     else echo "  FAIL plugins: claude isn't on PATH yet, so none installed; run bootstrap.sh claude again after tools"; fi
   fi
   echo "harness: $(ls ~/.claude/rules | grep -c '\.md$') rules, $(ls ~/.claude/agents 2>/dev/null | grep -c '\.md$') agents, $(ls ~/.claude/skills | wc -l | tr -d ' ') skills"
-  human "Sign Claude in at the mini's screen: open the Claude app (Code tab) and sign in with the account decided at mini0d; then in Terminal run claude setup-token (it opens a browser to approve) and save the token it prints for ssh sessions: echo 'export CLAUDE_CODE_OAUTH_TOKEN=<token>' > ~/.claude-token; chmod 600 ~/.claude-token (the person at the mini types it). Turn on Remote Control for its sessions."
+  human "Sign Claude in at the mini's screen: open the Claude app (Code tab) and sign in with the account decided at mini0d; then in Terminal run claude setup-token (it opens a browser to approve) and save the token it prints for ssh sessions: echo 'export CLAUDE_CODE_OAUTH_TOKEN=<token>' > ~/.claude-token; chmod 600 ~/.claude-token (the person at the mini types it). Then Remote Control, in the Claude app: Settings > Claude Code, set Use Remote Control from your phone and other devices to Continue and start new sessions, add the repo folder to the Folders list, and add Claude to System Settings > General > Login Items."
 }
 
 phase_repo() {

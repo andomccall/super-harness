@@ -22,7 +22,8 @@ bash snapshot.sh
 bash connect.sh key acme-mini
 ```
 
-The client pastes the printed line at the mini. Then:
+Sharing goes on at the mini first: Screen Sharing and File Sharing for All users, Remote Login for
+the one login (client-mini.md mini1a). The client pastes the printed line at the mini. Then:
 
 ```bash
 bash connect.sh host acme-mini 100.x.y.z acme
@@ -55,8 +56,8 @@ renames the machine; `check.sh` fails `one name` and `tailscale name` until they
 
 The operator's own mini uses the same kit and the same commands, with the operator's own
 identity in `client.env` and the operator's own tailnet (client-mini.md § The operator's own
-mini). Before starting a session on any mini, check it's online in Claude Duet or with
-`tailscale status`, then `ssh <alias> 'scutil --get LocalHostName'` (client-mini.md § Reaching a
+mini). Start a session on any mini from Claude Duet: the laptop icon at the bottom right, scroll to the
+bottom, click the machine, new session. For ssh, check `tailscale status`, then `ssh <alias> 'scutil --get LocalHostName'` (client-mini.md § Reaching a
 mini from the laptop).
 
 A rule only one mini should carry (it names that client, say) goes on the mini as

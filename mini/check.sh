@@ -30,6 +30,7 @@ echo "$P" | grep -qE 'autorestart +1' && row PASS "restart after power cut" "aut
 echo "$P" | grep -qE '^ disksleep +0' && row PASS "disk never sleeps" "disksleep 0" || row FAIL "disk never sleeps" "$(echo "$P" | grep disksleep | tr -s ' ') (admin block)"
 nc -z -G 2 127.0.0.1 22 >/dev/null 2>&1 && row PASS "remote login (ssh)" "port 22 open" || row FAIL "remote login (ssh)" "off (admin block)"
 nc -z -G 2 127.0.0.1 5900 >/dev/null 2>&1 && row PASS "screen sharing" "port 5900 open" || row FAIL "screen sharing" "off (admin block)"
+nc -z -G 2 127.0.0.1 445 >/dev/null 2>&1 && row PASS "file sharing" "port 445 open" || row FAIL "file sharing" "off (at the mini: System Settings > General > Sharing > File Sharing, i button; client-mini.md mini1a2)"
 TS=/Applications/Tailscale.app/Contents/MacOS/Tailscale
 if [ -x "$TS" ]; then
   ST=$("$TS" status --json 2>/dev/null | /usr/bin/python3 -c 'import json,sys; d=json.load(sys.stdin); s=d.get("Self",{}); print(d.get("BackendState","?"), s.get("DNSName","?"), (s.get("TailscaleIPs") or ["?"])[0], "key-expiry:", s.get("KeyExpiry","disabled"))' 2>/dev/null)

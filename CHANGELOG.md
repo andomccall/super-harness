@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.21.0
+
+- client-mini.md matches the Book's Remote Access page (v6.1). mini1a: the machine is renamed before Tailscale and Claude sign in; Screen Sharing and File Sharing go on through the i button, open to all users of the Mac, not only administrators; full disk access for all users only on a mini with one owner; Remote Login stays limited to the one login that runs Claude. Labels checked against Apple's Mac User Guide.
+- Remote Control and Claude Duet, mini4d and ra2: the "Continue and start new sessions" setting, the Folders list, Claude in Login Items, then the Duet steps (the laptop icon at the bottom right, scroll to the bottom, click the machine, new session), the way in without Duet, and what to check when a machine isn't listed. A table names the four doors into a mini and what each needs.
+- `check.sh` gets a `file sharing` row (port 445). A mini set up before this version shows NOT READY until File Sharing is on.
+- Corrected: after a restart with FileVault on, someone types the password at the screen. The step used to say Screen Sharing would do, but remote doors may be shut until then.
+
 ## 2.20.1
 
 - client-mini.md ts1 matches how minis are run: every mini sits on the operator's own tailnet while the operator runs it, signed in with the operator's own account, never a seat on the client's email domain (a second tailnet to manage, and the client's email admin can take it away). It moves to the client's tailnet only at handover or when the client wants their own (ts4), done at the mini, since switching accounts cuts the Tailscale path; Tailscale's docs name no console transfer between tailnets. ts2 now covers a mini already on the client's tailnet.
