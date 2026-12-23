@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.21.1
+
+- GitHub sign-in at the mini, spelled out (mini4a1 to mini4a3): the owner's browser first, which key to pick, where the one-time code is when it's missed, the `ssh -T` proof, and moving an old `https://` clone to SSH. The Book's Remote Access page has the same steps as section 8.
+
 ## 2.21.0
 
 - client-mini.md matches the Book's Remote Access page (v6.1). mini1a: the machine is renamed before Tailscale and Claude sign in; Screen Sharing and File Sharing go on through the i button, open to all users of the Mac, not only administrators; full disk access for all users only on a mini with one owner; Remote Login stays limited to the one login that runs Claude. Labels checked against Apple's Mac User Guide.

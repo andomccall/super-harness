@@ -89,6 +89,13 @@ a password, an Apple ID, a code or a key, and never reads the App Store Connect 
   browser signed in as the operator links the wrong account):
   - mini4a `gh auth login --hostname github.com --git-protocol ssh --web --insecure-storage`.
     The file token works over ssh; the keychain opens only in the GUI session.
+    - mini4a1 First, the browser at the mini is signed in to github.com as the mini's owner.
+    - mini4a2 At the key question pick `id_ed25519.pub` (bootstrap made it) and title it
+      `<slug>-mini`. The one-time code is copied already: press Return, paste it in the browser,
+      check the account name, **Authorize**. Trap: missed the code? It's still in Terminal, and
+      github.com/login/device opens the page again; it lasts about 15 minutes.
+    - mini4a3 Prove it: `ssh -T git@github.com` answers with the owner's name. A clone still on an
+      `https://` remote refuses a push: `git remote set-url origin git@github.com:<owner>/<repo>.git`.
   - mini4b `supabase login`, then the client saves the token to `~/.supabase-token` (mode 600)
     for ssh sessions.
   - mini4c `vercel login`.
