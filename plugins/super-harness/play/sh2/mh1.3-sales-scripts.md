@@ -17,7 +17,7 @@ STOP: none (the client approves the scripts with the deck at the mh1.4 STOP, and
 
 ## Do
 - mh1.3a Write one playbook per vertical that has a real three. A vertical without one waits.
-- mh1.3b Name who sells: the owner, the reps, any AI caller, any autodialer or prerecorded voice. None besides the owner is a valid answer.
+- mh1.3b Name who sells: the owner, the reps, any AI caller, any autodialer or prerecorded voice. None besides the owner is a valid answer. Each seat named here has its pay in [rep-comp.md](rep-comp.md).
 - mh1.3c For each of the five stages below, write the script, the automated messages around it, when a lead moves on, and the number.
 - mh1.3d List the top 5 to 10 objections per vertical, from past deals and calls; mh1.4c turns them into the objection sheet with each answer and proof.
 - mh1.3e Name the client's CRM field or workflow that holds each script and sequence, from the stack map.

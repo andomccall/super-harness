@@ -13,7 +13,7 @@ Index: [uh/README.md](uh/README.md).
 | **UH1 Win and build** | win the client and build the software | [SH1 Build](sh1/README.md), [SH2 Sales and marketing](sh2/README.md) |
 | **UH2 Scale** | run the organization, then keep and grow the client | [SH3 Team and scale](sh3/README.md), [SH4 Retain and expand](sh4/README.md) |
 
-SH4 closes the loop back to UH0 for the next build. Each super harness runs alone or in any
+The play isn't legal, tax or financial advice: each business makes those calls with its own advisers. SH4 closes the loop back to UH0 for the next build. Each super harness runs alone or in any
 combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 
 ## UH0 Front door

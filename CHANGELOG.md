@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.23.0
+
+- Rep comp and the rep agreement, a new SH2 device (`play/sh2/rep-comp.md`, rc1 to rc10), opened at SH2 mh1.2f once the offer has a price and set at the mh1.4 STOP. Seats (setter or SDR, closer or AE, both, referral partner, manager), sourced industry benchmarks per seat, the split by lead source (self generated, setter, company lead, referral), a money test per tier and source against gross margin (a flag past half the margin), earned and paid rules, bonus options with `compliance`'s read on contractor status (rates that pay more, never quotas; the ABC test states weigh more), low, middle and top pay scenarios, the outward pay samples every job post and earnings page uses, and the rep agreement outline. Writer `operator`; checkers `ledger`, `compliance`, `critic`.
+- SH3 mh2.3c and the talent funnel link it for sales seats, never a second copy. SH2 mh1.3b names each seat's pay there; the mh1.4 STOP packet carries it.
+- The play index says plainly the play isn't legal, tax or financial advice.
+
 ## 2.22.0
 
 - SH2 runs **Sell, Market, Train, Learn**, sales first: the client's own sales words close before a campaign amplifies them. mh1 Sell is buyer, offer, then two new steps: mh1.3 Sales scripts (the old sales playbook device, promoted to a step, with a version the training certifies against) and mh1.4 Sales deck and objections, the client's own deck for its reps in its UH0.7 look (`marketer` words first, then `design`; `critic`, `compliance`, the rule 40 visual check), with a STOP where the client approves the scripts and the deck and picks the UH0.7 look. mh2 Market is the campaign (old mh1.3), timeline and metrics with the campaign STOP (old mh1.4), Launch (old mh3.1 Deliver) and Follow up (old mh3.2); the testimonial and referral steps become devices opened at mh2.4h and mh2.4i.
