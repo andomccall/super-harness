@@ -26,9 +26,19 @@ The checker is never the writer.
 ## Skills
 crm-setup (UH0.1), objective (UH0.2), discovery (UH0 discovery), directions (UH0.7), verb-sweep (SH1 mh1.2c),
 deck, recap (every STOP), build-hub (SH1 mh1.4), speed-test (SH1 mh3.3, mh4.1), funnel-sheet
-(SH2), omi-score (SH3), observe (every mh4), critic, kickoff. Visual checks (rule 40) use the
+(SH2), omi-score (SH3), observe (every mh4), critic, kickoff, sh1 to sh4 and team (the commands below). Visual checks (rule 40) use the
 design plugin's accessibility-review and design-critique; check a run with
 `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs docs/clients/<slug>/run.md`.
+
+## Commands (the same for everyone on the team)
+| Type | Does | Stops at |
+|---|---|---|
+| `/uh` | scans the machine and repo, runs the next due step | every STOP and gate |
+| `/sh1` (or `/sh2`, `/sh3`, `/sh4`) | runs that super harness from the next step to its mh4 end | every STOP and gate |
+| `/sh1 mh2` | runs SH1 through the end of mh2 (the design freeze), then stops | the end of mh2 |
+| `/sh1 mh1-mh2`, `/sh1 mh1.3` | a range from mh1, or through one step | the named end |
+| `/team` | team setup: the owner first, a new person, someone leaving | every gate |
+Full card: `${CLAUDE_PLUGIN_ROOT}/play/uh/team-setup.md`.
 
 ## Step order
 1. UH0.0 Profile, UH0.1 CRM, UH0.2 Objective, UH0.3 Run mode

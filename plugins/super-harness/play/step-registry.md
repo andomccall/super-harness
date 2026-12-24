@@ -11,7 +11,7 @@ Design isn't none, [design-rules.md](design-rules.md). Run it under [rule 38](ru
 in the Step log, then run `scripts/check-run.mjs` on `run.md`. A device (a step file with no
 mh number) runs where its Runs in line says.
 
-126 steps.
+127 steps.
 
 ## UH: the front door and the loops under every run
 
@@ -34,6 +34,7 @@ mh number) runs where its Runs in line says.
 | device | The play's own mh4, and the new model pass | [uh/play-mh4.md](uh/play-mh4.md) | every quarter, whenever a super harness is added or rewritten, and the day a new model ships (rule 29). Not part of a client run. | the last audit file, and every queued mh4.4 diff. | the main session (needs Write for the audit file and Edit for the patch) | `critic` | `critic` · `observe` · `hygiene` · `sh-sync` | none | none | none | the builder approves the patch | `audit-<date>.md` |
 | device | Setup Code: a person who isn't on Claude Code yet | [uh/setup-code.md](uh/setup-code.md) | every mode, once per person who runs the agent (the firm's team, or a client who will run their own), before UH0; never a requirement for a client in SH2 or SH3 alone. No scope, no price, no client data. | the person and their machine (Mac or Windows). | the person's own Claude Code session | the main session reads the printed checklist | none | none | none | none | none (the person types the two Terminal lines themselves) | `run.md` |
 | device | The STOP recap | [uh/stop-recap.md](uh/stop-recap.md) | every STOP, every mode (rule 19). | the step's own Do lines are done except the STOP. | the step's writer | `critic`, `ledger` | `recap` | none | none | none | the step's own (this file only packages it) | `stop-<step>.md`, `stop-<step>-recap.m4a` |
+| device | Team setup: the owner first, then every person, on the same commands | [uh/team-setup.md](uh/team-setup.md) | every mode, once per client, in two passes. Pass 1, the owner: right after UH0.1, before UH0.2. Pass 2, the team: once SH1 mh1.1e (people and access) is written, or the UH0.5 intake when the run has no SH1; again for each person who joins later. | the CRM record (UH0.1). | `scout` | `critic`, `compliance` | none | none | none | none | none; gates: every access grant, and every invite sent to a person (../gates.md) | `team.md`, `AGENTS.md` |
 
 ## Price and terms (P1 to P5)
 

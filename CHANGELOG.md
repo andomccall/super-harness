@@ -8,6 +8,9 @@
 - Rule 32's one copy (nobody takes live leads before passing their certification) moves to SH2 mh3.3. SH3's talent funnel tf5 and People mh3.2d link it for sales roles and keep their own go-live check for every other role.
 - Old labels: `sh2/README.md` § Old labels maps every SH2 label before 2.22.0 to its new address, so an old run log still reads (rule 30). `check-run.mjs` reads SH2 rows dated before 2026-12-24 through the same map; `test-sh2-labels.mjs` and its fixture check both. Every SH2 label across the play, agents, skills and evals was moved in one dictionary pass, since the old and new labels collide (old mh2.1 is the Pitch, new mh2.1 is the Campaign).
 
+- Team setup, new (`play/uh/team-setup.md`, team1 to team7): the owner first, right after UH0.1 and before UH0.2, with their own machine, accounts and a `/uh` ok date; then every person as one of three kinds (runs the agent, uses the build, sells), each with what they need; every invite and access grant is a gate. Output `team.md`. The play index and the kickoff `AGENTS.md` template carry the command card.
+- Commands, new skills: `/sh1` to `/sh4` run a super harness from the run's next step to its end, or to a stop point: `/sh1 mh2` runs through the end of mh2 (SH1's design freeze) and stops; `/sh1 mh1-mh2` and `/sh1 mh1.3` work too. Claude Code can't name a command `/sh1.mh2`, so the stop point is an argument. `/team` runs team setup. STOPs and gates hold on every command.
+
 ## Outside the plugin, 2026-12-23
 
 - `book/`: the source of the Super Harness Book and its 11 translations, one line per string, with the scripts that find what an English edit changed, check the new lines, build the pages and test every language in Chrome. No plugin change, so no version bump. How to update the Book: `book/README.md`.
