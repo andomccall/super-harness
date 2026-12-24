@@ -84,6 +84,7 @@ proposal and contract, d2 and d3 don't run, and SH1 mh1.4c reuses d1's words and
 
 | Device | Written | Live or read |
 |---|---|---|
+| [Rep comp and the rep agreement](rep-comp.md) | mh1.2f, set at the mh1.4 STOP | mh1.3b, mh3.3, SH3 mh2.3c, SH3 talent funnel |
 | [Funnel sheet](funnel-sheet.md) | mh2.1d | mh2.4, mh3.4, mh4.1 |
 | [Capture table](capture-table.md) (no orphan lead) | mh2.1e | mh2.3d |
 | [Outbound compliance](outbound-compliance.md) | the one copy | every outbound line |

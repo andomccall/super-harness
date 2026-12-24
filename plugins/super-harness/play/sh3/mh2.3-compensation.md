@@ -23,7 +23,7 @@ Values stay masked in every file: bands by label, never one person's pay ([data-
   example: executives on salary plus bonus, sales managers on a base plus a revenue share,
   reps on a graduated scale). The owner's seat gets a draw rule.
 - SH3 mh2.3b Write what each seat gets in benefits, and the cost per seat from the money map.
-- SH3 mh2.3c Write each seat's bonus or commission plan: how it's earned and when it pays. If
+- SH3 mh2.3c Write each seat's bonus or commission plan: how it's earned and when it pays. A sales seat's plan is the one copy in SH2's [rep comp](../sh2/rep-comp.md) when SH2 runs: link it, never restate it. If
   the company runs a recognition ladder beside pay, write its shape: tiers, the achievements
   for each, a reward per tier that climbs, the rules on what counts, and a budget by the
   expected headcount at each tier. It's tracked in the CRM, never by hand, and `compliance`
