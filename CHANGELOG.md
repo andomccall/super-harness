@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.26.0
+
+- Design rules, two new sections under Navigation, folded into rule 18. Every screen a user reaches below the rail shows a `Back` button, the word in the build's own button style at the top left, never a bare arrow or the browser's back; it returns to where the user came from, or the parent from a direct link. A link that shows a detail, quick view, short form or confirmation opens in place as a modal or card with a `Close` button, keeping the page's place; a new URL only for a full workspace, a multi-step flow or a view people share or bookmark. The `design` and `review` agents check both.
+
 ## 2.25.0
 
 - Rule 48 answers `LO` and `DQ`. `LO` (leave open): the question stays in `run.md` § Open questions marked LO with the date, work goes on around it, and the epic can't close, no checker sign-off and no merge, until it's answered or dropped. `DQ` (delete question): the question is dropped, logged with the date, and the agent builds without it. An agent never closes an LO itself or treats its default as the answer, and asks each LO again once in that epic's next batch. Rule 22's checker refuses sign-off with an LO open. Both in the glossary's Shorthand.

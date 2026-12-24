@@ -71,6 +71,21 @@ touched page at 1280 and 375 (a repeated sibling check script, ship only on "ok"
 A vertical icon rail pinned left, collapsible; on mobile the same icons as a bottom bar. The
 active item reads in ink; the action color is for a primary action, never the nav.
 
+## Every screen has a way back
+Every screen a user reaches below the rail (a record, a detail, a settings page, a step in a
+flow) shows a `Back` button: the word, in the build's own button style, at the top left of the
+content, never a bare arrow or chevron and never left to the browser's back. It returns to where
+the user came from, with the list or page they left; opened from a direct link, it goes to the
+screen's parent. A rail destination needs none, since the rail is its way back. Check: click
+into every screen and leave it with `Back` alone, at desktop and phone widths.
+
+## Open in place before navigating away
+A link that shows a detail, a quick view, a short form or a confirmation opens over the page as
+a modal or card with a `Close` button (the word, in the build's style; Esc and a click outside
+close it too), and the page underneath keeps its place, filters and scroll. A new URL only for a
+destination in its own right: a full workspace, a multi-step flow, or a view people share or
+bookmark. When in doubt, open in place.
+
 ## Light only
 Never `prefers-color-scheme: dark` or a dark theme.
 
