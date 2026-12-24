@@ -34,9 +34,9 @@ is a product on day one, not a quote, and a contract that matches it.
 ## Who decides
 
 The client picks the model, the rungs, the prices and the terms. In any mode with SH2, that's in
-the SH2 mh1.4 STOP packet. In SH1 go to market alone, it's the SH1 mh2.4 freeze STOP, before
+the SH2 mh2.2 STOP packet. In SH1 go to market alone, it's the SH1 mh2.4 freeze STOP, before
 the contract.
-Until then every figure and term is marked draft. Never at SH1 mh1.3 or SH2 mh2.2: those are the
+Until then every figure and term is marked draft. Never at SH1 mh1.3 or SH2 d2: those are the
 builder's STOPs on the firm's own price ([../gates.md](../gates.md)).
 
 ## Output

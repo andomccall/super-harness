@@ -23,7 +23,7 @@ The post-signature half (sources, the addendum, the dry run, connectors, the rou
   ([uh0-discovery.md](../uh/uh0-discovery.md))
 - the company's mod, `docs/sh/<slug>.md`, made at [UH0.1g](../uh/uh0.1-crm.md)
 - in a combo: the one proposal and the one contract (SH1 mh1.3 and mh1.4 when SH1 runs, else
-  SH2 mh2.2 and mh2.3)
+  SH2 d2 and d3)
 
 ## Do
 Ask nothing the UH0 discovery core answers; cite it by path. Ask for nothing sensitive before a signature:

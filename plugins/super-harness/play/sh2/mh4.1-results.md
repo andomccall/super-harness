@@ -2,21 +2,22 @@
 
 Serves: `objective.md`, both lines. Scores the short term objective against what actually happened, in
 the campaign and in the sale, and says whether the long term line still holds.
-Runs in: any mode with SH2, solo or combo. Entry: the day 90 follow up (mh3.2b) written.
+Runs in: any mode with SH2, solo or combo. Entry: the day 90 follow up (mh2.4b) written.
 Agent: writer `marketer` · checkers `critic`, `ledger` (every result and the scoreboard row)
 Skills: `funnel-sheet` (the scoring pass) · `crm-setup` (reading the phase dates)
 STOP: none
 
 ## Input
-- `objective.md`; `docs/clients/<slug>/sh2/funnel-sheet.md`, `timeline.md`, `followups.md`, `asks.md`, `playbook.md`
+- `objective.md`; `docs/clients/<slug>/sh2/funnel-sheet.md`, `timeline.md`, `followups.md`, `asks.md`, `playbook.md`, `certifications.md`, `live-leads.md`
 - the firm's CRM record's phase dates ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)); the firm's billing tool
 
 ## Do
 - mh4.1a Write the campaign result: for each funnel rate and metric, its target, the actual, the gap, its source, and whether the counting held up.
 - mh4.1b Write the objective result: the short term line met, missed (by how much) or not yet countable, and whether the long term line still holds.
 - mh4.1c Write the sale result and add its row to the [scoreboard](scoreboard.md).
-- mh4.1d Write the playbook result: the winning lines and the losing reason codes, by stage, as the next version's inputs. When a script changes, everyone using it is retrained (SH3 mh3.2d).
+- mh4.1d Write the playbook result: the winning lines and the losing reason codes, by stage, as the next version's inputs. When a script changes, its lessons are redone (mh3.2h) and everyone using it re-certifies on the new version (mh3.3).
 - mh4.1e Count the ask ledger: asks sent, testimonials approved, reviews won and the average rating, referred deals opened.
+- mh4.1f Write the training result: who certified, on which script version, first try or retake, and each seller's two week stage rates from `live-leads.md` against the funnel sheet.
 
 ## Output
 - `docs/clients/<slug>/sh2/post.md`, Results section
@@ -27,3 +28,4 @@ STOP: none
 - The objective result says met, missed by how much, or not countable and why.
 - The scoreboard row matches the CRM's phase dates and the billing record (`ledger`).
 - Each playbook stage has its winning line or its losing reason codes.
+- Every seller in `certifications.md` has a training result row.

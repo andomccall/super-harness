@@ -2,12 +2,18 @@
 
 ## Labels
 `mh1.1e` is mini harness 1, step 1, sub-step e. SH2 and SH3 labels always carry the prefix
-(`SH2 mh1.3d`), because `mh1` alone means SH1. UH steps: `UH0.0` to `UH0.8`, all inside the UH0 Front door loop
+(`SH2 mh2.1d`), because `mh1` alone means SH1. UH steps: `UH0.0` to `UH0.8`, all inside the UH0 Front door loop
 (sub-steps `UH0.4a`, `UH0.7a`). `UH1` and `UH2` are loops, never steps. Running a mini harness by name (`mh1`,
 `SH2 mh3`) runs every step and sub-step under it, in order. Labels are addresses for finding
-and editing, never a menu to skip from.
+and editing, never a menu to skip from. SH2's deal, the firm selling the engagement, is labeled
+`SH2 d1` to `SH2 d4` (sub-steps `SH2 d1a`), never a mini harness; SH2 devices number their own
+lines (`SH2 tr1`, `SH2 rf2`, `SH2 br3`).
 
 ## Label map
+
+Pass 5 (2.22.0): SH2 runs Sell, Market, Train, Learn, and the firm's pitch, proposal, contract
+and payment leave mh2 as the deal (d1 to d4). The old to new table is
+[sh2/README.md § Old labels](sh2/README.md).
 
 Pass 4: discovery and design fold into UH0; UH1 and UH2 become loops.
 
@@ -52,6 +58,13 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
   client has no run file.
 - **UH1 Win and build:** SH1 Build and SH2 Sales and marketing.
 - **UH2 Scale:** SH3 Team and scale and SH4 Retain and expand; SH4 closes back to UH0 for the next build.
+- **SH2 Sales and marketing:** the client's own sales and marketing, in the order Sell (mh1:
+  buyer, offer, scripts, deck), Market (mh2: campaign, timeline, launch, follow up), Train (mh3:
+  the LMS, lessons, certification, first live leads), Learn (mh4).
+- **The deal (SH2 d1 to d4):** the firm sells the engagement to the buyer: pitch, proposal,
+  contract, payment and hand-off. Runs after the SH2 mh2.2 STOP and before mh2.3 Launch.
+- **LMS:** learning management system, where a client's sellers take lessons, the quiz and the
+  certification (SH2 mh3.1).
 - **SH4 Retain and expand:** support, renewals, new builds and referrals after launch.
 - **UH0 discovery (UH0.4 to UH0.6):** the core every client gets once, plus each harness's add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).
 - **Add-on:** a harness's own discovery files, run inside UH0 discovery only when that harness is in the mode.

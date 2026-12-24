@@ -34,7 +34,7 @@ the checklist and never enters a credential, an account number or an ID.
 
 ## Exit
 - every piece SU1 to SU8 is done with its evidence or owed with its owner and the step that needs it
-- SU1 done or owed before SH1 mh1.4 or price P5 (SH2 mh1.2a0); SU4 and SU6 done before SH2 mh2.4; SU7 done before SH2 mh2.1 (the first outbound, after the mh1.4 STOP); SU2's employer accounts done before SH3 mh3.2c (onboard). An owed SU1 never holds mh1.4: the client signs as a person, and the contract assigns to the entity once it's formed
+- SU1 done or owed before SH1 mh1.4 or price P5 (SH2 mh1.2a0); SU4 and SU6 done before SH2 d4; SU7 done before SH2 mh2.3 (the client's first outbound, at launch); SU2's employer accounts done before SH3 mh3.2c (onboard). An owed SU1 never holds mh1.4: the client signs as a person, and the contract assigns to the entity once it's formed
 - the cap table's shares add to 100 percent (`ledger`)
 - `compliance` passed every legal and tax fact against its primary source
 - `business-setup.md` holds no EIN, account or routing number, credential or key; documents are cited by path

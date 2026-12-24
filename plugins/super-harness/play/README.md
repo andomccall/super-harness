@@ -18,7 +18,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 
 ## UH0 Front door
 
-[Setup Code](uh/setup-code.md) first for anyone not on Claude Code. Then, once per client:
+[Setup Code](uh/setup-code.md) first for anyone not on Claude Code. [Team setup](uh/team-setup.md): the owner right after UH0.1, the rest of the team once people and access are written, everyone on the same commands (`/uh`, `/sh1` to `/sh4`, `/team`). Then, once per client:
 
 | Step | What it settles | File |
 |---|---|---|
@@ -48,6 +48,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [uh/overrides.md](uh/overrides.md) | how a STOP gets skipped on purpose |
 | [uh/stop-recap.md](uh/stop-recap.md) | the 60 second audio recap at every STOP |
 | [uh/setup-code.md](uh/setup-code.md) | setting up a person on Claude Code |
+| [uh/team-setup.md](uh/team-setup.md) | the owner first, then the team, and the command card everyone runs |
 | [uh/client-mini.md](uh/client-mini.md) | setting up the client's own build machine, the operator's own mini, and reaching any mini from the laptop (Tailscale, ssh, Claude Duet) |
 | [uh/play-mh4.md](uh/play-mh4.md) | the play's own post, and the new model pass |
 | [uh/business-setup.md](uh/business-setup.md) | business setup: the entity, cap table, bank account, books, Stripe, domain and email, before the step that needs each |

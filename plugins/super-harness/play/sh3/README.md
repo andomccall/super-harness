@@ -26,7 +26,7 @@ second at the OMI bar, with the day-one org chart (mh1.1) as its baseline.
 - **SH3 alone:** the add-on carries its own `<run>/sh3/proposal.md` and `<run>/sh3/contract.md`
   (from [the contract template](../templates/contract.md)). No SH1 dependency.
 - **In a combo:** one proposal and one contract cover SH3 (SH1 mh1.3 and mh1.4 when SH1 runs,
-  else SH2 mh2.2 and mh2.3). The add-on (mh1.0a) runs before that proposal; mh1.0c on runs
+  else SH2 d2 and d3). The add-on (mh1.0a) runs before that proposal; mh1.0c on runs
   after the signature.
 - **Added later:** a client already through UH0 discovery runs only the add-on, then the ring.
 - **Where the run lives:** `<run>` is where the [glossary](../glossary.md)'s Run folder line puts it;

@@ -5,7 +5,7 @@ terms that match what they picked, the same day.
 Runs in: see [README.md](README.md). Entry: P4.
 Agent: writer `marketer` in SH2, `scout` in SH1 · checker `critic`, `compliance`
 Skills: none
-STOP: the client picks the model, rungs, prices and terms (SH2 mh1.4, or SH1 mh2.4 in SH1 go to market alone)
+STOP: the client picks the model, rungs, prices and terms (SH2 mh2.2, or SH1 mh2.4 in SH1 go to market alone)
 
 ## Input
 - `pricing.md` (P1 to P4), [../templates/customer-terms.md](../templates/customer-terms.md)
@@ -26,4 +26,4 @@ STOP: the client picks the model, rungs, prices and terms (SH2 mh1.4, or SH1 mh2
 - `customer-terms.md` keeps only the modules for the picked model and terms; no other module's text remains
 - every bracket is filled with a source or marked [CLIENT: ...]
 - `compliance` reported every [terms-compliance.md](terms-compliance.md) rule against the filled contract, for each state: pass, or the change it needs
-- P5e is closed by the STOP's own step (SH2 mh1.4 or SH1 mh2.4), never by the step that called the module
+- P5e is closed by the STOP's own step (SH2 mh2.2 or SH1 mh2.4), never by the step that called the module

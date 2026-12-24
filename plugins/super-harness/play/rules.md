@@ -27,15 +27,15 @@ it; the detail lives there, once.
 22. Every epic has a writer and a checker. The checker signs off before merge.
 23. No campaign without an offer and a funnel sheet that reaches its objective on paper ([sh2/funnel-sheet.md](sh2/funnel-sheet.md)).
 24. Every capture point has an owner and a response time before it goes live ([sh2/capture-table.md](sh2/capture-table.md)).
-25. No SH2 mh3 close without the testimonial, review and referral asks made ([sh2/ask-ledger.md](sh2/ask-ledger.md)).
+25. No SH2 mh2 close without the testimonial, review and referral asks made ([sh2/ask-ledger.md](sh2/ask-ledger.md)).
 26. GCCO goes in one letter at a time, Cadence first ([sh3/omi.md](sh3/omi.md)).
 27. Every merge that touches a page passes the speed test on the Preview; every build gets a speed sweep at mh4.1 with before and after numbers.
 28. A build that reaches SH1 mh3.4 closes mh4.4 within two weeks; until then the client's next build doesn't start ([sh1/mh4.4-upskill.md](sh1/mh4.4-upskill.md)).
 29. The play runs its own mh4 every quarter and on every new super harness ([uh/play-mh4.md](uh/play-mh4.md)).
 30. Every step and sub-step has a label. Running a mini harness runs every step and sub-step under it, in order. Labels are addresses, never a menu to skip from ([glossary.md](glossary.md)). The one exception: a step [UH0.8 Resume](uh/uh0.8-resume.md) marks met or past, by its § What counts table and the evidence pasted in `resume.md`, isn't rerun.
 31. No AI caller, autodialed or prerecorded call, or marketing text goes out without consent on the lead, a Do Not Call check and the `compliance` checker's pass ([sh2/outbound-compliance.md](sh2/outbound-compliance.md)).
-32. Nobody takes live leads before passing their certification ([sh3/talent-funnel.md](sh3/talent-funnel.md)).
-33. Your own house first: no customer-facing work at scale before the business has its own place to manage customers ([uh/uh0.1-crm.md](uh/uh0.1-crm.md) for the firm's; SH2 mh1.4 checks the client's).
+32. Nobody takes live leads before passing their certification ([sh2/mh3.3-certification.md](sh2/mh3.3-certification.md)); SH3 keeps the go-live check for other roles ([sh3/talent-funnel.md](sh3/talent-funnel.md) tf5).
+33. Your own house first: no customer-facing work at scale before the business has its own place to manage customers ([uh/uh0.1-crm.md](uh/uh0.1-crm.md) for the firm's; SH2 mh2.2 checks the client's).
 34. Every step file has an objective line, an agent, skills, an output and an exit ([step-template.md](step-template.md)). A step without them doesn't run.
 35. A STOP is skipped only with a logged override line ([uh/overrides.md](uh/overrides.md)).
 36. When a rule changes, grep every agent and skill file for the opposite instruction in the same pass. Where a skill and a step differ, the step wins and the skill is fixed. Grep every step's Runs in and Entry lines for the old path too.

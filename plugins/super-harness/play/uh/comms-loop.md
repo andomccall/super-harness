@@ -4,7 +4,7 @@ Serves: both lines in `objective.md`. Every call, meeting, email and share becom
 decisions, promises and next steps in the CRM without retyping, so nothing said to a client is
 lost and every promise reaches the people who keep it.
 Runs in: a client run, once: at SH1 [mh1.1m5](../sh1/mh1.1m-starter-crm.md) when it gets a starter CRM; right after SH1
-mh1.1l when it already has its own CRM (the routes go into that one); before SH2 mh1.3e in a run with
+mh1.1l when it already has its own CRM (the routes go into that one); before SH2 mh2.1e in a run with
 no SH1. Routes that need code are built in SH1 mh3; in a run with no SH1 they're logged in `run.md`
 § Open questions as owed, with the stand-in (notes by hand) until a build carries them.
 The firm's own: standing in its CRM, re-read at every play mh4 ([uh/play-mh4.md](play-mh4.md)).
@@ -38,7 +38,7 @@ STOP: none. Connecting a mailbox, a recording integration or a webhook is a gate
 - CM.4a Push what's low risk: the notes and the item on the timeline; the next touch date and contact details where the parser writes them.
 - CM.4b Pause what changes the work: scope, a price, a date promised, a new deliverable, a promise to a customer. Each goes to a review queue with the line it came from and waits for the owner's yes.
 - CM.4c Pause everything outbound: a drafted reply or follow up is a draft until a person sends it.
-- CM.4d Send every approved promise to the sales to ops handoff (SH2 [mh2.4d](../sh2/mh2.4-payment.md)) and the project's items.
+- CM.4d Send every approved promise to the sales to ops handoff (SH2 [d4d](../sh2/deal-d4-payment.md)) and the project's items.
 
 ## Output
 - `comms.md` in the run folder: each channel, its route, its consent, its gaps, the inbox, the

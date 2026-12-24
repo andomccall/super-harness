@@ -33,15 +33,17 @@ SH4 Retain and expand has no add-on and no proposal of its own; where it starts 
    this order, with the recurring steps it marks due running beside them.
 1. UH0 discovery core and the add-ons in the mode (SH1's: mh1.1e, f, i; UH0.7 waits on mh1.1i).
 2. UH0.7 Design.
-3. SH1 mh1.1l and mh1.2 when SH1 runs; SH2 mh1 when SH2 runs (files only until signed).
-4. SH2 mh2.1 the pitch when SH2 runs, then one proposal (SH1 mh1.3) for the whole mix; with SH1
+3. SH1 mh1.1l and mh1.2 when SH1 runs; SH2 mh1 Sell, then SH2 mh2.1 and mh2.2 when SH2 runs
+   (files only until signed; the client approves the scripts at the mh1.4 STOP and the campaign at
+   the mh2.2 STOP).
+4. The deal: SH2 d1 the pitch when SH2 runs, then one proposal (SH1 mh1.3) for the whole mix; with SH1
    in the mix, SH1 mh2.1 to mh2.4 next, then one contract (SH1 mh1.4) for the whole mix. With no
-   SH1 in the mix, the one proposal and contract come from SH2 mh2.2
-   and mh2.3 when SH2 runs, else from SH3 mh1.0b (`sh3/proposal.md`, `sh3/contract.md`), all
+   SH1 in the mix, the one proposal and contract come from SH2 d2
+   and d3 when SH2 runs, else from SH3 mh1.0b (`sh3/proposal.md`, `sh3/contract.md`), all
    from [../templates/contract.md](../templates/contract.md).
 5. SH3's post-signature part after signing: the addendum (SH3 mh1.0d) and SH3 mh1. Its add-on
    (SH3 mh1.0a) already ran in UH0 discovery.
-6. SH1 mh3, SH2 mh3, SH3 mh2.
+6. SH1 mh3, SH2 mh2.3 and mh2.4 with SH2 mh3 Train beside them, SH3 mh2.
 7. Each closes its own mh4.
 8. SH4 when it's in the mode: mh1 from the first live delivery, mh2 monthly beside each harness's mh4; SH4 mh3.4 opens the next run at UH0.0.
 

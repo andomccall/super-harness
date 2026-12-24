@@ -17,7 +17,7 @@ STOP: none (each item still needs its owner's yes before it goes)
 - O1 Name the item's channel and the rules below that apply to it.
 - O2 Check each rule line by line; write pass or fail with the line it fails on.
 - O3 Read the states and countries from `intake.md` or the lead list; add any state or national rule the checker finds stricter.
-- O4 File the pass with its date next to the item. A paper pass (mh1.3f) is re-passed on the final version before live (mh3.1d, mh3.1e). No pass, it doesn't go live.
+- O4 File the pass with its date next to the item. A paper pass (mh1.3h) is re-passed on the final version before live (mh2.3d, mh2.3e). No pass, it doesn't go live.
 
 ## The rules
 

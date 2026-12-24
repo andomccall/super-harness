@@ -18,13 +18,13 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 | 4 | Offer | what's sold, to whom, by when | SH2 mh1.2 | `offer.md` | covered |
 | 5 | Price model and terms | how they charge, three ways to buy, what the buyer commits to | [price/](price/README.md) P2 to P4 | `pricing.md` | new 2026-12-05 |
 | 6 | Customer contract | what the buyer signs | P5 | `customer-terms.md` | new 2026-12-05 |
-| 7 | Demand | how buyers find them | SH2 mh1.3 | campaign, funnel sheet, capture table | covered |
-| 8 | Sales | how a lead becomes a signed buyer | SH2 sales playbook | `sales-playbook.md` | covered |
+| 7 | Demand | how buyers find them | SH2 mh2.1 | campaign, funnel sheet, capture table | covered |
+| 8 | Sales | how a lead becomes a signed buyer | SH2 mh1 Sell (scripts, deck, objections), SH2 mh3 Train (the LMS, certification, first live leads) | `playbook.md`, `sales-deck.md`, `objections.md`, `certifications.md` | covered (2.22.0) |
 | 9 | Getting paid | invoicing, collections, refunds, failed payments | SH3 mh1.2f, mh3.1f ([getting paid](sh3/getting-paid.md)) | `getting-paid.md` | covered (2026-12-06) |
-| 10 | Customer record | one place every customer lives, and every conversation with them | rule 33, UH0.1, SH2 mh1.4, SH1 mh1.1m (a starter CRM when there's none), the comms loop (rule 41) | the CRM, `comms.md` | covered |
-| 11 | Delivery | the product or service the buyer gets | SH1 (software), SH2 mh3.1 (campaign), SH3 mh2.1i ([delivery checklists](sh3/delivery-checklists.md), a service's own delivery) | the build, the delivery log, `delivery-checklists.md` | covered (2026-12-06) |
+| 10 | Customer record | one place every customer lives, and every conversation with them | rule 33, UH0.1, SH2 mh2.2, SH1 mh1.1m (a starter CRM when there's none), the comms loop (rule 41) | the CRM, `comms.md` | covered |
+| 11 | Delivery | the product or service the buyer gets | SH1 (software), SH2 mh2.3 (campaign), SH3 mh2.1i ([delivery checklists](sh3/delivery-checklists.md), a service's own delivery) | the build, the delivery log, `delivery-checklists.md` | covered (2026-12-06) |
 | 12 | Support | how a buyer gets help | SH3 mh1.1g, mh3.4e ([buyer support](sh3/buyer-support.md), the client's own buyers); SH4 mh2 (the firm supporting the client) | `buyer-support.md`, SH4 support log | covered (2026-12-06) |
-| 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh3.3, mh3.4, mh3.2g ([buyer renewals](sh2/buyer-renewals.md), the client's own buyers), SH4 mh3 (the firm keeping and growing the client) | ask ledger, `buyer-renewals.md`, SH4 renewal | covered (2026-12-06) |
+| 13 | Retention and growth | renewals, reviews, referrals, upsells | SH2 mh2.4g, mh2.4h, mh2.4i ([buyer renewals](sh2/buyer-renewals.md), the client's own buyers), SH4 mh3 (the firm keeping and growing the client) | ask ledger, `buyer-renewals.md`, SH4 renewal | covered (2026-12-06) |
 | 14 | Team | who does the work, pay, hiring, onboarding | SH3 mh2.3, mh3.2 | org map, comp | covered |
 | 15 | Cadence and governance | how decisions and meetings run | SH3 mh2.1, mh2.2 (GCCO in letter order; Cadence installs first) | MIC page | covered |
 | 16 | Money | books, close, cash, margins | SH3 mh1.2, mh3.1 | money map, close packet | covered |

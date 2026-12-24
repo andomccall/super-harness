@@ -1,6 +1,6 @@
 ---
 name: uh
-description: Route and run the Super Harness (the ultra harness, UH), the play for winning, building, running and keeping a client. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "uhgo", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 mh2.1, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a pitch or proposal, a contract, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
+description: Route and run the Super Harness (the ultra harness, UH), the play for winning, building, running and keeping a client. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "uhgo", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 d1, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a pitch or proposal, a contract, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
 ---
 
 # Run the UH
@@ -16,7 +16,8 @@ The play is too big to read whole. Read the registry, then one step file.
 
 A label is an address: `SH3 mh2.2b` is SH3 (SH1 Build, SH2 Sales and marketing, SH3 Team and
 scale, SH4 Retain and expand), mh2 (mini harness 2 of 4: Prelim, Pre, Dev or Post for SH1, its own
-four phases for the others), step .2, sub-step b (a Do line in that step's file). UH0.0 to UH0.7
+four phases for the others; SH2's are Sell, Market, Train, Learn, and its deal is `SH2 d1` to
+`d4`), step .2, sub-step b (a Do line in that step's file). UH0.0 to UH0.7
 are the front door every new run starts with, in order (UH0.8 Resume stands in for what's met when
 a signed client has no run file); P1 to P5 are price and terms; HH is the hygiene harness. Look the
 step up in the registry, then read its file for the sub-step's own line before saying what it is.
@@ -48,7 +49,7 @@ STOPs and gates still hold. A step UH0.8 marked met or past isn't rerun (rule 30
   and match the Name, Runs in and Output columns, then the step files' Runs in lines, and name the step with its label before acting.
   Examples: no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the
   cookie consent template at SH1 mh1.1e and its live check at SH1 mh3.4a8; a price is P1 to P5.
-- Always say the step back in its full address (rule 30): "SH2 mh2.1 Pitch", never "the pitch step".
+- Always say the step back in its full address (rule 30): "SH2 d1 Pitch", never "the pitch step".
 
 ## 2. Load only what the row names
 
