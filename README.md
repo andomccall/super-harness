@@ -30,6 +30,8 @@ agents, skills, step order, STOPs, gates and run folder layout.
   modules and decision list; the run starts from the Book's purple Hygiene button, which copies
   the prompt)
 - `plugins/super-harness/play/`: the step files the skills point to. Index: `play/README.md`
+- `book/`: the source of the public Book in 12 languages, and the scripts that keep them in step.
+  Not part of the plugin. How to update it: `book/README.md`
 
 The CRM defaults to a `crm.md` file in each run folder; name your own CRM in `AGENTS.md`.
 Designs use the client's brand, and black on white only when there is none.

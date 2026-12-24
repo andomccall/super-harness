@@ -1,1 +1,4 @@
 plugins/super-harness/evals/results/
+book/site/
+book/work/
+book/__pycache__/

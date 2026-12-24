@@ -1,5 +1,9 @@
 # Changelog
 
+## Outside the plugin, 2026-12-23
+
+- `book/`: the source of the Super Harness Book and its 11 translations, one line per string, with the scripts that find what an English edit changed, check the new lines, build the pages and test every language in Chrome. No plugin change, so no version bump. How to update the Book: `book/README.md`.
+
 ## 2.21.1
 
 - GitHub sign-in at the mini, spelled out (mini4a1 to mini4a3): the owner's browser first, which key to pick, where the one-time code is when it's missed, the `ssh -T` proof, and moving an old `https://` clone to SSH. The Book's Remote Access page has the same steps as section 8.

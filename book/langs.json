@@ -1,0 +1,46 @@
+{
+  "hu": {
+    "name": "Magyar",
+    "answer": "Mindig magyarul válaszolj."
+  },
+  "es": {
+    "name": "Español",
+    "answer": "Responde siempre en español."
+  },
+  "ko": {
+    "name": "한국어",
+    "answer": "항상 한국어로 답하세요."
+  },
+  "vi": {
+    "name": "Tiếng Việt",
+    "answer": "Luôn trả lời bằng tiếng Việt."
+  },
+  "pt": {
+    "name": "Português",
+    "answer": "Responda sempre em português."
+  },
+  "zh": {
+    "name": "中文",
+    "answer": "始终用简体中文回答。"
+  },
+  "ja": {
+    "name": "日本語",
+    "answer": "回答は必ず日本語でしてください。"
+  },
+  "de": {
+    "name": "Deutsch",
+    "answer": "Antworte immer auf Deutsch."
+  },
+  "hi": {
+    "name": "हिन्दी",
+    "answer": "हमेशा हिंदी में जवाब दें।"
+  },
+  "ru": {
+    "name": "Русский",
+    "answer": "Всегда отвечай на русском."
+  },
+  "af": {
+    "name": "Afrikaans",
+    "answer": "Antwoord altyd in Afrikaans."
+  }
+}
