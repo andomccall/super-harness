@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.24.0
+
+- Rule 48, build, don't converse: a build session never drifts into conversation; discussion and brainstorming go to a side session, and the build takes back only the decisions. An agent that needs answers compiles every question for the epic first and asks them in one message: a numbered list, one line each, each with its default and tied to the epic's end goal, never one question per turn. The person answers by number or asks for more on any one. Concrete choices go in the option box. A question that doesn't move the epic toward done isn't asked; technical calls stay the agent's, logged (rule 14). Wired into rule 14, `uhgo`'s "ask" (skill and glossary), the STOP packet (recap1), and the `build`, `scout`, `marketer` and `operator` agents.
+
 ## 2.23.0
 
 - Rep comp and the rep agreement, a new SH2 device (`play/sh2/rep-comp.md`, rc1 to rc10), opened at SH2 mh1.2f once the offer has a price and set at the mh1.4 STOP. Seats (setter or SDR, closer or AE, both, referral partner, manager), sourced industry benchmarks per seat, the split by lead source (self generated, setter, company lead, referral), a money test per tier and source against gross margin (a flag past half the margin), earned and paid rules, bonus options with `compliance`'s read on contractor status (rates that pay more, never quotas; the ABC test states weigh more), low, middle and top pay scenarios, the outward pay samples every job post and earnings page uses, and the rep agreement outline. Writer `operator`; checkers `ledger`, `compliance`, `critic`.
