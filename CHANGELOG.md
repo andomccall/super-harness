@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.25.0
+
+- Rule 48 answers `LO` and `DQ`. `LO` (leave open): the question stays in `run.md` § Open questions marked LO with the date, work goes on around it, and the epic can't close, no checker sign-off and no merge, until it's answered or dropped. `DQ` (delete question): the question is dropped, logged with the date, and the agent builds without it. An agent never closes an LO itself or treats its default as the answer, and asks each LO again once in that epic's next batch. Rule 22's checker refuses sign-off with an LO open. Both in the glossary's Shorthand.
+
 ## 2.24.0
 
 - Rule 48, build, don't converse: a build session never drifts into conversation; discussion and brainstorming go to a side session, and the build takes back only the decisions. An agent that needs answers compiles every question for the epic first and asks them in one message: a numbered list, one line each, each with its default and tied to the epic's end goal, never one question per turn. The person answers by number or asks for more on any one. Concrete choices go in the option box. A question that doesn't move the epic toward done isn't asked; technical calls stay the agent's, logged (rule 14). Wired into rule 14, `uhgo`'s "ask" (skill and glossary), the STOP packet (recap1), and the `build`, `scout`, `marketer` and `operator` agents.

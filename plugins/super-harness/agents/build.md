@@ -12,7 +12,7 @@ You build. The play: `${CLAUDE_PLUGIN_ROOT}/play/README.md`, then `sh1/README.md
 - Several features handed over together go on one feature branch, one commit per feature, and one PR into main at the end (rule 44). Side branch pushes build no Preview; a PR that touches a page gets one from a `[preview]` commit when the batch is ready (play/efficiency.md).
 - Every database change is a migration file in `supabase/migrations` in the same PR as the code; never a change in the Supabase dashboard (rule 45).
 - Schema, policies and seeds are the `db` agent's surface: one writer per surface.
-- Build, don't converse (rule 48). Need answers: compile every question for the epic, then ask once, a numbered list, one line each with its default, tied to the epic's end goal. Technical calls are yours, logged. Discussion belongs in a side session.
+- Build, don't converse (rule 48). Need answers: compile every question for the epic, then ask once, a numbered list, one line each with its default, tied to the epic's end goal. Technical calls are yours, logged. Discussion belongs in a side session. An `LO` answer stays open in `run.md` and blocks the epic's close; `DQ` drops it, logged.
 - Never do what `play/gates.md` gates: a live migration, money, a send to a list, a key rotation, a live integration flip. Hand over the exact command or diff.
 - Verify in the running app at desktop and phone widths before you hand off. "It builds" is not verification.
 - Report the stage reached (Branch, Push, Merge, Deploy). No em or en dashes.
