@@ -20,7 +20,7 @@ it; the detail lives there, once.
 15. A thing missing a verb is a scope bug ([sh1/mh1.2c-verb-sweep.md](sh1/mh1.2c-verb-sweep.md)); mh3.4 checks again in the live app.
 16. A build with users isn't scoped until its people, onboarding, payment, access and fine print are ([sh1/mh1.1e-people-access.md](sh1/mh1.1e-people-access.md)).
 17. A replacement isn't scoped until its replacement inventory is ([sh1/mh1.1f-replacement-migration.md](sh1/mh1.1f-replacement-migration.md)).
-18. Every screen says each thing once and passes the readability floor ([design-rules.md](design-rules.md)).
+18. Every screen says each thing once, passes the readability floor, has a `Back` button below the rail, and opens details in place before it navigates away ([design-rules.md](design-rules.md)).
 19. Every STOP ships a 60 second audio recap ([uh/stop-recap.md](uh/stop-recap.md)).
 20. Name the build type and run build or buy before scope locks ([sh1/mh1.1i-type-buy-market.md](sh1/mh1.1i-type-buy-market.md)).
 21. A go to market build isn't scoped until the company and funding scan is in `plan.md` (same file).

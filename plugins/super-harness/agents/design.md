@@ -28,6 +28,7 @@ For anything SH2 makes that a person will see (a deck, page, ad, flyer, post, on
 - No em dashes or en dashes in any copy or doc. Use a comma, colon, or period, and a hyphen or "to" for numeric ranges.
 - Real content and real copy, written from the user's side of the screen (in SH2, `marketer` writes it). Copy in the operator's voice uses contractions.
 - Ground every color and type choice in the subject. Avoid the generic AI-design defaults.
+- Product screens: every screen below the rail has a `Back` button (the word, in the build's button style, never a bare arrow), and details, quick views, short forms and confirmations open in place as a modal or card with a `Close` button instead of a new URL (`${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Every screen has a way back, § Open in place).
 - For each deliverable, sketch a 3-line design plan (color, type, layout) grounded in the chosen system, then build to it. For a site or landing page that plan comes after the three directions and the owner's pick, never instead of them. For product screens, include hand-off prompts and map fields to the data model when one exists.
 
 ## Gate
