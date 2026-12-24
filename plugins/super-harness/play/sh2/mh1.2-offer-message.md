@@ -18,19 +18,19 @@ STOP: none
 - mh1.2a Write the offer, one line each: the outcome, for whom, by when, what's included, the price shape: a link to `pricing.md` § Card, the risk reversal (a link to `pricing.md` § Terms, never its own guarantee), why now.
 - mh1.2b Write one core message and three variants, in the client's voice, from their own words.
 - mh1.2c Run the paper test: a table of each variant against each audience row, three columns (do they understand it, do they care, do they know what to do next). Pick two finalists.
-- mh1.2d Write the real test plan only (who, how many, when). The test itself runs at SH2 mh3.1a, after the signature.
+- mh1.2d Write the real test plan only (who, how many, when). The test itself runs at SH2 mh2.3a, after the signature.
 - mh1.2e Label everything the client hasn't approved as draft.
 
 ## Output
 - `pricing.md` and `customer-terms.md` in the run folder (mh1.2a0)
-- `docs/clients/<slug>/sh2/offer.md` (offer, message and variants, paper test table, the two finalists, the mh3.1a test plan)
+- `docs/clients/<slug>/sh2/offer.md` (offer, message and variants, paper test table, the two finalists, the mh2.3a test plan)
 
 ## Exit
 - No blank line in the offer.
 - The price shape links `pricing.md` § Card and copies none of its figures.
-- `pricing.md` and `customer-terms.md` meet the P1 to P4 Exits, and P5's Exits other than P5e (closed at mh1.4).
+- `pricing.md` and `customer-terms.md` meet the P1 to P4 Exits, and P5's Exits other than P5e (closed at mh2.2).
 - The paper test covers every variant against every audience row and names two finalists.
-- The real test plan names a date at or after mh3.1, five people who fit the audience or a stated A/B sample size, and who puts it in front of them.
+- The real test plan names a date at or after mh2.3, five people who fit the audience or a stated A/B sample size, and who puts it in front of them.
 - `compliance` has read the offer and every message, dated, with no open must change ([rule 47](../rules.md)).
 - No message is graded only by the agent that wrote it.
-- The offer is the client's offer to its audience; the firm's own price appears in no SH2 file before the proposal STOP (SH2 mh2.2, or SH1 mh1.3 in a combo).
+- The offer is the client's offer to its audience; the firm's own price appears in no SH2 file before the proposal STOP (SH2 d2, or SH1 mh1.3 in a combo).

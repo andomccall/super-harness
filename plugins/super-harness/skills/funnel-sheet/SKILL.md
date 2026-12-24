@@ -1,6 +1,6 @@
 ---
 name: funnel-sheet
-description: "Build an SH2 funnel sheet: work backward from one objective number through win rate, proposal rate, call rate and capture rate to the reach needed per channel, with 1.2x headroom, every rate traced to eligible rows. Use at SH2 mh1.3d, or when the operator asks \"does the funnel work\", \"how many leads do we need\", or \"funnel sheet\"."
+description: "Build an SH2 funnel sheet: work backward from one objective number through win rate, proposal rate, call rate and capture rate to the reach needed per channel, with 1.2x headroom, every rate traced to eligible rows. Use at SH2 mh2.1d (and its rates at SH2 mh2.4 and mh3.4), or when the operator asks \"does the funnel work\", \"how many leads do we need\", or \"funnel sheet\"."
 ---
 
 # The funnel sheet

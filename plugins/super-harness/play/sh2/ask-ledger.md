@@ -3,11 +3,11 @@
 Serves: `objective.md`, both lines. Counts every testimonial, review and referral ask, so proof and the
 next client are worked on from the first win, feeding the short term rates and the long term
 pipeline.
-Runs in: any mode with SH2, solo or combo. Opened at SH2 mh3.3a, used at mh3.3 and mh3.4, read at each
-mh3.2 follow up, counted at mh4.1. Entry: the first metric over target, or launch day if it lands well.
+Runs in: any mode with SH2, solo or combo. Opened at tr1 (SH2 mh2.4h), used at mh2.4h and mh2.4i, read at each
+mh2.4 follow up, counted at mh4.1. Entry: the first metric over target, or launch day if it lands well.
 Agent: writer `marketer` · checkers `critic`, `ledger` (the counts at mh4.1)
 Skills: `small-business:review-reputation`
-STOP: none (anything public waits for the mh3.3 STOP)
+STOP: none (anything public waits for the mh2.4h STOP)
 
 ## Input
 - `docs/clients/<slug>/sh2/followups.md` (the first win and its date)
@@ -30,7 +30,7 @@ STOP: none (anything public waits for the mh3.3 STOP)
 - `docs/clients/<slug>/sh2/asks.md`
 
 ## Exit
-- mh3 doesn't close with zero asks.
+- mh2 doesn't close with zero asks.
 - The first ask's date is within 7 days of the first win; none saved for day 90 when an earlier win is on record.
 - Every review row went to every customer in its batch, with no incentive ([outbound-compliance.md](outbound-compliance.md), Testimonials and reviews).
 - The mh4.1 counts tie to the rows (`ledger`).

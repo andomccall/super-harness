@@ -38,5 +38,5 @@ STOP: none
 - Every past deal row has dates per stage and an outcome, or sits under `[baseline needed]` with an owner.
 - Every channel has a real size with a source and date, or `[baseline needed]` with an owner.
 - Every competitor line has a source and a date.
-- The system of record section names a tool or "none", an owner and a login holder (mh1.4 checks it).
+- The system of record section names a tool or "none", an owner and a login holder (mh2.2 checks it).
 - No claim about the audience is made here beyond the client's words; that's mh1.1.

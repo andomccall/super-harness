@@ -13,10 +13,10 @@ STOP: the client approves anything public about them, word for word, before it's
 - `sh2/asks.md` when SH2 runs ([../sh2/ask-ledger.md](../sh2/ask-ledger.md)), read only
 
 ## Do
-- SH4 mh3.3a Read `sh2/asks.md` when it exists; never ask again what SH2 mh3.3 or mh3.4 asked.
+- SH4 mh3.3a Read `sh2/asks.md` when it exists; never ask again what SH2 mh2.4h or mh2.4i asked.
 - SH4 mh3.3b Draft the firm's case study ask: the client's result in numbers, before and
   after, with their name only if they agree.
-- SH4 mh3.3c Draft the buyer's referral ask as [SH2 mh3.4b](../sh2/mh3.4-referral.md) sets it:
+- SH4 mh3.3c Draft the buyer's referral ask as [SH2 rf2](../sh2/referral.md) sets it:
   named organizations, no fee, no bonus, only after a win.
 - SH4 mh3.3d Log each ask in this step's table, followed up as the ask ledger's K3 sets it ([../sh2/ask-ledger.md](../sh2/ask-ledger.md)).
 - SH4 mh3.3e Add each referred buyer who replied to the firm's CRM at Prospect, source the

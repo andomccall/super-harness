@@ -33,7 +33,7 @@ A closed list. A step not named here is met only by its own Output file at a com
 | UH0.7 Design | the client's own words picking the look | never (moot on a live app: UH0.8f) | owed |
 | SH1 mh1.3 STOP | the signed contract carrying the tier, term and payment terms, quoted | never | owed |
 | SH1 mh1.1 to mh2.3, except the mh1.3 STOP | each step's own file | SH1 mh3.4 is met; the three docs for what's live stay owed, at SH1 mh2.1 on the as-built version ([rule 39](../rules.md)) | owed |
-| SH1 mh1.4, SH2 mh2.3, SH3 mh1.0b contract | the signed contract | never | owed |
+| SH1 mh1.4, SH2 d3, SH3 mh1.0b contract | the signed contract | never | owed |
 | SH1 mh3.1 to mh3.4 | a merged PR and the live URL answering | never | owed |
 | any other STOP | the decider's own words answering that STOP's question | never | owed, or moot (UH0.8f) |
 

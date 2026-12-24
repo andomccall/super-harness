@@ -11,7 +11,7 @@ This project runs the Super Harness play. Step files: `${CLAUDE_PLUGIN_ROOT}/pla
 |---|---|
 | scout | UH0.0, UH0 discovery and SH1 mh1: intake, interviews, scope, proposal |
 | design | UH0.7 boards, SH1 mh2 wireframes and prototype |
-| marketer | SH2: buyer, offer, campaign, funnel, pitch, follow up (files only) |
+| marketer | SH2: buyer, offer, scripts, sales deck, campaign, funnel, follow up, LMS and certification, the deal's pitch and proposal (files only) |
 | operator | SH3: org, money and compliance maps, GCCO, close packet |
 | critic | checks any doc, plan or scope before a STOP |
 | ledger | checks every number against its source |

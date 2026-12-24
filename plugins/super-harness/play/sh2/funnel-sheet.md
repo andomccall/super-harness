@@ -1,15 +1,15 @@
 # SH2 device: The funnel sheet
 
 Serves: `objective.md`, the short term line. Works backward from the short term number to the reach each channel
-must hold, so a campaign that can't reach it fails on paper before mh1.4, not after launch.
-Runs in: any mode with SH2, solo or combo. Written at SH2 mh1.3d, re-read at each mh3.2 follow up,
+must hold, so a campaign that can't reach it fails on paper before mh2.2, not after launch.
+Runs in: any mode with SH2, solo or combo. Written at SH2 mh2.1d, re-read at each mh2.4 follow up,
 scored at mh4.1. Entry: `objective.md`, `buyer.md`, `offer.md`, and `discovery-addon.md`.
 Agent: writer `marketer` · checkers `ledger` (every figure), `critic` (the words)
 Skills: `funnel-sheet`
-STOP: none (approved inside the mh1.4 STOP)
+STOP: none (approved inside the mh2.2 STOP)
 
 ## Input
-- `objective.md`: the number and its date. A plain outcome names the one count that proves it; if it names none, mh1.4 sets one with the client.
+- `objective.md`: the number and its date. A plain outcome names the one count that proves it; if it names none, mh2.2 sets one with the client.
 - `discovery-addon.md` (past deals, channels and reach); the counts in `intake.md`; the client's CRM history; `campaign.md` channels
 
 ## Do
@@ -35,4 +35,4 @@ STOP: none (approved inside the mh1.4 STOP)
 - No source that lands after the objective date counts toward the 1.2 times headroom.
 - Every figure ties to a row or a source, and the math foots (`ledger`).
 - Every paid channel has a CAC and a payback.
-- A funnel short of the need changes (offer, channel or target) before mh1.4, or the verdict says by how much and the client approves it as is.
+- A funnel short of the need changes (offer, channel or target) before mh2.2, or the verdict says by how much and the client approves it as is.

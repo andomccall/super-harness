@@ -13,7 +13,7 @@ The customer experience quadrant of [the infinity loop](infinity-loop.md), writt
 service. Software is SH1's; this is the client's own delivery.
 
 ## Input
-- `sop-library.md`, `offer.md` (what was sold), the SH2 sales to ops handoff (SH2 mh2.4d) when SH2 has run
+- `sop-library.md`, `offer.md` (what was sold), the SH2 sales to ops handoff (SH2 d4d) when SH2 has run
 
 ## Do
 - SH3 dc1 List every service the client sells, one checklist each.

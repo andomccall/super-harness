@@ -2,11 +2,11 @@
 
 Serves: `objective.md`, the short term line. Makes the campaign's images, voice and video in
 the UH0.7 pick at the running cost the proposal set, so assets ship on the timeline the short term number needs.
-Runs in: any mode with SH2, solo or combo. Used at SH2 mh3.1b; the same pipeline makes SH3's weekly
+Runs in: any mode with SH2, solo or combo. Used at SH2 mh2.3b and for the SH2 lesson videos (mh3.2f); the same pipeline makes SH3's weekly
 video (SH3 mh3.2h). Entry: the signed asset list and the UH0.7 pick ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
 Agent: writer `design`, `marketer` (every word on screen or spoken) · checkers `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; `compliance` for the words before production, and any real face or voice
 Skills: `marketing:draft-content`, `design:ux-copy` (the words) (layouts: [design-rules.md](../design-rules.md) § The tool)
-STOP: none (anything public goes through the mh3.3 STOP)
+STOP: none (anything public goes through the mh2.4h STOP)
 
 ## Owner
 
@@ -19,7 +19,7 @@ the firm owner. Write the owner's name in `delivered.md` before the first asset.
 - each person's written yes for any real face or voice
 
 ## Do
-- M0 Words first ([rule 46](../rules.md)): `marketer` writes each script, caption and on-screen line for one audience row of `buyer.md` (SH3's weekly video: the role being trained) and `compliance` reads them ([rule 47](../rules.md)) before any image, voice or video is made.
+- M0 Words first ([rule 46](../rules.md)): `marketer` writes each script, caption and on-screen line for one audience row of `buyer.md` (SH3's weekly video: the role being trained; SH2 lessons: the seller in their first two weeks) and `compliance` reads them ([rule 47](../rules.md)) before any image, voice or video is made.
 - M1 Lock the brand assets from the UH0.7 pick: logo, palette, type, the voice. No new look here.
 - M2 Define the on-screen characters: the team, ops, the customers and their settings, the product. (Not the avatar of rule 46, who is the person the piece is for.)
 - M3 Pick the AI voices.
@@ -40,4 +40,4 @@ the firm owner. Write the owner's name in `delivered.md` before the first asset.
 - Every asset traces to a signed asset line.
 - Every real face or voice has a written yes on file.
 - Spend per line is at or under the proposal's running cost line, or the overrun is in `run.md` § Open questions.
-- Nothing is public before the mh3.3 STOP.
+- Nothing is public before the mh2.4h STOP.

@@ -5,7 +5,7 @@ Serves: both lines of `objective.md`. Short term: buyers who would renew or buy 
 the client already has, the cheapest sale in the business.
 Runs in: every mode with SH2 for a client whose buyers renew, reorder or come back for service
 (a subscription, a membership, a contract term, a maintenance cycle, a repeat purchase), at SH2
-mh3.2g. Entry: `offer.md` (SH2 mh1.2), the capture table (SH2 mh1.3e), `customer-terms.md`
+mh2.4g. Entry: `offer.md` (SH2 mh1.2), the capture table (SH2 mh2.1e), `customer-terms.md`
 (P5) when it exists.
 Agent: writer `marketer` · checkers `ledger` (the rates), `critic`, `compliance` (renewal
 notices and cancel rules)

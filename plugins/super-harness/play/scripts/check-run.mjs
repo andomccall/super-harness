@@ -6,7 +6,8 @@
 // names the step's writer (or says "rule 38 flex"); every required skill on the step's Skills
 // line is in the Skills cell in backticks; every required checker is in the Checker cell and
 // no named checker's own last verdict is fail and the cell's last verdict is pass; a step `design` writes has both rule 40 skills. A sub-step
-// (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). Ids only mentioned in the
+// (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). SH2's deal is `SH2 d1` to `d4`;
+// an SH2 row dated before 2.22.0 is read through sh2/README.md § Old labels. Ids only mentioned in the
 // Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. Prints one line per miss
 // and exits 1, or prints "ok". Every row also carries Start and End clock times (rule 38e); the
 // last lines total agent time, time waiting on a person (STOP rows) and wall clock. --json prints
@@ -31,13 +32,26 @@ const groups = (text) =>
     optional: /\bwhen\b|\balso\b|\bfor any\b|\bon mh\d|\(anything\b|\(code\)/i.test(seg),
   })).filter((g) => g.any.length);
 
-// Index every step file by id: "uh0.2", "uh0", "sh1 mh1.3", "sh2 mh1.3".
+// Index every step file by id: "uh0.2", "uh0", "sh1 mh1.3", "sh2 mh1.3", and SH2's deal, "sh2 d1".
+// Two SH2 devices are opened at a sub-step of mh2.4, so a row logging that sub-step is checked
+// against the device's own file.
+const DEVICE_STEPS = { "proof-testimonial-reviews.md": [null, "mh2.4h"], "referral.md": [null, "mh2.4i"] };
+// SH2 labels before 2.22.0 (sh2/README.md § Old labels): a row dated before the cutoff is read
+// through this map, so an old run log is checked against the step it meant.
+const SH2_OLD_BEFORE = "2026-12-24";
+const SH2_OLD = { "mh1.3": "mh2.1", "mh1.4": "mh2.2", "mh2.1": "d1", "mh2.2": "d2", "mh2.3": "d3", "mh2.4": "d4", "mh3.1": "mh2.3", "mh3.2": "mh2.4", "mh3.3": "mh2.4h", "mh3.4": "mh2.4i" };
+const oldSh2 = (id) => {
+  if (id === "mh1.3f") return "mh1.3";
+  if (id === "mh2.1d") return "mh1.4c";
+  const m = id.match(/^(mh\d\.\d)(.*)$/);
+  return m && SH2_OLD[m[1]] ? SH2_OLD[m[1]] + m[2] : id;
+};
 const steps = new Map();
 for (const dir of ["uh", "sh1", "sh2", "sh3", "sh4"]) {
   let files = [];
   try { files = readdirSync(join(SH, dir)); } catch { continue; }
   for (const f of files) {
-    const m = f.match(/^(uh\d+(?:\.\d+)?|mh\d\.\d+[a-z]?)-/i);
+    const m = f.match(/^(uh\d+(?:\.\d+)?|mh\d\.\d+[a-z]?)-/i) || (dir === "sh2" && (f.match(/^deal-(d\d)-/) || DEVICE_STEPS[f]));
     if (!m) continue;
     const text = readFileSync(join(SH, dir, f), "utf8");
     const line = (k) => (text.match(new RegExp(`^${k}:([^\\n]*(?:\\n(?![A-Z][a-z]+:|\\n|#)[^\\n]*)*)`, "m")) || [])[1] || "";
@@ -123,9 +137,12 @@ for (const r of dataRows) {
   // file is skipped rather than flagged.
   const withIds = [...cell("step").matchAll(/\(with ([^)]*)\)/gi)].map((x) => x[1]).join(" ");
   const logged = cell("step").replace(/\([^)]*\)/g, "").split(/:|\b(?:at the|from|feeds|for|after|before|with)\b/i)[0] + " " + withIds;
-  for (const [, h, raw] of logged.matchAll(/\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|mh\d\.\d+[a-z]*\d*)\b/gi)) {
-    const id = raw.toLowerCase();
-    const key = id.startsWith("uh") ? id : `${(h || harness).toLowerCase()} ${id}`;
+  for (const [, h, raw] of logged.matchAll(/\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
+    if (/^d/i.test(raw) && (h || "").toUpperCase() !== "SH2") continue; // a deal label always carries SH2
+    let id = raw.toLowerCase();
+    const hk = id.startsWith("uh") ? "" : (h || harness).toLowerCase();
+    if (hk === "sh2" && cell("date") < SH2_OLD_BEFORE) id = oldSh2(id);
+    const key = hk ? `${hk} ${id}` : id;
     const s = find(key);
     const at = `${r[0]} ${raw}`;
     const miss = [];

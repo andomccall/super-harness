@@ -13,7 +13,7 @@ STOP: none; gates: payroll runs, offers, exits, contracts, every access grant or
 
 ## Input
 - `<run>/sh3/compensation.md` once set, the last register until then; `governance.md`
-- the applicant tracker, the HR file list, by path; the SH2 sales playbook when SH2 runs
+- the applicant tracker, the HR file list, by path; `sh2/lms.md` and `sh2/certifications.md` when SH2 runs
 - the picked look ([UH0.7](../uh/uh0.7-design.md)) for training material and the weekly video
 
 ## Do
@@ -27,10 +27,10 @@ STOP: none; gates: payroll runs, offers, exits, contracts, every access grant or
   for the owner or their admin to grant, and Setup Code for anyone who'll run an agent
   ([setup code](../uh/setup-code.md)).
 - SH3 mh3.2d Train and certify per role: an orientation, the role's SOPs (a workflow tracked by
-  hand goes to the SOP library (sop2)), the scripts for their stage of the SH2 playbook, and the
-  role's compliance rules, the material in the UH0.7 look. Then the go-live check in
-  [talent-funnel.md](talent-funnel.md). When a script changes at SH2 mh4, everyone using it is
-  retrained.
+  hand goes to the SOP library (sop2)), and the role's compliance rules, the material in the
+  UH0.7 look. A sales role trains in the SH2 LMS and certifies at
+  [SH2 mh3.3](../sh2/mh3.3-certification.md) (rule 32), which also re-certifies them when a
+  script changes; every other role takes the go-live check in [talent-funnel.md](talent-funnel.md) tf5.
 - SH3 mh3.2e Draft pay changes from the comp plan, for the payroll gate.
 - SH3 mh3.2f Draft exits: final pay on the jurisdiction's deadline, and access removal from the [offboarding list](stack-security.md) ss4,
   system by system for the owner or their admin to do the same day.

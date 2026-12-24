@@ -38,7 +38,7 @@ const SESSION_WRITERS = {
   "uh/stop-recap.md": "the step's own writer writes its recap",
 };
 // A STOP decided at another step's STOP: no packet or recap here.
-const STOP_ELSEWHERE = { "price/p5-contract.md": "decided at SH2 mh1.4, or SH1 mh2.4 alone" };
+const STOP_ELSEWHERE = { "price/p5-contract.md": "decided at SH2 mh2.2, or SH1 mh2.4 alone" };
 
 const ticks = (s) => [...(s || "").matchAll(/`([^`]+)`/g)].map((x) => x[1]);
 const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s) && !/\.(md|mjs|js)$/.test(s);
@@ -114,7 +114,7 @@ for (const dir of DIRS) {
     const text = readFileSync(join(SH, path), "utf8");
     if (!/^Agent:/m.test(text)) { err(path, "no Agent: line, so it isn't in the registry (a non-step goes on NOT_STEPS with why)"); continue; }
     const h1 = (text.match(/^# (.*)$/m) || [])[1] || f;
-    const lab = h1.match(/^((?:SH[1-4]\s+)?(?:UH\d+(?:\.\d+)?[a-z]?|mh\d\.\d+[a-z]?|P\d))\b\s*(.*)$/);
+    const lab = h1.match(/^((?:SH[1-4]\s+)?(?:UH\d+(?:\.\d+)?[a-z]?|mh\d\.\d+[a-z]?|P\d|d\d))\b\s*(.*)$/);
     const harness = dir === "uh" ? "UH" : dir === "price" ? "P" : dir.toUpperCase();
     const agent = header(text, "Agent");
     const cut = agent.search(/·\s*checkers?\b|\bcheckers?:?\s+`/i);
@@ -151,7 +151,9 @@ for (const dir of DIRS) {
 for (const s of steps) s.design = [[...s.writer, ...s.subAgents].includes("design") && "rule 40 (visual check)", ...ticks(field(s.text, "Design"))].filter(Boolean);
 
 // Order: UH, price, SH1 to SH4; inside each, by label (mh1.2 before mh1.2c before mh1.3), devices last.
-const labelKey = (l) => (l || "~").toLowerCase().replace(/\d+/g, (d) => d.padStart(3, "0"));
+// SH2's deal (d1 to d4, the firm selling the engagement) sorts after mh2.2 and before mh2.3.
+const DEAL_AFTER = "mh2.2";
+const labelKey = (l) => (/^d\d/i.test(l || "") ? labelKey(DEAL_AFTER) + "~" + l.toLowerCase() : (l || "~").toLowerCase().replace(/\d+/g, (d) => d.padStart(3, "0")));
 const ord = (s) => `${HARNESS_ORDER[s.harness]}!${labelKey(s.label)}!${s.path}`;
 steps.sort((a, b) => (ord(a) < ord(b) ? -1 : 1));
 
@@ -183,7 +185,7 @@ for (const s of steps) {
   }
   if ([...s.writer, ...s.subAgents].includes("design") && !["design:accessibility-review", "design:design-critique"].every((k) => s.checkers.includes(k)))
     err(path, "`design` writes here, so the checkers need `design:accessibility-review` and `design:design-critique` (rule 40)");
-  const copySteps = ["sh2/mh1.2-offer-message.md", "sh2/mh2.2-proposal.md", "sh2/mh3.2-follow-up.md", "sh2/mh3.4-referral.md", "sh1/mh1.3-proposal.md", "sh3/mh1.0-entry.md", "sh3/mh3.2-people.md", "sh3/mh3.4-client-pipeline.md", "sh3/talent-funnel.md", "sh3/buyer-support.md"];
+  const copySteps = ["sh2/mh1.2-offer-message.md", "sh2/deal-d2-proposal.md", "sh2/mh2.4-follow-up.md", "sh2/referral.md", "sh1/mh1.3-proposal.md", "sh3/mh1.0-entry.md", "sh3/mh3.2-people.md", "sh3/mh3.4-client-pipeline.md", "sh3/talent-funnel.md", "sh3/buyer-support.md"];
   if ((copySteps.includes(path) || (path.startsWith("sh2/") && [...s.writer, ...s.subAgents].includes("design"))) && !s.checkers.includes("compliance"))
     err(path, "writes copy people outside the firm see, so the checkers need `compliance` (rule 47)");
   if (path.startsWith("sh2/") && [...s.writer, ...s.subAgents].includes("design")) {
@@ -202,7 +204,7 @@ for (const s of steps) {
     defined.add(s.label.toLowerCase());
   }
   // Sub-step labels: each defined once in its harness, in order inside the file.
-  const defs = [...work(text).matchAll(/^\s*- (?:\*\*)?(?:SH[1-4] )?((?:UH\d+\.\d+|mh\d\.\d+)[a-z][a-z0-9]*|[a-z]{2,4}\d+[a-z]?)\b/gm)].map((x) => x[1]);
+  const defs = [...work(text).matchAll(/^\s*- (?:\*\*)?(?:SH[1-4] )?((?:UH\d+\.\d+|mh\d\.\d+|d\d)[a-z][a-z0-9]*|[a-z]{2,4}\d+[a-z]?)\b/gm)].map((x) => x[1]);
   const inFile = new Set();
   let prev = null;
   for (const d of defs) {

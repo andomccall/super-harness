@@ -1,6 +1,6 @@
 # Contract template
 
-Used at SH1 mh1.4a; with no SH1 in the mix, at SH2 mh2.3 when SH2 runs, else SH3 mh1.0b. One
+Used at SH1 mh1.4a; with no SH1 in the mix, at SH2 d3 when SH2 runs, else SH3 mh1.0b. One
 contract for the whole run mix (UH0.3). The scout, marketer or operator fills every bracket from the run folder; `critic` and `ledger` check it; the client signs.
 This is the structure the firm's contracts carry. The firm owner sets the final wording. Replace {{FIRM}}, {{FIRM SIGNER}} and {{CLIENT}} throughout.
 

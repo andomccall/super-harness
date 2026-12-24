@@ -16,10 +16,10 @@ before it show done with their date.
 | Phase | Moves here when | Moves the step |
 |---|---|---|
 | Prospect | the record is made (statuses inside it: new, nurturing, call booked) | UH0.1 |
-| Proposal sent | the proposal goes to the client | SH1 mh1.3, or SH2 mh2.2 or SH3 mh1.0 with no SH1 |
-| Contract sent | the contract goes to the client | SH1 mh1.4a, or SH2 mh2.3 or SH3 mh1.0 with no SH1 |
+| Proposal sent | the proposal goes to the client | SH1 mh1.3, or SH2 d2 or SH3 mh1.0 with no SH1 |
+| Contract sent | the contract goes to the client | SH1 mh1.4a, or SH2 d3 or SH3 mh1.0 with no SH1 |
 | Contract signed | the client signs | the contract STOP |
-| Payment received | the first payment clears in billing | SH2 mh2.4, or the first invoice paid |
+| Payment received | the first payment clears in billing | SH2 d4, or the first invoice paid |
 
 Lost is an exit from any phase, with a reason. No deposit gate: Payment received is
 tracked, never a gate. No deposit line or clause is written unless the firm owner sets one at the price
