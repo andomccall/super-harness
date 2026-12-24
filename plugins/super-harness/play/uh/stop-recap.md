@@ -15,7 +15,7 @@ STOP means Show The Owner Progress: a full check-in, never a formality.
 ## Do
 - recap1 Write the STOP packet in the run folder (`stop-<step>.md`): what was built against the
   objective and the frozen design, what drifted or got skipped, what's still owed, every open
-  question in one batch with a default, and the one decision only the owner makes. A price anchor the client heard is quoted in the client's own words and scope, never a number that only matches it. A question the proposal asks the client reads the same in the packet and in run.md.
+  question in one batch, numbered, one line each with its default (rule 48), and the one decision only the owner makes. A price anchor the client heard is quoted in the client's own words and scope, never a number that only matches it. A question the proposal asks the client reads the same in the packet and in run.md.
 - recap2 Write the script: under 1,200 characters, the owner's name never, numbers rounded and said
   the way a person says them, ends on the one decision.
 - recap3 Render it to `stop-<step>-recap.m4a` beside the packet. The tool in use is named in the packet

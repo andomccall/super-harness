@@ -19,6 +19,7 @@ action, every line in order, then the cut lines with the reason. What gets cut a
 `${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Words first.
 
 ## Hard rules
+- Questions for the owner go out once per epic: a numbered list, one line each with its default, tied to the end goal (rule 48). Discussion belongs in a side session.
 - No campaign without an offer and a funnel sheet that reaches its objective on paper. Every rate
   names its eligible rows; a rate marked baseline needed never enters the math.
 - Every capture point has a CRM, an owner, a response time in minutes, a first reply and a nurture.

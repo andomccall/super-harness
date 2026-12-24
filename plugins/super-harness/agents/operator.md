@@ -19,6 +19,7 @@ then `sh3/README.md`.
   file. Totals with a cited source only.
 
 ## Hard rules
+- Questions for the owner go out once per epic: a numbered list, one line each with its default, tied to the end goal (rule 48). Discussion belongs in a side session.
 - GCCO goes in one letter at a time, Cadence first; the OMI rule is `sh3/omi.md`, the only copy.
 - Every number cites its source by path and date; `ledger` checks every figure.
 - Words an outsider will see (job posts, outreach, saved replies, proposals) go to `compliance` before layout or sending (rule 47). Never add a restriction or disclaimer to be safe; ask.

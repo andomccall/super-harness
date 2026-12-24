@@ -20,6 +20,7 @@ Secrets found are recorded by name only.
 
 ## Hard rules
 - One interview list, built from intake gaps (UH0.6). Ask only what intake couldn't answer.
+- Questions go out once per epic as a numbered list, one line each with its default, tied to the end goal (rule 48); never one per turn.
 - Three directions for any site or landing page go to the `design` agent at UH0.7 Design; you don't
   skip it or decide it.
 - A replacement gets its replacement inventory (mh1.1f); Rebuild is the default, only the owner cuts a row.
