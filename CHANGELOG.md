@@ -8,6 +8,7 @@
 - The harness lock is unchanged: a standalone `/4go` doesn't turn it on, a lock already on stays on, and carrying on a run turns it on through that harness's own skill. Rule 51 says so, and a test holds it.
 - Rule 39 has one exception, for a standalone `/4go`: one small, look-only change on one screen, on data that already exists, may go straight to code, and the as-built pass (SH1 mh3.4c) updates the canvas once it's live. Everything bigger, and every change inside a run, still goes design first. `lanes.md`, mh3.4c, `build` and `review` match.
 - The comms loop gets CM.5, Start the build. Every call lands in the CRM first, however it was recorded. The client's own mini watches the CRM for that client's calls and opens one session per call: SH1 mh1 and mh2, one STOP with the design link and one numbered question list, then `4go` takes it live.
+- The true-up covers code too (TU2f, TU3b). Every open PR and unmerged branch in the client's repo is listed, tied to the ask it builds, or flagged orphaned, each with a recommendation: finish, close or ask. It never closes a PR or deletes a branch on its own. `trueup.mjs` fails a list that drops one, ties one to nothing or gives no reason. A true-up from before this shows "never read: code" until its next run.
 
 ## 2.29.0
 

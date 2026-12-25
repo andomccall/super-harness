@@ -9,7 +9,7 @@ const here = dirname(fileURLToPath(import.meta.url)), clean = join(here, "fixtur
 const run = (dir) => spawnSync("node", [join(here, "trueup.mjs"), join(dir, "trueup.md")], { encoding: "utf8" });
 const fails = [];
 const good = run(clean);
-if (good.status !== 0 || !good.stdout.endsWith("\nok\n") || !good.stdout.includes("5 found, 4 asks: 2 done, 1 outstanding, 1 superseded. 1 open, 1 of them missed"))
+if (good.status !== 0 || !good.stdout.endsWith("\nok\n") || !good.stdout.includes("5 found, 4 asks: 2 done, 1 outstanding, 1 superseded. 1 open, 1 of them missed") || !good.stdout.includes("2 open PRs and branches, 1 orphaned."))
   fails.push(`the clean one failed:\n${good.stdout}`);
 const M = "trueup.md", S = "trueup/2026-01-05/";
 // [what's planted, file, from, to, the line it must print]
@@ -30,6 +30,14 @@ const PLANTED = [
   ["an unescaped pipe", S + "mail.md", "blue \\| or", "blue | or", "M-002 has 7 cells"],
   ["a signed out connector", S + "design.md", "Status: complete", "Status: incomplete: not signed in", "never read: design"],
   ["no coverage line", S + "record.md", "Not read: none", "", 'record.md: no "Not read:" line'],
+  ["an open PR left out", M, "| P-001 | PR 52 | T-004 | finish | the ask is still open |\n", "", "P-001 (PR 52) is open but not in § Open code"],
+  ["a branch tied to nothing", M, "| orphaned | ask |", "| none | ask |", 'P-002: Ask needs a T id or "orphaned"'],
+  ["a PR tied to no real ask", M, "| PR 52 | T-004 |", "| PR 52 | T-009 |", "P-001: T-009 is no master row"],
+  ["an orphan with no call on it", M, "| orphaned | ask |", "| orphaned | delete it |", "P-002: Recommend needs finish, close or ask"],
+  ["a recommendation with no why", M, "| no ask names a nav change |", "| |", 'P-002: no reason for "ask"'],
+  ["a PR closed since the list", S + "code.md", "| P-001 | PR 52 | 2026-01-02 | build | starts the late job text |\n", "", "P-001 is in § Open code but not in the newest code.md"],
+  ["a short list", S + "code.md", "Listed: 1 open PR,", "Listed: 3 open PRs,", "Listed says 4, the table has 2"],
+  ["PRs never listed", S + "code.md", "Status: complete", "Status: incomplete: gh signed out", "never read: code"],
   ["a changed source", S + "record.md", "Changed at source: none", "Changed at source: 1 label", 'record.md: no "Changed at source: none"'],
 ];
 for (const [what, f, from, to, want] of PLANTED) {

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Checks a true-up (play/uh/trueup.md, TU7): every ask a sweep found lands in exactly one master
 // row, every master row carries what its status needs, and "done" has a live check behind it.
+// Every open PR and unmerged branch is tied to an ask or flagged orphaned (TU3b).
 //   node trueup.mjs <run folder>/trueup.md     prints the counts, then "ok" or each miss (exit 1)
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -33,6 +34,7 @@ const table = (text, letter, width, at) => {
 // Every run's sweeps and live checks.
 const found = new Map(), complete = new Set(), live = new Set();
 const last = new Map(); // each row's verdicts in the newest run that checked it
+let code = new Map(); // the newest list of open PRs and unmerged branches
 const root = join(dirname(file), "trueup");
 const runs = existsSync(root) ? readdirSync(root).filter((d) => /^\d{4}-\d{2}-\d{2}(-\d+)?$/.test(d)).sort() : [];
 if (!runs.length) miss("no trueup/<date>/ folder beside the master table");
@@ -48,24 +50,36 @@ for (const run of runs) for (const f of readdirSync(join(root, run)).filter((f) 
     }
     continue;
   }
-  if (!LANES[lane]) { miss(`${at}: not a lane (${Object.keys(LANES).join(", ")}, app, recheck)`); continue; }
+  if (!LANES[lane] && lane !== "code") { miss(`${at}: not a lane (${Object.keys(LANES).join(", ")}, code, app, recheck)`); continue; }
   const status = text.match(/^Status:\s*(complete$|incomplete:\s*\S.*)/m)?.[1];
   if (!status) miss(`${at}: Status needs "complete" or "incomplete: <why>"`);
-  if (!/^Window:.*\d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}/m.test(text)) miss(`${at}: no "Window:" line with two dates`);
-  if (!/^Read:.*\d/m.test(text)) miss(`${at}: no "Read:" line with a count`);
+  if (lane !== "code" && !/^Window:.*\d{4}-\d{2}-\d{2} to \d{4}-\d{2}-\d{2}/m.test(text)) miss(`${at}: no "Window:" line with two dates`);
+  if (lane !== "code" && !/^Read:.*\d/m.test(text)) miss(`${at}: no "Read:" line with a count`);
   if (!/^Changed at source:\s*none\s*$/m.test(text)) miss(`${at}: no "Changed at source: none" line`);
   const gap = text.match(/^Not read:\s*(\S.*)$/m)?.[1];
   if (!gap) miss(`${at}: no "Not read:" line`);
   else if (!blank(gap)) notRead.set(lane, `${at}: ${gap}`);
   else notRead.delete(lane);
   if (status === "complete") complete.add(lane);
+  if (lane === "code") { // the newest list is the whole list: a PR closed since drops off
+    const rows = table(text, "P", 5, at), n = text.match(/^Listed:\s*(\d+) open PRs?, (\d+) unmerged branch(?:es)?\s*$/m);
+    if (!n) miss(`${at}: no "Listed: <n> open PRs, <n> unmerged branches" line`);
+    else if (+n[1] + +n[2] !== rows.length) miss(`${at}: Listed says ${+n[1] + +n[2]}, the table has ${rows.length}`);
+    code = new Map();
+    for (const r of rows) {
+      if (code.has(r[0])) miss(`${at}: ${r[0]} is used twice`);
+      code.set(r[0], r[1]);
+      if (r.slice(1).some(blank)) miss(`${at}: ${r[0]} has a blank cell`);
+    }
+    continue;
+  }
   for (const r of table(text, LANES[lane], 6, at)) {
     if (found.has(r[0])) miss(`${r[0]} is used twice (${found.get(r[0])} and ${at})`);
     found.set(r[0], at);
     if (blank(r[1]) || blank(r[2]) || blank(r[3]) || blank(r[4])) miss(`${r[0]}: date, who, ask or source is blank`);
   }
 }
-if (runs.length) for (const l of Object.keys(LANES)) if (!complete.has(l)) miss(`never read: ${l} has no complete read in any run`);
+if (runs.length) for (const l of [...Object.keys(LANES), "code"]) if (!complete.has(l)) miss(`never read: ${l} has no complete read in any run`);
 
 // The master table.
 const text = readFileSync(file, "utf8");
@@ -119,7 +133,23 @@ const shown = new Set(table(section(text, "Outstanding"), "T", 8, "§ Outstandin
 for (const id of openIds) if (!shown.has(id)) miss(`${id} is open but not in § Outstanding`);
 for (const id of shown) if (!openIds.has(id)) miss(`${id} is in § Outstanding but isn't open in § Master`);
 
+// Every open PR and unmerged branch: tied to an ask or orphaned, with a recommendation.
+const open = new Map();
+for (const [id, name, ask, rec, why] of table(section(text, "Open code"), "P", 5, "§ Open code")) {
+  if (open.has(id)) miss(`${id} is used twice in § Open code`);
+  open.set(id, ask);
+  if (!code.has(id)) miss(`${id} is in § Open code but not in the newest code.md`);
+  else if (code.get(id) !== name) miss(`${id}: § Open code says "${name}", code.md says "${code.get(id)}"`);
+  const asks = ask.match(/\bT-\d+\b/g) || [];
+  if (!asks.length && ask !== "orphaned") miss(`${id}: Ask needs a T id or "orphaned"`);
+  for (const t of asks) if (!ids.has(t)) miss(`${id}: ${t} is no master row`);
+  if (!["finish", "close", "ask"].includes(rec)) miss(`${id}: Recommend needs finish, close or ask`);
+  if (blank(why)) miss(`${id}: no reason for "${rec}"`);
+}
+for (const [id, name] of code) if (!open.has(id)) miss(`${id} (${name}) is open but not in § Open code`);
+
 console.log(`${found.size} found, ${master.length} asks: ${STATUSES.filter((s) => count[s]).map((s) => `${count[s]} ${s}`).join(", ")}. ${openIds.size} open, ${missed} of them missed (never tracked).`);
+console.log(`${code.size} open PRs and branches, ${[...open.values()].filter((a) => a === "orphaned").length} orphaned.`);
 for (const n of notRead.values()) console.log(`not read, ${n}`);
 console.log(misses.length ? misses.join("\n") : "ok");
 process.exit(misses.length ? 1 : 0);
