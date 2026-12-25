@@ -63,6 +63,16 @@ try {
     const wide = await ev(`(()=>{const o={},vs=[...document.querySelectorAll('[data-lang="${l}"] [data-v]')];for(const v of vs){vs.forEach(x=>x.hidden=x!==v);const w=document.documentElement.scrollWidth;if(w>375)o[v.dataset.v]=w}return o})()`);
     ok(l + ' phone width', !Object.keys(wide).length, wide);
   }
+  // the Training tab: opened by its link, every answer folded until clicked, no sideways scroll on a phone
+  for (const l of ['en', ...langs]) {
+    const px = l === 'en' ? '' : l + '-', box = `document.querySelector('[data-lang="${l}"] [data-v="training"]')`;
+    await size(360, 800); await open('#' + px + 'training', l);
+    const r = await ev(`(async()=>{const b=${box},A=[...b.querySelectorAll('details')],t=()=>new Promise(r=>setTimeout(r,60)),wide=()=>document.documentElement.scrollWidth>360||[...b.querySelectorAll('table')].some(x=>x.scrollWidth>x.clientWidth+1||x.getBoundingClientRect().right>360);
+      const o={shown:!b.hidden,lessons:b.querySelectorAll('span[id^="${px}tr"]').length,answers:A.length,folded:A.every(d=>!d.open&&!d.querySelector('pre').checkVisibility()),wide:wide()};
+      const s=A[0].querySelector('summary');s.click();await t();o.opens=A[0].open&&A[0].querySelector('pre').checkVisibility();s.click();await t();o.closes=!A[0].open;
+      A.forEach(d=>d.open=true);await t();o.wideOpen=wide();A.forEach(d=>d.open=false);return o})()`);
+    ok(l + ' training tab', r.shown && r.lessons === 11 && r.answers === 9 && r.folded && r.opens && r.closes && !r.wide && !r.wideOpen, r);
+  }
   const l = langs[0]; await size(1280, 1000);
   await open(`#${l}-ch3`, l); ok('deep link into ' + l, await ev('scrollY>0'));
   await open('', l); ok('language remembered', true);
