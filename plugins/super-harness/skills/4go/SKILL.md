@@ -62,6 +62,8 @@ gate. Then go on with the work they belong to, by its own case.
    suggest `/sh1`. The same goes if one turns up halfway.
 2. **Design.** Rule 39 (`${CLAUDE_PLUGIN_ROOT}/play/rules.md`) says what's drawn before code: the
    change on a new version of the app's canvas (SH1 mh2.1a0). A change to no screen has nothing to draw.
+   One look-only change on one screen, on data that already exists, goes straight to code: tell the
+   writer and `review` so, and after it's live run the as-built pass (SH1 mh3.4c) when the app has a canvas.
 3. **Branch (1/4).** A side branch, never main, with the right git identity. The writer is
    `super-harness:build`. You may write it yourself only with the harness lock off and no client run.
 4. **Check.** `super-harness:review` reads the diff, never the agent that wrote it. Fix every finding, then
