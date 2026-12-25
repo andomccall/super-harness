@@ -14,10 +14,11 @@ STOP: none
 - mh2.2a1 Link every screen the way it'll work: every nav item, button and row tap goes where it will.
 - mh2.2a2 Walk every flow in `interview.md` start to end on the prototype; a dead end is fixed here.
 - mh2.2a3 Build it at phone and desktop width.
-- mh2.2b1 Fill it with real sample data from the client's own records found at intake, never lorem ipsum.
+- mh2.2b1 Fill it with real sample data from the client's own records found at intake, never lorem ipsum. The owner opens one full record and each main list in it before the freeze.
 - mh2.2b2 Strip or swap any personal detail in that sample (names, phones, emails) before it's shown outside the firm.
 - mh2.2b3 Size lists to the real counts, so a 3,000 row list looks like 3,000 rows, not 5.
 - mh2.2b4 Write the prototype link into `design.md` and the Build Hub Designs tab.
+- mh2.2b5 Book the owner's walkthrough on the calendar when the prototype starts, not when it's ready.
 
 ## Output
 - the prototype (a published page), linked from `design.md` § Prototype

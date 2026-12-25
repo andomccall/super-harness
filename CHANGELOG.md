@@ -9,6 +9,14 @@
 - SH1 mh4.4: each skill or agent change names the file that loads for the repo, and the rule 28 Exit line says how it's checked. SH1 mh4.1c1: a test that passed only on re-run and a fallback that fires on every call are debt rows. SH4 mh2.1a0: the liveness signals are read each business day, and a miss is a support row the same hour.
 - Lessons L-013 to L-020. The `uh` skill's Step log line now takes the id from `lessons.md`, and a repeat reuses its id.
 - `observer` writes its note to the run folder, the `observe` skill's path. `ledger` reads each source once, no file more than 3 times. `recap` renders in a scratch folder of its own, so two agents never share one.
+- From a build audit, eight changes to how a build is ordered and closed:
+  - SH1 mh4.4 stays open until every approved change names the plugin version it shipped in (or its commit, for a mod or a repo's own agent file).
+  - A price, pay or task rule still open at the contract is never decided by its default: its epic waits for the owner's own sheet and the next one goes first (UH0.6j, rule 14).
+  - `goals` names the person who uses each task in week one; with no name, it goes on the cut list.
+  - SH1 mh1.2a2: the smallest release that gets the 90 day line's users signed in and working goes first, and no other app or site starts until they are. This replaces "system first, site work after"; the plan template and the mh1.2 Exit match.
+  - The owner opens one full record and each main list in the prototype before the freeze (mh2.2b1), and the walkthrough is booked when the prototype starts (mh2.2b5).
+  - Every list uses the build's one shared table, made first; a page never styles its own rows (mh3.1a5).
+  - No outside service is wired until its account, key and spend cap exist and one real call has worked (mh3.1a9). Rule 6 now says the cap comes before the wiring.
 
 ## 2.26.0
 

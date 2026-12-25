@@ -30,17 +30,18 @@ STOP: the builder approves the new rules
 
 ## Do: the STOP (mh4.4d)
 - mh4.4d1 Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)) with the diffs in the packet.
-- mh4.4d2 Apply only the diffs the builder approves; record the approval and the date.
+- mh4.4d2 Apply only the diffs the builder approves; record the approval, the date and the plugin version each one shipped in (a diff to the mod or to a repo's own agent file: its commit). mh4.4 stays open until every yes has one.
 
 ## Output
 - the STOP packet and recap, `stop-mh4.4.md` ([stop recap](../uh/stop-recap.md))
 - `upskill.md` in the run folder: the diffs (mod, play, skills, agents) with the builder's
-  verdict on each; the scoreboard row; mh4.4 closed date in `run.md`
+  verdict on each and the version or commit each yes shipped in; the scoreboard row; mh4.4 closed date in `run.md`
 
 ## Exit
 - every lesson in `sh1-post.md` has a diff or a line on why not
 - the STOP recap exists
 - no play diff was applied without the builder's approval
+- every approved diff names the plugin version or commit it shipped in, and the change is there
 - the scoreboard row exists, with every column filled or "[unknown]"
 - the closed date is in `run.md`; the scoreboard shows the days from mh3.4
 - the client's next build has no SH1 mh1.1 output dated before this close, unless an `overrides.md` line says so; checked by grepping every run folder and plan file in the client's repo for mh1.1 output dated before the close

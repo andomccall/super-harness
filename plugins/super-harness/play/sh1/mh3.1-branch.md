@@ -13,15 +13,15 @@ STOP: the gates, if this step hits one ([gates](../gates.md))
   `people-access.md` (matrix), the client repo's own CLAUDE.md and rules
 
 ## Do
-- mh3.1a1 Take the next epic in `scope.md` order. Never two writers on one surface.
+- mh3.1a1 Take the next epic in `scope.md` order, passing over one that waits on the owner's sheet (UH0.6j) or an outside account (mh3.1a9). Never two writers on one surface.
 - mh3.1a2 Claim the paths the epic owns before touching code.
 - mh3.1a3 Cut a side branch (a worktree when another session is in the repo). Never main. Several features handed over together share one feature branch, one commit per feature, and one PR at mh3.2 ([rule 44](../rules.md)).
 - mh3.1a4 Check the git identity before the first commit: the author email matches the account Vercel builds for.
-- mh3.1a5 Build every screen to its canvas version and every in scope verb in `verbs.md`.
+- mh3.1a5 Build every screen to its canvas version and every in scope verb in `verbs.md`. Every list uses the shared table; a page never styles its own rows. The shared table is the build's one table component, made first.
 - mh3.1a6 Write schema, row level security and seeds through `db`, as migration files in `supabase/migrations` on the branch, in the same PR as the code that needs them; never clicked in the Supabase dashboard and never applied to a live database ([rule 45](../rules.md)).
 - mh3.1a7 Enforce every cell of the role by route matrix in the database, not only on screen.
 - mh3.1a8 Seed from the client's real data shape, at the real counts, never mockups.
-- mh3.1a9 Give every new paid service a named spend cap the day it's wired ([rule 6](../rules.md)).
+- mh3.1a9 Wire no outside service until its account, its key and, when it bills, its named spend cap exist and one real call has worked; its epic waits ([rule 6](../rules.md)).
 - mh3.1b1 Hand the branch to `review`, which didn't write it, to check against the canvas version and `verbs.md`.
 - mh3.1b2 Fix every `review` finding on the branch before mh3.2.
 

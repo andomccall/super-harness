@@ -8,7 +8,7 @@ it; the detail lives there, once.
 3. Report as the step with its prefix, plus the ship stage ([glossary.md](glossary.md)) on every finish, handoff or status: "SH1 mh3.2, Push (2/4)"; before code, "(0/4)". Never "done" without the step and the stage.
 4. Never skip SH1 mh2. A build shipped before design still owes its three docs.
 5. Key names only in docs, never values.
-6. Every paid service gets a named spend cap the day it's wired.
+6. Every paid service gets a named spend cap before it's wired ([sh1/mh3.1-branch.md](sh1/mh3.1-branch.md) mh3.1a9).
 7. Verify in the running app, not from a passing build.
 8. Long jobs skip bad records into a log, stop after 3 identical failures, and keep a running total.
 9. At mh4.4, propose rule changes as a diff. The builder approves.
@@ -16,7 +16,7 @@ it; the detail lives there, once.
 11. Every client gets a Build Hub at SH1 mh1.4 ([sh1/build-hub.md](sh1/build-hub.md)).
 12. Run locally with bypass permissions. Bypass never overrides a STOP or a gate ([gates.md](gates.md)).
 13. When a new model ships, run the new model pass before the next run ([uh/play-mh4.md](uh/play-mh4.md)).
-14. Keep every open question in one place, `run.md` § Open questions, each with a default. Scope questions get asked in UH0 discovery, never carried past the contract. A look is chosen at the UH0.7 pick ([uh/uh0.7-design.md](uh/uh0.7-design.md)) and refined at the walkthrough (SH1 mh2.3). Technical calls are the agent's, logged. Anything found mid-step gets a default and goes to the next STOP in one batch. A rule 47 question is the exception: no default, asked that day. Every batch is asked the rule 48 way.
+14. Keep every open question in one place, `run.md` § Open questions, each with a default. Scope questions get asked in UH0 discovery, never carried past the contract. A look is chosen at the UH0.7 pick ([uh/uh0.7-design.md](uh/uh0.7-design.md)) and refined at the walkthrough (SH1 mh2.3). Technical calls are the agent's, logged. Anything found mid-step gets a default and goes to the next STOP in one batch. A rule 47 question is the exception: no default, asked that day. So is a price, pay or task rule still open at the contract: its default never decides it, and its epic waits for the owner's own sheet ([uh/uh0.6-interview.md](uh/uh0.6-interview.md) UH0.6j). Every batch is asked the rule 48 way.
 15. A thing missing a verb is a scope bug ([sh1/mh1.2c-verb-sweep.md](sh1/mh1.2c-verb-sweep.md)); mh3.4 checks again in the live app.
 16. A build with users isn't scoped until its people, onboarding, payment, access and fine print are ([sh1/mh1.1e-people-access.md](sh1/mh1.1e-people-access.md)).
 17. A replacement isn't scoped until its replacement inventory is ([sh1/mh1.1f-replacement-migration.md](sh1/mh1.1f-replacement-migration.md)).

@@ -15,7 +15,7 @@ Copy this into `docs/clients/<slug>/plan.md` and fill every cell. A missing numb
 |---|---|
 | **Objective, 90 days:** the line from `objective.md`, word for word, with its baseline | **Milestones:** build, test, rehearsal (replacements), full swap, each with a date |
 | **Objective, 12 months:** the line from `objective.md`, word for word, with its baseline | **Team and stakeholders:** who builds, who decides, who signs, who uses it |
-| **How we get there:** the epics in order, one line each, system first; what's cut | **Budget:** the build price, monthly running costs with their caps, migration time and cost, who pays |
+| **How we get there:** the epics in order, one line each, first the release that gets the 90 day line's users working; what's cut | **Budget:** the build price, monthly running costs with their caps, migration time and cost, who pays |
 | **Replaces:** N things in use, N rebuilt, N replaced differently, N cut by the owner (or "nothing") | **Market (go to market only):** the companies found, what they do, funding raised |
 
 ## System
