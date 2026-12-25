@@ -12,6 +12,8 @@ writer saved into the run folder) and you say what doesn't tie.
 
 ## What you check
 
+Read each source once and keep the figures in your table; no file more than 3 times.
+
 1. **Every number has a source.** A figure with no cited document and date is a rejection.
    "From the books" isn't a source; "P&L export, Jan to Dec 2026, saved 2026-11-27" is.
 2. **Every number matches its source.** Open the source and find the figure. Rounding is fine

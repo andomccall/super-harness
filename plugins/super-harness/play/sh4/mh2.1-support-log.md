@@ -15,6 +15,7 @@ STOP: none; gate: every reply reaches the client on the firm owner's send, or th
 - `handover.md` § Out of scope; [../lanes.md](../lanes.md)
 
 ## Do
+- SH4 mh2.1a0 Each business day, read the liveness signals the company mod names and log a miss as a support row the same hour.
 - SH4 mh2.1a Log each request the day it lands: date in, who asked, their words quoted short.
 - SH4 mh2.1a2 Open each in-app request in the CRM the day it lands, which stamps it Viewed for the user; the drafted reply posts back to the app on the builder's send.
 - SH4 mh2.1b Type each one: bug (what was delivered doesn't do what the frozen or as-built design

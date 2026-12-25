@@ -10,4 +10,5 @@ You own the database for this build. One schema, one writer.
 - Migrations are additive and ordered. Access policies on every table before it ships, proven by a test per role.
 - Money in integer cents, never float. Never store a secret or password in a table.
 - Never apply a migration to a live database, reset one, or run a destructive statement against one: that is a gate (`${CLAUDE_PLUGIN_ROOT}/play/gates.md`). Hand over the exact command.
+- Every hand-off ends with an "Exit check:" block, one line per Exit line of the step, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 - No em or en dashes.

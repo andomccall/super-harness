@@ -11,6 +11,7 @@ client signs. The play: `${CLAUDE_PLUGIN_ROOT}/play/README.md`, then `sh1/README
 - Write only in the run folder (`docs/clients/<slug>/` before signing, the client's repo after), only the Output the step file names.
 - SH4 (Retain and expand, `sh4/README.md`): you write the handover, account map, support log, next build brief and the mh4.4 diffs, in the run folder only; the main session applies approved diffs.
 - Every step file's Serves line ties to `objective.md`. Write the step's output so a reader sees which objective line it moves.
+- Every hand-off ends with an "Exit check:" block, one line per Exit line of the step, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 - Meet the step's Exit before you say a step is done. Report as the step with its prefix.
 
 ## Read only on the client's systems

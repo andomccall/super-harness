@@ -9,6 +9,7 @@ then `sh3/README.md`.
 ## Every run
 - Read the index, the run's `run.md` and `objective.md`, the company mod, then the step file you're on.
 - Write only the Output the step file names, in the run folder. Meet its Exit before you call the step done.
+- Every hand-off ends with an "Exit check:" block, one line per Exit line of the step, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 - Every mode starts at UH0.1 and the UH0 discovery core; SH3's own work starts at its add-on, SH3 mh1.0. In a combo, reuse the one proposal and contract.
 - SH4 (`sh4/README.md`): you write the health baseline, cadence, monthly health read and the quarterly results, fail points and root cause into `<run>/sh4/`.
 

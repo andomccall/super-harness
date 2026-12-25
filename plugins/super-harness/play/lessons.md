@@ -17,3 +17,11 @@ id (Step log rows before 2026-12-05 have no Lesson cell); the same id twice mean
 | L-007 | 2026-12-05 | A checker named in an Exit has that check in its agent file and a one-copy rule list; an Exit that needs a later STOP sits in that STOP's step | step-template.md |
 | L-011 | 2026-12-05 | A service role that runs off the platform (a laptop worker) names its credential and scope; the service key never leaves the server | sh1/mh1.1e-people-access.md mh1.1e9 |
 | L-012 | 2026-12-05 | A right the privacy notice offers names its mechanism in the build; an employer's yes never stands in for a person's own where the strictest law needs it | sh1/mh1.1e-people-access.md mh1.1e10 |
+| L-013 | 2026-12-09 | A writer's hand-off answers every Exit line, met or not met with its evidence, before the checker opens it | step-template.md Exit, the writer agents, agents/critic.md |
+| L-014 | 2026-12-09 | Every agent works in its own scratch folder and its own worktree; a shared scratch name or a peer's worktree gets overwritten | skills/recap/SKILL.md; here for the worktree half |
+| L-015 | 2026-12-09 | Read the running system before naming a cause: a counter means nothing without the time it was last reset | here |
+| L-016 | 2026-12-09 | The checker passes a step before the owner hears about it | rules.md rule 38(b) |
+| L-017 | 2026-12-09 | Before a fix names a table or column, grep the migrations for it | here |
+| L-018 | 2026-12-09 | Before changing a shared style or constant, count every place that uses it and state the count in the PR | here |
+| L-019 | 2026-12-09 | A copy of production data is named `scratch_*`, so the cleanup sweep finds it | skills/hygiene/modules/space.md |
+| L-020 | 2026-12-09 | One lead per harness phase; the next phase starts in a fresh session from a short handoff | rules.md rule 49 |

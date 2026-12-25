@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.27.0
+
+- Lessons from a full build's upskill, now in the play. Every writer agent ends its hand-off with an "Exit check:" block, one line per Exit line, met or not met with its evidence; the `uh` skill passes it to the checker, and `critic` fails a hand-off without one. The step template asks for it too.
+- Rule 38(b): nothing a step wrote reaches the owner before its checker passes. A question still does (rules 47 and 48).
+- Rule 49, one phase per lead: the main session runs one mini harness (or the UH0 front door) and hands the next to a fresh session with a handoff under 40 lines. `uh` and `/sh1` to `/sh4` say so where they run a range.
+- `check-run.mjs` flags what a Step log admits to: a skill logged "`x` not called", a writer logged as "not `scout`", a logged rule 38 miss or "main session wrote", and a `/skill` on a Skills line that was never called. New fixture and `test-run-misses.mjs`. An old log can show new misses.
+- SH1 mh4.4: each skill or agent change names the file that loads for the repo, and the rule 28 Exit line says how it's checked. SH1 mh4.1c1: a test that passed only on re-run and a fallback that fires on every call are debt rows. SH4 mh2.1a0: the liveness signals are read each business day, and a miss is a support row the same hour.
+- Lessons L-013 to L-020. The `uh` skill's Step log line now takes the id from `lessons.md`, and a repeat reuses its id.
+- `observer` writes its note to the run folder, the `observe` skill's path. `ledger` reads each source once, no file more than 3 times. `recap` renders in a scratch folder of its own, so two agents never share one.
+
 ## 2.26.0
 
 - Design rules, two new sections under Navigation, folded into rule 18. Every screen a user reaches below the rail shows a `Back` button, the word in the build's own button style at the top left, never a bare arrow or the browser's back; it returns to where the user came from, or the parent from a direct link. A link that shows a detail, quick view, short form or confirmation opens in place as a modal or card with a `Close` button, keeping the page's place; a new URL only for a full workspace, a multi-step flow or a view people share or bookmark. The `design` and `review` agents check both.
