@@ -296,16 +296,16 @@ yes.
 
 **Is your `4go` enough for the design?** Only when the firm owner wrote that in the run's
 brief (the instructions the session opened with) or its `overrides.md`. Not sure? Ask the session to
-show you the line. No line: paste in the client's words, name and date.
+show you the line. No line: paste in the client's yes, with their words, name and date.
 
 **Example:** You tell Company A "I'll fix the late jobs list. Text reminders can wait until the new
-year." Only the list gets designed. With the line in the brief, answer "1 yes, 2 Fridays" and type
-`4go`.
+year." Only the list gets designed. At the STOP you open the prototype and check it. The brief
+says your `4go` is enough, so you answer "1 yes, 2 Fridays" and type `4go`.
 
 **Do this:**
 
 - File each call once, and let its session build.
-- No mini yet? In the client's repo, run `/sh1 mh1-mh2` on the items.
+- No mini yet? Open a session in the client's repo, paste in the call's items from your CRM and type `/sh1 mh1-mh2`.
 
 **Check:** You said the export can wait. Does the rest?
 
