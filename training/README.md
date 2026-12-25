@@ -29,8 +29,8 @@ SH1 is the super harness that builds software. It's made of 4 minis:
 | mh3 | production, the code |
 | mh4 | reinforced learning |
 
-There's a built-in STOP after mh2. STOP means Show The Owner Progress: the work pauses until the
-designs are approved. On a client build, that yes is the client's (lesson 2 has the one exception).
+There's a built-in STOP after mh2. STOP means Show The Owner Progress: the work pauses so you can
+see it and fix it before production. It moves on with a yes. On a client build, that yes is the client's (lesson 2 has the one exception).
 On your own build, it's yours.
 
 A new client build has two more STOPs around it. You set the price before design, and the client
@@ -72,30 +72,30 @@ The shorthand came first, and its stages became the steps of mh3:
 
 `/4go` takes whatever's left through to live. It has three uses:
 
-- **Alone, for one small look-only change on one screen.** It skips mh1 and mh2 and goes straight to code. The design (the canvas) catches up once it's live.
+- **Alone, for one small look-only change on one screen.** It skips mh1 and mh2 and goes straight to code. The design catches up once it's live. On a client's app it needs a signed contract, and the change has to be in scope.
 - **After the mh2 STOP, when the designs are approved.** It runs mh3. `/4go all` means everything in flight in that session.
-- **After a list of questions.** "Yes to all of those, keep moving."
+- **After a list of questions.** "Yes to all of those, keep moving." It takes the default on each.
 
 **Quick:** "I want a back button on this page in the top left corner. /4go"
 
-**Full:** "Change the background color to creme on every table across the app. /sh1" It's a change
-across every screen, so you want to see it first. It stops after mh2 and shows you. Once the
-designs are approved, type `/4go all`.
+**Full:** "Change the background color to creme on every table across the app. /sh1" That's
+every screen, so you want to see it first. It stops after mh2. Once the designs are approved, type
+`/4go all`.
 
 To carry on a run by name, type `/sh1 mh3`.
 
-Three things `/4go` won't do:
+What `/4go` won't do:
 
-- **Stand in for the client.** On a client build, it only passes on the yes they gave you. The exception: the firm owner has put in writing, for that run, that your `4go` is the yes.
-- **Pass a gate.** Spending money, changing a live database or sending to customers still needs its own yes.
-- **Answer everything.** A question with no default, or one you marked `LO` (leave open), still needs your answer.
+- **Stand in for the client.** It passes on the yes they gave you. Yours is enough only when the firm owner wrote that down for the run.
+- **Ship what you haven't seen.** "Looks good, make the header green /4go" gets drawn and shown to you again before any code.
+- **Pass a gate.** Money, a live database change or a send to customers needs its own yes.
+- **Settle a price, pay or task rule.** You answer those, plus any question with no default or marked `LO` (leave open).
 
 **Check:** The client hasn't replied about the designs, and you love them. Can you type `/4go`?
 
 <details><summary>Answer</summary>
 
-No, unless the firm owner wrote down that yours counts for this run. The yes is theirs, and silence
-isn't one. Ask them, then type it.
+Not unless the firm owner wrote that yours is enough. Otherwise ask. Silence isn't a yes.
 
 </details>
 
@@ -280,32 +280,37 @@ More: [efficiency](../plugins/super-harness/play/efficiency.md),
 
 ## 8. From a Zoom call to live
 
-Your CRM is the hub. Every build from a call starts there.
+1. **Get the yes to record** from everyone at the start of every recorded call, AI notetakers included, and keep it in the recording. No yes, no recording: write notes by hand.
+2. **The call lands in your CRM,** from the firm's Zoom, your drive or email. Emailed one? Find the yes in it, or have the sender confirm in writing that everyone agreed. No yes, don't file it: write the request down by hand.
+3. **The CRM breaks it into items.** The client's Mac mini opens a session per call and runs mh1 and mh2.
+4. **It STOPs once.** Your phone buzzes: a prototype link and one numbered question list.
+5. **Look, fix, then type `4go`** in that session. It ships what you saw. A fix gets shown again first.
 
-1. **Get the yes to record.** Ask everyone at the start of every recorded call, AI notetakers included, and keep the yes in the recording. No yes, no recording: write notes by hand.
-2. **The call lands in your CRM,** from the firm's Zoom account, your own drive or your email. If someone emails you a recording or transcript, find the yes in it, or ask the sender to confirm in writing that everyone agreed, before you file it. No yes, don't file it: write down the request by hand.
-3. **The CRM breaks it into items.** The client's own Mac mini checks every few minutes and opens one session per new call, which runs mh1 and mh2.
-4. **It STOPs once.** You get a phone alert, the prototype link and one numbered list of questions with defaults.
-5. **Get the client's yes on the design** where it's needed, and paste it into the session: who said it, the date and their words. Answer the questions by number, then type `4go` in that same session. It drives the work to live.
+**What you agree with the client on the call is approved to build,** unless you say to hold it. It's
+your call. Anything you push to later goes on a concept epic and never stops the rest. Items from a
+call you weren't on need your yes first.
 
-The session can start design on items nobody has approved yet. Anything new in scope, price or dates
-comes back as a question at the STOP, before any code. Gates, contracts and prices need
-their own yes.
+The STOP isn't asking permission. It's your look at everything about to ship, and it keeps the
+agents honest. Gates, the contract, work outside the scope, and any price, date or promise still
+need a yes.
 
-**Example:** Company A says "I can't tell which jobs are late." You send the link and they
-write back "yes, build it". You paste that in with their name and the date, answer "1 yes, 2 yes,
-3 Fridays", then type `4go`. Liking it isn't a yes.
+**Is your `4go` enough for the design?** Yes, when the firm owner wrote that in the brief.
+Without it, paste in the client's yes: who, the date and their words.
+
+**Example:** Company A can't tell which jobs are late. You say you'll fix it, and "the text reminders
+can wait until the new year." Late jobs get designed. Reminders go on the concept epic. The brief
+says your `4go` is enough, so you look, answer "1 yes, 2 Fridays" and type it.
 
 **Do this:**
 
-- File each call once. Don't build from it by hand while its session is open.
-- No mini watching the CRM for this client yet? Open a session in the client's repo, point it at the call's items in the CRM and type `/sh1 mh1-mh2`.
+- File each call once, and leave it to its session.
+- No mini watching yet? Open a session in the client's repo, point it at the items and type `/sh1 mh1-mh2`.
 
-**Check:** The alert came two days ago and nobody's answered. Has it gone ahead?
+**Check:** You said the export can wait until spring. Does the rest wait?
 
 <details><summary>Answer</summary>
 
-No. Silence is never a yes.
+No. Only the export waits.
 
 </details>
 
@@ -366,7 +371,7 @@ You're ready when you've done these for real, not when you've read them:
 - [ ] One company is in your CRM with a phase and a dated next touch.
 - [ ] You've read one build's verb list and found a missing verb, or confirmed there isn't one.
 - [ ] You've taken one small look-only change live with `/4go` and seen it on the real site.
-- [ ] You've run one `/sh1` to the design STOP, got the yes from whoever owns it (on a client build, with the contract signed) and carried it through mh3.
+- [ ] You've run one `/sh1` to the design STOP, got the design yes from whoever owns it (on a client build, with the contract signed) and carried it through mh3.
 - [ ] You've shipped one batch: one branch, one commit per feature, one PR.
 - [ ] You've run `/hygiene` and answered its list by number.
 - [ ] One call is in your CRM, with everyone's yes to record in the recording or in writing, and you've followed one of its items to live.
