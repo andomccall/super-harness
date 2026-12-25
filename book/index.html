@@ -36,7 +36,8 @@ svg .dim{fill:var(--dim)}
 .tog svg{display:inline;width:14px;height:14px;margin:0;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 .reg.two{min-width:0;max-width:760px;margin-block:4px 10px}
 .reg.two th,.reg.two td{white-space:normal;overflow-wrap:anywhere;padding-right:16px}
-.reg.two th:first-child{width:min(190px,38%)}
+.reg.two th:first-child{width:38%}
+@media(min-width:600px){.reg.two th:first-child{width:160px}}
 summary.copy{display:inline-block;margin-block:8px}
 summary.copy::-webkit-details-marker{display:none}
 .ans[open] summary{background:var(--fg);color:var(--bg)}
@@ -1556,7 +1557,8 @@ SH1 is the super harness that builds software. It's made of 4 minis:
 <thead><tr><th scope="col">Mini</th><th scope="col">What it is</th></tr></thead>
 <tbody>
 <tr><td>mh1</td><td>discovery and plan</td></tr>
-<tr><td>mh2</td><td>design</td></tr>
+<!-- the invisible &#8288; keeps this word apart from the agent named design, which stays English -->
+<tr><td>mh2</td><td>design&#8288;</td></tr>
 <tr><td>mh3</td><td>production, the code</td></tr>
 <tr><td>mh4</td><td>reinforced learning</td></tr>
 </tbody>
