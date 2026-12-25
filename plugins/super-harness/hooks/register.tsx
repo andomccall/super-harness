@@ -97,8 +97,9 @@ const BRIEF = (by: string, root: string): string =>
   `${root}/play/step-registry.md, spawn ` +
   'the writer agent that row names with the Agent tool, then each checker it names, and call its ' +
   'skills with the Skill tool. Reading the step files is not running them. Your own file writes are ' +
-  'refused, except run.md, STATUS.md, crm.md, overrides.md, stop-* and handoff* files, memory and ' +
-  "scratch. Don't work around a refusal: spawn the named agent. If a step can't run, say which and why."
+  'refused, except the run\'s records (run.md, STATUS.md, crm.md, overrides.md, stop-* and handoff*), memory, ' +
+  'scratch, and the files of a step whose Agent line names the main session (rule 51 lists them). ' +
+  "Don't work around a refusal: spawn the named agent. If a step can't run, say which and why."
 
 const REFUSED = (what: string, who: string, root: string): string =>
   `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Read the step's row in ` +

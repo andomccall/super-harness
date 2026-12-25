@@ -30,7 +30,7 @@ const SLASH = /(?:^|[\s(,`"'])\/(?:super-harness:)?(uh|sh[1-4]|trueup)(?![\w/-]|
 const NAME = '(uh(?:0(?:\\.\\d)?)?|sh[1-4]|(?:super|ultra)[ -]?harness|true-?up)'
 // After the name, an instruction ends or says where: "SH1 to mh2", not "the super harness readme".
 const AFTER =
-  '(?=\\s*(?:$|[.,;!()\\[`"\']|:(?!\\w)|(?:to|on|through|for|from|in|here|now|go|again|with|and|then|please|pls|plugin|mh[1-4]|d[1-4])\\b))'
+  '(?=\\s*(?:$|[.,;!?()\\[`"\']|:(?!\\w)|(?:to|on|through|for|from|in|here|now|go|again|with|and|then|please|pls|plugin|mh[1-4]|d[1-4])\\b))'
 const SPOKEN = [
   new RegExp(`\\b(?:run|re-?run|push|take|start|continue|resume|use|do|apply)\\s+(?:(?:the|this|it|them|these|all|all of it|everything)\\s+)?(?:(?:through|with|in|using)\\s+)?(?:(?:the|my|our)\\s+)?${NAME}${AFTER}`, 'i'),
   new RegExp(`\\b(?:run|push|take|pull|put|build|ship|do)\\b.{0,60}?\\b(?:through|with|using|use)\\s+(?:(?:the|my|our)\\s+)?${NAME}${AFTER}`, 'i'),
@@ -65,11 +65,16 @@ export function commandIn(text: string): string | undefined {
   return undefined
 }
 
+const NOT_RUN = /\b(?:don'?t|do not|never|not|no need|without|instead of|skip)\b/i
+
 /** The command a handoff from another session carries on with (rule 49). */
 export function handoffCommand(text: string): string | undefined {
   if (!/^\s*(?:#+\s*|\*\*)?hand(?:ed)?[ -]?off\b|\bcommand typed\b/im.test(text)) return undefined
-  const m = text.match(SLASH) ?? text.match(/\b(uhgo|shgo)\b/i)
-  return m ? `${m[0].includes('/') ? '/' : ''}${m[1]!.toLowerCase()}` : undefined
+  for (const line of text.split(/\n|(?<=[.?!])\s+/)) {
+    const m = line.match(SLASH) ?? line.match(/\b(uhgo|shgo|sh[1-4]|uh)\b/i)
+    if (m && !NOT_RUN.test(line.slice(0, m.index))) return `${m[0].includes('/') ? '/' : ''}${m[1]!.toLowerCase()}`
+  }
+  return undefined
 }
 
 /**
@@ -139,7 +144,7 @@ function steps(command: string): Step[] {
     }
     return out
   }
-  // Heredoc bodies are data, and a ">" inside [[ ]] or (( )) compares.
+  // A comment is no command. Heredoc bodies are data, and a ">" inside [[ ]] or (( )) compares.
   const shell = command
     .replace(/(<<-?\s*(['"]?)(\w+)\2[^\n]*\n)[\s\S]*?\n[ \t]*\3(?=\n|$)/g, '$1')
     .replace(/<<-?\s*(['"]?)\w+\1/g, ' ')
@@ -147,6 +152,7 @@ function steps(command: string): Step[] {
   const masked = shell
     .replace(/"(?:\\.|[^"\\])*"|'[^']*'/g, q => `\u0001${kept.push(q) - 1}\u0002`)
     .replace(/\[\[[\s\S]*?\]\]|\(\([\s\S]*?\)\)/g, ' ')
+    .replace(/(^|\s)#[^\n]*/g, '$1')
     .replace(/>\|/g, '>')
     .replace(/&>>?/g, '>')
   const back = (w: string): string =>
@@ -209,11 +215,13 @@ export function shellWrites(command: string): string[] {
     if (name === 'find' && /-exec\s+(?:\S*\/)?(?:sed\s+(?:-\w*i|--in-place)|tee|cp|mv)\b/.test(raw)) out.push('the files it finds')
     if (name === 'curl' && args.some(x => /^-[a-zA-Z]*o$|^--output$/.test(x))) put(after(/^-[a-zA-Z]*o$|^--output$/) ?? '')
     if (name === 'wget' && args.some(x => /^-O$/.test(x))) put(after(/^-O$/) ?? '')
-    if (args.some(x => x === '--write' || x === '--fix') && /\b(prettier|eslint|biome|ruff|stylelint)\b/.test(raw)) out.push('files, through a formatter')
+    if (args.some(x => x === '--write' || x === '-w' || x === '--fix') && /\b(prettier|eslint|biome|ruff|stylelint)\b/.test(raw)) out.push('files, through a formatter')
+    if (name === 'xargs' && /\bsed\s+(?:-\w*i|--in-place)|\btee\b/.test(raw)) out.push('the files it is given')
     if (name === 'patch' && !args.includes('--dry-run')) out.push('files, from a patch')
     if (name === 'git') {
       const g = gitArgs(words)
       if (g[0] === 'apply' && !g.some(x => /^--(check|stat|numstat|summary)$/.test(x))) out.push('files, from a patch')
+      if (g[0] === 'restore' && !g.includes('--staged')) g.slice(1).filter((x, n) => !x.startsWith('-') && !/^(-s|--source)$/.test(g[n] ?? '')).forEach(put)
       if (g[0] === 'checkout' && g.includes('--') && g.indexOf('--') > 1) g.slice(g.indexOf('--') + 1).forEach(put)
     }
     // A shell inside a shell: its quoted text is a command of its own.
@@ -226,7 +234,10 @@ export function shellWrites(command: string): string[] {
   for (const m of command.matchAll(/([^\n;&|]*)<<-?\s*(['"]?)(\w+)\2[^\n]*\n([\s\S]*?)\n[ \t]*\3(?=\n|$)/g)) {
     if (/(?:^|\s|\/)(?:bash|sh|zsh|ssh)\s/.test(`${m[1]} `) && !/\s-c\s/.test(m[1]!)) out.push(...shellWrites(m[4]!))
   }
-  if (RUNNER.test(command)) out.push(...scriptWrites(command))
+  if (RUNNER.test(command)) {
+    const at = steps(command).find(({ raw }) => RUNNER.test(raw))?.base ?? ''
+    out.push(...scriptWrites(command).map(p => (at && p !== UNNAMED && !/^[/~$]/.test(p) ? `${at}/${p}` : p)))
+  }
   return out
 }
 

@@ -37,7 +37,7 @@ test('the words that turn it on', async () => {
     'grab all recent emails and pull in docs / updates to crm and Kaynas + trevors /zgo and /sh1 on all',
     'pull them into production, use the super harness',
     'take the items from the state mint crm and pull them into production through the super harness',
-    'Run this concept through my super harness (discovery first)', 'APPLY THE SUPER HARNESS', 'can you run SH1 on this?',
+    'Run this concept through my super harness (discovery first)', 'APPLY THE SUPER HARNESS', 'can you run SH1 on this?', 'can you run SH1?',
     'make a new project. SHgo I have admin access', 'grab the emails, /zgo and /sh1 on all', 'Yes, run SH1 mh4',
     'Use SH1 on this repo', 'do sh1 mh1', 'SH1 mh2', 'SH1 go', '`/sh1`', 'use super-harness', 'run UH0 for acme',
     'run the true-up', "don't stop, /sh2 on the rest", '/sh1 what is left?',
@@ -83,12 +83,14 @@ test('what a shell command writes', async () => {
     "python3 -c \"open('src/a.ts', encoding='utf8', mode='w')\"", 'curl -o docs/a.html https://x.co', '/bin/cp /tmp/a docs/a.md',
     'touch docs/a.md', 'npx prettier --write src', 'git checkout other -- docs/scope.md',
     "find src -name '*.ts' -exec sed -i s/a/b/ {} +", 'mv docs/a.md run.md', "sed -i '' s/a/b/ src/a.ts run.md",
-    'cat x &> docs/a.md', 'git apply x.patch',
+    'cat x &> docs/a.md', 'git apply x.patch', 'git restore --source x docs/a.md',
+    'find src | xargs sed -i s/a/b/', 'npx prettier -w src',
   ]) expect(held(c) ? '' : c).toBe('')
   for (const c of [
     '[[ $a > 3 ]] && echo y', 'if (( a > 3 )); then echo y; fi', 'echo x > $TMPDIR/a', 'D=$(mktemp -d); echo x > $D/a',
     'cp docs/a.md /tmp', 'mv docs/old/run.md docs/archive/', 'git apply --check x.patch', `grep -rn 'open("x", "w")' src`,
     'ln -s /repo/node_modules web/node_modules', "sed -i '' -e 's/a/b/' -e 's/c/d/' /tmp/x/config.toml",
+    'ls # a > b', "cd /tmp/x && python3 -c \"open('a','w').write('x')\"", 'git restore --staged docs/a.md',
     'npm run dev > dev.log 2>&1 &', "python3 -c \"open(os.path.expanduser('~/x/run.md'),'w').write('x')\"",
     'mv ~/.claude/agents/scout.md ~/.claude/spares/', 'ssh host "cat run.md"', 'git commit -m "a > b"', 'scp a.md host:docs/',
     'node play/scripts/check-run.mjs docs/run.md', 'cat <<EOF\na > b\nEOF',
@@ -132,6 +134,8 @@ test('names, lead files and merges', async () => {
   ]) expect(isShippingMerge(c) ? c : '').toBe('')
   expect(handoffCommand('Handoff. Command typed: /sh1 mh1-mh4. Carry on at SH1 mh2.1.')).toBe('/sh1')
   expect(handoffCommand('send the other session the uhgo handoff')).toBe(undefined)
+  expect(handoffCommand('Handoff. Command typed: SH1 mh1-mh4')).toBe('sh1')
+  expect(handoffCommand("Handoff: the billing fix. Not a harness run, don't use /sh1.")).toBe(undefined)
   expect(handoffCommand('New rules: /trueup now runs by itself')).toBe(undefined)
 })
 

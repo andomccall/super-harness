@@ -7,7 +7,7 @@
 - Nothing merges to main before a checker agent has started since the last `build` or `db` agent. It counts a start, not a pass: the Step log still holds the verdict.
 - Only the person lifts it, with `/harness-off`. `/harness-status` and a notice after each answer show which agents ran and how many writes were refused. The harness's own repo is exempt, so the play can be maintained.
 - Rule 38's flex (a Pilot push, or the firm's own run) now needs that `/harness-off` first.
-- What it can't see: a shell command that hides its write, a script that was already on disk, a file written through a connector, and whether an agent called its skills. `check-run.mjs` still checks the skills from the Step log.
+- What it can't see: a shell command that hides its write, a script that was already on disk, a file written through a connector, a commit made straight on main and pushed, and whether an agent called its skills. `check-run.mjs` still checks the skills from the Step log.
 
 ## 2.28.0
 
