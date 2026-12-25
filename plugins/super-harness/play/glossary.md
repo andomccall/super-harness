@@ -45,6 +45,9 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 ## The feedback loop
 `FB1` to `FB10`: [uh/feedback-loop.md](uh/feedback-loop.md). Statuses the user sees: Submitted, Viewed, In progress, Answered, Done.
 
+## The true-up
+`TU0` to `TU9`: [uh/trueup.md](uh/trueup.md). Everything a client asked for, checked against the live app. Missed: an open ask nothing was tracking. Leak: the step, agent or route that should have caught it. Not the books' monthly true-up.
+
 ## Marks
 - **[FIRM: ...]:** a value only the firm owner sets, with the default in force until they do.
 - **[CLIENT: ...]:** a value only the client gives, asked at the next STOP.

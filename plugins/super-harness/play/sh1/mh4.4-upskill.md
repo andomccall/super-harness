@@ -9,13 +9,14 @@ Skills: `observe` · `recap`
 STOP: the builder approves the new rules
 
 ## Input
-- `sh1-post.md`, the company mod (`docs/sh/<company>.md`),
+- `sh1-post.md`, `trueup.md` § Leaks, the company mod (`docs/sh/<company>.md`),
   [rules](../rules.md), the agent and skill files, [scoreboard.md](scoreboard.md)
 
 ## Do: rules (mh4.4a)
 - mh4.4a1 Write each lesson from `sh1-post.md` as a diff to the company's mod: the line removed, the line added, the step it lands in.
 - mh4.4a2 Write a lesson that holds for every company as a proposed diff to the play ([rules](../rules.md) or the step file), never applied here.
 - mh4.4a3 Write skill and agent changes as diffs to their files, each naming the file that loads for this repo: project `.claude/agents/` first, then `~/.claude/agents/`, then the plugin.
+- mh4.4a3b Carry each change in `trueup.md` § Leaks into the packet; none is written twice.
 - mh4.4a4 Grep every agent and skill file for the opposite instruction to each change ([rule 36](../rules.md)).
 - mh4.4a5 Never edit the "never merges to main" lines in `.claude/agents/*.md`.
 
@@ -38,7 +39,7 @@ STOP: the builder approves the new rules
   verdict on each and the version or commit each yes shipped in; the scoreboard row; mh4.4 closed date in `run.md`
 
 ## Exit
-- every lesson in `sh1-post.md` has a diff or a line on why not
+- every lesson in `sh1-post.md` and every leak in `trueup.md` has a diff or a line on why not
 - the STOP recap exists
 - no play diff was applied without the builder's approval
 - every approved diff names the plugin version or commit it shipped in, and the change is there

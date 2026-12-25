@@ -19,7 +19,8 @@ scale, SH4 Retain and expand), mh2 (mini harness 2 of 4: Prelim, Pre, Dev or Pos
 four phases for the others; SH2's are Sell, Market, Train, Learn, and its deal is `SH2 d1` to
 `d4`), step .2, sub-step b (a Do line in that step's file). UH0.0 to UH0.7
 are the front door every new run starts with, in order (UH0.8 Resume stands in for what's met when
-a signed client has no run file); P1 to P5 are price and terms; HH is the hygiene harness. Look the
+a signed client has no run file); P1 to P5 are price and terms; HH is the hygiene harness;
+TU is the true-up. Look the
 step up in the registry, then read its file for the sub-step's own line before saying what it is.
 
 ## uhgo: scan, then run only what's due
@@ -47,7 +48,7 @@ a fresh session per mini harness, or this one if you can't start another (rule 4
 - Every new run starts at UH0.0 (the profile), then UH0.1 (the CRM record), UH0.2 (the objective).
 - Someone names a situation, not a label: read the registry (Read the whole file; it's small)
   and match the Name, Runs in and Output columns, then the step files' Runs in lines, and name the step with its label before acting.
-  Examples: no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the
+  Examples: "what did we miss" or "what's outstanding" is the true-up (TU, the `trueup` skill); no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the
   cookie consent template at SH1 mh1.1e and its live check at SH1 mh3.4a8; a price is P1 to P5.
 - Always say the step back in its full address (rule 30): "SH2 d1 Pitch", never "the pitch step".
 

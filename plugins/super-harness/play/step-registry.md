@@ -11,7 +11,7 @@ Design isn't none, [design-rules.md](design-rules.md). Run it under [rule 38](ru
 in the Step log, then run `scripts/check-run.mjs` on `run.md`. A device (a step file with no
 mh number) runs where its Runs in line says.
 
-128 steps.
+129 steps.
 
 ## UH: the front door and the loops under every run
 
@@ -35,6 +35,7 @@ mh number) runs where its Runs in line says.
 | device | Setup Code: a person who isn't on Claude Code yet | [uh/setup-code.md](uh/setup-code.md) | every mode, once per person who runs the agent (the firm's team, or a client who will run their own), before UH0; never a requirement for a client in SH2 or SH3 alone. No scope, no price, no client data. | the person and their machine (Mac or Windows). | the person's own Claude Code session | the main session reads the printed checklist | none | none | none | none | none (the person types the two Terminal lines themselves) | `run.md` |
 | device | The STOP recap | [uh/stop-recap.md](uh/stop-recap.md) | every STOP, every mode (rule 19). | the step's own Do lines are done except the STOP. | the step's writer | `critic`, `ledger` | `recap` | none | none | none | the step's own (this file only packages it) | `stop-<step>.md`, `stop-<step>-recap.m4a` |
 | device | Team setup: the owner first, then every person, on the same commands | [uh/team-setup.md](uh/team-setup.md) | every mode, once per client, in two passes. Pass 1, the owner: right after UH0.1, before UH0.2. Pass 2, the team: once SH1 mh1.1e (people and access) is written, or the UH0.5 intake when the run has no SH1; again for each person who joins later. | the CRM record (UH0.1). | `scout` | `critic`, `compliance` | none | none | none | none | none; gates: every access grant, and every invite sent to a person (../gates.md) | `team.md`, `AGENTS.md` |
+| device | The true-up (TU): everything asked for, against what's live | [uh/trueup.md](uh/trueup.md) | every mode with SH1, on its own after SH1 mh4.2 and before SH1 mh4.3 closes the books; and any time on command (`/trueup`), in any mode, mid-build too. | a client repo with at least one merged PR. | `sweep`, `scout` | `review`, `critic` | `trueup` | none | none | none | none; gates: anything sent to the client, and every gate a fix hits when it's built (gates) | `trueup.md`, `app.md`, `recheck.md` |
 
 ## Price and terms (P1 to P5)
 
@@ -70,7 +71,7 @@ mh number) runs where its Runs in line says.
 | SH1 mh3.4c | As built | [sh1/mh3.4c-as-built.md](sh1/mh3.4c-as-built.md) | every mode with SH1, both lanes, after mh3.4 on every item that went live. | mh3.4 done, `live-vs-design.md` written. | `design` | `critic`, `design:accessibility-review`, `design:design-critique` | `directions` (the version's look, unchanged) | none | none | rule 40 (visual check) | none | `live-vs-design.md`, `design.md` |
 | SH1 mh4.1 | Code and speed sweep | [sh1/mh4.1-code-speed-sweep.md](sh1/mh4.1-code-speed-sweep.md) | every mode with SH1. | mh3.4 done, `live-vs-design.md` exists. | `build` (also `db`) | `review` | `speed-test` · `engineering:tech-debt` | none | none | none | none | `sweep.md` |
 | SH1 mh4.2 | Security sweep | [sh1/mh4.2-security-sweep.md](sh1/mh4.2-security-sweep.md) | every mode with SH1. | mh4.1 done. | `build` (also `db`) | `review`, `compliance` | `/security-review` | none | none | none | none (a key rotation or a live integration flip found here is a gate: gates) | `security.md` |
-| SH1 mh4.3 | Post mortem | [sh1/mh4.3-post-mortem.md](sh1/mh4.3-post-mortem.md) | every mode with SH1. | mh4.2 done. | `observer` | `critic`, `ledger` | `observe` | none | none | none | none (the builder approves rules at mh4.4) | `sh1-post.md` |
+| SH1 mh4.3 | Post mortem | [sh1/mh4.3-post-mortem.md](sh1/mh4.3-post-mortem.md) | every mode with SH1. | mh4.2 done, and this build's true-up written (trueup: `trueup.md`, its script "ok", every lane read or an `overrides.md` line for the one that wasn't). | `observer` | `critic`, `ledger` | `observe` | none | none | none | none (the builder approves rules at mh4.4) | `sh1-post.md` |
 | SH1 mh4.4 | Upskill | [sh1/mh4.4-upskill.md](sh1/mh4.4-upskill.md) | every mode with SH1. | mh4.3 done, `sh1-post.md` exists. | `scout` | `critic` | `observe` · `recap` | none | none | none | the builder approves the new rules | `stop-mh4.4.md`, `upskill.md`, `run.md` |
 | SH1 device | The Build Hub | [sh1/build-hub.md](sh1/build-hub.md) | every mode with SH1. Made at mh1.4b; updated every time a build changes step. | the mh1.3 STOP closed (the plan and proposal exist). | `design` | `critic`, `design:accessibility-review`, `design:design-critique` | `build-hub` | none | none | rule 40 (visual check) | none (sharing it with the client's owner is the builder's send) | `run.md` |
 | SH1 board | The scoreboard | [sh1/scoreboard.md](sh1/scoreboard.md) | every mode with SH1. A row is added at SH1 mh4.4. | `sh1-post.md` written (SH1 mh4.3). | `scout` | `ledger` | none | none | none | none | none | none |

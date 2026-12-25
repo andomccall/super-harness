@@ -3,5 +3,7 @@
  "2026-12-08 UH0.5: writer should be `scout` (uh/uh0.5-intake.md), row says \"general agent, not `scout`\"",
  "2026-12-08 UH0.3: writer should be `scout` (uh/uh0.3-run-mode.md), row says \"`scout`, rule 38 miss\"",
  "2026-12-08 mh1.2: writer should be `scout` (sh1/mh1.2-concept.md), row says \"`scout` · `goals`, main session wrote the fixes\"",
- "2026-12-08 mh4.2: skill `/security-review` not called"
+ "2026-12-08 mh4.2: skill `/security-review` not called",
+ "2026-12-08 TU4: writer should be `sweep` (uh/trueup.md), row says \"`build`\"",
+ "2026-12-08 TU4: checker `review` missing"
 ]

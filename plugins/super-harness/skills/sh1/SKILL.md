@@ -38,7 +38,8 @@ met or past, isn't rerun. A step that failed runs again first.
 Hand each step to `uh` § 2 to § 4, one at a time. At the end of each mini harness, start
 a fresh session for the next and carry on there, or here if you can't start one (rule 49). STOPs and gates still hold: at a STOP, write the
 packet and the recap and wait for the person's yes; at a gate, write the exact command or diff and
-stop. Reaching the stop point is the end of the command: write the next step into `run.md` and
+stop. After SH1 mh4.2, run the true-up (`trueup` skill) before SH1 mh4.3: it's part of the range, not an extra.
+Reaching the stop point is the end of the command: write the next step into `run.md` and
 report the range run, each step's verdict, and the stop it ended on.
 
 The full command card, the same for everyone on the team: `${CLAUDE_PLUGIN_ROOT}/play/uh/team-setup.md` § The command card.

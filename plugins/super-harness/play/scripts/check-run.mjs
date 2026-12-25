@@ -36,6 +36,7 @@ const groups = (text) =>
 // Index every step file by id: "uh0.2", "uh0", "sh1 mh1.3", "sh2 mh1.3", and SH2's deal, "sh2 d1".
 // Two SH2 devices are opened at a sub-step of mh2.4, so a row logging that sub-step is checked
 // against the device's own file.
+const UH_DEVICES = { "trueup.md": [null, "tu"] }; // the true-up logs as TU, TU4, TU5a
 const DEVICE_STEPS = { "proof-testimonial-reviews.md": [null, "mh2.4h"], "referral.md": [null, "mh2.4i"] };
 // SH2 labels before 2.22.0 (sh2/README.md § Old labels): a row dated before the cutoff is read
 // through this map, so an old run log is checked against the step it meant.
@@ -52,7 +53,7 @@ for (const dir of ["uh", "sh1", "sh2", "sh3", "sh4"]) {
   let files = [];
   try { files = readdirSync(join(SH, dir)); } catch { continue; }
   for (const f of files) {
-    const m = f.match(/^(uh\d+(?:\.\d+)?|mh\d\.\d+[a-z]?)-/i) || (dir === "sh2" && (f.match(/^deal-(d\d)-/) || DEVICE_STEPS[f]));
+    const m = f.match(/^(uh\d+(?:\.\d+)?|mh\d\.\d+[a-z]?)-/i) || (dir === "sh2" && (f.match(/^deal-(d\d)-/) || DEVICE_STEPS[f])) || (dir === "uh" && UH_DEVICES[f]);
     if (!m) continue;
     const text = readFileSync(join(SH, dir, f), "utf8");
     const line = (k) => (text.match(new RegExp(`^${k}:([^\\n]*(?:\\n(?![A-Z][a-z]+:|\\n|#)[^\\n]*)*)`, "m")) || [])[1] || "";
@@ -138,10 +139,10 @@ for (const r of dataRows) {
   // file is skipped rather than flagged.
   const withIds = [...cell("step").matchAll(/\(with ([^)]*)\)/gi)].map((x) => x[1]).join(" ");
   const logged = cell("step").replace(/\([^)]*\)/g, "").split(/:|\b(?:at the|from|feeds|for|after|before|with)\b/i)[0] + " " + withIds;
-  for (const [, h, raw] of logged.matchAll(/\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
+  for (const [, h, raw] of logged.matchAll(/\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
     if (/^d/i.test(raw) && (h || "").toUpperCase() !== "SH2") continue; // a deal label always carries SH2
     let id = raw.toLowerCase();
-    const hk = id.startsWith("uh") ? "" : (h || harness).toLowerCase();
+    const hk = /^(uh|tu)/.test(id) ? "" : (h || harness).toLowerCase();
     if (hk === "sh2" && cell("date") < SH2_OLD_BEFORE) id = oldSh2(id);
     const key = hk ? `${hk} ${id}` : id;
     const s = find(key);

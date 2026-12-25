@@ -22,6 +22,9 @@ CLI, never a write. Status changes go to the intake ledger on the operator's yes
 
 ## B. Client asks not reconciled
 
+This is the light 14 day check. Everything ever asked for, against the live app, is `/trueup`; when
+its `trueup.md` exists, start from its open rows and don't search them again.
+
 Sources, newest first, since the last hygiene log (or 14 days):
 
 - Mailbox: client emails and Zoom clip mails (`outlook_email_search`).
