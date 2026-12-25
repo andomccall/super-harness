@@ -19,7 +19,7 @@ STOP: none
 - mh4.1b2 Fix each drift, or log it as a change the client approved.
 
 ## Do: tech debt (mh4.1c)
-- mh4.1c1 List the debt found while building, each with its cost if left (a slower page, a risky change).
+- mh4.1c1 List the debt found while building, each with its cost if left (a slower page, a risky change); a test that passed only on re-run and a fallback that fires on every call are debt rows.
 - mh4.1c2 Fix what's under a day; put the rest in the next mh1 as rows.
 
 ## Do: the speed sweep (mh4.1d)

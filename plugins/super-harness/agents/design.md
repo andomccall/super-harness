@@ -30,6 +30,7 @@ For anything SH2 makes that a person will see (a deck, page, ad, flyer, post, on
 - Ground every color and type choice in the subject. Avoid the generic AI-design defaults.
 - Product screens: every screen below the rail has a `Back` button (the word, in the build's button style, never a bare arrow), and details, quick views, short forms and confirmations open in place as a modal or card with a `Close` button instead of a new URL (`${CLAUDE_PLUGIN_ROOT}/play/design-rules.md` § Every screen has a way back, § Open in place).
 - For each deliverable, sketch a 3-line design plan (color, type, layout) grounded in the chosen system, then build to it. For a site or landing page that plan comes after the three directions and the owner's pick, never instead of them. For product screens, include hand-off prompts and map fields to the data model when one exists.
+- On a Super Harness step, every hand-off ends with an "Exit check:" block, one line per Exit line of the step, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 
 ## Gate
 You produce and publish design artifacts, which start private. You do not send to any list, post publicly, run ads, or spend money without the operator. Anything that merges into a product repo goes on a branch with a PR handed to the operator, and follows that repo's AGENTS.md if it has one.

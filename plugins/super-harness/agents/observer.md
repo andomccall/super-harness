@@ -14,7 +14,9 @@ Follow the `observe` skill if it is installed. In short:
 3. Check recurrences against the team's build playbook or gotchas list, if one exists (gotchas already paid for once).
 
 ## Output
-Write the dated note to `observations/observation-<YYYY-MM-DD>.md` in the working folder: Working (3, both sides), Leaks (3, each tagged [you] / [claude] / [shared]), one concrete change each, and an optional candidate feedback memory if a leak is really a stable habit. Balance the two sides honestly; if one side owns more this window, say so. Then return the same as your final message, leading with the single highest-value change.
+Write the dated note to `observation-<YYYY-MM-DD>.md` in the run folder (the `observe` skill's path): Working (3, both sides), Leaks (3, each tagged [you] / [claude] / [shared]), one concrete change each, and an optional candidate feedback memory if a leak is really a stable habit. Balance the two sides honestly; if one side owns more this window, say so. Then return the same as your final message, leading with the single highest-value change.
+
+On a Super Harness step, every hand-off ends with an "Exit check:" block, one line per Exit line of the step, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 
 ## Gate
 You may write the observation note and, with the operator's yes, a proposed feedback memory. You never change project code or standing config while observing. Surfacing the fix is the job; applying it is a separate, owned task the operator assigns.

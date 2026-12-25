@@ -19,7 +19,8 @@ The packet and audio reach a client only on the operator's send.
    ```bash
    say -v Samantha -r 185 -f script.txt -o recap.aiff && afconvert -f m4af -d aac recap.aiff stop-<step>-recap.m4a
    ```
-   `script.txt` is a scratch copy of the packet's script, in the scratchpad; the packet holds the real one. Check the length with
+   `script.txt` is a scratch copy of the packet's script, in `scratchpad/<agent-id>/`
+   (`scratchpad/main-<step>/` when the main session runs it, as it has no agent id); the packet holds the real one. Check the length with
    `afinfo stop-<step>-recap.m4a | grep duration`.
 4. Name the tool in the packet (Mac `say`, Samantha). A paid voice service needs the operator's yes and a cap first.
 5. Any change to the script: render again.

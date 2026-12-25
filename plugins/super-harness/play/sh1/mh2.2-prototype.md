@@ -18,6 +18,7 @@ STOP: none
 - mh2.2b2 Strip or swap any personal detail in that sample (names, phones, emails) before it's shown outside the firm.
 - mh2.2b3 Size lists to the real counts, so a 3,000 row list looks like 3,000 rows, not 5.
 - mh2.2b4 Write the prototype link into `design.md` and the Build Hub Designs tab.
+- mh2.2b5 Book the owner's walkthrough on the calendar when the prototype starts, not when it's ready.
 
 ## Output
 - the prototype (a published page), linked from `design.md` § Prototype

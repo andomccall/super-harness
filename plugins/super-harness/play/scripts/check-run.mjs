@@ -7,7 +7,8 @@
 // line is in the Skills cell in backticks; every required checker is in the Checker cell and
 // no named checker's own last verdict is fail and the cell's last verdict is pass; a step `design` writes has both rule 40 skills. A sub-step
 // (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). SH2's deal is `SH2 d1` to `d4`;
-// an SH2 row dated before 2.22.0 is read through sh2/README.md § Old labels. Ids only mentioned in the
+// an SH2 row dated before 2.22.0 is read through sh2/README.md § Old labels. A skill logged "not called", a
+// writer logged as "not `x`", a logged rule 38 miss and "main session wrote" all count as misses. Ids only mentioned in the
 // Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. Prints one line per miss
 // and exits 1, or prints "ok". Every row also carries Start and End clock times (rule 38e); the
 // last lines total agent time, time waiting on a person (STOP rows) and wall clock. --json prints
@@ -24,7 +25,7 @@ const runPath = process.argv.filter((a) => !a.startsWith("--"))[2];
 if (!runPath) { console.error("usage: node scripts/check-run.mjs <run.md>"); process.exit(2); }
 
 const ticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
-const isName = (s) => /^[a-z][a-z0-9:-]*$/.test(s);
+const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s); // a /skill counts too
 // A segment like "`schedule` or `loop`" needs one of them; "(when ...)" or "also" makes it optional.
 const groups = (text) =>
   text.split(/ · |;|,\s*(?=`)/).map((seg) => ({
@@ -122,7 +123,7 @@ if ((C.start < 0 || C.end < 0) && dataRows.some((r) => (C.date >= 0 ? r[C.date] 
 for (const r of dataRows) {
   const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
   if ((/\byes\b/i.test(cell("step") + " " + cell("writer")) || isWait(cell("step"), cell("writer"))) && !/\bre-?run\b/i.test(cell("step"))) continue; // records a STOP's answer or a wait
-  const called = new Set(ticks(cell("skills")));
+  const called = new Set(ticks(cell("skills").replace(/`[^`]+`\s+not called/gi, ""))); // "`x` not called" isn't a call
   const checkedBy = new Set(ticks(cell("checker")));
   const verdicts = cell("checker").match(/\b(pass|fail)\b/gi) || [];
   // A name's own verdict: the last pass or fail between it and the next backticked name.
@@ -149,7 +150,8 @@ for (const r of dataRows) {
     latest.set(key, miss);
     if (!s) { if (withIds.includes(raw)) latest.delete(key); else miss.push(`${at}: no step file for ${key}`); continue; }
     const writer = s.subWriters[id] || s.writer;
-    if (writer && !cell("writer").includes(writer) && !/rule 38 flex/.test(cell("writer")))
+    // "not `scout`" doesn't name the writer, and a logged miss is a miss whoever else the cell names.
+    if (writer && (!cell("writer").replace(/\bnot\s+`[^`]+`/gi, "").includes(writer) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
       miss.push(`${at}: writer should be \`${writer}\` (${s.file}), row says "${cell("writer")}"`);
     for (const g of s.skills) if (!g.optional && !g.any.some((k) => called.has(k)))
       miss.push(`${at}: skill \`${g.any.join("` or `")}\` not called`);

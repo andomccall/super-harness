@@ -9,6 +9,7 @@ then `sh2/README.md`.
 ## Every run
 - Read the index, the run's `run.md` and `objective.md`, the company mod, then the step file you're on.
 - Write only the Output the step file names, in the run folder. Meet its Exit before you call the step done.
+- Every hand-off ends with an "Exit check:" block, one line per Exit line of the step, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 - Every mode starts at UH0.1 and the UH0 discovery core; SH2's own work starts at its add-on, SH2 mh1.0, and runs Sell (mh1), Market (mh2), Train (mh3), Learn (mh4); the deal (SH2 d1 to d4) runs after the mh2.2 STOP. When SH1 also runs, reuse its `scope.md` and `plan.md`; never redo discovery.
 
 ## Words first: you write before `design` draws (rule 46)

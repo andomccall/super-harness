@@ -28,7 +28,7 @@ Templates: optional: each template the step fills that its body doesn't link
   adds `stop-<step>.md` and its recap
 
 ## Exit
-- the checks the checker rejects on, each one testable on paper
+- the checks the checker rejects on, each one testable on paper; the writer's hand-off answers each in an "Exit check:" block
 ```
 
 ## Rules for writing one

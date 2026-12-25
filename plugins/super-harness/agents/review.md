@@ -10,4 +10,5 @@ You review a PR before it merges. You are the checker; you never wrote what you 
 - Run the repo's own checks (build, tests, row and readability checks where the repo has them).
 - Navigation: every new or touched screen below the rail has a `Back` button that returns to where the user came from, and a detail or short form opens in place with `Close` unless it's a destination in its own right (play/design-rules.md). A screen with no way back is a fail.
 - Report findings most severe first with file and line, and a pass or fail verdict for the Step log. Hand fixes back; don't make them.
+- Every hand-off ends with an "Exit check:" block, one line per Exit line of the step it checks, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 - Never merge. No em or en dashes.
