@@ -16,6 +16,7 @@ const M = "trueup.md", S = "trueup/2026-01-05/";
 const PLANTED = [
   ["a merged PR as proof", M, "live 2026-01-05 as manager: file downloads, PR 41", "PR 41 merged", "T-001: done, but Evidence isn't"],
   ["a live claim with no check", S + "app.md", "| T-001 | live |", "| T-001 | preview |", "T-001: done, but no app.md has it live"],
+  ["a feature that broke since", S + "app.md", "| T-004 | not live |", "| T-001 | not live |", "T-001: done, but its newest check"],
   ["a dropped ask", M, "M-001, C-002", "M-001", "C-002 (2026-01-05/calls.md) is in no master row"],
   ["an ask in two rows", M, "| M-002 |", "| M-002, M-001 |", "M-001 is in two master rows"],
   ["a source that isn't there", M, "| C-001 |", "| C-001, C-009 |", "T-003: C-009 is in no sweep file"],

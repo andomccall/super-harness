@@ -12,7 +12,7 @@ description: >-
 
 # /trueup: everything asked for, against what's live
 
-The step: `${CLAUDE_PLUGIN_ROOT}/play/uh/trueup.md` (TU1 to TU9). Read it and run it in order;
+The step: `${CLAUDE_PLUGIN_ROOT}/play/uh/trueup.md` (TU0 to TU9). Read it and run it in order;
 where this file and the step differ, the step wins.
 
 | Typed | Runs |
@@ -90,7 +90,8 @@ The master table in `trueup.md` § Master. Row ids never change between runs:
 Tracked: `yes`, or `no: <the leak>` for a miss. § Outstanding is the same open rows, most
 important first: `| Id | Ask | Who | Asked | Status | Missed? | Fix | Owner |`.
 
-Check it: `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/trueup.mjs <run folder>/trueup.md`. Ship only on "ok".
+Check it: `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/trueup.mjs <run folder>/trueup.md`. Ship on "ok"; only a
+"never read: <lane>" line may stand, and it leads the report.
 
 ## The report
 

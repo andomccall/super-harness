@@ -11,7 +11,7 @@ const OPEN = ["partial", "not live", "outstanding", "unverified", "question"];
 const STATUSES = ["done", ...OPEN, "superseded", "declined"];
 const LANES = { mail: "M", calls: "C", design: "D", record: "R" };
 const VERDICTS = ["live", "partial", "not live", "preview", "not checked"];
-const misses = [], notRead = [];
+const misses = [], notRead = new Map(); // what each lane's newest sweep couldn't read
 const miss = (m) => misses.push(m);
 const blank = (s) => !s || /^(none|n\/a|tbd|-|\?)$/i.test(s);
 const cells = (line) => line.trim().replace(/^\||\|$/g, "").split(/(?<!\\)\|/).map((c) => c.trim().replace(/^`|`$/g, ""));
@@ -32,6 +32,7 @@ const table = (text, letter, width, at) => {
 
 // Every run's sweeps and live checks.
 const found = new Map(), complete = new Set(), live = new Set();
+const last = new Map(); // each row's verdicts in the newest run that checked it
 const root = join(dirname(file), "trueup");
 const runs = existsSync(root) ? readdirSync(root).filter((d) => /^\d{4}-\d{2}-\d{2}(-\d+)?$/.test(d)).sort() : [];
 if (!runs.length) miss("no trueup/<date>/ folder beside the master table");
@@ -41,6 +42,8 @@ for (const run of runs) for (const f of readdirSync(join(root, run)).filter((f) 
     for (const r of table(text, "T", 6, at)) {
       if (!VERDICTS.includes(r[1])) miss(`${at}: ${r[0]} verdict "${r[1]}" isn't one of ${VERDICTS.join(", ")}`);
       if (blank(r[4])) miss(`${at}: ${r[0]} says nothing about what was seen`);
+      if (last.get(r[0])?.run !== run) last.set(r[0], { run, verdicts: [] });
+      last.get(r[0]).verdicts.push(r[1]);
       if (lane === "app" && r[1] === "live") live.add(`${r[0]} ${r[3]} ${r[2].toLowerCase()}`);
     }
     continue;
@@ -53,7 +56,8 @@ for (const run of runs) for (const f of readdirSync(join(root, run)).filter((f) 
   if (!/^Changed at source:\s*none\s*$/m.test(text)) miss(`${at}: no "Changed at source: none" line`);
   const gap = text.match(/^Not read:\s*(\S.*)$/m)?.[1];
   if (!gap) miss(`${at}: no "Not read:" line`);
-  else if (!blank(gap)) notRead.push(`${at}: ${gap}`);
+  else if (!blank(gap)) notRead.set(lane, `${at}: ${gap}`);
+  else notRead.delete(lane);
   if (status === "complete") complete.add(lane);
   for (const r of table(text, LANES[lane], 6, at)) {
     if (found.has(r[0])) miss(`${r[0]} is used twice (${found.get(r[0])} and ${at})`);
@@ -88,6 +92,8 @@ for (const [id, ask, who, asked, from, status, evidence, fix, owner, tracked] of
     if (!m) miss(`${id}: done, but Evidence isn't "live <date> as <role>: ..."`);
     else if (!live.has(`${id} ${m[1]} ${m[2].trim().toLowerCase()}`)) miss(`${id}: done, but no app.md has it live on ${m[1]} as ${m[2].trim()}`);
   }
+  const bad = status === "done" && last.get(id)?.verdicts.find((v) => v !== "live");
+  if (bad) miss(`${id}: done, but its newest check (${last.get(id).run}) says ${bad}`);
   if (!["done", "outstanding", "question"].includes(status) && blank(evidence)) miss(`${id}: ${status} with no evidence`);
   if (status === "superseded") {
     const by = evidence.match(/\bT-\d+\b/)?.[0];
@@ -114,6 +120,6 @@ for (const id of openIds) if (!shown.has(id)) miss(`${id} is open but not in § 
 for (const id of shown) if (!openIds.has(id)) miss(`${id} is in § Outstanding but isn't open in § Master`);
 
 console.log(`${found.size} found, ${master.length} asks: ${STATUSES.filter((s) => count[s]).map((s) => `${count[s]} ${s}`).join(", ")}. ${openIds.size} open, ${missed} of them missed (never tracked).`);
-for (const n of notRead) console.log(`not read, ${n}`);
+for (const n of notRead.values()) console.log(`not read, ${n}`);
 console.log(misses.length ? misses.join("\n") : "ok");
 process.exit(misses.length ? 1 : 0);

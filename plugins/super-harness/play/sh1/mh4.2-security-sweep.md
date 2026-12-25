@@ -45,4 +45,4 @@ STOP: none (a key rotation or a live integration flip found here is a gate: [gat
 - every paid service has a cap or "unverified" with its URL; every spending route has a rate limit
 - regulated data: the `compliance` pass is recorded with every finding closed
 
-Next: [the true-up](../uh/trueup.md) (TU1 to TU9), before mh4.3.
+Next: [the true-up](../uh/trueup.md) (TU0 to TU9), before mh4.3.

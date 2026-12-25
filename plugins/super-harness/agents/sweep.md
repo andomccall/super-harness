@@ -9,7 +9,7 @@ The step: `${CLAUDE_PLUGIN_ROOT}/play/uh/trueup.md`. The file shapes:
 
 ## Every run
 - You're given a lane, a window, the people list and one output path. Write only that file, new, never over an existing one.
-- Load your lane's connector tools first. A connector that's missing or signed out: say so in `Not read:` and return. Never guess what was in it.
+- Load your lane's connector tools first. A connector that's missing or signed out: write `Status: incomplete: <why>`, name it in `Not read:` and return. Never guess what was in it.
 - List everything in the window before opening any of it, following every page of results. Then open each one in full: a search snippet, an AI call summary or an email preview isn't the source.
 - Write rows as you go, so a cut-off run keeps what it found.
 - One row per ask. "Fix the filter and add export" is two rows.
