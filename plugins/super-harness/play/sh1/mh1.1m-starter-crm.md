@@ -22,7 +22,7 @@ STOP: none (it rides in the mh1.3 proposal as its own build, and the client sign
   - a product or trades business: leads, quotes, jobs, customers, reviews
 - mh1.1m3 Write the phase bar: five phases at most, in the client's own words, with what moves a record to each (the firm's own is the sample, [UH0.1](../uh/uh0.1-crm.md)).
 - mh1.1m4 List the fields each record needs from day one, the consent fields included ([outbound compliance](../sh2/outbound-compliance.md)).
-- mh1.1m5 Run [the comms loop](../uh/comms-loop.md) CM.1 to CM.4 for this CRM, into `comms.md`.
+- mh1.1m5 Run [the comms loop](../uh/comms-loop.md) CM.1 to CM.5 for this CRM, into `comms.md`.
 - mh1.1m6 Run the verb sweep on every record: view, search, filter, segment, add, edit, merge duplicates, email, message, export, consent and unsubscribe, delete.
 - mh1.1m7 Name the import: what exists today (a spreadsheet, an inbox, an old tool), the row count, and the one run that brings it in.
 - mh1.1m8 Keep the first version small: one list per record, one detail page, the phase bar, the timeline of calls and emails. List what waits for phase two.

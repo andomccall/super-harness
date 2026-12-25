@@ -12,6 +12,8 @@ Follow the repo `CLAUDE.md` and the global rules in full (identity, writer check
 - `done/`: finished. Append a `## Result` section (step reached, PR, commit, what you saw).
 - `blocked/`: stuck on a human gate. Append `## Blocked` with the gate, whose it is, the one step that clears it.
 
+Calls don't come through this queue when this mini runs the CRM's watcher: each has its own session, waiting for its own `4go`. Leave those alone.
+
 ## Each tick
 
 1. Check `doing/`, else move the oldest file from `todo/` to `doing/`. Queue empty: schedule the next wakeup at 1800s and stop.

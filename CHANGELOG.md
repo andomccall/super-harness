@@ -7,6 +7,7 @@
 - A standalone change stops before code and suggests `/sh1` when it needs a migration, a new permission, an integration, an automation, money, a new surface or many screens. A small one still gets a branch, a PR, `review`, and a look at the live domain.
 - The harness lock is unchanged: a standalone `/4go` doesn't turn it on, a lock already on stays on, and carrying on a run turns it on through that harness's own skill. Rule 51 says so, and a test holds it.
 - Rule 39 has one exception, for a standalone `/4go`: one small, look-only change on one screen, on data that already exists, may go straight to code, and the as-built pass (SH1 mh3.4c) updates the canvas once it's live. Everything bigger, and every change inside a run, still goes design first. `lanes.md`, mh3.4c, `build` and `review` match.
+- The comms loop gets CM.5, Start the build. Every call lands in the CRM first, however it was recorded. The client's own mini watches the CRM for that client's calls and opens one session per call: SH1 mh1 and mh2, one STOP with the design link and one numbered question list, then `4go` takes it live.
 
 ## 2.29.0
 
