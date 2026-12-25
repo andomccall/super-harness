@@ -1,6 +1,8 @@
 import { expect, test } from 'claude-code/testing'
 
-import { commandIn, isShippingMerge, leadMayWrite, rosterName, shellWrites } from '../hooks/lock'
+import {
+  commandIn, handoffCommand, isShippingMerge, leadMayWrite, rosterName, savedScriptWrites, shellWrites,
+} from '../hooks/lock'
 
 const AGENTS = [
   { id: 'scout1', type: 'super-harness:scout' },
@@ -14,6 +16,7 @@ const engine = (on: any, ran: string[], cwd = '/repo', files: Record<string, str
   on('session.cwd', () => ({ value: cwd }))
   on('agent.list', () => ({ value: AGENTS }))
   on('agent.spawn', () => ({ model: 'm', agentId: 'new' }))
+  on('env.get', () => ({ value: '/Users/me' }))
   on('ui.toast', () => ({ value: undefined }))
   on('fs.read', (_: unknown, e: any) => {
     const text = files[e.path]
@@ -33,10 +36,21 @@ test('the words that turn it on', async () => {
     '/SH1', '/sh1 mh1-mh2', '/super-harness:sh2', 'uhgo', 'SHgo', 'run the UH', 'push SH1 to mh2',
     'grab all recent emails and pull in docs / updates to crm and Kaynas + trevors /zgo and /sh1 on all',
     'pull them into production, use the super harness',
+    'take the items from the state mint crm and pull them into production through the super harness',
+    'Run this concept through my super harness (discovery first)', 'APPLY THE SUPER HARNESS', 'can you run SH1 on this?',
+    'make a new project. SHgo I have admin access', 'grab the emails, /zgo and /sh1 on all', 'Yes, run SH1 mh4',
+    'Use SH1 on this repo', 'do sh1 mh1', 'SH1 mh2', 'SH1 go', '`/sh1`', 'use super-harness', 'run UH0 for acme',
+    'run the true-up', "don't stop, /sh2 on the rest", '/sh1 what is left?',
   ]) expect(commandIn(t) !== undefined).toBe(true)
   for (const t of [
     'fix the button', 'how up to date is the super harness', 'see play/sh1/README.md', 'docs/uh/x.md',
     '<pasted_content id="1">/sh1</pasted_content> what is this',
+    "don't use the super harness for this, just fix the button", 'no need to run the super harness here',
+    'if i say run UH0 on acme, what happens?', 'is there a shorthand command to run the uh on each device?',
+    'send the other session the uhgo handoff', 'organizes it for the SHgo.', 'Run the super-harness:hygiene skill, report only',
+    'I finish the book, then I\'ll run the UH on my business',
+    'how do I use the super harness?', 'what does /sh1 do?', 'what is uhgo', 'push the super harness PR',
+    'can you take a look at the super harness readme', 'use sh4 key for the mini', 'do not run /sh1 yet',
   ]) expect(commandIn(t)).toBe(undefined)
 })
 
@@ -59,6 +73,29 @@ test('what a shell command writes', async () => {
   expect(shellWrites("cd /tmp/x && ls; cd /repo && echo a > docs/scope.md")).toEqual(['/repo/docs/scope.md'])
   expect(shellWrites("python3 - <<'E'\np='src/a.ts'\nopen(p,'w').write('x')\nE")).toEqual(['src/a.ts'])
   expect(shellWrites("python3 -c \"open(sys.argv[1],'w').write('x')\" run.md")).toEqual(['a file the script names itself'])
+  // Forms the first review got past the lock.
+  const held = (c: string) => shellWrites(c).filter(p => !leadMayWrite(p)).length > 0
+  for (const c of [
+    '(cd /tmp/x && ls) && echo x > docs/scope.md', 'cd /tmp/x; cd - ; echo x > docs/scope.md',
+    'rsync -a /tmp/x/ docs/', "sed --in-place 's/a/b/' src/a.ts", "bash <<'E'\necho x > docs/scope.md\nE",
+    "bash -c 'echo x > docs/scope.md'", 'ssh -o BatchMode=yes host "cat > docs/scope.md"',
+    "python3 - <<'E'\n(P/'scope.md').write_text('x')\nE", "python3 -c \"shutil.copy('/tmp/a','docs/a.md')\"",
+    "python3 -c \"open('src/a.ts', encoding='utf8', mode='w')\"", 'curl -o docs/a.html https://x.co', '/bin/cp /tmp/a docs/a.md',
+    'touch docs/a.md', 'npx prettier --write src', 'git checkout other -- docs/scope.md',
+    "find src -name '*.ts' -exec sed -i s/a/b/ {} +", 'mv docs/a.md run.md', "sed -i '' s/a/b/ src/a.ts run.md",
+    'cat x &> docs/a.md', 'git apply x.patch',
+  ]) expect(held(c) ? '' : c).toBe('')
+  for (const c of [
+    '[[ $a > 3 ]] && echo y', 'if (( a > 3 )); then echo y; fi', 'echo x > $TMPDIR/a', 'D=$(mktemp -d); echo x > $D/a',
+    'cp docs/a.md /tmp', 'mv docs/old/run.md docs/archive/', 'git apply --check x.patch', `grep -rn 'open("x", "w")' src`,
+    'ln -s /repo/node_modules web/node_modules', "sed -i '' -e 's/a/b/' -e 's/c/d/' /tmp/x/config.toml",
+    'npm run dev > dev.log 2>&1 &', "python3 -c \"open(os.path.expanduser('~/x/run.md'),'w').write('x')\"",
+    'mv ~/.claude/agents/scout.md ~/.claude/spares/', 'ssh host "cat run.md"', 'git commit -m "a > b"', 'scp a.md host:docs/',
+    'node play/scripts/check-run.mjs docs/run.md', 'cat <<EOF\na > b\nEOF',
+  ]) expect(held(c) ? c : '').toBe('')
+  expect(savedScriptWrites('/tmp/w.py', "open('docs/scope.md','w').write('x')")).toEqual(['docs/scope.md'])
+  expect(savedScriptWrites('/tmp/w.sh', 'echo x > docs/scope.md')).toEqual(['docs/scope.md'])
+  expect(savedScriptWrites('/tmp/w.md', 'echo x > docs/scope.md')).toEqual([])
   for (const c of [
     'git log --oneline 2>&1 | head', 'grep -rn "a > b" src', "awk '$1 > 3' f",
     'node x.mjs run.md 2>/dev/null | tail -3', 'git diff main...HEAD', 'npm test && git push',
@@ -75,13 +112,27 @@ test('names, lead files and merges', async () => {
     'docs/clients/a/run.md', 'STATUS.md', 'docs/stop-mh1.3.md', '/private/tmp/x/a.md',
     '/Users/x/.claude/projects/p/memory/a.md',
   ]) expect(leadMayWrite(p)).toBe(true)
-  for (const p of ['docs/scope.md', 'src/run.ts', '/tmp/../Users/x/scope.md', 'CALL-NOTES.md', 'docs/prerun.md']) {
+  for (const p of [
+    'docs/sh/acme.md', 'client.env', 'mini/client-names.txt', 'scratchpad/main-mh1.3/script.txt', 'docs/clients/a/logo.svg',
+    'docs/clients/a/sh4/health.md',
+  ]) expect(leadMayWrite(p)).toBe(true)
+  for (const p of ['src/stop-sign.tsx', 'src/handoff.ts', 'docs/scope.md', 'src/run.ts', '/tmp/../Users/x/scope.md', 'CALL-NOTES.md', 'docs/prerun.md']) {
     expect(leadMayWrite(p)).toBe(false)
   }
   expect(isShippingMerge('gh pr merge 12 --merge')).toBe(true)
   expect(isShippingMerge('git -C x merge --no-ff feature')).toBe(true)
   expect(isShippingMerge('git fetch && git merge origin/main')).toBe(false)
-  expect(isShippingMerge('git merge-base a b')).toBe(false)
+  for (const c of ['git push origin HEAD:main', 'gh api repos/x/y/pulls/5/merge -X PUT', 'git merge origin/main-feature']) {
+    expect(isShippingMerge(c) ? '' : c).toBe('')
+  }
+  for (const c of [
+    'git merge-base a b', 'git commit -m "fix merge order"', 'git merge main', 'git merge --no-edit main',
+    'git merge -q origin/main 2>&1 | tail -3', 'git add STATUS.md && git commit -m claim && git push origin HEAD:main',
+    'git merge upstream/main', 'git log --grep merge foo', 'git merge --abort', 'git push -u origin feature',
+  ]) expect(isShippingMerge(c) ? c : '').toBe('')
+  expect(handoffCommand('Handoff. Command typed: /sh1 mh1-mh4. Carry on at SH1 mh2.1.')).toBe('/sh1')
+  expect(handoffCommand('send the other session the uhgo handoff')).toBe(undefined)
+  expect(handoffCommand('New rules: /trueup now runs by itself')).toBe(undefined)
 })
 
 test('off: an ordinary session is left alone', async ($, on) => {
@@ -148,6 +199,10 @@ test('no merge before a checker has run', async ($, on) => {
   await spawn('super-harness:review')
   await $.tool.call(merge)
   expect(ran).toEqual(['Bash'])
+  // New code after the check needs a new check.
+  await spawn('super-harness:build')
+  await $.tool.call(merge)
+  expect(ran).toEqual(['Bash'])
 })
 
 test('only the person lifts it', async ($, on) => {
@@ -189,4 +244,42 @@ test('a lock that cannot turn on refuses the command, never runs it unlocked', a
   const answer = await $.prompt.submit(typed('/sh1'))
   expect(answer.drop).toMatch(/harness lock/i)
   expect(entered).toBe(false)
+})
+
+test('a handoff from the session before turns it on', async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran)
+  passPrompts(on)
+  await $.prompt.submit(typed('Handoff. Command typed: /sh1 mh1-mh4. Carry on at SH1 mh2.1.', 'coordinator'))
+  await $.tool.call({ tool: 'Write', file_path: '/repo/docs/scope.md', content: 'x' })
+  expect(ran).toEqual([])
+})
+
+test('a lock that cannot be read leaves an ordinary session alone', async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran)
+  on('state.get', () => ({ deny: 'refused' }) as any)
+  await $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x' })
+  await $.tool.call({ tool: 'Bash', command: 'echo x > src/a.ts' })
+  expect(ran).toEqual(['Write', 'Bash'])
+})
+
+test('a harness skill does not load when the lock cannot turn on', async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran)
+  on('state.set', () => ({ deny: 'refused' }) as any)
+  await $.tool.call({ tool: 'Skill', skill: 'super-harness:sh1' })
+  await $.tool.call({ tool: 'Skill', skill: 'design:ux-copy' })
+  expect(ran).toEqual(['Skill'])
+})
+
+test('a script saved to scratch to write a step file is refused, and scratch as the folder is not', async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran, '/private/tmp/work')
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  await $.tool.call({ tool: 'Write', file_path: '/tmp/w.py', content: "open('/repo/docs/scope.md','w').write('x')" })
+  expect(ran).toEqual([])
+  await $.tool.call({ tool: 'Bash', command: 'echo x > a.txt' })
+  expect(ran).toEqual(['Bash'])
 })

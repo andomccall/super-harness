@@ -22,7 +22,9 @@ export type HarnessLock = {
   by: string
   /** Play agents started since, by name. */
   agents: Record<string, number>
-  /** Writes refused since. */
+  /** A checker has started since the last agent that writes code. */
+  checked: boolean
+  /** Writes and merges refused since. */
   blocked: number
 }
 

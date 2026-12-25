@@ -2,10 +2,12 @@
 
 ## 2.29.0
 
-- The harness lock (rule 51, `hooks/lock.ts`). A harness command turns it on for the session, in any case (`/SH1` too). From then on the main session can't write a step's files, with a tool or in the shell, and neither can a `general-purpose` helper or a fork: only the play's own agents can, the project's own `.claude/agents` of the same names included. The refusal names the agents to spawn. Nothing merges before a checker agent has run in the session. If the lock can't turn on, the command is refused, never run unlocked.
+- The harness lock (rule 51, `hooks/lock.ts`). A harness command turns it on for the session, in any case (`/SH1` too), and so does a rule 49 handoff that names one. A question about the harness, or "don't use it", doesn't. From then on the main session can't write a step's files, with a tool or in the shell, and neither can a `general-purpose` helper or a fork: only the play's own agents can, the project's own `.claude/agents` of the same names included. The refusal names the registry and the agents to spawn. If the lock can't turn on, the command is refused, never run unlocked. With no harness command, a session is untouched.
+- The lead keeps the run's records and the files of the steps the play gives to the session (UH0.1, the client mini, SH4 mh1.4 and mh4.4); rule 51 lists them.
+- Nothing merges to main before a checker agent has started since the last `build` or `db` agent. It counts a start, not a pass: the Step log still holds the verdict.
 - Only the person lifts it, with `/harness-off`. `/harness-status` and a notice after each answer show which agents ran and how many writes were refused. The harness's own repo is exempt, so the play can be maintained.
 - Rule 38's flex (a Pilot push, or the firm's own run) now needs that `/harness-off` first.
-- What it can't see: a shell command that hides its write, a file written through a connector, and whether an agent called its skills. `check-run.mjs` still checks the skills from the Step log.
+- What it can't see: a shell command that hides its write, a script that was already on disk, a file written through a connector, and whether an agent called its skills. `check-run.mjs` still checks the skills from the Step log.
 
 ## 2.28.0
 
