@@ -53,6 +53,7 @@ STOP: none; gates: every access grant, and every invite sent to a person ([../ga
 | `/sh1 mh1.3` | runs through step mh1.3, then stops | after mh1.3 |
 | `/sh2`, `/sh3`, `/sh4` | the same grammar for Sales and marketing, Team and scale, Retain and expand | as above |
 | `/team` | runs this step: a new person, a new seat, someone leaving | every gate |
+| `/trueup` | the true-up: every ask from mail, calls, design and the scope against the live app, with a fix for each one open or missed; `/sh1` runs it by itself after SH1 mh4.2 | the outstanding table, before anything is built |
 | `/hygiene` | the hygiene audit | its decision list |
 
 A command never runs past a STOP without the person's yes, and never past a gate. Labels follow

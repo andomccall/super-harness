@@ -38,6 +38,7 @@ design plugin's accessibility-review and design-critique; check a run with
 | `/sh1 mh2` | runs SH1 through the end of mh2 (the design freeze), then stops | the end of mh2 |
 | `/sh1 mh1-mh2`, `/sh1 mh1.3` | a range from mh1, or through one step | the named end |
 | `/team` | team setup: the owner first, a new person, someone leaving | every gate |
+| `/trueup` | everything the client asked for against the live app: done, outstanding, missed, and the fix | the outstanding table, before anything is built |
 Full card: `${CLAUDE_PLUGIN_ROOT}/play/uh/team-setup.md`.
 
 ## Step order

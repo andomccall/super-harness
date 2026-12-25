@@ -60,5 +60,8 @@ The mh1.1 letters a to d now live in UH0 discovery and UH0.7 (label map: [glossa
 | mh3.1 to mh3.4 | per [gates](../gates.md) | says yes to a gated action |
 | mh4.4 | the builder | approves the new rules |
 
+Between mh4.2 and mh4.3, every build runs [the true-up](../uh/trueup.md) (TU): every ask from mail, calls,
+design and the scope, checked against the live app. `/trueup` runs it any other time.
+
 Every STOP ships a recap ([stop recap](../uh/stop-recap.md)). A STOP is skipped only with one
 line in the run's `overrides.md` ([overrides](../uh/overrides.md)). No code before mh1.4; design (mh2) is not code and runs before it.

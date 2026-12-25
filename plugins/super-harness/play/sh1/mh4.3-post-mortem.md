@@ -2,17 +2,18 @@
 
 Serves: the long term line in `objective.md`. Reads the run against its own objective lines and costs, so the next
 build for this client reaches its 90 day line faster and the play stops relearning the same lesson.
-Runs in: every mode with SH1. Entry: mh4.2 done.
+Runs in: every mode with SH1. Entry: mh4.2 done, and this build's true-up written ([trueup](../uh/trueup.md): `trueup.md`, its script "ok", every lane read or an `overrides.md` line for the one that wasn't).
 Agent: writer `observer` · checker `critic`, and `ledger` on what it cost
 Skills: `observe`
 STOP: none (the builder approves rules at mh4.4)
 
 ## Input
 - `run.md`, `objective.md`, `plan.md`, `walkthrough.md`, `live-vs-design.md`, `sweep.md`,
-  `security.md`, the repo's git log and PRs, the session transcripts, the feedback memories
+  `security.md`, `trueup.md` (§ Outstanding, § Leaks), the repo's git log and PRs, the session transcripts, the feedback memories
 
 ## Do: what broke (mh4.3a)
 - mh4.3a1 List every incident, revert, failed deploy and verb missed live, each with its date and source.
+- mh4.3a1b List every ask the true-up marked missed, each with its leak.
 - mh4.3a2 Name the root cause of each in one line: which step should have caught it.
 
 ## Do: what it cost (mh4.3b)
@@ -32,6 +33,7 @@ STOP: none (the builder approves rules at mh4.4)
 
 ## Exit
 - every incident has a date, a source and the step that should have caught it
+- every missed ask in `trueup.md` is in § What broke with its leak
 - every number ties to a source (`ledger`): git dates, billing pages, the change log
 - the objective section reads each line today against its baseline
 - every learned twice item names why the existing rule didn't hold
