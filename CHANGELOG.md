@@ -13,7 +13,7 @@
   - SH1 mh4.4 stays open until every approved change names the plugin version it shipped in (or its commit, for a mod or a repo's own agent file).
   - A price, pay or task rule still open at the contract is never decided by its default: its epic waits for the owner's own sheet and the next one goes first (UH0.6j, rule 14).
   - `goals` names the person who uses each task in week one; with no name, it goes on the cut list.
-  - SH1 mh1.2a2: the smallest release that gets the 90 day line's users signed in and working goes first, and no other app or site starts until they are. The SH2 launch waits for the same thing, not only for the system to be live (SH1 mh1.1l4, UH0.3 § The order, SH2 mh2.3 Entry). This replaces "system first, site work after"; the plan template and the mh1.2 Exit match.
+  - SH1 mh1.2a2: the smallest release that gets the 90 day line's users signed in and working goes first, and no other app or site starts until they are. The SH2 launch waits for the same thing; when those users only come from the launch, it waits for the system to be live instead (SH1 mh1.1l4, UH0.3 § The order, SH2 mh2.3 Entry). This replaces "system first, site work after"; the plan template and the mh1.2 Exit match.
   - The owner opens one full record and each main list in the prototype at the walkthrough, before the freeze (mh2.3b1), and the walkthrough is booked when the prototype starts (mh2.2b5).
   - Every list uses the build's one shared table, made first; a page never styles its own rows (mh3.1a5).
   - No outside service is wired until its account, key and spend cap exist and one real call has worked (mh3.1a9). Rule 6 now says the cap comes before the wiring.

@@ -44,7 +44,8 @@ SH4 Retain and expand has no add-on and no proposal of its own; where it starts 
 5. SH3's post-signature part after signing: the addendum (SH3 mh1.0d) and SH3 mh1. Its add-on
    (SH3 mh1.0a) already ran in UH0 discovery.
 6. SH1 mh3, SH2 mh2.3 and mh2.4 with SH2 mh3 Train beside them, SH3 mh2. When SH1 runs, SH2 mh2.3
-   waits until the first release's users are signed in and working (SH1 mh1.1l4).
+   waits until the first release's users are signed in and working; when those users
+   only come from the launch, it waits for the system to be live instead (SH1 mh1.1l4).
 7. Each closes its own mh4.
 8. SH4 when it's in the mode: mh1 from the first live delivery, mh2 monthly beside each harness's mh4; SH4 mh3.4 opens the next run at UH0.0.
 
