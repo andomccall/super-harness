@@ -22,18 +22,19 @@ Take the first that fits, and say it back in one line with what's going live. Do
 |---|---|---|
 | a super harness run, active and paused at a STOP | that STOP is approved | § At a STOP |
 | an active run, not at a STOP | keep going, no check-ins | the harness's own command (`sh1`) from its next step to its next STOP, with its epics, agents and Step log |
-| questions waiting, no run | yes to each, as asked | § Questions |
-| a change named in the message, no run | build it and ship it | § A standalone change |
-| unfinished work from this session, no run | finish it and ship it | § A standalone change, from its stage |
+| questions waiting, no active run | yes to each, as asked | § Questions |
+| a change named in the message, no active run | build it and ship it | § A standalone change |
+| unfinished work from this session, no active run | finish it and ship it | § A standalone change, from its stage |
+| a bare `/4go`, and an open STOP this session never showed | nothing is approved yet | show that packet, then wait |
 | none of these | nothing to ship | ask what to take live |
 
-A run is active when this session is running it, or the repo's `run.md` has an open STOP or a next
-step. It always comes first, whatever else the message says. A change named inside a run ("looks
-good, make the header green /4go") wasn't in what was shown: draw it on the canvas version (SH1
-mh2.1a0), show it again, and keep the STOP open until that version has its yes. No code before it.
+A run is active only when this session ran it or was handed it (rule 49), and then it comes first. A
+change named inside it ("looks good, make the header green /4go") wasn't in what was shown: draw it
+(SH1 mh2.1a0), show it again, and keep the STOP open until that version has its yes. No code before it.
+An open run in the repo's `run.md` that isn't this session's doesn't hold up a named change: that's
+standalone. If it touches something that run is changing, say so in one line before starting.
 
-`/4go all`: everything in flight in this session, each item by its own case. List the items first.
-Another session's branch isn't yours to ship.
+`/4go all`: everything in flight in this session, each item by its own case. List the items first. Another session's branch isn't yours to ship.
 
 ## What the yes covers
 
@@ -56,7 +57,7 @@ Another session's branch isn't yours to ship.
    next STOP. The harness's rules, agents, log and lock (rule 51) all apply.
 4. The yes takes the STOP packet's defaults, as § Questions does. It ships what was
    shown. A fix the person asks for, or an item the packet missed, is made and shown again first. On a
-   run a call started, the items are already approved (CM.4b1): never ask for that again.
+   run from a call the operator was on, items they didn't hold are approved (CM.4b1): don't ask again.
 5. The next STOP is a new yes. An unsigned contract (SH1 mh1.4) still comes before any code, a
    price for new work still needs its own answer, and every gate holds, whatever the brief says.
 6. Only the person's own typed `4go` is a yes. One already logged with its date and its STOP carries
@@ -95,6 +96,4 @@ How each stage is done: `${CLAUDE_PLUGIN_ROOT}/play/sh1/` mh3.1 to mh3.4. Skip o
 
 ## Report
 
-As N/4, with the PR, the live URL and what was seen there. Never say live until you've seen it live.
-A login in the way: "Merge (3/4), not seen live", first line, with the one step that would check it.
-Stopped early: the stage reached, the exact step, and whose yes it waits on.
+As N/4, with the PR, the live URL and what was seen there. Never say live until you've seen it live. A login in the way: "Merge (3/4), not seen live", first line, with the one step that would check it. Stopped early: the stage reached, the exact step, and whose yes it waits on.
