@@ -1443,9 +1443,12 @@ mh1 to mh4: a mini harness. mh2.3 is mini 2, step 3.
 SH: the super harness, all four in the ring.
 mhNgo: run that mini to its end, no check ins. mh3go means take it live.
 SHgo: run the whole ring, from the brand and three design directions to live. Stops only at the STOPs and the gates.
-/uh, /sh1 to /sh4, /team, /hygiene: the command card, the same for everyone who runs the agent (<a href="#team">Team setup</a>). /sh1 is SHgo for SH1; /sh1 mh2 stops at the end of mh2.
+/uh, /sh1 to /sh4, /4go, /team, /hygiene: the command card, the same for everyone who runs the agent (<a href="#team">Team setup</a>). /sh1 is SHgo for SH1; /sh1 mh2 stops at the end of mh2.
 Ship stage: where a change stands, reported as N/4. 0 Discovery, scope, design. 1 Branch, local. 2 Push, on GitHub. 3 Merge, in main. 4 Deploy, live on the domain.
-4go: take the work to ship stage 4 with no check in per stage. STOPs and gates still hold.
+/4go (or 4go): take what you're working on live, ship stage 4, with no check in per stage. STOPs and gates still hold, and your yes covers only what you were shown.
+/4go on its own: a small change from idea to live, without running SH1. "I want a back button on this page in the top left corner /4go".
+/4go after the mh2 STOP: the designs are approved, so mh3 runs. "Change the background color to crème on every table across the app /sh1", then after the STOP, "/4go all". All means everything in flight.
+/4go after a list of questions: yes to all of them, keep moving. /sh1 mh3 carries on a super harness; /4go doesn't need one running.
 uhgo: scan the machine and the repo, then run only the steps that are owed or due.
 LO: leave open, an answer to a question (rule 48). It stays on the open questions list, and the epic can't close until it's answered or gets a DQ.
 DQ: delete question. It's dropped, logged with the date, and the agent builds without it.
@@ -2120,6 +2123,8 @@ The same for everyone who runs the agent. It goes in the client repo's AGENTS.md
   /sh1 mh1-mh2           the same, from mh1 (steps already passed aren't rerun) the end of mh2
   /sh1 mh1.3             runs through step mh1.3, then stops                    after mh1.3
   /sh2, /sh3, /sh4       the same grammar for SH2, SH3 and SH4                  as above
+  /4go                   takes the work in hand live: a small change, or the    every gate, the next STOP,
+                         approved designs after the mh2 STOP                    or a change too big for it
   /team                  this page: a new person, a new seat, someone leaving   every gate
   /hygiene               the hygiene audit                                      its decision list</pre></div>
 <pre class="w">
