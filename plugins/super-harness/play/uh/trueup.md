@@ -33,7 +33,7 @@ STOP: none; gates: anything sent to the client, and every gate a fix hits when i
 - TU5a Put every `question` row, and every row outside the signed scope, in `run.md` § Open questions, asked in one numbered batch with a default each ([rules 14 and 48](../rules.md)); `trueup.md` § Questions lists their T ids. With no `run.md`, § Questions holds them.
 - TU6 Mark each open row tracked or missed. Missed: no ledger row, queue item, PR or open question held it before this run. For each miss name the leak: the step, agent or route that should have caught it.
 - TU6a For each leak write one change that stops the repeat, as a diff to the file that loads for this repo: an agent, a skill, the company mod, or a capture route ([comms loop](comms-loop.md)). A change that holds for every company goes through `sh-propose`, with no client names. The client can read these files: name the step that leaked, never a person.
-- TU7 Run `play/scripts/trueup.mjs` on the master table; fix until it prints "ok". The one line that may stand is "never read: <lane>", reported first in TU9.
+- TU7 Run `play/scripts/trueup.mjs` on the master table; fix until it prints "ok". Two lines may stand, reported first in TU9: "never read: <lane>", and "code not read whole", which keeps the last whole list of PRs and branches.
 - TU8 Spawn a second, fresh `sweep` to repeat the live check on ten done rows (all, when fewer), given only the asks and roles, never the first notes; it writes `recheck.md`. `review` compares it with `app.md` and the PRs and gives the verdict. `critic` checks the rest. A fail goes back to the writer, then a re-check. Run `trueup.mjs` again once `recheck.md` is written.
 - TU9 Report the outstanding table first, then the orphaned PRs and branches with their recommendations, the counts, the questions and what couldn't be read. On the builder's yes, put the fixes in the build queue (or `plan.md`). A Pilot push starts at SH1 mh2.1a0. A Full ring item starts at SH1 mh1 and, when this run is at mh4, waits for mh4.4 to close or an `overrides.md` line ([rule 28](../rules.md)). A row outside the signed scope gets its price first. The leak changes ride in the SH1 mh4.4 STOP, or are approved here when mh4.4 has closed. A true-up never closes a PR or deletes a branch on its own: the builder says yes to each by number. Log the whole true-up as one TU row in `run.md` § Step log.
 
@@ -42,7 +42,7 @@ STOP: none; gates: anything sent to the client, and every gate a fix hits when i
 - `trueup/<date>/` (`<date>-2` for a second run that day, never overwritten): one sweep file per lane read (mail, calls, design, record, code), `app.md` and `recheck.md`, as the `trueup` skill shapes them
 
 ## Exit
-- `trueup.mjs` prints "ok", or only "never read" lines: every sweep row lands in exactly one master row, every row has its status's proof, and § Outstanding matches the open rows
+- `trueup.mjs` prints "ok", or only "never read" and "code not read whole" lines: every sweep row lands in exactly one master row, every row has its status's proof, and § Outstanding matches the open rows
 - every lane has a completed read in some run; before SH1 mh4.3, one that doesn't has an `overrides.md` line
 - § Coverage names each lane's window, its count read and everything not read
 - every open PR and unmerged branch in the newest `code.md` is in § Open code once, tied to an ask or `orphaned`, with a recommendation and why; none was closed or deleted

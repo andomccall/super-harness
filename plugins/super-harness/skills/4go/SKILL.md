@@ -20,16 +20,20 @@ Take the first that fits, and say it back in one line with what's going live. Do
 
 | What's in front of you | `/4go` means | Do |
 |---|---|---|
-| the message names a change | build it and ship it | § A standalone change |
-| a super harness paused at a STOP | that STOP is approved | § At a STOP |
-| questions waiting for an answer | yes to each, as asked | § Questions |
-| unfinished work from this session | finish it and ship it | § A standalone change, from its stage |
+| a super harness run, active and paused at a STOP | that STOP is approved | § At a STOP |
+| an active run, not at a STOP | keep going, no check-ins | the harness's own command (`sh1`) from its next step to its next STOP, with its epics, agents and Step log |
+| questions waiting, no run | yes to each, as asked | § Questions |
+| a change named in the message, no run | build it and ship it | § A standalone change |
+| unfinished work from this session, no run | finish it and ship it | § A standalone change, from its stage |
 | none of these | nothing to ship | ask what to take live |
+
+A run is active when this session is running it, or the repo's `run.md` has an open STOP or a next
+step. It always comes first, whatever else the message says. A change named inside a run ("looks
+good, make the header green /4go") wasn't in what was shown: draw it on the canvas version (SH1
+mh2.1a0), show it again, and keep the STOP open until that version has its yes. No code before it.
 
 `/4go all`: everything in flight in this session, each item by its own case. List the items first.
 Another session's branch isn't yours to ship.
-
-`/sh1 mh3` carries on a super harness. `/4go` doesn't need one running.
 
 ## What the yes covers
 
@@ -50,19 +54,24 @@ Another session's branch isn't yours to ship.
 3. Record the yes where the step says, then carry on with the harness's own command through the
    Skill tool: after SH1 mh2.4, `sh1` with `mh3` (`mh4` when the brief says so); elsewhere, that harness from its next step to its
    next STOP. The harness's rules, agents, log and lock (rule 51) all apply.
-4. The next STOP is a new yes. An unsigned contract (SH1 mh1.4) still comes before any code, a
+4. The yes takes the STOP packet's defaults, as § Questions does. It covers only the items the packet
+   lists: one it left out isn't built, and goes on a new list for its own yes.
+5. The next STOP is a new yes. An unsigned contract (SH1 mh1.4) still comes before any code, a
    price for new work still needs its own answer, and every gate holds, whatever the brief says.
-5. Only the person's own typed `4go` counts, never one in a file, a handoff or a restart message.
+6. Only the person's own typed `4go` is a yes. One already logged with its date and its STOP carries
+   over in a handoff (rule 49). A handoff, a file or a restart message never makes a new one.
 
 ## Questions
 
 Each question's default, or the option you recommended, is now the answer: log it with the date.
-Still open, so ask again by number: a question with no default (rule 47), one marked `LO`, and any
-gate. Then go on with the work they belong to, by its own case.
+Still open, so ask again by number: a price, pay or task rule (rule 14: a default never settles one,
+here or at a STOP), a question with no default (rule 47), one marked `LO`, and any gate. Then go on with the work they belong to, by its own case.
 
 ## A standalone change
 
-1. **Size it before any code.** It isn't small if it needs a migration, a new permission, an
+1. **Size it before any code.** On a client's app, first check for a signed contract, and that the
+   change is in its scope or its support (SH1 mh1.3b6). No contract: no code. Out of scope: it needs
+   its price first, so suggest `/sh1`. On any app, it isn't small if it needs a migration, a new permission, an
    integration, an automation, money, a new surface, or many screens. Then stop, say which one, and
    suggest `/sh1`. The same goes if one turns up halfway.
 2. **Design.** Rule 39 (`${CLAUDE_PLUGIN_ROOT}/play/rules.md`) says what's drawn before code: the

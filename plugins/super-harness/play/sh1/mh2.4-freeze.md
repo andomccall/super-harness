@@ -5,7 +5,7 @@ Serves: both lines in `objective.md`. Fixes the target and the speed numbers mh3
 Runs in: every mode with SH1. Entry: mh2.3 done, every change folded in.
 Agent: writer `design` (mh2.4d: `scout`) · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; on mh2.4d also `ledger` and `compliance`
 Skills: `recap` · `speed-test` (to set the budget's baseline)
-STOP: the client signs off the frozen design
+STOP: the client signs off the frozen design (or the operator's `4go`, when the firm owner set it so: [gates](../gates.md))
 
 ## Input
 - the canvas and prototype (`design.md`), `walkthrough.md`, [design rules](../design-rules.md)

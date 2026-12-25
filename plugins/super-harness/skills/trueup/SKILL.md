@@ -105,7 +105,7 @@ Tracked: `yes`, or `no: <the leak>` for a miss. § Outstanding is the same open 
 important first: `| Id | Ask | Who | Asked | Status | Missed? | Fix | Owner |`.
 
 Check it: `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/trueup.mjs <run folder>/trueup.md`. Ship on "ok"; only a
-"never read: <lane>" line may stand, and it leads the report.
+"never read: <lane>" or "code not read whole" line may stand, and it leads the report.
 
 ## The report
 
