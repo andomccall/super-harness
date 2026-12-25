@@ -23,7 +23,7 @@ STOP: the client signs off the frozen design (or the operator's `4go`, when the 
 
 ## Do: the sign off (mh2.4c)
 - mh2.4c1 Write the freeze date and the canvas version into `design.md`.
-- mh2.4c2 Send the STOP recap ([stop recap](../uh/stop-recap.md)).
+- mh2.4c2 Send the STOP recap ([stop recap](../uh/stop-recap.md)). The packet shows everything about to ship: a screen, or for an item with no screen, a plain line on what changes and how it's tested.
 - mh2.4c3 Record the client's sign off: who, the date, in their words. When the firm owner made the operator's `4go` the yes ([gates](../gates.md)), record that instead, with the brief or line that says so, never as the client's words.
 
 

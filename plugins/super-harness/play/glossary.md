@@ -40,7 +40,7 @@ Old numbered lines became letters in order: `mh1.1a3` is `UH0.4c`, `mh1.1b12` is
 SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 
 ## The comms loop
-`CM.1` Capture, `CM.2` Ingest, `CM.3` Parse, `CM.4` Push or pause, `CM.5` Start the build, each with sub-steps (`CM.4b`): [uh/comms-loop.md](uh/comms-loop.md). Push: filed on its own, low risk. Pause: held in a review queue for a person's yes. Start the build: the client's mini watches the CRM and opens one session per call, which runs SH1 mh1 and mh2, STOPs once, and goes live on `4go`.
+`CM.1` Capture, `CM.2` Ingest, `CM.3` Parse, `CM.4` Push or pause, `CM.5` Start the build, each with sub-steps (`CM.4b`): [uh/comms-loop.md](uh/comms-loop.md). Push: filed on its own, low risk. Pause: held in a review queue for a person's yes. Work agreed on a call the operator was on is approved unless they said to hold it; a held item goes on a concept epic. Start the build: the client's mini watches the CRM and opens one session per call, which runs SH1 mh1 and mh2, STOPs once, and goes live on `4go`.
 
 ## The feedback loop
 `FB1` to `FB10`: [uh/feedback-loop.md](uh/feedback-loop.md). Statuses the user sees: Submitted, Viewed, In progress, Answered, Done.

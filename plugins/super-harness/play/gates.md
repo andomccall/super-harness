@@ -19,6 +19,9 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 | SH3 | the STOPs in [sh3/README.md](sh3/README.md) | per that index |
 | SH4 | the STOPs in [sh4/README.md](sh4/README.md) (mh1.1, mh3.1d, mh3.1f, mh3.3, mh3.4, mh4.4d, mh4.4e) | per that index |
 
+At the SH1 mh2.4 STOP of a run that a call started, the items are already approved ([CM.4b1](uh/comms-loop.md)). The STOP is
+there to see the work and fix it before production.
+
 ## Gates (SH1 mh3 and anywhere)
 
 The standing gates: spending money, production

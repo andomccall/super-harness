@@ -54,8 +54,9 @@ Another session's branch isn't yours to ship.
 3. Record the yes where the step says, then carry on with the harness's own command through the
    Skill tool: after SH1 mh2.4, `sh1` with `mh3` (`mh4` when the brief says so); elsewhere, that harness from its next step to its
    next STOP. The harness's rules, agents, log and lock (rule 51) all apply.
-4. The yes takes the STOP packet's defaults, as § Questions does. It covers only the items the packet
-   lists: one it left out isn't built, and goes on a new list for its own yes.
+4. The yes takes the STOP packet's defaults, as § Questions does. It ships what was
+   shown. A fix the person asks for, or an item the packet missed, is made and shown again first. On a
+   run a call started, the items are already approved (CM.4b1): never ask for that again.
 5. The next STOP is a new yes. An unsigned contract (SH1 mh1.4) still comes before any code, a
    price for new work still needs its own answer, and every gate holds, whatever the brief says.
 6. Only the person's own typed `4go` is a yes. One already logged with its date and its STOP carries
