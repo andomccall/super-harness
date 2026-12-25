@@ -34,7 +34,7 @@ const table = (text, letter, width, at) => {
 // Every run's sweeps and live checks.
 const found = new Map(), complete = new Set(), live = new Set();
 const last = new Map(); // each row's verdicts in the newest run that checked it
-let code = new Map(); // the newest list of open PRs and unmerged branches
+let code = new Map(), codeGap = ""; // the newest complete list of open PRs and unmerged branches, and a newer read that failed
 const root = join(dirname(file), "trueup");
 const runs = existsSync(root) ? readdirSync(root).filter((d) => /^\d{4}-\d{2}-\d{2}(-\d+)?$/.test(d)).sort() : [];
 if (!runs.length) miss("no trueup/<date>/ folder beside the master table");
@@ -61,7 +61,9 @@ for (const run of runs) for (const f of readdirSync(join(root, run)).filter((f) 
   else if (!blank(gap)) notRead.set(lane, `${at}: ${gap}`);
   else notRead.delete(lane);
   if (status === "complete") complete.add(lane);
-  if (lane === "code") { // the newest list is the whole list: a PR closed since drops off
+  if (lane === "code") { // the newest complete list is the whole list: a PR closed since drops off
+    if (status !== "complete") { codeGap = `${at}: ${status || "no status"}`; continue; } // keep the last whole list
+    codeGap = "";
     const rows = table(text, "P", 5, at), n = text.match(/^Listed:\s*(\d+) open PRs?, (\d+) unmerged branch(?:es)?\s*$/m);
     if (!n) miss(`${at}: no "Listed: <n> open PRs, <n> unmerged branches" line`);
     else if (+n[1] + +n[2] !== rows.length) miss(`${at}: Listed says ${+n[1] + +n[2]}, the table has ${rows.length}`);
@@ -80,6 +82,7 @@ for (const run of runs) for (const f of readdirSync(join(root, run)).filter((f) 
   }
 }
 if (runs.length) for (const l of [...Object.keys(LANES), "code"]) if (!complete.has(l)) miss(`never read: ${l} has no complete read in any run`);
+if (codeGap) miss(`code not read whole, so § Open code may be out of date (${codeGap})`);
 
 // The master table.
 const text = readFileSync(file, "utf8");

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Checks that trueup.mjs passes a clean true-up and names each miss planted in a copy of it.
 import { spawnSync } from "node:child_process";
-import { cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -50,5 +50,15 @@ for (const [what, f, from, to, want] of PLANTED) {
   if (out.status !== 1 || !out.stdout.includes(want)) fails.push(`${what}: not flagged\n${out.stdout}`);
   rmSync(dir, { recursive: true });
 }
+// A newer list that failed: the last whole one stands, and it's never "ok". A complete one after it is.
+const newer = mkdtempSync(join(tmpdir(), "trueup-"));
+cpSync(clean, newer, { recursive: true });
+const day = (d, from) => { mkdirSync(join(newer, "trueup", d)); cpSync(from, join(newer, "trueup", d, "code.md")); return run(newer); };
+const cut = day("2026-01-06", join(here, "fixtures", "trueup-code-incomplete.md"));
+if (cut.status !== 1 || !cut.stdout.includes("code not read whole") || !cut.stdout.includes("2 open PRs and branches, 1 orphaned") || cut.stdout.includes("P-001"))
+  fails.push(`an incomplete newer code.md: want exit 1, the gap named and the old list kept\n${cut.stdout}`);
+const again = day("2026-01-07", join(clean, S, "code.md"));
+if (again.status !== 0) fails.push(`a complete code.md after an incomplete one should pass\n${again.stdout}`);
+rmSync(newer, { recursive: true });
 console.log(fails.length ? fails.join("\n") : "ok");
 process.exit(fails.length ? 1 : 0);
