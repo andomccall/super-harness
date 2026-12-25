@@ -15,8 +15,19 @@ export type HygieneProgress = {
   decisions: string[]
 }
 
+/** The harness lock: on from a harness command until the person types /harness-off. */
+export type HarnessLock = {
+  on: boolean
+  /** The command that turned it on, as typed. */
+  by: string
+  /** Play agents started since, by name. */
+  agents: Record<string, number>
+  /** Writes refused since. */
+  blocked: number
+}
+
 declare module 'claude-code' {
   interface PluginState {
-    'super-harness': { progress: Shaped<HygieneProgress> }
+    'super-harness': { progress: Shaped<HygieneProgress>; lock: Shaped<HarnessLock> }
   }
 }

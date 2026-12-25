@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.29.0
+
+- The harness lock (rule 51, `hooks/lock.ts`). A harness command turns it on for the session, in any case (`/SH1` too). From then on the main session can't write a step's files, with a tool or in the shell, and neither can a `general-purpose` helper or a fork: only the play's own agents can, the project's own `.claude/agents` of the same names included. The refusal names the agents to spawn. Nothing merges before a checker agent has run in the session. If the lock can't turn on, the command is refused, never run unlocked.
+- Only the person lifts it, with `/harness-off`. `/harness-status` and a notice after each answer show which agents ran and how many writes were refused. The harness's own repo is exempt, so the play can be maintained.
+- Rule 38's flex (a Pilot push, or the firm's own run) now needs that `/harness-off` first.
+- What it can't see: a shell command that hides its write, a file written through a connector, and whether an agent called its skills. `check-run.mjs` still checks the skills from the Step log.
+
 ## 2.28.0
 
 - The true-up, `/trueup` (`play/uh/trueup.md`, TU0 to TU9): search agents read the client's email, call logs, design artifacts and record (scope, feedback, chat), every ask lands in one master table, each is checked in the live app, and the open ones come back with a fix, an owner and whether anything was tracking them. A later decision by someone with the say on it replaces an earlier ask, by name. Each miss names the leak that let it through and the agent, skill, mod or capture change that stops a repeat. `/trueup mail calls` runs some lanes; `/trueup open` re-checks only what's open. It builds and sends nothing before a yes.
