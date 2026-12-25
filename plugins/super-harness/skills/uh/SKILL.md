@@ -71,8 +71,10 @@ From the step's registry row:
 
 ## 3. Run it (rule 38)
 
+- You are the lead: you route, spawn and log. Reading a step file is not running it. The harness lock
+  (rule 51) refuses your own file writes; spawn the named writer, never work around a refusal.
 - The named writer agent writes the Output, line by line through the Do section. A session
-  writes only where the step's Agent line names one, or under the rule 38 flex (a Pilot push, or
+  writes only where the step's Agent line names one, or, once the person types `/harness-off`, under the rule 38 flex (a Pilot push, or
   the firm's own run with no client and no build price), and its row says so. A session that writes a step writes the Exit check block too.
 - The named checkers get the writer's Exit check block and check every Exit line. A fail goes back to the writer, then a
   re-check. A fix with no re-check is not a pass. Where `design` writes, a session that isn't the writer

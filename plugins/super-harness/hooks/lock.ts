@@ -1,0 +1,287 @@
+// The harness lock, the part with no engine in it: what turns it on, whose writes count, and
+// which files the lead may still write. register.tsx wires it to the session. Rule 51.
+
+/** The play's own agents. A project's `.claude/agents/<name>.md` of the same name counts (rule 38). */
+export const ROSTER = [
+  'scout', 'design', 'marketer', 'operator', 'goals', 'build', 'db', 'review', 'critic',
+  'ledger', 'compliance', 'observer', 'sweep',
+]
+const CHECKERS = ['review', 'critic', 'ledger', 'compliance']
+const CODERS = ['build', 'db']
+const RUN_SKILLS = ['uh', 'sh1', 'sh2', 'sh3', 'sh4', 'trueup']
+
+/** The play agent a type names, or undefined for any other (general-purpose, a fork, ...). */
+export function rosterName(type: string | undefined): string | undefined {
+  if (!type) return undefined
+  const parts = type.split(':')
+  const name = parts[parts.length - 1] ?? ''
+  if (parts.length > 1 && parts[0] !== 'super-harness') return undefined
+  return ROSTER.includes(name) ? name : undefined
+}
+export const isChecker = (name: string): boolean => CHECKERS.includes(name)
+export const isCoder = (name: string): boolean => CODERS.includes(name)
+
+export function runSkill(skill: string): string | undefined {
+  const name = skill.replace(/^super-harness:/, '')
+  return RUN_SKILLS.includes(name) ? name : undefined
+}
+
+const SLASH = /(?:^|[\s(,`"'])\/(?:super-harness:)?(uh|sh[1-4]|trueup)(?![\w/-]|\.\w+\/)/i
+const NAME = '(uh(?:0(?:\\.\\d)?)?|sh[1-4]|(?:super|ultra)[ -]?harness|true-?up)'
+// After the name, an instruction ends or says where: "SH1 to mh2", not "the super harness readme".
+const AFTER =
+  '(?=\\s*(?:$|[.,;!?()\\[`"\']|:(?!\\w)|(?:to|on|through|for|from|in|here|now|go|again|with|and|then|please|pls|plugin|mh[1-4]|d[1-4])\\b))'
+const SPOKEN = [
+  new RegExp(`\\b(?:run|re-?run|push|take|start|continue|resume|use|do|apply)\\s+(?:(?:the|this|it|them|these|all|all of it|everything)\\s+)?(?:(?:through|with|in|using)\\s+)?(?:(?:the|my|our)\\s+)?${NAME}${AFTER}`, 'i'),
+  new RegExp(`\\b(?:run|push|take|pull|put|build|ship|do)\\b.{0,60}?\\b(?:through|with|using|use)\\s+(?:(?:the|my|our)\\s+)?${NAME}${AFTER}`, 'i'),
+  /^\s*(sh[1-4])(?:\s+(?:go|mh[1-4](?:[.-]\S*)?|d[1-4]))?\s*$/i,
+  /^\s*(uhgo|shgo|sh[1-4]\.mh[1-4](?:\.\d)?)\b/i,
+  /(?<!\bthe )\b(uhgo|shgo|sh[1-4]\.mh[1-4](?:\.\d)?)\s*[.!]?\s*$/i,
+]
+const NOT = /\b(?:don'?t|do not|never|not|no need|without|instead of|stop|skip|rather than|if|when|i'?ll|command to|commands?|called|type|typed|types)\b/i
+const ASKS = /^\s*(?:so |ok |and |but )*(?:what|whats|what's|how|why|when|where|which|who|does|do (?:i|we|you)|did|is|are|was|should|explain)\b/i
+
+/** The harness command in a prompt, or undefined. Any case: `/SH1` failed once and cost a run. */
+export function commandIn(text: string): string | undefined {
+  const own = text
+    .replace(/<(pasted_content|system-reminder|task-notification)\b[\s\S]*?<\/\1[^>]*>/gi, ' ')
+    .replace(/```[\s\S]*?```/g, ' ')
+  // A command that opens the message is the command, whatever follows it.
+  const first = own.match(/^\s*`?\/(?:super-harness:)?(uh|sh[1-4]|trueup)(?![\w/-])/i)
+  if (first) return `/${first[1]!.toLowerCase()}`
+  for (const sentence of own.split(/(?<=[.?!])\s+|\n/)) {
+    if (ASKS.test(sentence)) continue
+    // "can you run SH1?" asks for it; any other question is about it.
+    if (/\?\s*$/.test(sentence) && !/^\s*(?:can|could|will|would) (?:you|we)\b|^\s*please\b/i.test(sentence)) continue
+    for (const clause of sentence.split(/[,;]\s*/)) {
+      const slash = clause.match(SLASH)
+      if (slash && !NOT.test(clause.slice(0, slash.index))) return `/${slash[1]!.toLowerCase()}`
+      for (const form of SPOKEN) {
+        const m = clause.match(form)
+        if (m && !NOT.test(clause.slice(0, m.index))) return m[1]!.toLowerCase()
+      }
+    }
+  }
+  return undefined
+}
+
+const NOT_RUN = /\b(?:don'?t|do not|never|not|no need|without|instead of|skip)\b/i
+
+/** The command a handoff from another session carries on with (rule 49). */
+export function handoffCommand(text: string): string | undefined {
+  if (!/^\s*(?:#+\s*|\*\*)?hand(?:ed)?[ -]?off\b|\bcommand typed\b/im.test(text)) return undefined
+  for (const line of text.split(/\n|(?<=[.?!])\s+/)) {
+    const m = line.match(SLASH) ?? line.match(/\b(uhgo|shgo|sh[1-4]|uh)\b/i)
+    if (m && !NOT_RUN.test(line.slice(0, m.index))) return `${m[0].includes('/') ? '/' : ''}${m[1]!.toLowerCase()}`
+  }
+  return undefined
+}
+
+/**
+ * A file the lead writes itself: the run's log and claims, a STOP packet, a handoff, memory,
+ * scratch, and the files of the steps whose own Agent line names the session (UH0.1 and the
+ * company mod, the client mini's settings, SH4 mh1.4 and mh4.4's approved edits).
+ */
+export function leadMayWrite(path: string): boolean {
+  const p = path.replace(/^['"]|['"]$/g, '')
+  if (/^\/dev\/(null|stdout|stderr|tty|fd\/\d+)$/.test(p)) return true
+  if (p.split('/').includes('..')) return false
+  if (/^(\/private)?\/(tmp|var\/folders)(\/|$)/.test(p)) return true
+  if (/(^|\/)scratchpad\//.test(p)) return true
+  if (/(^|\/)(node_modules|supabase\/\.temp)(\/|$)/.test(p)) return true
+  if (/\/\.claude\/(projects\/[^/]+\/memory|plans|spares)(\/|$)/.test(p)) return true
+  if (/(^|\/)docs\/sh\/[\w.-]+\.md$/.test(p)) return true
+  const base = p.slice(p.lastIndexOf('/') + 1)
+  return (
+    /^(run|STATUS|crm|overrides|handover|health)\.md$/.test(base) ||
+    /^(client\.env|client-names\.txt)$/.test(base) ||
+    /^logo[\w.-]*\.(svg|png|jpe?g|webp|pdf|ai|eps)$/i.test(base) ||
+    /^(stop-|handoff)[\w.-]*\.(md|txt|m4a|mp3|html|json)$/i.test(base) ||
+    /\.log$/.test(base)
+  )
+}
+
+const UNNAMED = 'a file the script names itself'
+const INLINE_WRITE =
+  /\bopen\([^)\n]*(?:,\s*|mode\s*=\s*)['"][wax]b?\+?['"]|\.write_(?:text|bytes)\(|\bshutil\.(?:copy\w*|move)\(|\b(?:write|append|copy)File(?:Sync)?\(/
+const RUNNER = /(?:^|[\s;&|(])(?:\S*\/)?(?:python3?|node|bun|deno|tsx|ts-node|ruby|uv)\b/
+
+/** The paths a Python or Node script writes: a literal, a name set to one, or UNNAMED. */
+export function scriptWrites(script: string): string[] {
+  if (!INLINE_WRITE.test(script)) return []
+  const set = new Map<string, string>()
+  for (const m of script.matchAll(/\b([A-Za-z_]\w*)\s*=\s*([^\n;]*)/g)) {
+    const text = m[2]!.match(/["']([^"'\n]+)["']/g)
+    if (text?.length === 1) set.set(m[1]!, text[0].slice(1, -1))
+  }
+  const named = (at: string): string => {
+    const text = at.match(/["']([^"'\n]+)["']/g)
+    if (text?.length === 1) return text[0].slice(1, -1)
+    const id = at.match(/^\(?\s*(?:(?:pathlib\.)?Path\(\s*)?([A-Za-z_]\w*)\s*\)*$/)
+    return (id && set.get(id[1]!)) || UNNAMED
+  }
+  return [
+    ...script.matchAll(/\bopen\(\s*((?:[^,()\n]|\([^()\n]*\))+?)\s*,[^)\n]*?['"][wax]b?\+?['"]/g),
+    ...script.matchAll(/(\((?:[^()\n]|\([^()\n]*\))*\)|(?:pathlib\.)?Path\([^)\n]*\)|\b[A-Za-z_]\w*)\.write_(?:text|bytes)\(/g),
+    ...script.matchAll(/\bshutil\.(?:copy\w*|move)\([^,\n]+,\s*([^)\n]+)\)/g),
+    ...script.matchAll(/\bcopyFile(?:Sync)?\([^,\n]+,\s*([^,)\n]+)/g),
+    ...script.matchAll(/(?:write|append)File(?:Sync)?\(\s*((?:[^,()\n]|\([^()\n]*\))+?)\s*,/g),
+  ].map(m => named(m[1]!.trim()))
+}
+
+type Step = { words: string[]; raw: string; base: string }
+
+/** A command cut into simple commands, each with the folder it runs in, quotes undone. */
+function steps(command: string): Step[] {
+  const vars = new Map<string, string>([['TMPDIR', '/tmp/t']])
+  for (const m of command.matchAll(/(?:^|[\s;&(])([A-Za-z_]\w*)=(\$\(\s*mktemp[^)]*\)|"[^"\n]*"|'[^'\n]*'|[^\s;&|]+)/g)) {
+    vars.set(m[1]!, /^\$\(\s*mktemp/.test(m[2]!) ? '/tmp/t' : m[2]!.replace(/^['"]|['"]$/g, ''))
+  }
+  const plain = (word: string): string => {
+    let out = word.replace(/["']/g, '')
+    for (let i = 0; i < 4; i += 1) {
+      out = out.replace(/\$\{?([A-Za-z_]\w*)\}?/g, (all, name: string) => vars.get(name) ?? all)
+    }
+    return out
+  }
+  // A comment is no command. Heredoc bodies are data, and a ">" inside [[ ]] or (( )) compares.
+  const shell = command
+    .replace(/(<<-?\s*(['"]?)(\w+)\2[^\n]*\n)[\s\S]*?\n[ \t]*\3(?=\n|$)/g, '$1')
+    .replace(/<<-?\s*(['"]?)\w+\1/g, ' ')
+  const kept: string[] = []
+  const masked = shell
+    .replace(/"(?:\\.|[^"\\])*"|'[^']*'/g, q => `\u0001${kept.push(q) - 1}\u0002`)
+    .replace(/\[\[[\s\S]*?\]\]|\(\([\s\S]*?\)\)/g, ' ')
+    .replace(/(^|\s)#[^\n]*/g, '$1')
+    .replace(/>\|/g, '>')
+    .replace(/&>>?/g, '>')
+  const back = (w: string): string =>
+    plain(w.replace(/\u0001(\d+)\u0002/g, (_, i: string) => kept[Number(i)]!))
+  const out: Step[] = []
+  const outer: string[] = []
+  let base = ''
+  for (const part of masked.split(/(\n|;|&&|\|\|?|\(|\))/)) {
+    if (part === '(') outer.push(base)
+    if (part === ')') base = outer.pop() ?? base
+    if (/^(\n|;|&&|\|\|?|\(|\)|\s*)$/.test(part)) continue
+    const words = part.replace(/(\d?>>?)\s*(?!&)/g, ' $1 ').trim().split(/\s+/).filter(Boolean)
+    while (words.length > 0 && (/^\w+=/.test(words[0]!) || ['sudo', 'then', 'do', 'else', '{', 'env', 'time', 'command'].includes(words[0]!))) words.shift()
+    if (words.length === 0) continue
+    const plainWords = words.map(back)
+    out.push({ words: plainWords, raw: part.replace(/\u0001(\d+)\u0002/g, (_, i: string) => kept[Number(i)]!), base })
+    const to = plainWords[1]
+    if (plainWords[0] === 'cd') base = !to || to === '-' ? '' : /^[/~$]/.test(to) || !base ? to : `${base}/${to}`
+  }
+  return out
+}
+
+const SHELLS = ['bash', 'sh', 'zsh', 'eval', 'ssh']
+
+/**
+ * Files a shell command writes, as far as its text shows. It reads the plain ways an agent
+ * writes a file (a redirect, tee, sed -i, cp, rsync, an inline script); it is no sandbox.
+ */
+export function shellWrites(command: string): string[] {
+  const out: string[] = []
+  for (const { words, raw, base } of steps(command)) {
+    const put = (path: string): void => {
+      if (path) out.push(base && !/^[/~$]/.test(path) ? `${base}/${path.replace(/^\.\//, '')}` : path)
+    }
+    const args: string[] = []
+    for (let i = 1; i < words.length; i += 1) {
+      if (/^\d?>>?$/.test(words[i]!)) {
+        const to = words[i + 1]
+        if (to && !to.startsWith('&')) put(to)
+        i += 1
+      } else if (!/^\d?>>?&/.test(words[i]!) && !/^</.test(words[i]!)) args.push(words[i]!)
+    }
+    if (/^\d?>>?$/.test(words[0]!) && words[1]) put(words[1])
+    const name = words[0]!.slice(words[0]!.lastIndexOf('/') + 1)
+    const files = args.filter(x => x !== '' && !x.startsWith('-'))
+    const last = files[files.length - 1]
+    const after = (flag: RegExp): string | undefined => args[args.findIndex(x => flag.test(x)) + 1]
+    if (name === 'tee' || name === 'touch' || name === 'truncate') files.forEach(put)
+    if (['cp', 'mv', 'rsync', 'install', 'ln'].includes(name) && files.length > 1 && !/^[\w.@-]+:/.test(last!)) {
+      const from = files.slice(0, -1)
+      if (last!.endsWith('/')) from.forEach(f => put(`${last}${f.endsWith('/') ? '' : f.slice(f.lastIndexOf('/') + 1)}`))
+      else put(last!)
+      if (name === 'mv' && !/\/\.claude\/spares(\/|$)/.test(last!)) from.forEach(put)
+    }
+    if ((name === 'sed' || name === 'perl') && args.some(x => /^-[a-zA-Z]*i|^--in-place/.test(x))) {
+      const scripted = args.some(x => /^-\w*e$/.test(x))
+      const named = args.filter((x, n) => x !== '' && !x.startsWith('-') && !/^-\w*e$/.test(args[n - 1] ?? ''))
+      named.slice(scripted || named.length < 2 ? 0 : 1).forEach(put)
+    }
+    if (name === 'find' && /-exec\s+(?:\S*\/)?(?:sed\s+(?:-\w*i|--in-place)|tee|cp|mv)\b/.test(raw)) out.push('the files it finds')
+    if (name === 'curl' && args.some(x => /^-[a-zA-Z]*o$|^--output$/.test(x))) put(after(/^-[a-zA-Z]*o$|^--output$/) ?? '')
+    if (name === 'wget' && args.some(x => /^-O$/.test(x))) put(after(/^-O$/) ?? '')
+    if (args.some(x => x === '--write' || x === '-w' || x === '--fix') && /\b(prettier|eslint|biome|ruff|stylelint)\b/.test(raw)) out.push('files, through a formatter')
+    if (name === 'xargs' && /\bsed\s+(?:-\w*i|--in-place)|\btee\b/.test(raw)) out.push('the files it is given')
+    if (name === 'patch' && !args.includes('--dry-run')) out.push('files, from a patch')
+    if (name === 'git') {
+      const g = gitArgs(words)
+      if (g[0] === 'apply' && !g.some(x => /^--(check|stat|numstat|summary)$/.test(x))) out.push('files, from a patch')
+      if (g[0] === 'restore' && !g.includes('--staged')) g.slice(1).filter((x, n) => !x.startsWith('-') && !/^(-s|--source)$/.test(g[n] ?? '')).forEach(put)
+      if (g[0] === 'checkout' && g.includes('--') && g.indexOf('--') > 1) g.slice(g.indexOf('--') + 1).forEach(put)
+    }
+    // A shell inside a shell: its quoted text is a command of its own.
+    if (SHELLS.includes(name)) {
+      const text = name === 'ssh' ? sshCommand(args) : name === 'eval' ? args.join(' ') : args.some(x => /^-\w*c$/.test(x)) ? after(/^-\w*c$/) : undefined
+      if (text) shellWrites(text).forEach(name === 'ssh' ? p => out.push(p) : put)
+    }
+  }
+  // A heredoc fed to a shell, here or over ssh, is commands too.
+  for (const m of command.matchAll(/([^\n;&|]*)<<-?\s*(['"]?)(\w+)\2[^\n]*\n([\s\S]*?)\n[ \t]*\3(?=\n|$)/g)) {
+    if (/(?:^|\s|\/)(?:bash|sh|zsh|ssh)\s/.test(`${m[1]} `) && !/\s-c\s/.test(m[1]!)) out.push(...shellWrites(m[4]!))
+  }
+  if (RUNNER.test(command)) {
+    const at = steps(command).find(({ raw }) => RUNNER.test(raw))?.base ?? ''
+    out.push(...scriptWrites(command).map(p => (at && p !== UNNAMED && !/^[/~$]/.test(p) ? `${at}/${p}` : p)))
+  }
+  return out
+}
+
+/** What an ssh call runs on the other machine: the words after its host. */
+function sshCommand(args: readonly string[]): string {
+  let i = 0
+  while (i < args.length && args[i]!.startsWith('-')) i += /^-[bcDEeFIiJLlmOopQRSWw]$/.test(args[i]!) ? 2 : 1
+  return args.slice(i + 1).join(' ')
+}
+
+/** A git call's words from its subcommand on, past `-C dir` and `-c key=value`. */
+function gitArgs(words: readonly string[]): string[] {
+  let i = 1
+  while (i < words.length && words[i]!.startsWith('-')) i += words[i] === '-C' || words[i] === '-c' ? 2 : 1
+  return words.slice(i)
+}
+
+/** A script saved to scratch still counts: what it would write when run. */
+export function savedScriptWrites(path: string, content: string): string[] {
+  if (/\.(sh|bash|zsh)$/.test(path)) return shellWrites(content)
+  return /\.(py|m?js|cjs|m?ts|rb)$/.test(path) ? scriptWrites(content) : []
+}
+
+const MAIN = /^(?:(?:origin|upstream)\/)?(?:main|master)$/
+
+/** A merge that ships work to main, not one that brings main into a branch. */
+export function isShippingMerge(command: string): boolean {
+  const all = steps(command)
+  // A claim row or a log line goes straight to main: the lead's own files, added by name.
+  const added = all.flatMap(({ words }) => {
+    const g = words[0] === 'git' ? gitArgs(words) : []
+    return g[0] === 'add' ? g.slice(1) : []
+  })
+  const onlyLog = added.length > 0 && added.every(leadMayWrite)
+  return all.some(({ words, raw }) => {
+    const name = words[0]!.slice(words[0]!.lastIndexOf('/') + 1)
+    if (name === 'gh') {
+      return /\bgh\s+pr\s+merge\b/.test(raw) || (words[1] === 'api' && /\/pulls\/\d+\/merge\b/.test(raw))
+    }
+    if (name !== 'git') return false
+    const [sub, ...rest] = gitArgs(words)
+    if (sub === 'push') return !onlyLog && rest.some(x => /^[^:]+:(?:refs\/heads\/)?(?:main|master)$/.test(x))
+    if (sub !== 'merge' || rest.some(x => /^--(abort|continue|quit)$/.test(x))) return false
+    const refs = rest.filter((x, i) => !x.startsWith('-') && !/[<>]/.test(x) && !/^-[mFsX]$/.test(rest[i - 1] ?? ''))
+    return refs.length > 0 && !refs.every(x => MAIN.test(x))
+  })
+}

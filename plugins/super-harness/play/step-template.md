@@ -84,7 +84,7 @@ link to `objective.md`, and § Step log (rule 38), one row per step run:
 
 Start and End are local clock time, HH:MM, with the UTC offset once in the header. Date is the
 day of Start. The main session writes the row the moment it spawns the writer (or starts the step
-itself, as at UH0.1 or under the rule 38 flex), with Start from `date +%H:%M` and End blank; it
+itself, as at UH0.1 or under the rule 38 flex once `/harness-off` is typed), with Start from `date +%H:%M` and End blank; it
 fills End from `date +%H:%M` in the same edit that records the last pass, after any fixes it makes
 on that pass. A STOP's row runs from when the packet or option box is sent to the person's answer;
 a wait for an answer mid-step gets its own row, its Step starting "waiting:", and a wait inside a

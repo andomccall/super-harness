@@ -1,7 +1,11 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import type { HygieneProgress } from '../types'
+import type { HarnessLock, HygieneProgress } from '../types'
+import {
+  commandIn, handoffCommand, isChecker, isCoder, isShippingMerge, leadMayWrite, rosterName,
+  runSkill, savedScriptWrites, shellWrites,
+} from './lock'
 
 // The Hygiene panel: `/hygiene-panel` opens a pane fed by the progress.json a hygiene run
 // writes (skills/hygiene/scripts/progress.py). The run itself starts from the Super Harness
@@ -11,6 +15,11 @@ const IDLE: HygieneProgress = { status: 'idle', modules: [], decisions: [] }
 const progress = atom({ plugin: 'super-harness', key: 'progress' } as const, IDLE, {
   shape: 'hygiene-progress-1',
 })
+// The harness lock (rule 51). A harness command turns it on; from then on only the play's own
+// agents write files in this session, and the lead (the main session) routes and logs.
+const OFF: HarnessLock = { on: false, by: '', agents: {}, checked: false, blocked: 0 }
+const lock = atom({ plugin: 'super-harness', key: 'lock' } as const, OFF, { shape: 'harness-lock-1' })
+const PERSON = ['composer', 'bridge', 'sdk']
 const COLS = { module: 10, checks: 44, status: 9, found: 7, fixed: 9, open: 6 }
 
 type Timer = { cancel: () => void }
@@ -62,11 +71,215 @@ function watch($: EngineInterface): void {
   })
 }
 
+/** Every write of the lock: kept with the conversation, so a resume or a compaction keeps it. */
+async function save($: EngineInterface, next: (l: HarnessLock) => HarnessLock): Promise<void> {
+  await update($, lock, next, { lasts: 'transcript' })
+}
+
+type Prompt = { text: string; isMeta?: true; origin: { kind: string } }
+/**
+ * The harness command a prompt starts a run with: typed by the person, or named in a handoff from
+ * the session that ran the phase before (rule 49). Another session's chatter starts nothing.
+ */
+function startedBy(e: Prompt): string | undefined {
+  if (PERSON.includes(e.origin.kind)) return e.isMeta ? undefined : commandIn(e.text) ?? handoffCommand(e.text)
+
+  return e.origin.kind === 'task-notification' ? undefined : handoffCommand(e.text)
+}
+
+async function turnOn($: EngineInterface, by: string): Promise<void> {
+  await save($, l => (l.on ? { ...l, by } : { ...OFF, on: true, by }))
+}
+
+const BRIEF = (by: string, root: string): string =>
+  `The harness lock is on for this session (${by}, rule 51). You are the lead: you route and log, ` +
+  "you don't do the step. For each step, read its row in " +
+  `${root}/play/step-registry.md, spawn ` +
+  'the writer agent that row names with the Agent tool, then each checker it names, and call its ' +
+  'skills with the Skill tool. Reading the step files is not running them. Your own file writes are ' +
+  'refused, except the run\'s records (run.md, STATUS.md, crm.md, overrides.md, stop-* and handoff*), memory, ' +
+  'scratch, and the files of a step whose Agent line names the main session (rule 51 lists them). ' +
+  "Don't work around a refusal: spawn the named agent. If a step can't run, say which and why."
+
+const REFUSED = (what: string, who: string, root: string): string =>
+  `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Read the step's row in ` +
+  `${root}/play/step-registry.md and spawn that agent (super-harness:scout, design, marketer, operator, goals, ` +
+  'build or db) with what you have as input. Do not write it another way, in the shell or in scratch ' +
+  'to copy over. For your own log (run.md, STATUS.md) use the Edit tool; put probe scripts in scratch. ' +
+  'Only the person can lift this, by typing /harness-off.'
+
+const NOT_CHECKED =
+  "Super Harness lock: nothing merges before a checker agent has run on it (rule 22), and none has run since the last " +
+  'code agent. Spawn super-harness:review on the PR first.'
+
+const FAILED = 'Super Harness lock: its check failed, so this was refused. Try once more.'
+
+/** True inside the harness's own repo, where the main session maintains the play. */
+async function inHarnessRepo($: EngineInterface, dir: string): Promise<boolean> {
+  const parts = dir.split('/')
+  for (let n = parts.length; n > 1; n -= 1) {
+    try {
+      const at = `${parts.slice(0, n).join('/')}/plugins/super-harness/.claude-plugin/plugin.json`
+      if ((await $.fs.read(at)).length > 0) return true
+    } catch {
+      // not here: look one folder up
+    }
+  }
+
+  return false
+}
+
+/** Whether the lock was on when last read: what a failed check goes by. */
+const seen = { on: false }
+async function current($: EngineInterface): Promise<HarnessLock> {
+  const l = await read($, lock)
+  seen.on = l.on
+
+  return l
+}
+
+/** Undefined for the play's own agents, else what to call the writer. */
+async function outsider($: EngineInterface, agentId: string | undefined): Promise<string | undefined> {
+  if (agentId === undefined) return 'the main session'
+  const type = (await $.agent.list()).find(a => a.id === agentId)?.type
+
+  return rosterName(type) ? undefined : `a ${type ?? 'helper'} agent`
+}
+
+/** Why this call may not write these files, or undefined when it may. Asked only with the lock on. */
+async function refusal(
+  $: EngineInterface, agentId: string | undefined, paths: readonly string[],
+): Promise<string | undefined> {
+  if (paths.length === 0) return undefined
+  const who = await outsider($, agentId)
+  if (!who) return undefined
+  const cwd = await $.session.cwd()
+  const home = (await $.env.get('HOME')) ?? '~'
+  const held: string[] = []
+  for (const p of paths) {
+    const at = p.replace(/^(~|\$HOME|\$\{HOME\})(?=\/|$)/, home)
+    const full = at.startsWith('/') ? at : `${cwd}/${at}`
+    if (!leadMayWrite(full) && !(await inHarnessRepo($, full.slice(0, full.lastIndexOf('/'))))) held.push(p)
+  }
+  if (held.length === 0) return undefined
+  await save($, l => ({ ...l, blocked: l.blocked + 1 }))
+
+  return REFUSED([...new Set(held)].join(', '), who, $.plugin.root)
+}
+
 export const register: Register = on => {
+  on('prompt.submit', async ($, e, next) => {
+    const by = startedBy(e)
+    if (!by) return next(e)
+    await turnOn($, by)
+
+    return next({ ...e, context: [...(e.context ?? []), BRIEF(by, $.plugin.root)] })
+  }).catch(($, e, next) =>
+    next.called || !startedBy(e)
+      ? next(e)
+      : { drop: "The Super Harness lock couldn't turn on, so the command wasn't run. Restart the session and type it again." },
+  )
+
+  on('tool.call', { tool: 'Skill' }, async ($, e, next) => {
+    const name = e.agentId === undefined ? runSkill(e.skill) : undefined
+    if (name && !(await current($)).on) await turnOn($, `the ${name} skill`)
+
+    return next(e)
+  }).catch(($, e, next) =>
+    next.called || e.agentId !== undefined || !runSkill(e.skill)
+      ? next(e)
+      : { deny: "The Super Harness lock couldn't turn on, so the harness doesn't start. Tell the person to restart the session." },
+  )
+
+  on('agent.spawn', async ($, e, next) => {
+    const started = await next(e)
+    const name = rosterName(e.subagentType)
+    if (name && started.deny === undefined && (await current($)).on) {
+      await save($, l => ({
+        ...l,
+        agents: { ...l.agents, [name]: (l.agents[name] ?? 0) + 1 },
+        // New code needs a new check: a checker opens a merge only for what came before it.
+        checked: isChecker(name) || (l.checked && !isCoder(name)),
+      }))
+    }
+
+    return started
+  }).catch(($, e, next) => next(e))
+
+  on('tool.call', { tool: 'Write' }, async ($, e, next) => {
+    if (!(await current($)).on) return next(e)
+    const deny = await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.content)])
+
+    return deny ? { deny } : next(e)
+  }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
+
+  on('tool.call', { tool: 'Edit' }, async ($, e, next) => {
+    if (!(await current($)).on) return next(e)
+    const deny = await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.new_string)])
+
+    return deny ? { deny } : next(e)
+  }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
+
+  on('tool.call', { tool: 'NotebookEdit' }, async ($, e, next) => {
+    if (!(await current($)).on) return next(e)
+    const deny = await refusal($, e.agentId, [e.notebook_path])
+
+    return deny ? { deny } : next(e)
+  }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
+
+  on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
+    const l = await current($)
+    if (!l.on) return next(e)
+    const deny = await refusal($, e.agentId, shellWrites(e.command))
+    if (deny) return { deny }
+    if (!l.checked && isShippingMerge(e.command) && !(await inHarnessRepo($, await $.session.cwd()))) {
+      await save($, x => ({ ...x, blocked: x.blocked + 1 }))
+
+      return { deny: NOT_CHECKED }
+    }
+
+    return next(e)
+  }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
+
+  // The receipt: under every answer of a locked session, who did the work.
+  on('turn.complete', async ($, e, next) => {
+    const done = await next(e)
+    if (e.agentId !== undefined || e.reason !== 'answer') return done
+    const l = await read($, lock)
+    if (!l.on) return done
+    const ran = Object.entries(l.agents).map(([name, n]) => `${name} ${n}`).join(', ')
+    $.ui.toast(`Super Harness ${l.by}: agents run: ${ran || 'NONE YET'}. Writes refused: ${l.blocked}.`)
+
+    return done
+  })
+
+  on('command.run', { command: 'harness-off' }, async ($, e) => {
+    if (!PERSON.includes(e.origin.kind)) return { text: 'Only the person at the prompt can lift the harness lock.' }
+    await save($, () => OFF)
+
+    return { text: 'Harness lock off. The next harness command turns it back on.' }
+  })
+
+  on('command.run', { command: 'harness-status' }, async $ => {
+    const l = await read($, lock)
+    if (!l.on) return { text: 'Harness lock: off.' }
+    const ran = Object.entries(l.agents).map(([name, n]) => `${name} ${n}`).join(', ')
+
+    return { text: `Harness lock: on (${l.by}). Agents run: ${ran || 'none yet'}. Writes refused: ${l.blocked}. /harness-off lifts it.` }
+  })
+
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'hygiene-panel',
       description: 'Open the Hygiene panel: the last hygiene run, module by module',
+    })
+    await $.command.register({
+      name: 'harness-off',
+      description: 'Lift the harness lock, so this session may write files itself',
+    })
+    await $.command.register({
+      name: 'harness-status',
+      description: 'Is the harness lock on, and which Super Harness agents have run',
     })
     if ((await refresh($)) === 'running') watch($)
 

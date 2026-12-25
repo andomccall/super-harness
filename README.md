@@ -39,7 +39,7 @@ Designs use the client's brand, and black on white only when there is none.
 
 ## The hook
 
-`plugins/super-harness/hooks/register.tsx` is a Claude Code mod. It does three things and nothing else:
+`plugins/super-harness/hooks/register.tsx` is a Claude Code mod. For the Hygiene panel it does three things:
 
 - registers the `/hygiene-panel` command;
 - when that command runs, opens a pane named Hygiene and reads one local file,
@@ -48,6 +48,12 @@ Designs use the client's brand, and black on white only when there is none.
 
 It sends nothing off the machine, runs no commands and changes no files. The file it reads is
 written by the hygiene skill's `progress.py` during a run.
+
+It also holds the harness lock (`hooks/lock.ts`, rule 51): once you type a harness command, only the
+play's own agents can write files in that session. It reads your prompt for the command, and each
+Write, Edit, NotebookEdit and Bash call for the files it writes; it stores only whether it's on, the
+command, and a count of agents and refusals, with the conversation. `/harness-off` lifts it,
+`/harness-status` shows it.
 
 ## License
 

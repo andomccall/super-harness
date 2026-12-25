@@ -25,3 +25,4 @@ id (Step log rows before 2026-12-05 have no Lesson cell); the same id twice mean
 | L-018 | 2026-12-09 | Before changing a shared style or constant, count every place that uses it and state the count in the PR | here |
 | L-019 | 2026-12-09 | A copy of production data is named `scratch_*`, so the cleanup sweep finds it | skills/hygiene/modules/space.md |
 | L-020 | 2026-12-09 | One lead per harness phase; the next phase starts in a fresh session from a short handoff | rules.md rule 49 |
+| L-021 | 2026-12-25 | A lead that has read the step files writes the step itself; a rule didn't stop it twice, so a lock does | rules.md rule 51, hooks/lock.ts |

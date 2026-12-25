@@ -55,6 +55,8 @@ STOP: none; gates: every access grant, and every invite sent to a person ([../ga
 | `/team` | runs this step: a new person, a new seat, someone leaving | every gate |
 | `/trueup` | the true-up: every ask from mail, calls, design and the scope against the live app, with a fix for each one open or missed; `/sh1` runs it by itself after SH1 mh4.2 | the outstanding table, before anything is built |
 | `/hygiene` | the hygiene audit | its decision list |
+| `/harness-status` | which agents have run in this session and how many writes the harness lock refused | right away |
+| `/harness-off` | lifts the harness lock for this session, so the main session may write the work itself; the person types it, never an agent | right away |
 
 A command never runs past a STOP without the person's yes, and never past a gate. Labels follow
 rule 30: `/sh2 mh2` runs every step of SH2 mh1 and mh2 that the log doesn't show passed, in order.
