@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.30.0
+
+- `/4go`, the shorthand as a real command (`skills/4go`). It takes the work in hand to ship stage 4, live, with no check-in per stage. It first works out which case it's in: a change named in the message, a super harness paused at a STOP (after SH1 mh2.4 it runs SH1 mh3), questions waiting for a yes, or unfinished work. `/4go all` takes everything in flight in the session.
+- The yes covers only what was shown or asked, and never a gate. At a client's STOP it relays the client's approval: with no yes from the client on record, it asks for it.
+- A standalone change stops before code and suggests `/sh1` when it needs a migration, a new permission, an integration, an automation, money, a new surface or many screens. A small one still gets a branch, a PR, `review`, and a look at the live domain.
+- The harness lock is unchanged: a standalone `/4go` doesn't turn it on, a lock already on stays on, and carrying on a run turns it on through that harness's own skill. Rule 51 says so, and a test holds it.
+
 ## 2.29.0
 
 - The harness lock (rule 51, `hooks/lock.ts`). A harness command turns it on for the session, in any case (`/SH1` too), and so does a rule 49 handoff that names one. A question about the harness, or "don't use it", doesn't. From then on the main session can't write a step's files, with a tool or in the shell, and neither can a `general-purpose` helper or a fork: only the play's own agents can, the project's own `.claude/agents` of the same names included. The refusal names the registry and the agents to spawn. If the lock can't turn on, the command is refused, never run unlocked. With no harness command, a session is untouched.

@@ -54,6 +54,26 @@ test('the words that turn it on', async () => {
   ]) expect(commandIn(t)).toBe(undefined)
 })
 
+test('/4go alone leaves the lock as it is', async ($, on) => {
+  for (const t of [
+    '/4go', '/4go all', '4go', '/super-harness:4go', 'approved, /4go',
+    'I want a back button on this page in the top left corner /4go',
+  ]) expect(commandIn(t)).toBe(undefined)
+  const ran: string[] = []
+  engine(on, ran)
+  passPrompts(on)
+  const write = () => $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x' })
+  await $.prompt.submit(typed('add a back button /4go'))
+  await $.tool.call({ tool: 'Skill', skill: 'super-harness:4go' })
+  await write()
+  expect(ran).toEqual(['Skill', 'Write'])
+  // Carrying on a run goes through that harness's skill, which locks; a later /4go doesn't unlock.
+  await $.tool.call({ tool: 'Skill', skill: 'super-harness:sh1', args: 'mh3' })
+  await $.prompt.submit(typed('/4go all'))
+  await write()
+  expect(ran).toEqual(['Skill', 'Write', 'Skill'])
+})
+
 test('what a shell command writes', async () => {
   // The write from the run that started this: a scope, through a heredoc.
   expect(shellWrites("cat > CALL-NOTES-2026-12-25.md <<'EOF'\n# Scope\na > b\nEOF")).toEqual(['CALL-NOTES-2026-12-25.md'])
