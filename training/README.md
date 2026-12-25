@@ -281,32 +281,33 @@ More: [efficiency](../plugins/super-harness/play/efficiency.md),
 ## 8. From a Zoom call to live
 
 1. **Get the yes to record** from everyone at the start of every recorded call, AI notetakers included, and keep it in the recording. No yes, no recording: write notes by hand.
-2. **The call lands in your CRM,** from the firm's Zoom, your drive or email. Emailed one? Find the yes in it, or have the sender confirm in writing that everyone agreed. No yes, don't file it: write the request down by hand.
-3. **The CRM breaks it into items.** The client's Mac mini opens a session per call and runs mh1 and mh2.
-4. **It STOPs once.** Your phone buzzes: a prototype link and one numbered question list.
-5. **Look, fix, then type `4go`** in that session. It ships what you saw. A fix gets shown again first.
+2. **The call lands in your CRM,** however it arrives. Emailed one? Find the yes in it, or have the sender confirm in writing that everyone agreed. No yes, don't file it: write the request down.
+3. **The CRM breaks it into items.** The client's Mac mini opens a session for mh1 and mh2.
+4. **It STOPs after mh2.** Your phone buzzes: a prototype link and numbered questions. If the firm owner hasn't written a line in `overrides.md` to join them, the price STOP comes first, on its own.
+5. **Look, fix, then type `4go`** in that session. It ships what you saw. Fixes get shown again first.
 
-**What you agree with the client on the call is approved to build,** unless you say to hold it. It's
-your call. Anything you push to later goes on a concept epic and never stops the rest. Items from a
-call you weren't on need your yes first.
+**Every item from a call you were on is approved to build,** unless you say to hold it, so say "hold
+that" or "later" out loud on the call. Later items go on a concept epic and never stop the rest.
+Any other call needs your yes first.
 
-The STOP isn't asking permission. It's your look at everything about to ship, and it keeps the
-agents honest. Gates, the contract, work outside the scope, and any price, date or promise still
-need a yes.
+The STOP isn't asking whether to build those items. It's your look at everything about to ship, and
+it keeps the agents honest. Gates, contracts, new scope, prices, dates and promises still need a
+yes.
 
-**Is your `4go` enough for the design?** Yes, when the firm owner wrote that in the brief.
-Without it, paste in the client's yes: who, the date and their words.
+**Is your `4go` enough for the design?** Only when the firm owner wrote that in the run's
+brief (the instructions the session opened with) or its `overrides.md`. Not sure? Ask the session to
+show you the line. No line: paste in the client's words, name and date.
 
-**Example:** Company A can't tell which jobs are late. You say you'll fix it, and "the text reminders
-can wait until the new year." Late jobs get designed. Reminders go on the concept epic. The brief
-says your `4go` is enough, so you look, answer "1 yes, 2 Fridays" and type it.
+**Example:** You tell Company A "I'll fix the late jobs list. Text reminders can wait until the new
+year." Only the list gets designed. With the line in the brief, answer "1 yes, 2 Fridays" and type
+`4go`.
 
 **Do this:**
 
-- File each call once, and leave it to its session.
-- No mini watching yet? Open a session in the client's repo, point it at the items and type `/sh1 mh1-mh2`.
+- File each call once, and let its session build.
+- No mini yet? In the client's repo, run `/sh1 mh1-mh2` on the items.
 
-**Check:** You said the export can wait until spring. Does the rest wait?
+**Check:** You said the export can wait. Does the rest?
 
 <details><summary>Answer</summary>
 
