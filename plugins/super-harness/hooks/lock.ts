@@ -39,6 +39,12 @@ const SPOKEN = [
   /(?<!\bthe )\b(uhgo|shgo|sh[1-4]\.mh[1-4](?:\.\d)?)\s*[.!]?\s*$/i,
 ]
 const NOT = /\b(?:don'?t|do not|never|not|no need|without|instead of|stop|skip|rather than|if|when|i'?ll|command to|commands?|called|type|typed|types)\b/i
+// A command that ends the message is one, unless the words right before it are about it: "don't use
+// /sh1", "when I type /sh1", but not "the menu should not scroll when the keyboard opens /sh1".
+const TRAILING = /(?:^|\s)`?\/(?:super-harness:)?(uh|sh[1-4]|trueup)(?:\s+mh[1-4][\w.-]*)?[\s`.!]*$/i
+const GOVERNED = new RegExp(
+  `${NOT.source}(?:\\s+(?:to|ever|just|even|yet|we|you|i|they|he|she|it|this|that|them|the|a|run|running|use|using|start|starting|say|says|type|typing|call|do|should|need|want|have|be|is|are|with|through|on|in|via))*\\s*$`, 'i',
+)
 const ASKS = /^\s*(?:so |ok |and |but )*(?:what|whats|what's|how|why|when|where|which|who|does|do (?:i|we|you)|did|is|are|was|should|explain)\b/i
 
 /** The harness command in a prompt, or undefined. Any case: `/SH1` failed once and cost a run. */
@@ -49,6 +55,9 @@ export function commandIn(text: string): string | undefined {
   // A command that opens the message is the command, whatever follows it.
   const first = own.match(/^\s*`?\/(?:super-harness:)?(uh|sh[1-4]|trueup)(?![\w/-])/i)
   if (first) return `/${first[1]!.toLowerCase()}`
+  const end = own.match(TRAILING)
+  const lead = end && own.slice(0, end.index).split(/(?<=[.?!])\s+|\n/).pop()!
+  if (end && !ASKS.test(lead!) && !GOVERNED.test(lead!)) return `/${end[1]!.toLowerCase()}`
   for (const sentence of own.split(/(?<=[.?!])\s+|\n/)) {
     if (ASKS.test(sentence)) continue
     // "can you run SH1?" asks for it; any other question is about it.

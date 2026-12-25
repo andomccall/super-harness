@@ -18,7 +18,7 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 
 ## UH0 Front door
 
-[Setup Code](uh/setup-code.md) first for anyone not on Claude Code. [Team setup](uh/team-setup.md): the owner right after UH0.1, the rest of the team once people and access are written, everyone on the same commands (`/uh`, `/sh1` to `/sh4`, `/team`). Then, once per client:
+[Setup Code](uh/setup-code.md) first for anyone not on Claude Code. [Team setup](uh/team-setup.md): the owner right after UH0.1, the rest of the team once people and access are written, everyone on the same commands (`/uh`, `/sh1` to `/sh4`, `/4go`, `/team`). Then, once per client:
 
 | Step | What it settles | File |
 |---|---|---|

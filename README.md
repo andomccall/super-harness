@@ -1,6 +1,6 @@
 # Super Harness plugin
 
-The Super Harness play for Claude Code: 13 agents, 24 skills, the Hygiene panel and the step files from UH0.0
+The Super Harness play for Claude Code: 13 agents, 25 skills, the Hygiene panel and the step files from UH0.0
 Profile to SH1 mh4.4 Upskill, plus SH2 (sales), SH3 (team and scale) and SH4 (retain and expand).
 
 ## Install
@@ -26,7 +26,7 @@ agents, skills, step order, STOPs, gates and run folder layout.
 - `plugins/super-harness/agents/`: scout, design, marketer, operator, goals, build, db, review, critic, ledger, compliance, observer, sweep
 - `plugins/super-harness/skills/`: crm-setup, objective, discovery, directions, verb-sweep, deck, recap, build-hub,
   speed-test, funnel-sheet, omi-score, observe, critic, kickoff, uh, hygiene, trueup, sh-propose, sh-sync,
-  sh1, sh2, sh3, sh4, team
+  sh1, sh2, sh3, sh4, 4go, team
 - `plugins/super-harness/hooks/`: the Hygiene panel (`/hygiene-panel` opens a pane of a run's
   modules and decision list; the run starts from the Book's purple Hygiene button, which copies
   the prompt)

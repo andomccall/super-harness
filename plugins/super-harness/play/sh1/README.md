@@ -55,7 +55,7 @@ The mh1.1 letters a to d now live in UH0 discovery and UH0.7 (label map: [glossa
 |---|---|---|
 | UH0.7 (before SH1) | the client | picks the look |
 | mh1.3 | the builder | confirms the size tier and sets the payment terms |
-| mh2.4 | the client | signs off the frozen design |
+| mh2.4 | the client, or the operator's `4go` when the firm owner set it so ([gates](../gates.md)) | signs off the frozen design |
 | mh1.4 | the client | signs the contract |
 | mh3.1 to mh3.4 | per [gates](../gates.md) | says yes to a gated action |
 | mh4.4 | the builder | approves the new rules |

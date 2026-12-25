@@ -40,7 +40,7 @@ Old numbered lines became letters in order: `mh1.1a3` is `UH0.4c`, `mh1.1b12` is
 SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 
 ## The comms loop
-`CM.1` Capture, `CM.2` Ingest, `CM.3` Parse, `CM.4` Push or pause, each with sub-steps (`CM.4b`): [uh/comms-loop.md](uh/comms-loop.md). Push: filed on its own, low risk. Pause: held in a review queue for a person's yes.
+`CM.1` Capture, `CM.2` Ingest, `CM.3` Parse, `CM.4` Push or pause, `CM.5` Start the build, each with sub-steps (`CM.4b`): [uh/comms-loop.md](uh/comms-loop.md). Push: filed on its own, low risk. Pause: held in a review queue for a person's yes. Work agreed on a call the operator was on is approved unless they said to hold it; a held item goes on a concept epic. Start the build: the client's mini watches the CRM and opens one session per call, which runs SH1 mh1 and mh2, STOPs once, and goes live on `4go`.
 
 ## The feedback loop
 `FB1` to `FB10`: [uh/feedback-loop.md](uh/feedback-loop.md). Statuses the user sees: Submitted, Viewed, In progress, Answered, Done.
@@ -98,4 +98,4 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 - Ship stage: where a change stands, 0 to 4, reported as N/4. 0 Discovery, scope, design (before code; ends in a proposal); 1 Branch (local, committed or not); 2 Push (on GitHub, a side branch); 3 Merge (the PR lands in main; Vercel builds Production); 4 Deploy (the Production build live on the project's own domain, read from its Vercel config).
 - `LO` (leave open), as an answer to a rule 48 question: not answered now and not dropped. It stays in `run.md` § Open questions marked LO, and the epic can't close until it's answered or `DQ`'d.
 - `DQ` (delete question): drop the question, logged with the date; the agent builds without it.
-- `Ngo` (`4go`, `go4`): take the work to ship stage N with no check-in per stage; `4go` includes the PR, the merge and the confirmed Production build. STOPs and gates still hold.
+- `Ngo` (`4go`, `go4`): take the work to ship stage N with no check-in per stage; `4go` includes the PR, the merge and the confirmed Production build. STOPs and gates still hold. `/4go` is the command (the `4go` skill): in a session that's on a run it carries that run on; otherwise, a small change from idea to live without running SH1; at a STOP, that STOP approved, so after SH1 mh2.4 it runs SH1 mh3; after questions, yes to each as asked; `/4go all`, everything in flight in this session. The other numbers are words, not commands.

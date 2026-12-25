@@ -5,7 +5,7 @@ Serves: both lines in `objective.md`. Fixes the target and the speed numbers mh3
 Runs in: every mode with SH1. Entry: mh2.3 done, every change folded in.
 Agent: writer `design` (mh2.4d: `scout`) · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; on mh2.4d also `ledger` and `compliance`
 Skills: `recap` · `speed-test` (to set the budget's baseline)
-STOP: the client signs off the frozen design
+STOP: the client signs off the frozen design (or the operator's `4go`, when the firm owner set it so: [gates](../gates.md))
 
 ## Input
 - the canvas and prototype (`design.md`), `walkthrough.md`, [design rules](../design-rules.md)
@@ -23,8 +23,8 @@ STOP: the client signs off the frozen design
 
 ## Do: the sign off (mh2.4c)
 - mh2.4c1 Write the freeze date and the canvas version into `design.md`.
-- mh2.4c2 Send the STOP recap ([stop recap](../uh/stop-recap.md)).
-- mh2.4c3 Record the client's sign off: who, the date, in their words.
+- mh2.4c2 Send the STOP recap ([stop recap](../uh/stop-recap.md)). The packet shows everything about to ship: a screen, or for an item with no screen, a plain line on what changes and how it's tested.
+- mh2.4c3 Record the client's sign off: who, the date, in their words. When the firm owner made the operator's `4go` the yes ([gates](../gates.md)), record that instead, with the brief or line that says so, never as the client's words.
 
 
 ## Do: the client's price (mh2.4d, SH1 go to market alone)
@@ -40,7 +40,7 @@ STOP: the client signs off the frozen design
 ## Exit
 - the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - SH1 go to market alone: P4 and P5 Exits met, and the client's pick quoted and dated with no draft mark left on it
-- the freeze date, the canvas version and the client's sign off are recorded
+- the freeze date, the canvas version and the sign off (the client's, or the mh2.4c3 `4go`) are recorded
 - the speed budget lists LCP, INP, CLS and the API number, and the pages they cover
 - a changed number names who set it and why
 - the concepts canvas exists and the frozen canvas version has no edit after the freeze date (the

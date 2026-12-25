@@ -3,7 +3,7 @@
 Serves: the long term line in `objective.md`. Brings the design to what's live, so the next build
 starts from the truth and never redraws a screen that already shipped.
 Runs in: every mode with SH1, both lanes, after mh3.4 on every item that went live. Entry: mh3.4
-done, `live-vs-design.md` written.
+done, `live-vs-design.md` written. Also after a standalone `/4go` that went straight to code ([rule 39](../rules.md)), when the app has a canvas: Entry is the change seen live, and this pass starts its drift row.
 Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions` (the version's look, unchanged)
 STOP: none
@@ -14,7 +14,7 @@ STOP: none
 
 ## Do
 - mh3.4c1 Give each drift row in `live-vs-design.md` a call: the live app is wrong (code fix, back to mh3.1) or the canvas is (redraw). Write the call on the row.
-- mh3.4c2 Copy the version this item built to (frozen, or the mh2.1a0 one) to a new version marked as-built.
+- mh3.4c2 Copy the version this item built to (frozen, or the mh2.1a0 one; for a straight-to-code `/4go`, the last as-built one) to a new version marked as-built.
 - mh3.4c3 Redraw every screen that changed from the live app at 1280 and 375.
 - mh3.4c4 Save each live screenshot as a file in the run folder, `assets/as-built/<screen>-<width>.png`.
 - mh3.4c5 Write `live-vs-design.md` § As built: one row per pair, the screenshot path, the canvas screen, and match or explained drift.

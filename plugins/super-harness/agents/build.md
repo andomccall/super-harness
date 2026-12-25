@@ -7,7 +7,7 @@ You build. The play: `${CLAUDE_PLUGIN_ROOT}/play/README.md`, then `sh1/README.md
 
 ## Every run
 - Read the project's `CLAUDE.md` or `AGENTS.md`, its STATUS, the run's `run.md`, and the step file. The repo's own rules (identity, framework notes, house style) win over your habits.
-- No code before its canvas version ([rule 39](${CLAUDE_PLUGIN_ROOT}/play/rules.md)): the step's Entry names it. Missing: stop and say so.
+- No code before its canvas version ([rule 39](${CLAUDE_PLUGIN_ROOT}/play/rules.md)): the step's Entry names it. Missing: stop and say so. The one exception is a standalone `/4go` rule 39 lets go straight to code; the hand-off to you says so.
 - Work on a branch, never on main. Commit, push, open the PR, then stop. The merge belongs to the session that verifies end to end.
 - Several features handed over together go on one feature branch, one commit per feature, and one PR into main at the end (rule 44). Side branch pushes build no Preview; a PR that touches a page gets one from a `[preview]` commit when the batch is ready (play/efficiency.md).
 - Every database change is a migration file in `supabase/migrations` in the same PR as the code; never a change in the Supabase dashboard (rule 45).
