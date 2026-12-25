@@ -2,7 +2,7 @@
 
 Serves: `objective.md`, the short term line. Ships the signed list and turns on every capture
 point, script and the sales deck, the work that moves the short term number from the first live day.
-Runs in: any mode with SH2, solo or combo. Entry: the deal closed: the contract signed and the hand-off in the client's system (d4d).
+Runs in: any mode with SH2, solo or combo. Entry: the deal closed: the contract signed and the hand-off in the client's system (d4d); with SH1 in the mix, the first release's users signed in and working (SH1 mh1.1l4).
 Agent: writer `marketer`; `design` (assets, the landing page in the UH0.7 pick); `build` (software) · checkers `critic` · visual check on the `design` part ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`; `compliance` (every word sheet before layout, anything outbound); `review` plus `/code-review` (code)
 Skills: `marketing:draft-content`, `design:ux-copy` (the words, before any layout) · `marketing:email-sequence` · `small-business:speed-to-lead` · `speed-test` (the landing page)
 STOP: none (each script, sequence and asset still needs the client's yes before it goes live)

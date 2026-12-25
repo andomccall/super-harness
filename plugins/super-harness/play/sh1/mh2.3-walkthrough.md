@@ -20,7 +20,7 @@ STOP: none (the client clicks through here; the sign-off is mh2.4)
 - mh2.3a7 Fix every failure before the client sees it, or show the owner's preferred look beside the passing one with both numbers.
 
 ## Do: the client clicks through (mh2.3b)
-- mh2.3b1 Have the client click through every flow on the prototype, live or on a call.
+- mh2.3b1 Have the client click through every flow on the prototype, live or on a call. The owner opens one full record and each main list in it before the freeze.
 - mh2.3b2 Record what they say in their words, per screen.
 - mh2.3b3 Refine inside the picked direction. A request for a different direction is a change with its cost in days, never a reopened pick (UH0.7).
 

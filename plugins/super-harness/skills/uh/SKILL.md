@@ -31,7 +31,7 @@ Fix each FAIL row it can: install or update the plugin, move a stale copy to `~/
 (never delete it), pull. Name the rest as blocks (a login, the owner's identity); never change
 the git identity to clear a row. Then run the step its `next:` line names (on "ask", ask the
 person every question that step owes in one numbered list, one line each, rule 48) and go on through every owed and due step, one at a time under rule 38,
-a fresh session per mini harness (rule 49). STOPs and gates still hold. A step UH0.8 marked met or past isn't rerun (rule 30).
+a fresh session per mini harness, or this one if you can't start another (rule 49). STOPs and gates still hold. A step UH0.8 marked met or past isn't rerun (rule 30).
 
 ## 1. Find the step
 
@@ -72,7 +72,7 @@ From the step's registry row:
 
 - The named writer agent writes the Output, line by line through the Do section. A session
   writes only where the step's Agent line names one, or under the rule 38 flex (a Pilot push, or
-  the firm's own run with no client and no build price), and its row says so.
+  the firm's own run with no client and no build price), and its row says so. A session that writes a step writes the Exit check block too.
 - The named checkers get the writer's Exit check block and check every Exit line. A fail goes back to the writer, then a
   re-check. A fix with no re-check is not a pass. Where `design` writes, a session that isn't the writer
   runs the visual check and measures again itself (rule 40).
