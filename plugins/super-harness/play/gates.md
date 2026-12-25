@@ -11,7 +11,7 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 | UH0 | UH0.2 the client agrees the objective | the client (the firm owner for the firm's own runs) |
 | UH0.7 | the client picks the look (at the SH2 mh1.4 STOP when SH2 is in the mode) | the client |
 | SH1 | mh1.3 size tier confirmed and terms set (a starter CRM from mh1.1m rides in it as its own build) | the builder |
-| SH1 | mh2.4 design frozen (before the contract) | the client |
+| SH1 | mh2.4 design frozen (before the contract) | the client; or the operator's `4go`, when the firm owner said so in the run's brief ([CM.5](uh/comms-loop.md)) or an `overrides.md` line |
 | Price and terms | P5: the client's own model, rungs, prices and terms (at SH2 mh2.2, or SH1 mh2.4 in SH1 go to market alone; never at mh1.3 or SH2 d2) | the client |
 | SH1 | mh1.4 contract signed | the client |
 | SH1 | mh4.4 new rules | the builder |

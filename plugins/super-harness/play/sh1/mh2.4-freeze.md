@@ -24,7 +24,7 @@ STOP: the client signs off the frozen design
 ## Do: the sign off (mh2.4c)
 - mh2.4c1 Write the freeze date and the canvas version into `design.md`.
 - mh2.4c2 Send the STOP recap ([stop recap](../uh/stop-recap.md)).
-- mh2.4c3 Record the client's sign off: who, the date, in their words.
+- mh2.4c3 Record the client's sign off: who, the date, in their words. When the firm owner made the operator's `4go` the yes ([gates](../gates.md)), record that instead, with the brief or line that says so, never as the client's words.
 
 
 ## Do: the client's price (mh2.4d, SH1 go to market alone)
@@ -40,7 +40,7 @@ STOP: the client signs off the frozen design
 ## Exit
 - the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - SH1 go to market alone: P4 and P5 Exits met, and the client's pick quoted and dated with no draft mark left on it
-- the freeze date, the canvas version and the client's sign off are recorded
+- the freeze date, the canvas version and the sign off (the client's, or the mh2.4c3 `4go`) are recorded
 - the speed budget lists LCP, INP, CLS and the API number, and the pages they cover
 - a changed number names who set it and why
 - the concepts canvas exists and the frozen canvas version has no edit after the freeze date (the
