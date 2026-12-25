@@ -34,13 +34,15 @@ const typed = (text: string, kind = 'composer') => ({ text, wait: false, origin:
 test('the words that turn it on', async () => {
   for (const t of [
     '/SH1', '/sh1 mh1-mh2', '/super-harness:sh2', 'uhgo', 'SHgo', 'run the UH', 'push SH1 to mh2',
-    'grab all recent emails and pull in docs / updates to crm and Kaynas + trevors /zgo and /sh1 on all',
+    'grab all recent emails and pull in docs / updates to crm and Testy + samples /zgo and /sh1 on all',
     'pull them into production, use the super harness',
     'take the items from the state mint crm and pull them into production through the super harness',
     'Run this concept through my super harness (discovery first)', 'APPLY THE SUPER HARNESS', 'can you run SH1 on this?', 'can you run SH1?',
     'make a new project. SHgo I have admin access', 'grab the emails, /zgo and /sh1 on all', 'Yes, run SH1 mh4',
     'Use SH1 on this repo', 'do sh1 mh1', 'SH1 mh2', 'SH1 go', '`/sh1`', 'use super-harness', 'run UH0 for acme',
     'run the true-up', "don't stop, /sh2 on the rest", '/sh1 what is left?',
+    'the menu should not scroll when the keyboard opens /sh1', 'show an error if the file is too big /sh1 mh2',
+    "the form doesn't save, and the type field is blank. /sh1", 'stop the list from jumping\n/sh1',
   ]) expect(commandIn(t) !== undefined).toBe(true)
   for (const t of [
     'fix the button', 'how up to date is the super harness', 'see play/sh1/README.md', 'docs/uh/x.md',
@@ -51,6 +53,8 @@ test('the words that turn it on', async () => {
     'I finish the book, then I\'ll run the UH on my business',
     'how do I use the super harness?', 'what does /sh1 do?', 'what is uhgo', 'push the super harness PR',
     'can you take a look at the super harness readme', 'use sh4 key for the mini', 'do not run /sh1 yet',
+    "please don't use /sh1", 'the page loads when I type /sh1', "no need to run it through /sh1", 'nothing runs if you say /sh1',
+    'what is /sh1', "it's the command called /sh1", "I'll run /sh1", 'fix the button instead of running /sh1',
   ]) expect(commandIn(t)).toBe(undefined)
 })
 
