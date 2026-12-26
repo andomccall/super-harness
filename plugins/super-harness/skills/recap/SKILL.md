@@ -10,8 +10,8 @@ The packet and audio reach a client only on the operator's send.
 
 ## Do
 1. Write `stop-<step>.md` in the run folder: what was built against `objective.md` and the frozen
-   design; what drifted or got skipped; what's still owed; every open question in one batch, each
-   with a default; the one decision only the owner makes.
+   design; what drifted or got skipped; what's still owed; every `open`, `late` and `LO`
+   question this STOP needs, in one batch, each with a default or why it has none, and a count of those set aside; the one decision only the owner makes.
 2. Write the script at the end of that file: under 1,200 characters. Start with the step and where
    it stands. Say numbers the way a person says them ("twenty two thousand"). No names of the
    owner. End on the one decision.
@@ -26,6 +26,6 @@ The packet and audio reach a client only on the operator's send.
 5. Any change to the script: render again.
 
 ## Exit
-- the packet names the one decision; every open question has a default
+- the packet names the one decision; every question this STOP needs has a default or why it has none, and those set aside are counted
 - the audio exists, under 65 seconds, and matches the script
 - numbers in the script match the packet (`ledger` checks when there are numbers)

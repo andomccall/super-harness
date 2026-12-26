@@ -25,7 +25,7 @@ STOP: the builder confirms the size tier and the term, and sets the payment term
 - mh1.3b8 A starter CRM from mh1.1m is listed as its own build inside the one size tier, with its running costs on the client's accounts, never a second price.
 - mh1.3c1 In a combo, take SH2's asset lines into § Campaign with no price beside them.
 - mh1.3d1 Write the payment terms as [FIRM]; the builder fills them at the STOP.
-- mh1.3d2 Bring every item in `run.md` § Open questions with its default to the STOP in one batch.
+- mh1.3d2 Bring every `open`, `late` and `LO` question this STOP needs from `run.md` § Open questions to it in one batch, in the [rule 48](../rules.md) shape, plus every `set aside` row that could change scope, price or a promised date (rule 14).
 - mh1.3d3 Write the proposal in the firm's voice, black on white, with the boards and mocks as snippets ([two tracks](../design-rules.md)). Bring the UH0.7 boards to this STOP unless SH2 is in the mode (picked at SH2 mh1.4) or `run.md` has an earlier show date ([UH0.7j](../uh/uh0.7-design.md)).
 - mh1.3d4 Write the STOP packet and recap ([stop recap](../uh/stop-recap.md)).
 - mh1.3e1 When the builder sends the proposal, move the CRM to Proposal sent ([UH0.1](../uh/uh0.1-crm.md)). Sending it is the builder's.

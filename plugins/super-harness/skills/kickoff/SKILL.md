@@ -30,7 +30,8 @@ kickoff can run before either.
    @AGENTS.md
    ```
 3. Make the run folder: `docs/clients/<slug>/` with `run.md` (company, phase blank, mode
-   blank, § Open questions) and an empty `crm.md` holding the CRM header row from the
+   blank, § Open questions and § Decisions with the headers in
+   `${CLAUDE_PLUGIN_ROOT}/play/questions.md` § Tables) and an empty `crm.md` holding the CRM header row from the
    crm-setup skill, unless they named their own CRM.
 4. Write `STATUS.md`: one line naming the current step ("UH0.0, next UH0.1") and an empty
    "Open items" table (item, who, unblocks, date added).

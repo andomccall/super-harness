@@ -49,7 +49,7 @@ One `/trueup` run covers mh1.1 to mh1.4 and logs one TU row. Its file: [true-up]
 |---|---|---|---|---|---|
 | mh1.1 What they asked for | every ask in email, calls, designs, feedback and the agreed scope | `/trueup` (TU1 to TU3) | TU | `sweep`, `scout` · `review`, `critic` | close; monthly once a PR has merged |
 | mh1.2 What's live | each ask tried in the running app: done, partial or missing | `/trueup` (TU4, TU5, TU8) | TU | the same | the same |
-| mh1.3 Unfinished code | open PRs and branches nobody finished; asks still open are checked again | `/trueup open` (TU2f) | TU | the same | the same |
+| mh1.3 Unfinished code | open PRs and branches nobody finished; asks still open are checked again | `/trueup open` (TU2f) | TU; run on its own, `TU open` | the same | the same |
 | mh1.4 What slipped | why an ask was missed, and what stops the next one | `/trueup` (TU6) | TU | the same | the same |
 | [mh1.5 The check-in](mh1.5-check-in.md) | the monthly progress and deliverables note; the owner sends it | `/sh4 mh1.5` | SH4 mh1.5 | `marketer` · `critic`, `ledger`, `compliance` | monthly from the day delivery starts |
 

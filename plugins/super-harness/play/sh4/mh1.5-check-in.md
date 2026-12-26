@@ -31,8 +31,8 @@ STOP: none; gate: the note goes out only on the owner's send
   that's past, gets one from the owner before the note sends.
 - SH4 mh1.5d Read each `objective.md` line that day from its named source and write where it stands.
   With no agreed objective, leave this out.
-- SH4 mh1.5e Ask one question: the top item in `run.md` § Open questions that only the client can
-  answer, else none. Never an internal item. With no agreed objective, the question is agreeing one ([UH0.2](../uh/uh0.2-objective.md)).
+- SH4 mh1.5e Ask one question: the top `open` row in `run.md` § Open questions with Who `client` (a run still on the old list: the top item only the client can answer) and no
+  open parent in its If cell, else none. Never an internal item. With no agreed objective, the question is agreeing one ([UH0.2](../uh/uh0.2-objective.md)).
 - SH4 mh1.5f In the first month, the one question is any read access the goal or the bills need.
   Until it's granted, the client reads the firm the number. Agreeing an objective (mh1.5e) comes before it.
 - SH4 mh1.5g Keep it under 200 words, with no price, new build, score, leak or security finding.

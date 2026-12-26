@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.34.0
+
+- Questions are asked less, in the right order, about the work in hand (rules 14 and 48, and one new page, `play/questions.md`). The idea is worked first. Then one message: the deciding question, its follow-ups under the answer that needs them, each with today's process and a default. A question the current work can be finished without is set aside under its topic, and comes back when that topic is the work.
+- Only an instruction starts work. Talk gets a short answer, an example only explains the point, and unclear counts as talk: "do it" starts it.
+- A quick idea, one a day at most, can be answered or left for the weekly list. Type `weekly review` to see every weekly and set aside question in one list. `/4go` never answers any of them.
+- A side chat: a separate session for a concept that needs more than a short answer. It's offered, never opened unasked, changes nothing, and ends in one line to take back.
+- `run.md` gets § Decisions beside § Open questions: what was decided, what it changed, and what it replaced. Nothing is erased. A run from before this moves its open rows over at its next batch.
+- `check-run.mjs` flags a missing column, a row that doesn't fit its header, a number used twice, a blank cell, an unknown topic or state, and a broken link in those two tables, and counts the late, set aside and weekly rows. `--questions` runs only that, on a `STATUS.md` too. A run without the tables prints "old list" and passes as before.
+- `uh-scan.mjs`: `/trueup open`, logged as `TU open`, and a run of some lanes, logged as `TU only <lanes>`, no longer count as the month's true-up. Closing access reopens when a later re-run fails.
+- The `trueup` and `uh` skills are under 100 lines, with the detail in a reference file each.
+
 ## 2.33.0
 
 - SH4 is now Assurance, four checks on anything live or being delivered: mh1 True-up (did we deliver everything they asked for, and the monthly check-in), mh2 Security (and closing access when a client leaves or takes over), mh3 Hygiene (the setup) and mh4 Process adherence (the runs). It replaces Retain and expand. The true-up and check-in run monthly, the rest in a quarter pass. The steps it links to log under their own labels; `play/sh4/README.md` § Old labels says where each old step went.

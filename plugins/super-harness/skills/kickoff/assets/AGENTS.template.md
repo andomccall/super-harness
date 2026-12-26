@@ -75,7 +75,7 @@ flipping a live integration, rewriting published history. Hand over the exact co
 
 ## Run folder
 `docs/clients/{{SLUG}}/` before signing, the client's repo after.
-- `run.md`: mode, current step per harness, § Open questions
+- `run.md`: mode, current step per harness, § Open questions, § Decisions (`${CLAUDE_PLUGIN_ROOT}/play/questions.md`)
 - `objective.md`: the short and long term lines
 - `crm.md`: the CRM record ({{CRM}})
 - every output a step names lands here

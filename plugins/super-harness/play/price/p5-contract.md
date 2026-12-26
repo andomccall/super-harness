@@ -14,7 +14,7 @@ STOP: the client picks the model, rungs, prices and terms (SH2 mh2.2, or SH1 mh2
 - P5a Lay out the card the way a ride app does: one line per rung (name, what you get, the trade, the price), Standard marked as the pick, then the add-ons, Priority and the custom route.
 - P5b Fill `customer-terms.md` from the template: keep the modules that match the P2 model and the P4 terms, delete the rest.
 - P5c Fill every bracket from `pricing.md`; a bracket with no source stays [CLIENT: ...].
-- P5d Add the card to the STOP packet with the open questions on price and terms, each with its default.
+- P5d Add the card to the STOP packet with the open questions on price and terms this STOP needs, each with a default or why it has none.
 - P5e After the client's pick, record it word for word with the date, and clear every draft mark it covers.
 
 ## Output

@@ -14,8 +14,9 @@ STOP means Show The Owner Progress: a full check-in, never a formality.
 
 ## Do
 - recap1 Write the STOP packet in the run folder (`stop-<step>.md`): what was built against the
-  objective and the frozen design, what drifted or got skipped, what's still owed, every open
-  question in one batch, numbered, one line each with its default (rule 48), and the one decision only the owner makes. A price anchor the client heard is quoted in the client's own words and scope, never a number that only matches it. A question the proposal asks the client reads the same in the packet and in run.md.
+  objective and the frozen design, what drifted or got skipped, what's still owed, every
+  `open`, `late` and `LO` question this STOP needs in one batch, in the rule 48 shape ([questions.md](../questions.md)
+  § Ask), a count of those set aside, and the one decision only the owner makes. A price anchor the client heard is quoted in the client's own words and scope, never a number that only matches it. A question the proposal asks the client reads the same in the packet and in run.md.
 - recap2 Write the script: under 1,200 characters, the owner's name never, numbers rounded and said
   the way a person says them, ends on the one decision.
 - recap3 Render it to `stop-<step>-recap.m4a` beside the packet. The tool in use is named in the packet
@@ -28,7 +29,7 @@ STOP means Show The Owner Progress: a full check-in, never a formality.
 - `<run>/stop-<step>.md` and `<run>/stop-<step>-recap.m4a`
 
 ## Exit
-- the packet names the one decision and has every open question with a default
+- the packet names the one decision and has every `open`, `late` and `LO` question this STOP needs, each with a default or why it has none, and the count set aside
 - the audio exists, runs under 65 seconds, and matches the script
 - every number in the script matches the packet (`ledger` when there are numbers)
 - nothing went to a client without your send

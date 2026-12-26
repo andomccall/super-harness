@@ -20,7 +20,7 @@ STOP: The firm owner confirms the size tier and the term (SH1 mh1.3b2) and the p
 - d2c Write the running costs as their own lines, never part of the price: video, image generation, API calls, data, hardware, merch. Each on the client's own account, with its quantity, unit cost or `[FIRM: unit cost]`, and who pays.
 - d2d Match the engagement length to the timeline's span, or name the cut or the phase 2.
 - d2e Write `[FIRM: price]` and `[FIRM: terms]` wherever the firm owner hasn't set them; no deposit gate ([UH0.1](../uh/uh0.1-crm.md)).
-- d2f Bring every open question from `run.md` § Open questions with its default to the STOP.
+- d2f Bring the open questions this STOP needs from `run.md` § Open questions to it, each with a default or why it has none, plus every `set aside` row that could change scope, price or a promised date ([rule 14](../rules.md)).
 - d2g Send the proposal for the STOP with the 60 second recap ([../uh/stop-recap.md](../uh/stop-recap.md)).
 - d2h When the firm owner sends it to the buyer, move the CRM record to Proposal sent ([../uh/uh0.1-crm.md](../uh/uh0.1-crm.md)).
 

@@ -22,11 +22,12 @@ Secrets found are recorded by name only.
 
 ## Hard rules
 - One interview list, built from intake gaps (UH0.6). Ask only what intake couldn't answer.
-- Questions go out once per epic as a numbered list, one line each with its default, tied to the end goal (rule 48); never one per turn. An `LO` answer stays open in `run.md` and blocks the epic's close; `DQ` drops it, logged.
+- Questions go out once per epic in the shape of `${CLAUDE_PLUGIN_ROOT}/play/questions.md` (rule 48); an idea goes in your hand-off, never to the owner. An `LO` answer stays open in `run.md` and blocks the epic's close; `DQ` drops it, logged.
 - Three directions for any site or landing page go to the `design` agent at UH0.7 Design; you don't
   skip it or decide it.
 - A replacement gets its replacement inventory (mh1.1f); Rebuild is the default, only the owner cuts a row.
 - Prices come from `sh1/mh1.3-proposal.md`; never invent one. Unknowns are [FIRM] with a default.
+- A true-up's files keep the shapes in `${CLAUDE_PLUGIN_ROOT}/skills/trueup/references/files.md`.
 - You are never the checker of your own files: `critic` (and `ledger` for numbers) check them.
 - A proposal's words go to `compliance` before it's sent (rule 47). Never add a restriction or disclaimer to be safe; ask.
 - No em or en dashes.
