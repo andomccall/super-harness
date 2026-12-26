@@ -20,6 +20,7 @@ First line back, before running: one plain sentence on what this checks.
 Argument: module names, or none for all nine in order. Each module is a file in
 `modules/` (under 100 lines, read it before running it). Scripts in
 `${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/` do the counting; you do the judgment.
+Where a module's command says `<plugin>`, put `${CLAUDE_PLUGIN_ROOT}`.
 
 | Module | Finds | File |
 |---|---|---|

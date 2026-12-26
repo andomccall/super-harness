@@ -6,8 +6,8 @@ guide the prompts and agents better and update the skills from what's found.
 ## 1. Measure (read only)
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/session_audit.py --days 7
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/session_audit.py --days 30 --tools
+python3 <plugin>/skills/hygiene/scripts/session_audit.py --days 7
+python3 <plugin>/skills/hygiene/scripts/session_audit.py --days 30 --tools
 ```
 
 Per session: title, turns, tokens (input, cache write, cache read, output), share of

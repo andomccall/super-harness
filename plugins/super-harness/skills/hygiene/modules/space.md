@@ -7,7 +7,7 @@ The steps of the 2026-12-13 mini sweep (2.5G to 64G free), in the order that pay
 ```bash
 df -h /System/Volumes/Data | tail -1
 du -sh ~/* ~/.[!.]* 2>/dev/null | sort -rh | head -20
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/space_scan.py     # the rest of this list, read only
+python3 <plugin>/skills/hygiene/scripts/space_scan.py     # the rest of this list, read only
 ```
 
 ## 2. Where space hides (check each, biggest first)

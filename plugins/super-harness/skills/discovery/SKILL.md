@@ -14,6 +14,7 @@ the order and the verdict device. Index: `${CLAUDE_PLUGIN_ROOT}/play/uh/uh0-disc
 **Only the operator** sends the access requests and obtains the export and shadow access. This skill
 drafts the asks and parses the data. It never sends anything to a client.
 Detail for every phase: `references/detail.md`. Read its section when you reach it.
+Where its command says `<plugin>`, put `${CLAUDE_PLUGIN_ROOT}`.
 
 ## Before you start
 
