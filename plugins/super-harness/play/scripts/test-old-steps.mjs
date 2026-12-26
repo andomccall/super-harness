@@ -50,6 +50,8 @@ try {
     ["mh1.4, no deck", rowRun(["2027-02-01", "SH1 mh1.4 Build Hub", "`design`", "`build-hub`, `deck` n/a: no deck", `\`critic\` · r1 pass, ${VIS}`]), ""],
     ["mh1.4, no deck, standing alone", rowRun(["2027-02-01", "SH1 mh1.4 Build Hub", "`design`", "`build-hub`, n/a: no deck", `\`critic\` · r1 pass, ${VIS}`]), ""],
     ["mh1.4, deck left out", rowRun(["2027-02-01", "SH1 mh1.4 Build Hub", "`design`", "`build-hub`", `\`critic\` · r1 pass, ${VIS}`]), "skill `deck` not called"],
+    ["SH3 mh1.0, covered by SH1", rowRun(["2027-02-01", "SH3 mh1.0 Entry", "`operator`", "`discovery`, `recap` n/a: SH1 mh1.3 covers SH3", "`critic` · r1 pass, `ledger` · r1 pass, `compliance` · r1 pass"]), ""],
+    ["SH3 mh1.0, recap left out", rowRun(["2027-02-01", "SH3 mh1.0 Entry", "`operator`", "`discovery`", "`critic` · r1 pass, `ledger` · r1 pass, `compliance` · r1 pass"]), "skill `recap` not called"],
     ["mh1.4, another step's way out", rowRun(["2027-02-01", "SH1 mh1.4 Build Hub", "`design`", `\`build-hub\`, \`deck\` ${OWN}`, `\`critic\` · r1 pass, ${VIS}`]), "skill `deck` not called"],
   ]) ok(name, want ? got.out.includes(want) : got.code === 0, got.out);
   // 3. uh-scan owes nothing for them, and agent-scores reads the run.

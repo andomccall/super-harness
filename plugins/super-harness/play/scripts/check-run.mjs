@@ -7,7 +7,7 @@
 // line is in the Skills cell in backticks; every required checker is in the Checker cell and
 // no named checker's own last verdict is fail and the cell's last verdict is pass; a step `design` writes has both rule 40 skills. A sub-step
 // (mh1.3b3, UH0.5d) is checked against its step file (mh1.3, UH0.5). A step taken out in 2.35.0 (§ Old labels) is history.
-// "n/a: own business" or "n/a: no deck" stands in for a skill or checker only where the step file offers it;
+// "n/a: own business" (or another of WAYS_OUT) stands in for a skill or checker only where the step file offers it;
 // an SH2 row dated before 2.22.0 is read through sh2/README.md § Old labels. A skill logged "not called", a
 // writer logged as "not `x`", a logged rule 38 miss and "main session wrote" all count as misses. Ids only mentioned in the
 // Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. A row tagged
@@ -31,9 +31,10 @@ export const SH = existsSync(join(here, "..", "docs", "sh")) ? join(here, "..", 
 
 export const ticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
 export const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s); // a /skill counts too
-// The ways out of a skill or checker, each only where the step file offers it: no outside client (UH0.1, SH1 mh1.3), nobody
-// to show a deck to (SH1 mh1.4).
-const WAIVED = /\bn\/a: (own business|no deck)\b/i, WAIVER = /(?:`([\w:-]+)`[\s·:(]*)?`?\bn\/a: (own business|no deck)\b`?\)?/gi;
+// The ways out of a skill or checker, each only where the step file offers it: no outside client (UH0.1, SH1 mh1.3), nobody to
+// show a deck to (SH1 mh1.4), one scope yes for the whole mix (SH3 mh1.0). play-registry.mjs fails a step file that offers another.
+export const WAYS_OUT = ["own business", "no deck", "SH1 mh1.3 covers SH3"];
+const OUT = `\\bn/a: (${WAYS_OUT.join("|").replace(/\./g, "\\.")})\\b`, WAIVED = new RegExp(OUT, "i"), WAIVER = new RegExp(`(?:\`([\\w:-]+)\`[\\s·:(]*)?\`?${OUT}\`?\\)?`, "gi");
 const waiversIn = (cell) => [...cell.matchAll(WAIVER)].map((m) => ({ name: m[1] || "", why: m[2].toLowerCase() })); // name: what it's written beside, "" when it stands alone
 // A segment like "`schedule` or `loop`" needs one of them; "(when ...)" or "also" makes it optional.
 const groups = (text) =>

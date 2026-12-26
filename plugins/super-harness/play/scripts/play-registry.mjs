@@ -13,6 +13,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { blocks, gatesIn, paperIn } from "./gates-lint.mjs";
+import { WAYS_OUT } from "./check-run.mjs";
 
 // The play sits at ../docs/sh in the firm's own repo, or one level up in the plugin (play/scripts).
 const here = dirname(fileURLToPath(import.meta.url));
@@ -282,6 +283,10 @@ const readers = allFiles.filter((p) => !isRecord(p) && !p.startsWith("scripts/")
 for (const d of ["agents", "skills"]) { const dig = (rel) => { for (const f of listDir(join(ROOT, rel))) { const r = `${rel}/${f}`; isDir(join(ROOT, r)) ? dig(r) : f.endsWith(".md") && readers.push([r, join(ROOT, r)]); } }; if (!inRepo) dig(d); }
 for (const [p, file] of readers) for (const { line, text } of blocks(noOldLabels(readFileSync(file, "utf8")))) for (const c of gatesIn(text))
   if (!OK_LINES.has(`${p}: ${c}`)) err(`${p}:${line}`, `"${c.length > 160 ? `${c.slice(0, 160)}...` : c}" reads as a gate: ${RULE}`);
+
+// A way out the step file offers has to be one check-run.mjs accepts, or the run that uses it fails.
+for (const s of steps) for (const [, why] of readFileSync(join(SH, s.path), "utf8").matchAll(/`n\/a: ([^`]+)`/g))
+  if (!WAYS_OUT.includes(why)) err(s.path, `offers "n/a: ${why}", which check-run.mjs doesn't accept: add it to WAYS_OUT there`);
 
 // ---- Registry ----------------------------------------------------------------------------------
 const names = (a) => (a.length ? a.map((x) => `\`${x}\``).join(", ") : "none");
