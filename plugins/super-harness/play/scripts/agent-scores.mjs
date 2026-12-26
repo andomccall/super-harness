@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, isName, isWait, labelsOf, numberedIn, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
+import { FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, inPeriod, isName, isWait, labelsOf, numberedIn, periodOf, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const UNKNOWN = "[unknown]", MAIN = "main session", VISUAL = "visual check";
@@ -232,7 +232,7 @@ for (const run of counted) {
       return all.findLast((s) => s.who === who) || (anyone ? all.at(-1) : undefined); };
     const via = row.step.match(/\(via ([^)]*)\)/i), { labels, has } = labelsOf(row.step, row.date, harness);
     let step;
-    if (via) for (let l = stepIds(via[1], harness, row.date, true)[0]?.key || ""; l && !step && !/[.\s]$/.test(l); l = l.slice(0, -1)) step = holding([l], true);
+    if (via) for (let l = stepIds(via[1], harness, row.date, true)[0]?.key || ""; l && !step && !/[.\s]$/.test(l); l = l.slice(0, -1)) step = holding([inPeriod(l, periodOf(row.step).period)], true);
     else if (FIX.test(row.step)) step = has ? holding(labels, true) : undefined;
     else if (!(step = holding(labels))) run.steps.push(step = { run: run.name, line: row.line, date: row.date, labels, writers: row.writers, who, wrote: row.writer, checkers: {}, rows: [], lessons: new Set() });
     if (!step) continue; // minutes only

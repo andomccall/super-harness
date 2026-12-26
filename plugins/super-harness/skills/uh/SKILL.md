@@ -15,7 +15,7 @@ The play is too big to read whole. Read the registry, then one step file.
 ## Reading a label (rule 30)
 
 A label is an address: `SH3 mh2.2b` is SH3 (SH1 Build, SH2 Sales and marketing, SH3 Team and
-scale, SH4 Retain and expand), mh2 (mini harness 2 of 4: Prelim, Pre, Dev or Post for SH1, its own
+scale, SH4 Assurance), mh2 (mini harness 2 of 4: Prelim, Pre, Dev or Post for SH1, its own
 four phases for the others; SH2's are Sell, Market, Train, Learn, and its deal is `SH2 d1` to
 `d4`), step .2, sub-step b (a Do line in that step's file). UH0.0 to UH0.7
 are the front door every new run starts with, in order (UH0.8 Resume stands in for what's met when

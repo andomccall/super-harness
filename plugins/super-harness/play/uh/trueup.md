@@ -3,8 +3,8 @@
 Serves: both lines in `objective.md`. Short term: an ask the client made and never got is found and
 fixed before it costs the 90 day line. Long term: each miss closes the leak that let it through,
 so the next build doesn't repeat it.
-Runs in: every mode with SH1, on its own after SH1 mh4.2 and before SH1 mh4.3 closes the books; and any time on
-command (`/trueup`), in any mode, mid-build too. Entry: a client repo with at least one merged PR.
+Runs in: every mode with SH1, on its own after SH1 mh4.2 and before SH1 mh4.3 closes the books; monthly once a PR has
+merged ([SH4](../sh4/README.md) mh4.1); and any time on command (`/trueup`), in any mode, mid-build too. Entry: a client repo with at least one merged PR.
 Agent: writers `sweep` (the searches, the live check and its recheck), `scout` (the master table, the fix plan, the leaks) · checkers `review` (the done rows, from the recheck), `critic` (the rest)
 Skills: `trueup`
 STOP: none; gates: anything sent to the client, and every gate a fix hits when it's built ([gates](../gates.md))
@@ -22,7 +22,7 @@ STOP: none; gates: anything sent to the client, and every gate a fix hits when i
   - TU2a mail: the client's email, its attachments and shared documents.
   - TU2b calls: every call recording, transcript and call log, including the ones in the CRM.
   - TU2c design: every design artifact, board and prototype, with its comments and change requests.
-  - TU2d record: the signed scope, in-app feedback, chat, the intake ledger, `run.md` § Open questions.
+  - TU2d record: the signed scope, in-app feedback, `requests.md`, chat, the intake ledger, `run.md` § Open questions.
 - TU2f code: every open PR, and every branch with commits not in main, on GitHub and on this machine. One row each; a branch with an open PR is that PR's row. A branch whose PR merged by squash isn't unmerged. Listing only: nothing is closed, merged, deleted or commented on.
 - TU2e Reuse a sweep another session already ran in this window: convert it to the lane's file, then search only what it didn't cover.
 - TU3 Merge the lanes into one master table, one row per ask, each row naming every sweep row behind it. No sweep row is dropped: a duplicate joins its row, and something that isn't an ask gets a `declined` row that says why.
@@ -31,11 +31,11 @@ STOP: none; gates: anything sent to the client, and every gate a fix hits when i
 - TU4 Check against the running app every new or open row, and any done row whose screen has changed since its live date. One `sweep` agent on the app lane: sign in as the role that asked, do the thing, write what was seen and the PR behind it. A merged PR, a closed ticket or a preview alone never makes a row `done`. `scout` then sets each checked row's Status and Evidence from `app.md`, on every range, `/trueup open` included.
 - TU5 Write the fix for each `partial`, `not live` and `outstanding` row: what to build, its lane ([lanes](../lanes.md)), its size, its owner, in or out of the signed scope, what it waits on. Order by the objective line it moves, then by age.
 - TU5a Put every `question` row, and every row outside the signed scope, in `run.md` § Open questions, asked in one numbered batch with a default each ([rules 14 and 48](../rules.md)); `trueup.md` § Questions lists their T ids. With no `run.md`, § Questions holds them.
-- TU6 Mark each open row tracked or missed. Missed: no ledger row, queue item, PR or open question held it before this run. For each miss name the leak: the step, agent or route that should have caught it.
+- TU6 Mark each open row tracked or missed. Missed: no ledger row, queue item, `requests.md` row, PR or open question held it before this run. For each miss name the leak: the step, agent or route that should have caught it.
 - TU6a For each leak write one change that stops the repeat, as a diff to the file that loads for this repo: an agent, a skill, the company mod, or a capture route ([comms loop](comms-loop.md)). A change that holds for every company goes through `sh-propose`, with no client names. The client can read these files: name the step that leaked, never a person.
 - TU7 Run `play/scripts/trueup.mjs` on the master table; fix until it prints "ok". Two lines may stand, reported first in TU9: "never read: <lane>", and "code not read whole", which keeps the last whole list of PRs and branches.
 - TU8 Spawn a second, fresh `sweep` to repeat the live check on ten done rows (all, when fewer), given only the asks and roles, never the first notes; it writes `recheck.md`. `app.md` isn't edited once `recheck.md` exists: a later check goes in a new dated folder, so what the first one missed stays on record. `review` compares it with `app.md` and the PRs and gives the verdict. `critic` checks the rest. A fail goes back to the writer, then a re-check. Run `trueup.mjs` again once `recheck.md` is written.
-- TU9 Report the outstanding table first, then the orphaned PRs and branches with their recommendations, the counts, the questions and what couldn't be read. On the builder's yes, put the fixes in the build queue (or `plan.md`). A Pilot push starts at SH1 mh2.1a0. A Full ring item starts at SH1 mh1 and, when this run is at mh4, waits for mh4.4 to close or an `overrides.md` line ([rule 28](../rules.md)). A row outside the signed scope gets its price first. The leak changes ride in the SH1 mh4.4 STOP, or are approved here when mh4.4 has closed. A true-up never closes a PR or deletes a branch on its own: the builder says yes to each by number. Log the whole true-up as one TU row in `run.md` § Step log.
+- TU9 Report the outstanding table first, then the orphaned PRs and branches with their recommendations, the counts, the questions and what couldn't be read. On the builder's yes, put the fixes in the build queue (or `plan.md`). A Pilot push starts at SH1 mh2.1a0. A Full ring item starts at SH1 mh1 and, when this run is at mh4, waits for mh4.4 to close or an `overrides.md` line ([rule 28](../rules.md)). A row outside the signed scope opens the next run at [UH0.0](uh0.0-profile.md) on the owner's yes. The leak changes ride in the SH1 mh4.4 STOP, or are approved here when mh4.4 has closed. A true-up never closes a PR or deletes a branch on its own: the builder says yes to each by number. Log the whole true-up as one TU row in `run.md` § Step log.
 
 ## Output
 - `trueup.md` in the run folder, one per client, updated each run: § Outstanding, § People, § Master, § Open code, § Questions, § Leaks, § Coverage, § Runs

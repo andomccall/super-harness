@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.33.0
+
+- SH4 is now Assurance: proof the work is secure, clean, by the book and complete. It replaces Retain and expand. It runs on anything live or being delivered: the true-up and a check-in each month, a quarter pass (sweeps, the process, the edits), and closing access when a client leaves or takes over. The steps it links to log under their own labels; `play/sh4/README.md` § Old labels says where each old step went.
+- No contract, rate or payment condition starts or stops SH4. Known gap: an existing product with no signed contract is still sent to UH0.0 by UH0.8, until the contract wording in UH0 to SH3 is cleaned up in a later version.
+- Our own machines and agents get the same quarter pass, in a run of our own (`docs/sh/runs/own/run.md`).
+- `requests.md` (FB8 and FB9 in the feedback loop) replaces the SH4 support log, for every client. The true-up reads it, so a logged ask isn't called missed.
+- `uh-scan.mjs` shows what's due and what has never run: the check-in, the true-up, the quarter pass and our own quarter, which never stands in for a product's run. Software that was live before its run file owes its first sweeps and true-up now.
+- "quarter YYYY-QN" and "month YYYY-MM" in a Step cell: `check-run.mjs` and `agent-scores.mjs` read each period as its own pass, so a failed quarter shows under its quarter and never reopens a closed step.
+- SH1 mh4.2d4: the month's bill for each service is read against its cap.
+
 ## 2.32.0
 
 - Agent scoring. `/observe agents` runs `play/scripts/agent-scores.mjs`, which reads the runs' Step logs and shows each writer agent's first pass rate with its count, repeat lessons and minutes, then says whose instructions to fix next, or that it's too close or too few to call. The play's own mh4 runs it each quarter on the steps since the last report. It never edits an agent.

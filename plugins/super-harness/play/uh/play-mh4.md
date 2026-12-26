@@ -10,12 +10,13 @@ Skills: `critic` · `observe` · `hygiene` · `sh-sync`
 STOP: the builder approves the patch
 
 ## Input
-- the SH1, SH2 and SH4 scoreboards and SH3's quarter files (SH3 mh4.1), every run's `upskill.md`, the play files, `.claude/agents/`
+- the SH1 and SH2 scoreboards, SH3's quarter files (SH3 mh4.1), each run's `<run>/sh4/quarters/`, our own run
+  (`docs/sh/runs/own/`, [SH4](../sh4/README.md)), every run's `upskill.md`, the play files, `.claude/agents/`
   and the skills folder
 
 ## The quarterly pass
-- Score: read the SH1, SH2 and SH4 scoreboards and SH3's quarter files (SH3 mh4.1) across runs. What got slower, what keeps coming back.
-- Agents: run `/observe agents` over every run folder, since the last report's date. The report goes in the firm's private repo, never this one. The agent it names gets its instructions fixed first, as a diff in this patch. Named twice running: the last fix didn't land.
+- Score: read the scoreboards and the quarter files above across runs. What got slower, what keeps coming back.
+- Agents: run `/observe agents` over every run folder, since the last report's date, or take the report SH4 mh3.2 saved this quarter. The report goes in the firm's private repo, never this one. The agent it names gets its instructions fixed first, as a diff in this patch. Named twice running: the last fix didn't land.
 - Queue: collect every mh4.4 diff the runs proposed since the last pass, and every node's `sh-propose` file (`sh-sync`).
 - Hygiene: run `/hygiene skills agents` ([the hygiene harness](hygiene.md)) on the hub; its findings join the queue.
 - Critic: grade every super harness cold against the six principles:
