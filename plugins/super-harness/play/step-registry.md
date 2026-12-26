@@ -38,7 +38,7 @@ mh number) runs where its Runs in line says.
 | device | Team setup: the owner first, then every person, on the same commands | [uh/team-setup.md](uh/team-setup.md) | every mode, once per client, in two passes. Pass 1, the owner: right after UH0.1, before UH0.2. Pass 2, the team: once SH1 mh1.1e (people and access) is written, or the UH0.5 intake when the run has no SH1; again for each person who joins later. | UH0.1 done. | `scout` | `critic`, `compliance` | none | none | none | none | none; gates: every access grant, and every invite sent to a person (../gates.md) | `team.md`, `AGENTS.md` |
 | device | The true-up (TU): everything asked for, against what's live | [uh/trueup.md](uh/trueup.md) | every mode with SH1, on its own after SH1 mh4.2 and before SH1 mh4.3 closes the books; monthly once a PR has merged (SH4 mh1.1 to mh1.4); and any time on command (`/trueup`), in any mode, mid-build too. | a client repo with at least one merged PR. | `sweep`, `scout` | `review`, `critic` | `trueup` | none | none | none | none; gates: anything sent to the client, and every gate a fix hits when it's built (gates) | `trueup.md`, `app.md`, `recheck.md` |
 
-## Price and terms (P1 to P5)
+## The business's own price (P1 to P5)
 
 | Step | Name | File | Runs in | Entry | Writer | Checkers | Skills | Tools | Templates | Design | STOP and gates | Output |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|

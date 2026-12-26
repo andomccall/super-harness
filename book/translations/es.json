@@ -1438,7 +1438,7 @@
 "7fbaee108e47": "=",
 "09f35bf2b8be": "=",
 "1ecf7e69b3ab": "ninguno; compuertas: todo lo que se envía al cliente, y cada compuerta que toque un arreglo al construirse (compuertas)",
-"f9b8a7bb692a": "Precio y términos (P1 a P5)",
+"bf73953cdd35": "El precio propio del negocio (P1 a P5)",
 "52fefe275900": "Precios del mercado",
 "9fe8d5b8e059": "El modelo: cómo cobran",
 "745866f94770": "ninguno (el cliente elige cuando está listo: README § Who decides)",

@@ -1438,7 +1438,7 @@
 "7fbaee108e47": ["attr", "sweep, scout"],
 "09f35bf2b8be": ["attr", "trueup"],
 "1ecf7e69b3ab": ["attr", "none; gates: anything sent to the client, and every gate a fix hits when it's built (gates)"],
-"f9b8a7bb692a": ["text", "Price and terms (P1 to P5)"],
+"bf73953cdd35": ["text", "The business's own price (P1 to P5)"],
 "52fefe275900": ["attr", "Market prices"],
 "9fe8d5b8e059": ["attr", "The model: how they charge"],
 "745866f94770": ["attr", "none (the client picks when they're ready: README § Who decides)"],
