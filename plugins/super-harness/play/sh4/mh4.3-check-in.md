@@ -36,8 +36,8 @@ STOP: none; gate: the note goes out only on the owner's send
 - SH4 mh4.3f In the first month, the one question is any read access the goal or the bills need.
   Until it's granted, the client reads the firm the number. Agreeing an objective (mh4.3e) comes before it.
 - SH4 mh4.3g Keep it under 200 words, with no price, new build, score, leak or security finding.
-- SH4 mh4.3h Hand the draft to the owner. Log the send date and any reply in the month's file; a
-  new ask in the reply gets a row in `requests.md` ([FB8](../uh/feedback-loop.md)).
+- SH4 mh4.3h Hand the draft to the owner. After the send, `marketer` logs the date and any
+  reply in the month's file, since the lock refuses the lead that file; a new ask in the reply gets a row in `requests.md` ([FB8](../uh/feedback-loop.md)).
 - SH4 mh4.3i Each quarter, tell the owner in chat, never in the note, when the objective's 12 month
   date is within 90 days, so it's refreshed at UH0.2 in time.
 

@@ -48,6 +48,9 @@ const oldSh2 = (id) => {
   const m = id.match(/^(mh\d\.\d)(.*)$/);
   return m && SH2_OLD[m[1]] ? SH2_OLD[m[1]] + m[2] : id;
 };
+// SH4's labels meant other steps before 2.33.0 (sh4/README.md § Old labels), and those files are gone. A row dated
+// before it keys as "old sh4 mh1.4": never a check-in or a closing, never a missing step file. uh-scan.mjs reads the same keys.
+const SH4_OLD_BEFORE = "2026-12-26";
 // The part of a Step cell that names the row's own step: drop anything in parentheses, and stop at a
 // colon or at words that point at another step ("at the mh1.3 STOP", "from mh1.2", "feeds SH1 mh2.1").
 // "(with mh1.2c verbs)" does log mh1.2c alongside, so it's kept apart.
@@ -58,13 +61,17 @@ export const ownStep = (step) => ({
 // The step ids in a text, an old SH2 label read through the map. "mh3" with no step number counts only when asked for.
 export const stepIds = (text, harness, date, noNumber = false) => {
   const out = [];
-  for (const { 0: whole, 1: h, 2: raw, index } of text.matchAll(noNumber ? /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|mh\d|d\d[a-z]*\d*)\b/gi
+  let last; // "SH3 mh1.1 to mh1.4": an id in a list or a range keeps the harness named before it
+  for (const { 0: whole, 1: named, 2: raw, index } of text.matchAll(noNumber ? /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|mh\d|d\d[a-z]*\d*)\b/gi
     : /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
+    const h = named || (last && /^\s*(?:to|and|&|,(?:\s*and)?)\s*$/i.test(text.slice(last.end, index)) ? last.h : "");
+    last = { h, end: index + whole.length };
     if (/^d/i.test(raw) && (h || "").toUpperCase() !== "SH2") continue; // a deal label always carries SH2
     let id = raw.toLowerCase();
     const hk = /^(uh|tu)/.test(id) ? "" : (h || harness).toLowerCase();
     if (hk === "sh2" && date < SH2_OLD_BEFORE) id = oldSh2(id);
-    out.push({ raw, id, key: hk ? `${hk} ${id}` : id, index, whole });
+    const old = hk === "sh4" && date < SH4_OLD_BEFORE;
+    out.push({ raw, id, key: hk ? `${old ? "old " : ""}${hk} ${id}` : id, index, whole, old });
   }
   return out;
 };
@@ -144,8 +151,8 @@ const AGAIN = `(?:${FIX_WORDS}|re-?run\\b)`;
 const FIX_FIRST = new RegExp(`^\\s*${AGAIN}\\s*\\d*(?:\\s*[:,;]\\s*|\\s+(?:of|on|to|for)\\s+|(?<=,)\\s*)(?=\\S)`, "i");
 const FIX_LAST = new RegExp(`(?<=\\S)(?:\\s*[,;:(]\\s*${AGAIN}.*|\\s+${AGAIN}\\s*\\d*\\s*)$`, "i");
 // The tag is lifted off first: it can sit after the words that get cut.
-const withoutFix = (step) => { const { rest, period } = periodOf(step); return inPeriod(rest.replace(FIX_FIRST, "").replace(FIX_LAST, ""), period); };
-const isPending = (checker) => /\bpending\b/i.test(bare(checker));
+export const withoutFix = (step) => { const { rest, period } = periodOf(step); return inPeriod(rest.replace(FIX_FIRST, "").replace(FIX_LAST, ""), period); };
+export const isPending = (checker) => /\bpending\b/i.test(bare(checker));
 // What each checker a cell names says for itself: { name, text }. A bare name counts only when a verdict
 // follows it; names in a list share what follows. The text runs to the next name or to "main session".
 const partsOf = (checker) => {
@@ -160,6 +167,16 @@ const partsOf = (checker) => {
     n.said = listed ? `${t.slice(n.start, next.start)}${next.said}` : t.slice(n.start, n.end) + n.text.split(";")[0];
     out.unshift(n);
   }
+  return out;
+};
+// Each named checker's own last verdict in a cell: "pass", "fail", or "" when it has none. A cell that names no
+// checker gives its last verdict under "".
+export const lastVerdicts = (checker) => {
+  const out = new Map(), t = bare(checker), set = (name, text) => out.set(name, words(text).at(-1) || out.get(name) || "");
+  for (const p of partsOf(checker)) set(p.name, p.text);
+  const split = t.split(/`([^`]+)`/); // any other name in backticks counts once it has a verdict
+  for (let i = 1; i < split.length; i += 2) if (isName(split[i]) && !out.has(split[i]) && words(split[i + 1]).length) set(split[i], split[i + 1]);
+  if (!out.size && words(t).length) set("", t);
   return out;
 };
 const formOf = (checker, lesson, at) => {
@@ -275,7 +292,8 @@ for (const r of dataRows) {
     const last = [...p.text.matchAll(/\br\d+ (pass|fail)\b/gi)].at(-1)?.[1].toLowerCase();
     if (last) for (const l of labels) openFails.set(`${l}|${p.name}`, { last, name: p.name, row: r, at: `${r[0]} ${cell("step")}` });
   }
-  for (const { raw, id, key: step } of stepIds(text + " " + withIds, harness, cell("date"))) {
+  for (const { raw, id, key: step, old } of stepIds(text + " " + withIds, harness, cell("date"))) {
+    if (old) continue; // no file to check it against
     const key = inPeriod(step, period);
     latestRow.set(key, r);
     const s = find(step);
