@@ -14,7 +14,7 @@ STOP: none (the builder approves rules at mh4.4)
 ## Do: what broke (mh4.3a)
 - mh4.3a1 List every incident, revert, failed deploy and verb missed live, each with its date and source.
 - mh4.3a1b List every ask the true-up marked missed, each with its leak.
-- mh4.3a2 Name the root cause of each in one line: which step should have caught it.
+- mh4.3a2 Name the root cause of each in one line, the step that should have caught it, by its Step log label (with its item for mh3, `mh3.1 E3`), and the checker that passed it. No step covers it: `none` in both.
 
 ## Do: what it cost (mh4.3b)
 - mh4.3b1 Count the days: Discovery to signature, signature to live, live to mh4.4.
@@ -28,11 +28,16 @@ STOP: none (the builder approves rules at mh4.4)
 - mh4.3c3 For each, name why the rule didn't hold: not read, not testable, in the wrong file.
 
 ## Output
-- `sh1-post.md` in the run folder: § What broke, § What it cost (the numbers the scoreboard
+- `sh1-post.md` in the run folder: § What broke (one table, first in the section: Date, What broke, Source, Step, Checker, Cause; a missed ask has its T id in Source and its leak in Cause), § What it cost (the numbers the scoreboard
   row needs), § Learned twice, § Objective today
 
+| Date | What broke | Source | Step | Checker | Cause |
+|---|---|---|---|---|---|
+| 2027-02-02 | export dropped the last page | PR 61 | mh3.1 E3 | review | tested on one page of rows |
+| 2027-02-04 | no way to undo a send | T-014 | none | none | no step lists undo |
+
 ## Exit
-- every incident has a date, a source and the step that should have caught it
+- every incident has a date, a source, its root cause, the step that should have caught it and the checker that passed it, or `none`
 - every missed ask in `trueup.md` is in § What broke with its leak
 - every number ties to a source (`ledger`): git dates, billing pages, the change log
 - the objective section reads each line today against its baseline

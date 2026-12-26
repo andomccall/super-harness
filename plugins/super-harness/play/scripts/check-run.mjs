@@ -12,20 +12,19 @@
 // Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. Prints one line per miss
 // and exits 1, or prints "ok". Every row also carries Start and End clock times (rule 38e); the
 // last lines total agent time, time waiting on a person (STOP rows) and wall clock. --json prints
-// the totals and timed rows for analytics instead. Read only.
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+// the totals and timed rows for analytics instead. A row dated from 2027-01-01 also gives each verdict
+// its round, each fail its reason and a Lesson that isn't blank (rule 38f). Read only.
+// agent-scores.mjs imports the functions marked export, so a Step log is read one way; the check runs only as a command.
+import { readFileSync, readdirSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // The play sits at ../docs/sh in the firm's own repo, or one level up in the plugin (play/scripts).
 const here = dirname(fileURLToPath(import.meta.url));
-const SH = existsSync(join(here, "..", "docs", "sh")) ? join(here, "..", "docs", "sh") : join(here, "..");
-const json = process.argv.includes("--json");
-const runPath = process.argv.filter((a) => !a.startsWith("--"))[2];
-if (!runPath) { console.error("usage: node scripts/check-run.mjs <run.md>"); process.exit(2); }
+export const SH = existsSync(join(here, "..", "docs", "sh")) ? join(here, "..", "docs", "sh") : join(here, "..");
 
-const ticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
-const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s); // a /skill counts too
+export const ticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
+export const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s); // a /skill counts too
 // A segment like "`schedule` or `loop`" needs one of them; "(when ...)" or "also" makes it optional.
 const groups = (text) =>
   text.split(/ · |;|,\s*(?=`)/).map((seg) => ({
@@ -48,6 +47,124 @@ const oldSh2 = (id) => {
   const m = id.match(/^(mh\d\.\d)(.*)$/);
   return m && SH2_OLD[m[1]] ? SH2_OLD[m[1]] + m[2] : id;
 };
+// The part of a Step cell that names the row's own step: drop anything in parentheses, and stop at a
+// colon or at words that point at another step ("at the mh1.3 STOP", "from mh1.2", "feeds SH1 mh2.1").
+// "(with mh1.2c verbs)" does log mh1.2c alongside, so it's kept apart.
+export const ownStep = (step) => ({
+  text: step.replace(/\([^)]*\)/g, "").split(/:|\b(?:at the|from|feeds|for|after|before|with)\b/i)[0],
+  withIds: [...step.matchAll(/\(with ([^)]*)\)/gi)].map((x) => x[1]).join(" "),
+});
+// The step ids in a text, an old SH2 label read through the map. "mh3" with no step number counts only when asked for.
+export const stepIds = (text, harness, date, noNumber = false) => {
+  const out = [];
+  for (const { 0: whole, 1: h, 2: raw, index } of text.matchAll(noNumber ? /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|mh\d|d\d[a-z]*\d*)\b/gi
+    : /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
+    if (/^d/i.test(raw) && (h || "").toUpperCase() !== "SH2") continue; // a deal label always carries SH2
+    let id = raw.toLowerCase();
+    const hk = /^(uh|tu)/.test(id) ? "" : (h || harness).toLowerCase();
+    if (hk === "sh2" && date < SH2_OLD_BEFORE) id = oldSh2(id);
+    out.push({ raw, id, key: hk ? `${hk} ${id}` : id, index, whole });
+  }
+  return out;
+};
+export const harnessOf = (path) => (/\/sh([234])\//.test(path) ? `sh${RegExp.$1}` : "sh1");
+export const stepLog = (text) => (text.split(/^## Step log.*$/m)[1] || "").split(/^## /m)[0];
+export const cellsOf = (line) => line.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim().replace(/\\\|/g, "|")); // "\|" is a pipe inside a cell
+// A time is HH:MM on the row's Date (the day of Start), or "YYYY-MM-DD HH:MM" for an End on a later day.
+export const stamp = (date, v, tz = "") => { const m = (v || "").match(/^~?(?:(\d{4}-\d{2}-\d{2})\s+)?(\d{1,2}):(\d{2})$/);
+  return m && +m[2] < 24 && +m[3] < 60 ? { dated: !!m[1], t: new Date(`${m[1] || date}T${m[2].padStart(2, "0")}:${m[3]}:00${tz}`).getTime() } : null; };
+export const isWait = (step, writer) => /^waiting:/i.test(step) || (/\bSTOP\b/i.test(step) && /\b(yes|no)\b/i.test(step + " " + writer));
+const RULE_38F = "2027-01-01"; // rows dated before it need no round numbers, fail reasons or Lesson
+export const bare = (s) => { let p; do { p = s; s = s.replace(/\([^()]*\)/g, ""); } while (p !== s); return s; };
+// The verdicts in a piece of a Checker cell: only the numbered ones (r1 fail) once it has any.
+const words = (s) => { const r = [...bare(s).matchAll(/\br\d+ (pass|fail)\b/gi)];
+  return (r.length ? r : [...s.matchAll(/\b(pass|fail)\b/gi)]).map((m) => m[1].toLowerCase()); };
+// Every id from a to b when only the last number or letter differs (mh2.1 to mh2.3, L-x1a to L-x1d), else just the two.
+export const range = (a, b) => {
+  const [x, y] = [a, b].map((s) => s.match(/^(.*?)(\d+|[a-z])$/i));
+  if (!x || !y || x[1] !== y[1] || /\d/.test(x[2]) !== /\d/.test(y[2])) return [a, b];
+  const num = /\d/.test(x[2]), from = num ? +x[2] : x[2].charCodeAt(0), to = num ? +y[2] : y[2].charCodeAt(0);
+  if (to < from || to - from > 60) return [a, b];
+  return Array.from({ length: to - from + 1 }, (_, i) => x[1] + (num ? String(from + i).padStart(x[2].length, "0") : String.fromCharCode(from + i)));
+};
+// A list of ids in a text, each range filled in.
+export const fill = (text, ids) => ids.flatMap(({ value, index, raw }, i) => {
+  const prev = ids[i - 1];
+  return prev && /^`?\s+to\s+`?$/i.test(text.slice(prev.index + prev.raw.length, index)) ? range(prev.value, value).slice(1) : [value];
+});
+export const flat = (s) => s.replace(/\s+/g, " ").trim().toLowerCase();
+export const labelsOf = (step, date, harness) => {
+  const { text, withIds } = ownStep(step);
+  const at = (t) => stepIds(t, harness, date, true).map((x) => ({ value: x.key, index: x.index, raw: x.whole }));
+  const ids = [...new Set([...fill(text, at(text)), ...fill(withIds, at(withIds))])];
+  if (!ids.length) return { labels: [flat(bare(step))], has: false };
+  const items = itemsOf(text);
+  return { has: true, labels: ids.flatMap((id) => (!/^sh1 mh3\b/.test(id) ? [id] : items.length ? items.map((it) => `${id} ${it}`) : [`${id} ${flat(bare(step))}`])) };
+};
+// A build row's items: "E1", or "Epic 1 batch B B5" in full.
+const itemsOf = (text) => {
+  const epic = (text.match(/\bEpic \d+(?: batch [A-Z]\b)?/i) || [""])[0];
+  const list = (text.match(/\b[A-Z]\d+\b(?:(?:\s*,\s*|\s+)(?:(?:and|to)\s+)?[A-Z]\d+\b)*/) || [""])[0];
+  const ids = fill(list, [...list.matchAll(/[A-Z]\d+/g)].map((m) => ({ value: m[0], index: m.index, raw: m[0] })));
+  return (ids.length ? ids.map((x) => `${epic} ${x}`) : [epic]).map(flat).filter(Boolean);
+};
+// The end of the parenthesis that opens at i, or -1.
+export const closing = (s, i) => { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === "(") d++; else if (s[j] === ")" && !--d) return j; } return -1; };
+// A checker's name. The visual check is either design skill, "rule 40" or "visual check".
+export const NAME = /(?<![\w:/-])`?(critic|review|ledger|compliance)\b`?(?![-\w])|`?design:(accessibility-review|design-critique)`?|\brule 40(?: visual check)?\b|\bvisual check\b/gi;
+// The reasons a fail opens with, read from the text right after the verdict: "(work, handoff from design: ...)".
+export const reasonsAfter = (text) => {
+  const open = text.match(/^\s*/)[0].length, end = text[open] === "(" ? closing(text, open) : -1;
+  return end < 0 ? [] : text.slice(open + 1, end).split(":")[0].split(",").map((r) => r.replace(/`/g, "").trim().toLowerCase().replace(/^handoff from the main session$/, "handoff from main session")).filter((r) => /^(?:work|logging|handoff from (?:main session|[a-z][a-z-]*))$/.test(r));
+};
+// Every numbered verdict in a raw Checker cell, outside parentheses, with its reasons.
+export const numberedIn = (raw) => {
+  const inside = (i) => { for (let j = 0; j < i; j++) if (raw[j] === "(") { const end = closing(raw, j); if (end > i) return true; if (end > 0) j = end; } return false; };
+  return [...raw.matchAll(/\br(\d+) (pass|fail)\b/gi)].filter((m) => !inside(m.index)).map((m) => {
+    const end = m.index + m[0].length, verdict = m[2].toLowerCase();
+    return { index: m.index, end, text: m[0], round: +m[1], verdict, reasons: verdict === "fail" ? reasonsAfter(raw.slice(end)) : [] };
+  });
+};
+// The words that mark a row as more work on an earlier step. One list, for both scripts.
+export const FIX_WORDS = "(?:fix round\\b|fix pass\\b|last fixes\\b|continued\\b|re-check\\b|same,)";
+// A Step cell without them, at either end only: "Tidy the re-check list" is its own step.
+const AGAIN = `(?:${FIX_WORDS}|re-?run\\b)`;
+const FIX_FIRST = new RegExp(`^\\s*${AGAIN}\\s*\\d*(?:\\s*[:,;]\\s*|\\s+(?:of|on|to|for)\\s+|(?<=,)\\s*)(?=\\S)`, "i");
+const FIX_LAST = new RegExp(`(?<=\\S)(?:\\s*[,;:(]\\s*${AGAIN}.*|\\s+${AGAIN}\\s*\\d*\\s*)$`, "i");
+const withoutFix = (step) => step.replace(FIX_FIRST, "").replace(FIX_LAST, "");
+const isPending = (checker) => /\bpending\b/i.test(bare(checker));
+// What each checker a cell names says for itself: { name, text }. A bare name counts only when a verdict
+// follows it; names in a list share what follows. The text runs to the next name or to "main session".
+const partsOf = (checker) => {
+  const t = bare(checker), names = [...t.matchAll(NAME)].map((m) => ({ name: (m[1] || (m[2] ? `design:${m[2]}` : "visual check")).toLowerCase(), ticked: m[0].startsWith("`"), start: m.index, end: m.index + m[0].length }))
+    .filter((n) => !/^['’]s\b/.test(t.slice(n.end)));
+  const out = [];
+  for (let i = names.length - 1; i >= 0; i--) {
+    const n = names[i], next = names[i + 1], own = t.slice(n.end, next?.start), listed = next && /^\s*(?:,|,?\s*and|with|[^;]*:)\s*$/i.test(own) && !/\b(?:pass|fail)\b/i.test(own);
+    if (!n.ticked && !listed && !/^\s*(?:[·:]|(?:r\d+ )?(?:pass|fail)\b)/i.test(own) && !(n.name === "visual check" && /[·:]/.test(own))) { names.splice(i, 1); continue; }
+    if (n.name === "visual check" && listed) { names.splice(i, 1); continue; } // "rule 40: `design:...`": the skills speak for it
+    n.text = listed ? next.text : own.split(/(?:^|[;.,·]\s*)(?:the )?main session\b/i)[0];
+    n.said = listed ? `${t.slice(n.start, next.start)}${next.said}` : t.slice(n.start, n.end) + n.text.split(";")[0];
+    out.unshift(n);
+  }
+  return out;
+};
+const formOf = (checker, lesson, at) => {
+  const out = [], parts = partsOf(checker), told = new Set(), numbers = numberedIn(checker);
+  for (const p of parts) {
+    const own = p.text.split(";")[0], none = !parts.some((x) => x.name === p.name && /\br\d+ (?:pass|fail)\b/i.test(x.text));
+    if ((none || /(?<!\br\d+ )\b(?:pass|fail)(?:ed|es|s)?\b/i.test(own)) && !told.has(p.text)) { told.add(p.text); out.push(`${at}: a verdict with no round number: "${p.said.trim().replace(/[\s,]+$/, "")}" (rule 38f)`); }
+  }
+  for (const v of numbers) if (v.verdict === "fail" && !v.reasons.length) out.push(`${at}: ${v.text} has no reason: work, logging or handoff from <agent> (rule 38f)`);
+  if (!lesson) out.push(`${at}: Lesson cell is blank, write an id or "none" (rule 38f)`);
+  else if (numbers.some((v) => v.reasons.some((r) => r !== "logging")) && !/\bL-[\w.-]*\w/.test(lesson)) out.push(`${at}: a fail for work or a handoff has no lesson id (rule 38f)`);
+  return out;
+};
+
+function main() { // the check itself, down to the end of the file
+const json = process.argv.includes("--json");
+const runPath = process.argv.filter((a) => !a.startsWith("--"))[2];
+if (!runPath) { console.error("usage: node scripts/check-run.mjs <run.md>"); process.exit(2); }
 const steps = new Map();
 for (const dir of ["uh", "sh1", "sh2", "sh3", "sh4"]) {
   let files = [];
@@ -80,34 +197,33 @@ const find = (key) => {
 };
 
 const run = readFileSync(runPath, "utf8");
-const log = (run.split(/^## Step log.*$/m)[1] || "").split(/^## /m)[0];
+const log = stepLog(run);
 if (!log.trim()) { console.log(`${runPath}: no § Step log (rule 38)`); process.exit(1); }
-const rows = log.split("\n").filter((l) => l.startsWith("|")).map((l) => l.split("|").slice(1, -1).map((c) => c.trim()));
+const rows = log.split("\n").filter((l) => l.startsWith("|")).map(cellsOf);
 const head = rows.shift().map((h) => h.toLowerCase());
 const col = (name) => head.findIndex((h) => h.startsWith(name));
-const C = { date: col("date"), start: col("start"), end: col("end"), step: col("step"), writer: col("writer"), skills: col("skills"), checker: col("checker") };
+const C = { date: col("date"), start: col("start"), end: col("end"), step: col("step"), writer: col("writer"), skills: col("skills"), checker: col("checker"), lesson: col("lesson") };
 const offset = (head[C.start] || "").match(/\(([^)]*)\)/)?.[1] || "";
-const harness = /\/sh([234])\//.test(runPath) ? `sh${RegExp.$1}` : "sh1";
+const harness = harnessOf(runPath);
 
 const latest = new Map(); // step key -> misses on its latest row
 const timeMiss = [];
+const formMiss = [];
+const openFails = new Map(); // step label and checker -> its last numbered verdict (rule 38f)
+const latestRow = new Map(); // step key -> the row its misses come from
 const timed = [];
 let openRows = 0;
 const RULE_38E = "2026-12-07"; // rows dated before the rule aren't held to it
 const dataRows = rows.filter((r) => !/^:?-+:?$/.test(r[0]));
 const tz = /^[+-]\d{2}:\d{2}$/.test(offset) ? offset : "";
-// A time is HH:MM on the row's Date (the day of Start), or "YYYY-MM-DD HH:MM" for an End on a later day.
-const stamp = (date, v) => { const m = (v || "").match(/^~?(?:(\d{4}-\d{2}-\d{2})\s+)?(\d{1,2}):(\d{2})$/);
-  return m && +m[2] < 24 && +m[3] < 60 ? { dated: !!m[1], t: new Date(`${m[1] || date}T${m[2].padStart(2, "0")}:${m[3]}:00${tz}`).getTime() } : null; };
-const isWait = (step, writer) => /^waiting:/i.test(step) || (/\bSTOP\b/i.test(step) && /\b(yes|no)\b/i.test(step + " " + writer));
 dataRows.forEach((r, n) => {
   const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
   const date = cell("date"), step = cell("step"), at = `${date} ${step}`;
   if (C.start < 0 || C.end < 0) return;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { timeMiss.push(`${at}: Date isn't YYYY-MM-DD (rule 38e)`); return; }
   const needed = date >= RULE_38E;
-  const open = !cell("end") && (n === dataRows.length - 1 || /\bpending\b/i.test(cell("checker")));
-  const s = stamp(date, cell("start")), e = stamp(date, cell("end"));
+  const open = !cell("end") && (n === dataRows.length - 1 || (/\br\d+ (?:pass|fail)\b/i.test(bare(cell("checker"))) ? isPending(cell("checker")) : /\bpending\b/i.test(cell("checker"))));
+  const s = stamp(date, cell("start"), tz), e = stamp(date, cell("end"), tz);
   if (!s && needed) timeMiss.push(`${at}: no Start time (rule 38e)`);
   if (!e && needed && !open) timeMiss.push(`${at}: no End time; a step still running says "pending" in its Checker cell (rule 38e)`);
   if (open && s) openRows++;
@@ -124,27 +240,30 @@ if ((C.start < 0 || C.end < 0) && dataRows.some((r) => (C.date >= 0 ? r[C.date] 
 for (const r of dataRows) {
   const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
   if ((/\byes\b/i.test(cell("step") + " " + cell("writer")) || isWait(cell("step"), cell("writer"))) && !/\bre-?run\b/i.test(cell("step"))) continue; // records a STOP's answer or a wait
+  const isNew = cell("date") >= RULE_38F && !isPending(cell("checker"));
+  if (isNew) formMiss.push(...formOf(cell("checker"), cell("lesson"), `${r[0]} ${cell("step")}`));
   const called = new Set(ticks(cell("skills").replace(/`[^`]+`\s+not called/gi, ""))); // "`x` not called" isn't a call
   const checkedBy = new Set(ticks(cell("checker")));
-  const verdicts = cell("checker").match(/\b(pass|fail)\b/gi) || [];
+  const numbered = /\br\d+ (?:pass|fail)\b/i.test(bare(cell("checker")));
+  const checkerText = numbered ? bare(cell("checker")) : cell("checker"); // a reason can hold any word
+  const verdicts = words(checkerText);
   // A name's own verdict: the last pass or fail between it and the next backticked name.
   const verdictOf = (name) => {
-    const parts = cell("checker").split(/(`[^`]+`)/);
+    const parts = checkerText.split(/(`[^`]+`)/);
     const i = parts.lastIndexOf(`\`${name}\``);
-    return i < 0 ? null : ((parts[i + 1] || "").match(/\b(pass|fail)\b/gi) || []).at(-1)?.toLowerCase() || null;
+    return i < 0 ? null : words(parts[i + 1] || "").at(-1) || null;
   };
-  // Only the steps this row logs: drop anything in parentheses, and stop at a colon or at words
-  // that point at another step ("at the mh1.3 STOP", "from mh1.2", "feeds SH1 mh2.1").
-  // "(with mh1.2c verbs)" does log mh1.2c alongside, so it's kept; an old id there with no step
-  // file is skipped rather than flagged.
-  const withIds = [...cell("step").matchAll(/\(with ([^)]*)\)/gi)].map((x) => x[1]).join(" ");
-  const logged = cell("step").replace(/\([^)]*\)/g, "").split(/:|\b(?:at the|from|feeds|for|after|before|with)\b/i)[0] + " " + withIds;
-  for (const [, h, raw] of logged.matchAll(/\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
-    if (/^d/i.test(raw) && (h || "").toUpperCase() !== "SH2") continue; // a deal label always carries SH2
-    let id = raw.toLowerCase();
-    const hk = /^(uh|tu)/.test(id) ? "" : (h || harness).toLowerCase();
-    if (hk === "sh2" && cell("date") < SH2_OLD_BEFORE) id = oldSh2(id);
-    const key = hk ? `${hk} ${id}` : id;
+  // An old id in "(with ...)" with no step file is skipped rather than flagged.
+  const { text, withIds } = ownStep(cell("step"));
+  // A checker's last numbered verdict on each step, so a fail with no pass after it shows on a row with
+  // no step number too. "A step, fix round 2" and "Fix round 2: A step" carry on "A step".
+  const { labels } = labelsOf(withoutFix(cell("step")), cell("date"), harness);
+  if (isNew) for (const p of partsOf(cell("checker"))) {
+    const last = [...p.text.matchAll(/\br\d+ (pass|fail)\b/gi)].at(-1)?.[1].toLowerCase();
+    if (last) for (const l of labels) openFails.set(`${l}|${p.name}`, { last, name: p.name, row: r, at: `${r[0]} ${cell("step")}` });
+  }
+  for (const { raw, id, key } of stepIds(text + " " + withIds, harness, cell("date"))) {
+    latestRow.set(key, r);
     const s = find(key);
     const at = `${r[0]} ${raw}`;
     const miss = [];
@@ -160,12 +279,14 @@ for (const r of dataRows) {
       miss.push(`${at}: checker \`${g.any.join("` or `")}\` missing`);
     for (const k of checkedBy) if (verdictOf(k) === "fail") miss.push(`${at}: \`${k}\` verdict is fail`);
     if (!verdicts.length) miss.push(`${at}: no checker verdict`);
-    else if (verdicts.at(-1).toLowerCase() !== "pass") miss.push(`${at}: last verdict is fail (a fix with no re-check is not a pass)`);
+    else if (verdicts.at(-1) !== "pass") miss.push(`${at}: last verdict is fail (a fix with no re-check is not a pass)`);
     if (s.visual && !["design:accessibility-review", "design:design-critique"].every((k) => cell("checker").includes(k)))
       miss.push(`${at}: visual check missing (rule 40: accessibility-review and design-critique)`);
   }
 }
-const miss = [...latest.values()].flat().concat(timeMiss);
+const flagged = (o) => [...latest].some(([key, list]) => latestRow.get(key) === o.row && list.some((m) => m.endsWith(`\`${o.name}\` verdict is fail`)));
+formMiss.push(...new Set([...openFails.values()].filter((o) => o.last === "fail" && !flagged(o)).map((o) => `${o.at}: \`${o.name}\` ends on a fail with no pass after it (rule 38f)`)));
+const miss = [...latest.values()].flat().concat(timeMiss, formMiss);
 const hm = (m) => `${Math.floor(m / 60)} h ${m % 60} m`;
 const span = (t) => [t.startMs, t.startMs + t.minutes * 60000];
 // The minutes covered by at least one row in the list (overlapping rows count once).
@@ -187,3 +308,5 @@ if (json) {
   if (timed.length) console.log(`time: ${hm(wall)} wall clock; agents busy ${hm(busy)} and did ${hm(agentHours)} of work (parallel rows add up); ${hm(wait)} waiting on a person; ${hm(gap)} with no row; ${timed.length} timed rows${est ? `, ${est} estimated (~)` : ""}${openRows ? `, ${openRows} still open` : ""}`);
 }
 process.exit(miss.length ? 1 : 0);
+}
+if (process.argv[1] && existsSync(process.argv[1]) && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();

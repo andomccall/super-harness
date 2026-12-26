@@ -48,7 +48,7 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 3. **Build.** Each picked node runs its steps: named writer, named skills, named checker, one Step
    log row (rule 38).
 4. **Re-score.** Each harness's mh4 re-scores the nodes it touched, with evidence; `critic` checks it.
-5. **Learn.** Every fail verdict, and every pass that changed a template, leaves a lesson. The
+5. **Learn.** Every fail for work or a handoff, and every pass that changed a template, leaves a lesson; a fail for logging only needs none (rule 38f). The
    checker searches [lessons.md](lessons.md) first: a recurring miss reuses its id, a new one gets
    the next id. The id goes in the Step log row's Lesson cell. mh4.4 turns lessons into diffs on the step file **and** the
    writer agent's file, in the same commit.
@@ -59,8 +59,10 @@ UH0.4 (baseline) and again at each harness's mh4 for the nodes that harness touc
 
 | Measure | Read from | Target |
 |---|---|---|
-| First pass rate: steps the checker passed on round one | every run's Step log | rises, read per 5 runs |
-| Repeat misses: the same lesson id twice | the Step logs' Lesson cells | zero; a repeat means the last edit didn't land |
+| First pass rate: steps every checker passed on round one, over steps checked | `play/scripts/agent-scores.mjs`, from every run's Step log | rises from one quarterly report to the next |
+| Repeat misses: the same lesson id twice | `agent-scores.mjs`, from the Step logs' Lesson cells | zero; a repeat means the last edit didn't land |
+| Collaboration: steps two agents wrote together that passed on round one, and the share of fails that are handoffs | `agent-scores.mjs` | the rate rises, the share falls |
+| Checker misses: passed, then broke or missing live | `agent-scores.mjs`, from `sh1-post.md` § What broke and the true-up's recheck | zero |
 | Node lift: score after minus score before, per run | `starting-point.md`, the mh4 re-scores | every picked node up at least 1 |
 | Time per node: agent minutes per node | `play/scripts/check-run.mjs --json` rows, minutes summed per node through the Built by column | falls, read per 5 runs |
 
