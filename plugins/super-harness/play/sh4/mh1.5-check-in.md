@@ -1,4 +1,4 @@
-# SH4 mh4.3 The monthly check-in
+# SH4 mh1.5 The monthly check-in
 
 Serves: both lines of `objective.md`. Short term: the client hears each month where the 90 day
 line stands and what's still open, so nothing slips unseen. Long term: the 12 month line is read
@@ -25,25 +25,25 @@ STOP: none; gate: the note goes out only on the owner's send
 | Nothing live yet | steps closed this month, in client words | the next undone line and date in `plan.md`, else the owner names it |
 
 ## Do
-- SH4 mh4.3a Pick the case. A client with software and other work uses both rows.
-- SH4 mh4.3b Write what was delivered this month, from the table.
-- SH4 mh4.3c Write what's open, each with its next date. An open item with no date, or a date
+- SH4 mh1.5a Pick the case. A client with software and other work uses both rows.
+- SH4 mh1.5b Write what was delivered this month, from the table.
+- SH4 mh1.5c Write what's open, each with its next date. An open item with no date, or a date
   that's past, gets one from the owner before the note sends.
-- SH4 mh4.3d Read each `objective.md` line that day from its named source and write where it stands.
+- SH4 mh1.5d Read each `objective.md` line that day from its named source and write where it stands.
   With no agreed objective, leave this out.
-- SH4 mh4.3e Ask one question: the top item in `run.md` § Open questions that only the client can
+- SH4 mh1.5e Ask one question: the top item in `run.md` § Open questions that only the client can
   answer, else none. Never an internal item. With no agreed objective, the question is agreeing one ([UH0.2](../uh/uh0.2-objective.md)).
-- SH4 mh4.3f In the first month, the one question is any read access the goal or the bills need.
-  Until it's granted, the client reads the firm the number. Agreeing an objective (mh4.3e) comes before it.
-- SH4 mh4.3g Keep it under 200 words, with no price, new build, score, leak or security finding.
-- SH4 mh4.3h Hand the draft to the owner. After the send, `marketer` logs the date and any
+- SH4 mh1.5f In the first month, the one question is any read access the goal or the bills need.
+  Until it's granted, the client reads the firm the number. Agreeing an objective (mh1.5e) comes before it.
+- SH4 mh1.5g Keep it under 200 words, with no price, new build, score, leak or security finding.
+- SH4 mh1.5h Hand the draft to the owner. After the send, `marketer` logs the date and any
   reply in the month's file, since the lock refuses the lead that file; a new ask in the reply gets a row in `requests.md` ([FB8](../uh/feedback-loop.md)).
-- SH4 mh4.3i Each quarter, tell the owner in chat, never in the note, when the objective's 12 month
+- SH4 mh1.5i Each quarter, tell the owner in chat, never in the note, when the objective's 12 month
   date is within 90 days, so it's refreshed at UH0.2 in time.
 
 ## Output
 - `<run>/sh4/months/YYYY-MM.md`: the note, the source of each line, the send date, the reply, and
-  in a quarter month the date mh4.3i was told to the owner
+  in a quarter month the date mh1.5i was told to the owner
 
 ## Exit
 - every delivered line names its live date or closed step; with software, each is `done` in `trueup.md`

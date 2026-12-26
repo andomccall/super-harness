@@ -16,7 +16,7 @@ STOP: the builder approves the patch
 
 ## The quarterly pass
 - Score: read the scoreboards and the quarter files above across runs. What got slower, what keeps coming back.
-- Agents: run `/observe agents` over every run folder, since the last report's date, or take the report SH4 mh3.2 saved this quarter. The report goes in the firm's private repo, never this one. The agent it names gets its instructions fixed first, as a diff in this patch. Named twice running: the last fix didn't land.
+- Agents: run `/observe agents` over every run folder, since the last report's date, or take the report SH4 mh4.2 saved this quarter. The report goes in the firm's private repo, never this one. The agent it names gets its instructions fixed first, as a diff in this patch. Named twice running: the last fix didn't land.
 - Queue: collect every mh4.4 diff the runs proposed since the last pass, and every node's `sh-propose` file (`sh-sync`).
 - Hygiene: run `/hygiene skills agents` ([the hygiene harness](hygiene.md)) on the hub; its findings join the queue.
 - Critic: grade every super harness cold against the six principles:

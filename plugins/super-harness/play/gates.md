@@ -35,7 +35,7 @@ Issuing a client app's key to the builder's CRM, and the CRM's write access to t
 
 Removing someone's access or changing a security setting that the [security sweep](sh1/mh4.2-security-sweep.md) or the [client mini's check](uh/client-mini.md) turns up is gated: the agent hands over the exact click.
 
-SH4 adds two: the monthly check-in goes out only on the owner's send ([SH4 mh4.3](sh4/mh4.3-check-in.md)), and when a client leaves or takes over, every removal of the firm's access is its account holder's own yes and click ([SH4 mh1.4](sh4/mh1.4-closing-access.md)).
+SH4 adds two: the monthly check-in goes out only on the owner's send ([SH4 mh1.5](sh4/mh1.5-check-in.md)), and when a client leaves or takes over, every removal of the firm's access is its account holder's own yes and click ([SH4 mh2.4](sh4/mh2.4-closing-access.md)).
 
 SH3 adds its own people and money gates (payroll, pay changes, filings, offers, access):
 [sh3/README.md](sh3/README.md). Added to the team's own gate list as a diff only; the firm owner decides.

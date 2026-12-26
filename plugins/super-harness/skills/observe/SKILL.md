@@ -7,6 +7,7 @@ description: The observer pass for a Super Harness run, a two-sided mirror on ho
 
 The checkers grade the product; this grades the process. Name what worked as loudly as what
 leaked, cite evidence for every line, keep it short. No em or en dashes.
+First line back, before running: one plain sentence on what this checks.
 
 ## Gather
 1. The run's `run.md` § Step log. Run `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run.md>`

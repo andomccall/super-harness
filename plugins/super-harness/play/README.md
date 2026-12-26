@@ -11,7 +11,7 @@ Index: [uh/README.md](uh/README.md).
 |---|---|---|
 | **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below (UH0.8 for a signed client with no run file) |
 | **UH1 Win and build** | win the client and build the software | [SH1 Build](sh1/README.md), [SH2 Sales and marketing](sh2/README.md) |
-| **UH2 Scale** | run the organization, and prove the work is safe, clean, by the book and complete | [SH3 Team and scale](sh3/README.md), [SH4 Assurance](sh4/README.md) |
+| **UH2 Scale** | run the organization, and check the work: delivered, safe, tidy, done by our own process | [SH3 Team and scale](sh3/README.md), [SH4 Assurance](sh4/README.md) |
 
 The play isn't legal, tax or financial advice: each business makes those calls with its own advisers. The next build starts back at UH0. SH1, SH2 and SH3 run alone or in any
 combination, declared at UH0.3; SH4 runs once something is live or being delivered. "Ultra harness" names the run, never a price.
@@ -66,7 +66,7 @@ Each is a ring of four mini harnesses, mh1 to mh4.
 | SH1 Build | software: prelim (after UH0 discovery and UH0.7), design, dev, post | [sh1/README.md](sh1/README.md) |
 | SH2 Sales and marketing | win the client, deliver, turn the result into the next client | [sh2/README.md](sh2/README.md) |
 | SH3 Team and scale | the organization: GCCO, money, compliance, people | [sh3/README.md](sh3/README.md) |
-| SH4 Assurance | prove the work: secure, clean, by the book, complete; the monthly check-in; closing access | [sh4/README.md](sh4/README.md) |
+| SH4 Assurance | check the work: True-up, Security, Hygiene, Process adherence | [sh4/README.md](sh4/README.md) |
 
 ## Companies
 

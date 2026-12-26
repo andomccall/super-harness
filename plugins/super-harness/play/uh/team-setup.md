@@ -52,7 +52,7 @@ STOP: none; gates: every access grant, and every invite sent to a person ([../ga
 | `/sh1 mh1-mh2` | the same, starting at mh1 (steps already passed in the log aren't rerun) | the end of mh2 |
 | `/sh1 mh1.3` | runs through step mh1.3, then stops | after mh1.3 |
 | `/sh2`, `/sh3` | the same grammar for Sales and marketing, Team and scale | as above |
-| `/sh4` | runs every Assurance check that's due today: the check-in, the true-up, the quarter pass; `/sh4 mh2` runs that ring, `/sh4 mh1.4` that step, due or not | every STOP and gate |
+| `/sh4` | runs every Assurance check that's due today: the check-in, the true-up, the quarter pass; `/sh4 mh2` runs that mini harness, `/sh4 mh1.5` that step, due or not | every STOP and gate |
 | `/4go` | takes the work in hand live with no check-in per stage: a small change from idea to production, or, after the SH1 mh2 STOP, the approved designs through mh3; `/4go all` takes everything in flight in this session | every gate, the next STOP, or a change too big for it (it suggests `/sh1`) |
 | `/team` | runs this step: a new person, a new seat, someone leaving | every gate |
 | `/trueup` | the true-up: every ask from mail, calls, design and the scope against the live app, with a fix for each one open or missed; `/sh1` runs it by itself after SH1 mh4.2 | the outstanding table, before anything is built |

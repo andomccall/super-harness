@@ -1,4 +1,4 @@
-# SH4 mh1.4 Closing access
+# SH4 mh2.4 Closing access
 
 Serves: both lines of `objective.md`. What the client bought keeps running on accounts only they
 hold, and nobody from the firm can still get in after the work ends. It covers access only: what the
@@ -15,8 +15,8 @@ STOP: none; gates: every removal, key rotation and share revoked, each a person'
 - `<run>/sh3/stack-security.md` ss4 when SH3 runs; the mini's alias in `run.md` when there is one
 
 ## Do
-- SH4 mh1.4a Write the end date, who asked, and whether the client leaves or takes over.
-- SH4 mh1.4b List every way the firm still gets in, one row each, names only and never a value:
+- SH4 mh2.4a Write the end date, who asked, and whether the client leaves or takes over.
+- SH4 mh2.4b List every way the firm still gets in, one row each, names only and never a value:
   - accounts: code, hosting, database, domain, email, AI, billing, and any tool with a seat for the firm
   - keys: every key the firm made or holds
   - the app to CRM key, and the CRM's grant to write to the app's chat ([FB4](../uh/feedback-loop.md))
@@ -27,19 +27,19 @@ STOP: none; gates: every removal, key rotation and share revoked, each a person'
   - alerts: uptime and error alerts for the client's app that reach the firm
   - shares: files, calendars, design files, the private network, the mini's SSH line
   - routines: every scheduled job that runs as the firm or on its machines
-- SH4 mh1.4c Check that each account has an admin of the client's own who can sign in. One that
+- SH4 mh2.4c Check that each account has an admin of the client's own who can sign in. One that
   doesn't is fixed before anything on it is removed.
-- SH4 mh1.4c2 Write on each row what depends on it, and its replacement or the client's dated yes to
+- SH4 mh2.4c2 Write on each row what depends on it, and its replacement or the client's dated yes to
   losing it. A row with neither isn't handed over for removal.
-- SH4 mh1.4d Order the rows: routines and alerts first, then connections, keys and grants, then the
+- SH4 mh2.4d Order the rows: routines and alerts first, then connections, keys and grants, then the
   firm's machines, then shares, then account seats.
   The code account goes last, after this file's last commit.
-- SH4 mh1.4e Write each row's exact click or command, and who does it.
-- SH4 mh1.4f For the mini, use the handover line in [client mini](../uh/client-mini.md) § Exit; for
+- SH4 mh2.4e Write each row's exact click or command, and who does it.
+- SH4 mh2.4f For the mini, use the handover line in [client mini](../uh/client-mini.md) § Exit; for
   the build's accounts, [SH1 mh4.2g](../sh1/mh4.2-security-sweep.md); for the company's tools,
   [SH3 ss4](../sh3/stack-security.md).
-- SH4 mh1.4g Hand the list over as one numbered batch. The agent removes nothing itself.
-- SH4 mh1.4h After each removal, prove it: the old key is refused, the seat is gone from the member
+- SH4 mh2.4g Hand the list over as one numbered batch. The agent removes nothing itself.
+- SH4 mh2.4h After each removal, prove it: the old key is refused, the seat is gone from the member
   list, the share doesn't open, the connection and the login are refused, the test alert reaches the client
   and not the firm, the routine doesn't fire at its next time. Write the date and what was seen.
 
@@ -49,7 +49,7 @@ STOP: none; gates: every removal, key rotation and share revoked, each a person'
 - the proof for the code seat, on the client's record in the firm's CRM
 
 ## Exit
-- every kind in mh1.4b has a row, or a line saying there's none and where that was checked
+- every kind in mh2.4b has a row, or a line saying there's none and where that was checked
 - every account has a named admin of the client's own, dated before the firm's seat was removed
 - every row names what depends on it, and its replacement is working or the client's yes to losing it is
   dated, before the removal

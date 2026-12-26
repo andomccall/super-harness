@@ -16,15 +16,15 @@ same("a failed quarter exits 1", check.status, 1);
 same("each miss under its own period, the closed step clean", check.out.misses, [
   "2027-03-20 mh4.2, quarter 2027-Q1: `review` verdict is fail",
   "2027-03-20 mh4.2, quarter 2027-Q1: last verdict is fail (a fix with no re-check is not a pass)",
-  "2027-04-03 mh4.3, month 2027-03: `critic` verdict is fail",
+  "2027-04-03 mh1.5, month 2027-03: `critic` verdict is fail",
   "2027-06-21 The process, quarter 2027-Q2: `critic` ends on a fail with no pass after it (rule 38f)",
 ]);
 same("two periods of one step aren't a retry", run("agent-scores.mjs").out.steps.map((s) => `${s.labels.join(" + ")}: ${s.result}`), [
   "sh1 mh4.2: passed",
   "sh1 mh4.2, quarter 2027-Q1: failed",
   "the process, quarter 2027-Q1: failed",
-  "sh4 mh4.3, month 2027-03: failed",
-  "sh4 mh4.3, month 2027-04: passed",
+  "sh4 mh1.5, month 2027-03: failed",
+  "sh4 mh1.5, month 2027-04: passed",
   "sh1 mh4.2, quarter 2027-Q2: passed",
   "the process, quarter 2027-Q2: failed",
   "the process, quarter 2027-Q3: passed",
@@ -45,7 +45,7 @@ for (const [cell, date, want] of [
   ["SH3 mh1.1 to mh1.3", "2027-03-01", ["sh3 mh1.1", "sh3 mh1.2", "sh3 mh1.3"]],
   ["SH3 mh1.1, feeds mh1.2", "2027-03-01", ["sh3 mh1.1"]],
   ["SH4 mh1.4 Cadence", "2026-12-25", ["old sh4 mh1.4"]],
-  ["SH4 mh1.4 Closing access", "2026-12-26", ["sh4 mh1.4"]],
+  ["SH4 mh2.4 Closing access", "2026-12-26", ["sh4 mh2.4"]],
 ]) same(`${cell}, ${date}`, labelsOf(cell, date, "sh1").labels, want);
 for (const [cell, want] of [
   ["`critic` · r1 fail (work: a (b) pass c); `ledger` · r1 pass", [["critic", "fail"], ["ledger", "pass"]]],

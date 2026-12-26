@@ -2,12 +2,14 @@
 
 ## 2.33.0
 
-- SH4 is now Assurance: proof the work is secure, clean, by the book and complete. It replaces Retain and expand. It runs on anything live or being delivered: the true-up and a check-in each month, a quarter pass (sweeps, the process, the edits), and closing access when a client leaves or takes over. The steps it links to log under their own labels; `play/sh4/README.md` § Old labels says where each old step went.
+- SH4 is now Assurance, four checks on anything live or being delivered: mh1 True-up (did we deliver everything they asked for, and the monthly check-in), mh2 Security (and closing access when a client leaves or takes over), mh3 Hygiene (the setup) and mh4 Process adherence (the runs). It replaces Retain and expand. The true-up and check-in run monthly, the rest in a quarter pass. The steps it links to log under their own labels; `play/sh4/README.md` § Old labels says where each old step went.
 - No contract, rate or payment condition starts or stops SH4. Known gap: an existing product with no signed contract is still sent to UH0.0 by UH0.8, until the contract wording in UH0 to SH3 is cleaned up in a later version.
 - Our own machines and agents get the same quarter pass, in a run of our own (`docs/sh/runs/own/run.md`).
 - `requests.md` (FB8 and FB9 in the feedback loop) replaces the SH4 support log, for every client. The true-up reads it, so a logged ask isn't called missed.
 - `uh-scan.mjs` shows what's due and what has never run: the check-in, the true-up, the quarter pass and our own quarter, which never stands in for a product's run. Software that was live before its run file owes its first sweeps and true-up now.
 - "quarter YYYY-QN" and "month YYYY-MM" in a Step cell: `check-run.mjs` and `agent-scores.mjs` read each period as its own pass, so a failed quarter shows under its quarter and never reopens a closed step.
+- `uh-scan.mjs` reads the Step log with `check-run.mjs`'s own readers: each checker's last verdict counts, ranges and lists count each step, a step only mentioned doesn't, and an SH4 label dated before 2026-12-26 is an old label.
+- `/hygiene`: a tool no step needs, and a job or connector that serves no step or business task, are findings. `/trueup`, `/hygiene` and `/observe` open with one plain sentence on what they check. `/sh1 mh4.1` runs again on a closed build.
 - SH1 mh4.2d4: the month's bill for each service is read against its cap.
 
 ## 2.32.0

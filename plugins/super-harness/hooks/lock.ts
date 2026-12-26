@@ -89,7 +89,7 @@ export function handoffCommand(text: string): string | undefined {
 /**
  * A file the lead writes itself: the run's log and claims, a STOP packet, a handoff, memory,
  * scratch, and the files of the steps whose own Agent line names the session (UH0.1 and the
- * company mod, the client mini's settings, and the agent scores a script prints, SH4 mh3.2).
+ * company mod, the client mini's settings, and the agent scores a script prints, SH4 mh4.2).
  */
 export function leadMayWrite(path: string): boolean {
   const p = path.replace(/^['"]|['"]$/g, '')

@@ -171,7 +171,7 @@ function sh4Dates(file, run) {
 
   const dates = (list, re, ok = () => true) => list.filter((e) => e.date && re.test(e.label) && ok(e)).map((e) => e.date).sort();
   const quarter = (e) => e.period.startsWith("quarter"), passed = (e) => !e.yes, noDate = (re) => [...undated].some((l) => re.test(l));
-  const MERGE = /^sh1 mh3\.[34]/, CODE = /^sh1 mh4\.1$/, SWEEP = /^sh1 mh4\.2$/, CLOSE = /^sh1 mh4\.4$/, TRUEUP = /^tu9?$/, CHECKIN = /^sh4 mh4\.3$/, LEFT = /^sh4 mh1\.4$/;
+  const MERGE = /^sh1 mh3\.[34]/, CODE = /^sh1 mh4\.1$/, SWEEP = /^sh1 mh4\.2$/, CLOSE = /^sh1 mh4\.4$/, TRUEUP = /^tu9?$/, CHECKIN = /^sh4 mh1\.5$/, LEFT = /^sh4 mh2\.4$/;
   // Delivery starts at the first SH1 mh3, SH2 mh2.3 or SH3 mh1.1 row, or with what UH0.8 found live.
   const DELIVERY = /^sh1 mh3\b|^sh2 mh(?:2\.[34]|[34]\.\d)|^sh3 mh(?:1\.[1-4]|[2-4]\.\d)/;
   const waiting = noDate(DELIVERY) ? "being delivered from a date resume.md doesn't give" : "nothing being delivered yet";
@@ -198,11 +198,11 @@ function sh4Dates(file, run) {
   // Each with its name in the next: line, its last pass, how often, the day its first one counts from, whether it's owed now, and a pass with no date.
   for (const [label, name, d, every, from, wait, now, lost] of [
     ...(own ? [] : [["TU True-up", "TU", dates(done, TRUEUP, passed).pop(), 31, merged, "no merged PR in this run", owed, noDate(TRUEUP)],
-      ["SH4 mh4.3 Check-in", "SH4 mh4.3", dates(done, CHECKIN, passed).pop(), 31, started, waiting, false, noDate(CHECKIN)]]),
+      ["SH4 mh1.5 Check-in", "SH4 mh1.5", dates(done, CHECKIN, passed).pop(), 31, started, waiting, false, noDate(CHECKIN)]]),
     [own ? OURS : "SH4 Quarter pass", own ? "the quarter pass on our own machines" : "the SH4 quarter pass", quarters.pop(), 92, software ? closed : started, !software ? waiting : liveBefore ? "counts from the first SH1 mh4.2" : "waits on SH1 mh4.4 closing", own],
   ]) {
     const word = every === 31 ? "month" : "quarter";
-    if (left) row("INFO", label, `access closed ${left} (SH4 mh1.4): nothing recurring`);
+    if (left) row("INFO", label, `access closed ${left} (SH4 mh2.4): nothing recurring`);
     else if (d && days(d) > every) { row("DUE", label, `last ${d} (${days(d)} days), runs every ${word}`); due.push(name); }
     else if (d) row("INFO", label, `last ${d} (${days(d)} days)`);
     else if (lost) row("INFO", label, "met in resume.md with no date");

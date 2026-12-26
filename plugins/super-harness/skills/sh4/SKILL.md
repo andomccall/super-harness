@@ -1,6 +1,6 @@
 ---
 name: sh4
-description: Run SH4 Assurance for the current run or our own machines, everything due today or one ring or step. Use when someone types "/sh4", "/sh4 mh1", "/sh4 mh4.3", "/sh4 quarter", "sh4.mh2", or says "run SH4", "send the monthly check-in", "run the quarter pass", "close our access".
+description: Run SH4 Assurance for the current run or our own machines, everything due today, or one mini harness or step. Use when someone types "/sh4", "/sh4 mh2", "/sh4 mh1.5", "/sh4 quarter", "sh4.mh2", or says "run SH4", "send the monthly check-in", "run the quarter pass", "close our access".
 ---
 
 # /sh4: run SH4 Assurance
@@ -15,11 +15,12 @@ skills, the Step log, `check-run.mjs`).
 | Typed | Runs |
 |---|---|
 | `/sh4` | every SH4 step due today, by the DUE rows of `uh-scan.mjs`; none due: say so, with the next date |
-| `/sh4 quarter` | the quarter pass, due or not, in the README's order; in our own run: mh1.2, mh1.3, mh2.2, then mh3.2 |
-| `/sh4 mh2` (also `sh4.mh2`) | that ring's steps, due or not |
-| `/sh4 mh4.3` | that one step, due or not |
+| `/sh4 quarter` | the quarter pass, due or not, in the README's order; in our own run: mh2.2, mh2.3, one `/hygiene`, then mh4.2 |
+| `/sh4 mh2` (also `sh4.mh2`) | that mini harness's steps, due or not; `/sh4 mh1-mh2` runs both |
+| `/sh4 mh1.5` | that one step, due or not |
 
-mh1.4 Closing access runs only when it's named or a client is leaving, never as part of a ring.
+mh2.4 Closing access runs only when it's named or a client is leaving, never as part of a wider range.
+Steps that share a command run it once: mh1.1 to mh1.4 are one `/trueup`, mh3 one `/hygiene` plus mh3.4.
 A linked step runs from the file the table names and logs under that file's own label.
 
 ## Before the first step
@@ -32,7 +33,7 @@ A linked step runs from the file the table names and logs under that file's own 
    name the step that starts it. Our own run skips this. SH4 isn't picked at UH0.3, so there's no mode to check.
 3. A build still in SH1 mh4: its close is that harness's own (`/sh1`). Only the check-in and the
    true-up can run beside it.
-4. Say back the steps in full before starting: "TU month 2027-02, then SH4 mh4.3 month 2027-02".
+4. Say back the steps in full before starting: "TU month 2027-02, then SH4 mh1.5 month 2027-02".
 
 ## Run
 

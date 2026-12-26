@@ -21,7 +21,7 @@ where this file and the step differ, the step wins.
 | `/trueup mail calls` | only those lanes (mail, calls, design, record, code), then the rest of the step; § Coverage names the lanes left out, and they keep their old window |
 | `/trueup open` | no new search: re-checks the rows still open in `trueup.md` against the live app, and lists open PRs and branches fresh |
 
-It searches, checks and plans. It builds nothing and sends nothing until the person says yes. It never closes a PR or deletes a branch on its own.
+First line back, before running: one plain sentence on what this checks. It builds and sends nothing until the person says yes, and never closes a PR or deletes a branch on its own.
 
 ## Before the search
 

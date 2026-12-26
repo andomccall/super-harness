@@ -4,7 +4,7 @@ Serves: both lines in `objective.md`. Short term: an ask the client made and nev
 fixed before it costs the 90 day line. Long term: each miss closes the leak that let it through,
 so the next build doesn't repeat it.
 Runs in: every mode with SH1, on its own after SH1 mh4.2 and before SH1 mh4.3 closes the books; monthly once a PR has
-merged ([SH4](../sh4/README.md) mh4.1); and any time on command (`/trueup`), in any mode, mid-build too. Entry: a client repo with at least one merged PR.
+merged ([SH4](../sh4/README.md) mh1.1 to mh1.4); and any time on command (`/trueup`), in any mode, mid-build too. Entry: a client repo with at least one merged PR.
 Agent: writers `sweep` (the searches, the live check and its recheck), `scout` (the master table, the fix plan, the leaks) · checkers `review` (the done rows, from the recheck), `critic` (the rest)
 Skills: `trueup`
 STOP: none; gates: anything sent to the client, and every gate a fix hits when it's built ([gates](../gates.md))

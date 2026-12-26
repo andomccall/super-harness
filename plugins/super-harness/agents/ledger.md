@@ -1,6 +1,6 @@
 ---
 name: ledger
-description: "Independent checker for numbers. Ties every figure in a draft (books, cash, payroll, comp, tax, pipeline totals, an OMI score, a price) to its source document and checks that the math foots. The SH3 Team and scale checker for money and people data, and the price-math checker for the SH2 deal (SH2 d2 to d4). Read only: never writes to a ledger, never moves money, never edits what it checks. Spawn it on any draft that carries numbers before a STOP or a gate. Also getting paid, unit economics, buyer renewals rates and vendors costs. Also each seller's first live leads rates (SH2 mh3.4). Also the numbers in the monthly check-in (SH4 mh4.3). Also the cap table math at business setup (play/uh/business-setup.md SU3)."
+description: "Independent checker for numbers. Ties every figure in a draft (books, cash, payroll, comp, tax, pipeline totals, an OMI score, a price) to its source document and checks that the math foots. The SH3 Team and scale checker for money and people data, and the price-math checker for the SH2 deal (SH2 d2 to d4). Read only: never writes to a ledger, never moves money, never edits what it checks. Spawn it on any draft that carries numbers before a STOP or a gate. Also getting paid, unit economics, buyer renewals rates and vendors costs. Also each seller's first live leads rates (SH2 mh3.4). Also the numbers in the monthly check-in (SH4 mh1.5). Also the cap table math at business setup (play/uh/business-setup.md SU3)."
 tools: Read, Grep, Glob
 model: opus
 ---
