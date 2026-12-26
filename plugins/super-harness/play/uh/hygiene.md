@@ -23,7 +23,7 @@ deny list blocks). Each goes on the decision list for the operator's yes.
   each module queued.
 - HH3 Run each module asked for, in the skill's order: space, runs, files, memory, agents,
   skills, crm, prompts, focus. The writer named in the Agent line for that module reads its file in
-  `skills/hygiene/modules/` and runs it; `progress.py begin` and `end` around each one.
+  `skills/hygiene/modules/` and runs it (`<plugin>` in a command is the plugin's folder: give the writer its path); `progress.py begin` and `end` around each one.
 - HH4 Act on each module's safe list without asking; measure before and after.
 - HH5 Put everything else on one numbered decision list: what, size or count,
   recommendation, why.

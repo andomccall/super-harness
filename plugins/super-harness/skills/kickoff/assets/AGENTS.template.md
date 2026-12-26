@@ -3,7 +3,7 @@
 {{OUTCOME}}
 
 Firm: {{FIRM}} · Client: {{CLIENT}} · Started: {{DATE}}
-This project runs the Super Harness play. Step files: `${CLAUDE_PLUGIN_ROOT}/play/`
+This project runs the Super Harness play. Step files: `<plugin>/play/`
 (index `play/README.md`). Read the step file before starting a step; its Exit is done.
 
 ## Agents (from the super-harness plugin)
@@ -28,7 +28,7 @@ crm-setup (UH0.1), objective (UH0.2), discovery (UH0 discovery), directions (UH0
 deck, recap (every STOP), build-hub (SH1 mh1.4), speed-test (SH1 mh3.3, mh4.1), funnel-sheet
 (SH2), omi-score (SH3), observe (every mh4), critic, kickoff, sh1 to sh4, 4go and team (the commands below). Visual checks (rule 40) use the
 design plugin's accessibility-review and design-critique; check a run with
-`node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs docs/clients/<slug>/run.md`.
+`node <plugin>/play/scripts/check-run.mjs docs/clients/<slug>/run.md`.
 
 ## Commands (the same for everyone on the team)
 | Type | Does | Stops at |
@@ -43,7 +43,7 @@ design plugin's accessibility-review and design-critique; check a run with
 | `/trueup` | everything the client asked for against the live app: done, outstanding, missed, and the fix | the outstanding table, before anything is built |
 | `/harness-status` | which agents have run in this session and how many writes the harness lock refused | right away |
 | `/harness-off` | lifts the harness lock for this session, so the main session may write the work itself; the person types it, never an agent | right away |
-Full card: `${CLAUDE_PLUGIN_ROOT}/play/uh/team-setup.md`.
+Full card: `<plugin>/play/uh/team-setup.md`.
 
 ## Step order
 1. UH0.0 Profile, UH0.1 CRM, UH0.2 Objective, UH0.3 Run mode
@@ -75,7 +75,7 @@ flipping a live integration, rewriting published history. Hand over the exact co
 
 ## Run folder
 `docs/clients/{{SLUG}}/` before signing, the client's repo after.
-- `run.md`: mode, current step per harness, § Open questions, § Decisions (`${CLAUDE_PLUGIN_ROOT}/play/questions.md`)
+- `run.md`: mode, current step per harness, § Open questions, § Decisions (`<plugin>/play/questions.md`)
 - `objective.md`: the short and long term lines
 - `crm.md`: the CRM record ({{CRM}})
 - every output a step names lands here

@@ -2,7 +2,7 @@
 
 ## 2.34.1
 
-- Four hygiene modules and the discovery detail page gave commands with a path that's only filled in on a skill's own page, so they failed in an installed copy. They now say `<plugin>`, and each skill's page gives the real path to put there.
+- Four hygiene modules and the discovery detail page gave commands with a path that's only filled in on a skill's own page, so they failed in an installed copy. They now say `<plugin>`, and each skill's page gives the real path to put there. `kickoff` fills the same mark in a new project's `AGENTS.md`.
 
 ## 2.34.0
 

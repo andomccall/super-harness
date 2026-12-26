@@ -23,8 +23,8 @@ kickoff can run before either.
 
 ## 2. Write the main files
 1. Copy `assets/AGENTS.template.md` to `AGENTS.md` and fill every `{{BRACKET}}` from step 1,
-   with today's date. Replace every `${CLAUDE_PLUGIN_ROOT}` with the plugin's resolved
-   absolute path, so a session reading the file can open the step files.
+   with today's date. Replace every `<plugin>` with the plugin's folder,
+   `${CLAUDE_PLUGIN_ROOT}`, so a session reading the file can open the step files.
 2. Write `CLAUDE.md` as exactly:
    ```
    @AGENTS.md
