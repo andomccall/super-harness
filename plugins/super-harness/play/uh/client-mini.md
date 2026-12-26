@@ -279,6 +279,21 @@ aside, ts1).
   from Vercel, switch the build's preset to the mini's SSH connection, and from then on run its
   sessions there.
 
+## The security check
+At mini7, and again at every SH1 mh4.2 (mh4.2k4). Read only: each fix is a gate, handed over as the
+exact click. CIS numbers read as in [mh4.2](../sh1/mh4.2-security-sweep.md); a finding gets an owner and a date.
+- ms1 Who can reach it: no port is forwarded on the router (mini1a4), every sharing switch nobody uses is off, the firewall is on
+  (`/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate`), and the Tailscale account has two-step sign-in. (CIS 4.4, 6.4 G1, 4.8 G2; near 4.5 G1)
+- ms2 Screen Sharing: `softwareupdate -l` lists no security update waiting, Guest is off, and every login allowed in has its own
+  password. (CIS 4.7, 5.2 G1; near 7.3 G1)
+- ms3 Spread, on a client's mini: with the laptop awake and its port 22 answering from another of the operator's devices, the same
+  try from the mini fails (the ts1a proof), and so does any other mini. (CIS 13.4 G2)
+- ms4 SSH keys: every line in `~/.ssh/authorized_keys` has a named owner in `run.md`; the laptop's key is readable by its owner only
+  and has a passphrase, or its absence is a finding (`connect.sh` makes it without one); `fdesetup status` says On at both ends.
+  (CIS 3.6 G1; near 5.1 G1)
+- ms5 Sessions left open: the screen asks for a password within 15 minutes (`sysadminctl -screenLock status` plus `displaysleep` in
+  `pmset -g`), and `tmux ls` shows only sessions `run.md` names. (CIS 4.3 G1)
+
 ## Output
 - the mini, passing `check.sh`; its alias, Tailscale name and account owners in `run.md`;
   `~/mini-health/heartbeat.json` refreshed every 15 minutes
@@ -293,6 +308,7 @@ aside, ts1).
   is let in
 - after a restart and the password at the screen, all four doors come back
 - `run.md` names, for each account on the mini, its owner and where its cap is set
+- ms1 to ms5 each have a result and a date in `run.md`; every finding has an owner and a date
 - no password, key, token or Apple ID was typed or read by the agent
 - the mini is on the operator's tailnet (ts1), or the client's and shared to the operator (ts2);
   `run.md` names the tailnet and its owner. A client taking the mini over gets it on their own

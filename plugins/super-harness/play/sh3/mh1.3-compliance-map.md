@@ -28,7 +28,7 @@ STOP: none (the owner confirms it with the baseline at SH3 mh1.4)
 - SH3 mh1.3d List every contractor with the basis for their classification.
 - SH3 mh1.3e Put every dated row on one calendar, each with an owner and a 30 and 7 day reminder.
 
-- SH3 mh1.3f Write the [stack security](stack-security.md) map (ss1 to ss5).
+- SH3 mh1.3f Write the [stack security](stack-security.md) map (ss1 to ss5, ss7 and ss8).
 - SH3 mh1.3g For every jurisdiction in mh1.3a, confirm [terms compliance](../price/terms-compliance.md) and [outbound compliance](../sh2/outbound-compliance.md) carry its rows (auto renewal, privacy, calling and texting, recording consent). `operator` adds a missing row from the primary source, dated; `compliance` passes it before P4, P5 or any SH2 send for that state.
 - SH3 mh1.3h Write [legal and risk](legal-risk.md) lr1 to lr6.
 

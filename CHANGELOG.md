@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.31.0
+
+- The security sweep (SH1 mh4.2) carries CIS Controls v8.1 numbers: each line names the safeguard it matches, the first group that asks for it, "near" for a partial match or "none". Numbers and a link only, since CIS licenses its text. Say "mapped to the CIS Controls", never "certified" or "compliant".
+- New sweep lines: keys the browser can see, hosting env vars and the AI key (mh4.2a4 to a6), reads with no session and stored files (c3, c4), backups, a tested restore and data kept (f), the build's own logins (g), the site (h), the code (i), AI (j), and logs, domain and incident plan (k). A line marked Blocks must pass before the step closes; any other finding gets an owner and a date.
+- `templates/incident-plan.md`: one page per client, with the client's own contact and backup.
+- The client mini gets a security check (ms1 to ms5): reach, Screen Sharing, spread, SSH keys and open sessions. SH3 stack security gets the computers (ss7) and the one page everyone with a login reads (ss8).
+- The Build Hub shows one line once the sweep has closed (hub8a). Removing access or changing a security setting the sweep turns up is a gate. `review` checks the Blocks lines and the wording.
+- A build that went live before this version runs mh4.2 once more.
+
 ## 2.30.0
 
 - `/4go`, the shorthand as a real command (`skills/4go`). It takes the work in hand to ship stage 4, live, with no check-in per stage. It first works out which case it's in: a super harness run this session is on, always first (after the SH1 mh2.4 STOP it runs SH1 mh3; a change named in that message is drawn and shown before any code), questions waiting for a yes, a change named in the message, or unfinished work. `/4go all` takes everything in flight in the session.

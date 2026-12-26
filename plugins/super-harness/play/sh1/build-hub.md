@@ -25,6 +25,7 @@ STOP: none (sharing it with the client's owner is the builder's send)
 - hub6 Under Projects, the three docs per app (canvas, prototype, live vs design), "Owed" where one is missing.
 - hub7 Designs: every design as a thumbnail in a phone or desktop frame, or a list; filter, search, tap to preview; then how to edit, the brand system and the drift table.
 - hub8 Platforms: one single line row per service: used for, login and key count masked, state; a tap shows key names. Never a value.
+- hub8a Once mh4.2 has closed, show one line on Platforms, word for word, with the sweep's date after it: "Most of our security checks are mapped to the CIS Controls v8.1, a public standard you can look up at cisecurity.org/controls." Never "certified" or "compliant".
 - hub9 Use the picked look (`directions.md` § The look); no brand: black on white ([design rules](../design-rules.md)).
 - hub10 Write client facing labels in the plain journey (Scoping, Building, Review, Live); the internal 0 to 4 stages stay off the Hub.
 - hub11 Update the Hub in the same pass that moves a step in `run.md` ([rule 10](../rules.md)).
@@ -42,6 +43,7 @@ STOP: none (sharing it with the client's owner is the builder's send)
 - contrast and type pass [design rules](../design-rules.md), measured
 - the Step log row lands before the republish, never after
 - a public Hub links only to published artifacts, never to repo paths or private ones
+- the security line shows only after mh4.2 closed, worded as hub8a has it
 - the Keys column shows "N planned" when the names are planned, not yet made
 - a row that spans two harnesses shows both steps
 - the run counts are numbers only, with no note on who wrote what
