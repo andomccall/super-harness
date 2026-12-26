@@ -146,7 +146,7 @@ function sh4Dates(file, run) {
       const checkers = state.get(key) || new Map();
       state.set(key, checkers);
       for (const [name, v] of verdicts) checkers.set(name, v);
-      const entry = { key, label: period ? key.slice(0, -period.length - 2) : key, period, date }, last = [...checkers.values()];
+      const entry = { key, label: period ? key.slice(0, -period.length - 2) : key, period, date, step }, last = [...checkers.values()];
       seen.push(entry);
       // A later fail reopens its own quarter or month. An untagged step stays closed once it passed.
       if (period && last.includes("fail")) done = done.filter((e) => e.key !== key);
@@ -182,7 +182,8 @@ function sh4Dates(file, run) {
   // Read only while no quarter has passed, so every SH1 mh4.4 here is a build's own close.
   const closed = [...dates(done, CLOSE), ...(liveBefore ? swept : [])].sort()[0];
   // Access closed ends everything recurring, until work is delivered again after it.
-  const closing = dates(done, LEFT, passed).pop(), left = closing && !dates(seen, DELIVERY, (e) => e.date > closing).length ? closing : undefined;
+  // The name must match too: before 2.33.0 this label was the monthly check-in, and an old plugin still logs it so.
+  const closing = dates(done, LEFT, (e) => passed(e) && /closing access/i.test(e.step)).pop(), left = closing && !dates(seen, DELIVERY, (e) => e.date > closing).length ? closing : undefined;
   // Software that was live before this run owes its first sweeps and true-up now (UH0.8h).
   const owed = liveBefore && !left, due = [];
   // A quarter is done on its last step: SH1 mh4.4, or for our own run the agent scores (a script, so no verdict).
