@@ -81,8 +81,8 @@ link to `objective.md`, and § Step log (rule 38), one row per step run:
 
 | Date | Start (-05:00) | End (-05:00) | Step | Writer | Skills called | Checker · verdict | Lesson | Output |
 |---|---|---|---|---|---|---|---|---|
-| 2026-12-02 | 14:05 | 14:31 | UH0.7 | `design` | `directions` | `critic` · pass | none | `directions.md` |
-| 2026-12-02 | 14:32 | 15:10 | UH0.7 STOP: yes | the client | none | none | none | the picked look |
+| 2027-01-04 | 14:05 | 14:31 | UH0.7 | `design` | `directions` | `critic` · r1 fail (work: two looks too alike), r2 pass | L-r3 (each look differs in layout, not color) | `directions.md` |
+| 2027-01-04 | 14:32 | 15:10 | UH0.7 STOP: yes | the client | none | none | none | the picked look |
 
 Start and End are local clock time, HH:MM, with the UTC offset once in the header. Date is the
 day of Start. The main session writes the row the moment it spawns the writer (or starts the step
@@ -99,6 +99,14 @@ the work agents did with parallel rows added up, the time waiting on a person, a
 covers), and `--json` gives the same, row by row, for analytics. Rows dated before 2026-12-07
 aren't held to the times; a run started before then adds the two columns at its next row and
 leaves its old rows' cells blank.
+
+From 2027-01-01 (rule 38f) every verdict carries its round, `r1 pass` or `r1 fail`, and a later row
+for the same step carries on the count. Every fail opens with its reason, which the checker gives:
+`work` (the output was wrong or short), `logging` (only the row, a link or a filed copy was missing)
+or `handoff from design` (what that agent handed over didn't fit). Lesson is never blank: an id from
+[lessons.md](lessons.md), a run id with its words (`L-r3 (...)`), or `none`; a fail for `work` or
+`handoff` needs an id. A run started before then with no Lesson column adds it at its next row and
+leaves its old cells blank. `play/scripts/agent-scores.mjs` scores each agent's instructions from these cells.
 
 A row whose Writer or Skills differ from the step file says why in the Output cell (a tool the
 agent lacks, a skill that doesn't exist yet). A step re-run adds a row; nothing is edited out.

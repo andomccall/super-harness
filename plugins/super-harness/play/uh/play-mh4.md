@@ -15,6 +15,7 @@ STOP: the builder approves the patch
 
 ## The quarterly pass
 - Score: read the SH1, SH2 and SH4 scoreboards and SH3's quarter files (SH3 mh4.1) across runs. What got slower, what keeps coming back.
+- Agents: run `/observe agents` over every run folder, since the last report's date. The report goes in the firm's private repo, never this one. The agent it names gets its instructions fixed first, as a diff in this patch. Named twice running: the last fix didn't land.
 - Queue: collect every mh4.4 diff the runs proposed since the last pass, and every node's `sh-propose` file (`sh-sync`).
 - Hygiene: run `/hygiene skills agents` ([the hygiene harness](hygiene.md)) on the hub; its findings join the queue.
 - Critic: grade every super harness cold against the six principles:
@@ -44,5 +45,6 @@ STOP: the builder approves the patch
   every named skill's lists match the step's; a mismatch is a finding, fixed before the grade is recorded
 - the grade is recorded, against the last one
 - every queued mh4.4 diff, `sh-propose` file and hygiene finding is applied, merged into another, or declined with a reason
+- the agent scores ran, and the agent they name has a diff in the patch or a line on why not; "too few to call" is an answer
 - every command in the audit file is pasted exactly as run, with its output
 - the STOP recap exists, and the builder's yes on the patch, dated
