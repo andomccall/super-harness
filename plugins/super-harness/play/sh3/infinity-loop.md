@@ -23,7 +23,7 @@ and every step in each quadrant belongs to a named manager.
 | The rep journey, before they join | talent | ad, call, round 1, round 2, offer | the [talent funnel](talent-funnel.md), SH3 mh3.2b |
 | The rep experience, once on the team | talent | new hire training, then the steps to a first close and growth | the SH2 LMS and certification (SH2 mh3), SH3 mh3.2d for the rest of onboarding |
 | The buyer's journey | customers | ad, appointment, first meeting, second meeting, close | the SH2 sales playbook |
-| The customer experience | customers | the vertical's delivery steps (for solar: survey, permit, install, completion, billing) | the SH2 sales to ops hand-off, then fulfillment |
+| The customer experience | customers | the vertical's delivery steps (for solar: survey, permit, install, completion, billing) | the customer's yes, then fulfillment |
 
 - SH3 il2 Mark where the halves meet: training. The sellers certified at SH2 mh3.3
   ([../sh2/mh3.3-certification.md](../sh2/mh3.3-certification.md)) run the SH2 playbook; other roles

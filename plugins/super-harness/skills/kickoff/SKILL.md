@@ -10,7 +10,7 @@ play runs here. Kickoff writes it. The play's index: `${CLAUDE_PLUGIN_ROOT}/play
 
 ## 0. Look before stamping
 If `CLAUDE.md` or `AGENTS.md` already exists, don't overwrite it: show what's there and offer
-to append the Super Harness section. A new client run starts at UH0.0 (profile) and UH0.1 (CRM), a signed client with no run file at
+to append the Super Harness section. A new client run starts at UH0.0 (profile) and UH0.1 (CRM), work that's live, in use or already agreed, with no run file, at
 UH0.8 Resume;
 kickoff can run before either.
 
@@ -29,7 +29,7 @@ kickoff can run before either.
    ```
    @AGENTS.md
    ```
-3. Make the run folder: `docs/clients/<slug>/` with `run.md` (company, phase blank, mode
+3. Make the run folder: where the play's glossary puts it (your own business: `run/`; someone else's: `docs/clients/<slug>/`) with `run.md` (company, phase blank, mode
    blank, § Open questions and § Decisions with the headers in
    `${CLAUDE_PLUGIN_ROOT}/play/questions.md` § Tables) and an empty `crm.md` holding the CRM header row from the
    crm-setup skill, unless they named their own CRM.

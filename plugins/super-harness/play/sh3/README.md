@@ -12,9 +12,9 @@ Index only. Shared rules: [rules](../rules.md), [gates](../gates.md), [glossary]
 |---|---|---|
 | UH0.0 to UH0.3 | the profile, the CRM record, the objective, the run mode; the company's mod (UH0.1g) | [../uh/README.md](../uh/README.md) |
 | UH0 discovery core | discovery, once per client: code, docs, calls, live systems, the stack map, data counts, people, the interview | [../uh/uh0-discovery.md](../uh/uh0-discovery.md) |
-| SH3 mh1.0 | SH3's add-on to UH0 discovery: the org, the money and compliance pictures, today's meetings; alone, the proposal and contract | [mh1.0-entry.md](mh1.0-entry.md) |
-| UH0.7 | after the add-on, before the proposal (UH0.3 order); zero boards when SH3 runs alone, and § The look then sets the MIC page, the weekly video and training material | [../uh/uh0.7-design.md](../uh/uh0.7-design.md) |
-| SH3 mh1.0d | after the signature: sources, the addendum, the dry run, connectors, the routine host | [mh1.0d-addendum.md](mh1.0d-addendum.md) |
+| SH3 mh1.0 | SH3's add-on to UH0 discovery: the org, the money and compliance pictures, today's meetings; with no SH1 scope yes covering it, its scope and size | [mh1.0-entry.md](mh1.0-entry.md) |
+| UH0.7 | after the add-on, before the scope packet (UH0.3 order); zero boards when SH3 runs alone, and § The look then sets the MIC page, the weekly video and training material | [../uh/uh0.7-design.md](../uh/uh0.7-design.md) |
+| SH3 mh1.0d | after the yes to data handling: sources, the addendum, the dry run, connectors, the routine host | [mh1.0d-addendum.md](mh1.0d-addendum.md) |
 | SH3 mh1 to mh4 | the ring below | |
 
 GCCO is numbered in letter order: mh2.1 Governance, mh2.2 Cadence, mh2.3 Compensation, mh2.4 OKRs.
@@ -23,11 +23,10 @@ second at the OMI bar, with the day-one org chart (mh1.1) as its baseline.
 
 ## Run modes
 
-- **SH3 alone:** the add-on carries its own `<run>/sh3/proposal.md` and `<run>/sh3/contract.md`
-  (from [the contract template](../templates/contract.md)). No SH1 dependency.
-- **In a combo:** one proposal and one contract cover SH3 (SH1 mh1.3 and mh1.4 when SH1 runs,
-  else SH2 d2 and d3). The add-on (mh1.0a) runs before that proposal; mh1.0c on runs
-  after the signature.
+- **SH3 with no SH1 scope yes** (alone, with SH2, or added later): the add-on carries one packet of its own: scope,
+  size, running costs and data handling (mh1.0b1 to b3). No SH1 dependency.
+- **With SH1:** SH1 mh1.3 carries the same four for SH3. The add-on (mh1.0a) runs before that packet; mh1.0c on runs
+  after its yes.
 - **Added later:** a client already through UH0 discovery runs only the add-on, then the ring.
 - **Where the run lives:** `<run>` is where the [glossary](../glossary.md)'s Run folder line puts it;
   `<run>/sh3/` moves into a client's repo only when [data handling](data-handling.md) dh2 allows. SH3's outputs land in `<run>/sh3/`; raw exports
@@ -53,8 +52,7 @@ Shared inside SH3: [OMI](omi.md) (the one copy of its rule), [data handling](dat
 
 | Step | Whose | The one thing they do |
 |---|---|---|
-| mh1.0b3 (alone only) | the builder | confirms the tier and the term |
-| mh1.0b5 (alone only) | the client owner | signs the contract |
+| mh1.0b3 (no SH1 scope yes covers SH3) | the client owner | agrees SH3's scope, size, running costs and data handling |
 | mh1.4 | the client owner | confirms the baseline is true |
 | mh2.1f | the client owner | confirms the governance table (logged; not counted as a STOP) |
 | mh2.3g | the client owner | sets the compensation |
@@ -84,5 +82,12 @@ time. Adding them to your standing rules is the firm owner's call, as a diff onl
 | Filing with a state or registry, signing a contract, or sending or answering a demand | the client owner |
 
 `operator` never holds money, types an account, routing or card number, or enters a credential.
-Price: one copy, [SH1 mh1.3b](../sh1/mh1.3-proposal.md): a flat monthly rate by the size tier
-([sizes.md](sizes.md)); after the term, it renews at the same monthly rate (SH1 mh1.3b).
+
+## Old labels (before 2.35.0)
+
+Taken out, never reused, and history wherever they're logged.
+
+| Old label | Where it went |
+|---|---|
+| SH3 mh1.0b4 proposal and contract, SH3 mh1.0b5 signature | out; the one packet is mh1.0b3 |
+| SH3 mh1.0c2 CRM phase | out; the phase bar is [UH0.1](../uh/uh0.1-crm.md)'s |

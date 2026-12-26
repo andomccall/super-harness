@@ -2,7 +2,7 @@
 name: trueup
 description: >-
   The true-up: search every place a client asks for things (email, call logs, design
-  artifacts, feedback, the signed scope), check each ask against the live app, and give one
+  artifacts, feedback, the agreed scope), check each ask against the live app, and give one
   master table of done, outstanding and missed, with a fix for each and the agent or skill
   change that stops a repeat. Lists every open PR and unmerged branch too, and flags the orphaned ones. Runs by itself after SH1 mh4.2, and any time on command. Use when
   someone types "/trueup", "/trueup mail calls", "/trueup open", or says "true up", "true-up",

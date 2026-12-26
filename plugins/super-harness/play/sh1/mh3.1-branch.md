@@ -2,8 +2,8 @@
 
 Serves: the short term line in `objective.md`. Builds the epic that moves the 90 day line first, on a side branch,
 written by one agent and checked by another against its canvas version (the frozen one, or the mh2.1a0 one on a Pilot push).
-Runs in: every mode with SH1, both lanes ([lanes](../lanes.md)). Entry: the mh2.4 STOP closed
-(Full ring), or mh2.1a0d done and checked by `critic` (Pilot push). No code before its canvas version.
+Runs in: every mode with SH1, both lanes ([lanes](../lanes.md)). Entry: [the go](../glossary.md): the mh1.3 and mh2.4 STOPs closed
+(Full ring; as support, its `requests.md` line and mh2.4), or mh2.1a0d done and checked by `critic` (Pilot push). No code before its canvas version.
 Agent: writer `build` (`db` for schema, RLS and seeds) · checker `review`
 Skills: `work` (firms with a work queue; a run without one skips it and says so in the Step log)
 STOP: the gates, if this step hits one ([gates](../gates.md))

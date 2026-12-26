@@ -32,7 +32,7 @@ skill, the step wins.
 | 2 Access asks: audit log export, shadow access (the operator sends) | uh/uh0.5-intake.md |
 | 3 Ingest and 4 the verdict, over the replacement inventory | sh1/mh1.1f-replacement-migration.md |
 | 5 The verdict report | sh1/mh1.1l-recommendation.md |
-| 6 Scope and proposal | sh1/mh1.2-concept.md, sh1/mh1.3-proposal.md |
+| 6 Scope and running costs | sh1/mh1.2-concept.md, sh1/mh1.3-scope.md |
 
 ## The verdict
 
@@ -53,7 +53,7 @@ python3 ${CLAUDE_PLUGIN_ROOT}/skills/discovery/build.py docs/clients/<slug>/disc
 ```
 
 Publish `<slug>-verdict.html` as an Artifact (icon `search`), private until the operator shares it.
-The report carries no price; prices come only at the SH1 mh1.3 STOP. Close by naming the next step.
+The report carries no figure but running costs. Close by naming the next step.
 
 ## House rules
 

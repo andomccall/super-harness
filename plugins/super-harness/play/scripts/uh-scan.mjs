@@ -109,7 +109,7 @@ else {
 // ---- The run: its run.md, its current steps, and the recurring steps' last dates ----
 console.log("== run");
 const base = top || repo;
-// The run folder (glossary): run/ in the client's repo after signing, else the firm's
+// The run folder (glossary): run/ in the client's repo after the go, else the firm's
 // docs/clients/<slug>/. The firm's repo is --firm, or the repo this script sits in.
 const firm = opt("--firm") ? resolve(opt("--firm")) : existsSync(join(here, "..", "docs", "clients")) ? join(here, "..") : null;
 const remote = (git("remote", "get-url", "origin") || "").replace(/\.git$/, "").split(/[/:]/).slice(-2).join("/");
@@ -236,22 +236,24 @@ if (found.length) {
   if (!one && !per.length) row("INFO", "current step", "no Current step row or table: read run.md § Mode (UH0.3c)");
   const due = sh4Dates(found[0], run);
   const curText = one ? clean(one).slice(0, 80) : per.length ? per.map(([h, c]) => `${clean(h)}: ${clean(c).slice(0, 40)}`).join("; ") : "read run.md § Mode";
+  // A run can still point at a step taken out in 2.35.0 (each README's § Old labels): say so, and name what follows.
+  const gone = /\bSH2 d[1-4]\b/i.test(curText) ? "SH2 mh2.3 once SH2 mh2.2 has its yes" : /\bmh1\.4[ad]\b|\bmh1\.4\b[^;]*contract/i.test(curText) ? "SH1 mh3.1 once SH1 mh1.3 and mh2.4 have their yes"
+    : /\bmh1\.0(?:b[45]|c2)\b/i.test(curText) ? "SH3 mh1.0c1" : "";
+  if (gone) row("INFO", "current step", `taken out in 2.35.0: go to ${gone}`);
   next = `the run's current step (${curText})${due.length ? `, with ${due.join(", then ")} due beside it` : ""}`;
 } else if (isFirm) {
   row("INFO", "run.md", "this is the firm's own repo: its runs sit in docs/clients/<slug>/ and docs/sh/runs/");
   next = "pass --run <path to run.md> for a client's run";
 } else {
-  // No run.md anywhere for this client. A signed contract means UH0.8 Resume; a repo with history
-  // but no contract is a question (a legacy codebase can belong to a new prospect).
+  // No run.md anywhere. Work that's live, in use or already agreed goes to UH0.8 Resume; nothing yet goes to UH0.0. Files
+  // can't settle which, so any sign asks once.
   const commits = top ? Number(git("rev-list", "--count", "HEAD") || 0) : 0;
-  const files = ls(base).concat(ls(join(base, "docs")).map((f) => `docs/${f}`));
-  const signed = files.filter((f) => /(\bcontract\b|contrato|\bsow\b|firmad)[^/]*\.(pdf|docx?|md|txt)$/i.test(f));
+  const hosts = [".vercel", "vercel.json", "netlify.toml", "fly.toml", "wrangler.toml", "CNAME"].filter((f) => existsSync(join(base, f)));
+  const signs = [...(commits >= 50 ? [`${commits} commits`] : []), ...hosts];
   row("INFO", "run.md", `none at run/run.md or run.md${firm ? ", nor in the firm's docs/clients/" : " (the firm's docs/clients/ not checked: pass --firm <repo>)"}`);
-  row("INFO", "signed contract", signed.length ? signed.slice(0, 4).join(", ") : "no contract file found");
-  row("INFO", "history", `${commits} commits`);
-  next = signed.length ? `UH0.8 Resume if ${signed[0]} is the signed contract and no run exists${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"} (else ask: is this a signed client?)`
-    : commits >= 50 ? `ask: is this a signed client with no run file${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"}? yes: UH0.8 Resume with the contract; no: UH0.0 The profile`
-    : "UH0.0 The profile (a new client)";
+  row("INFO", "signs of work", signs.join(", ") || `none (${commits} commits)`);
+  next = signs.length ? `ask: is anything here live, in use or already agreed${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"}? yes: UH0.8 Resume; no: UH0.0 The profile`
+    : "UH0.0 The profile (nothing found; if something is live, say so and start at UH0.8 Resume)";
 }
 
 // Our own machines, beside whatever run was found, unless --run already named that run.

@@ -13,13 +13,13 @@ The customer experience quadrant of [the infinity loop](infinity-loop.md), writt
 service. Software is SH1's; this is the client's own delivery.
 
 ## Input
-- `sop-library.md`, `offer.md` (what was sold), the SH2 sales to ops handoff (SH2 d4d) when SH2 has run
+- `sop-library.md`, `offer.md` (what was sold), `stop-mh2.2.md` when SH2 has run
 
 ## Do
 - SH3 dc1 List every service the client sells, one checklist each.
 - SH3 dc2 Write each checklist from signed to done: every step with its owner, the tool, how long it should take, and what the customer hears at that step.
 - SH3 dc3 Mark the quality checks: the steps where someone other than the doer checks the work before it moves on, and what they check.
-- SH3 dc4 Start every checklist from the handoff: the signed scope and every promise, so nothing promised is missed.
+- SH3 dc4 Start every checklist from the agreed scope and every promise on record, so nothing promised is missed.
 - SH3 dc5 Put each checklist in the client's CRM or project tool as a template a new job copies.
 - SH3 dc6 Track two numbers per service: days from signed to done, and the share of jobs that needed a redo.
 

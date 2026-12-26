@@ -15,7 +15,7 @@ Written once here. UH0.7, SH1 mh2.1 to mh2.4 and mh3.4 link to this file.
 ## Two tracks
 - **The client's product:** the site, app screens, prototype, mocks, campaign assets, and the
   client's own product or investor deck. The client's picked look (UH0.7) and the client's voice.
-- **The firm's selling:** the pitch, the proposal, the design presentation (showing the UH0.7
+- **What a builder shows an outside client:** the design presentation (showing the UH0.7
   boards or the frozen prototype), STOP packets, the monthly recap. The firm's voice
   and the firm's own look (black on white when it has none). The client's boards
   and mocks sit inside as snippets, in their own palette; the frame around them is the firm's.

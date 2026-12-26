@@ -5,7 +5,7 @@ the churn the long term line has to beat.
 Runs in: see [README.md](README.md). Entry: P1.
 Agent: writer `marketer` in SH2, `scout` in SH1 · checker `critic`, `ledger`
 Skills: none
-STOP: none (the client picks at the module's STOP)
+STOP: none (the client picks when they're ready: [README](README.md) § Who decides)
 
 ## Input
 - `pricing.md` § Market, `interview.md` (costs, capacity, how buyers budget), `objective.md`

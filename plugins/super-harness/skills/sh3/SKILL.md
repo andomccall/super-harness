@@ -25,7 +25,7 @@ met or past, isn't rerun. A step that failed runs again first.
 ## Before the first step
 
 1. Find the run: the `run.md` the repo's `AGENTS.md` or the person names. No run: say so and
-   offer `/uh` (it starts at UH0.0, or UH0.8 Resume for a signed client).
+   offer `/uh` (it starts at UH0.0, or UH0.8 Resume for work that's live, in use or already agreed, with no run file).
 2. Check SH3 is in the run's mode (UH0.3). If it isn't, stop and say so: a mode change is the
    owner's call.
 3. Check the front door: UH0.0 to UH0.7 met or passed for this client (or UH0.8 Resume). A missing

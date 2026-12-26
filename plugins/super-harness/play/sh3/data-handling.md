@@ -5,14 +5,14 @@ owner hands over bank, payroll and HR exports without a single sensitive value l
 Long term: at the end of the engagement, every grant is listed and revoked and nothing of
 theirs is left behind.
 Runs in: every mode with SH3, from SH3 mh1.0d ([addendum](mh1.0d-addendum.md)) to the
-engagement's end. Entry: a signed contract that names SH3 and this file.
+engagement's end. Entry: the owner's dated yes to this file (SH3 mh1.0c1).
 Agent: writer `operator` · checkers `ledger` (every file and commit), `compliance`
 (the setup, HR records)
 Skills: none
 STOP: none (narrowing or revoking a connector is the owner's or their admin's click)
 
 ## Input
-- the signed contract, `<run>/sh3/addendum.md`, the company's mod ([UH0.1g](../uh/uh0.1-crm.md))
+- `run.md` (that yes), `<run>/sh3/addendum.md`, the company's mod ([UH0.1g](../uh/uh0.1-crm.md))
 
 ## Do
 - SH3 dh1 Keep sources in storage the client owns: their Drive, their accounting system, their

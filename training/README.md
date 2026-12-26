@@ -33,9 +33,9 @@ There's a built-in STOP after mh2. STOP means Show The Owner Progress: the work 
 see it and fix it before production. It moves on with a yes. On a client build, that yes is the client's (lesson 2 has the one exception).
 On your own build, it's yours.
 
-A new client build has two more STOPs around it. You set the price before design, and the client
-signs [the contract](../plugins/super-harness/play/sh1/mh1.4-contract.md) after it. mh3 starts once
-that's signed.
+Before the design there's one more STOP: the scope, the cut list and what it costs to run each month. Scope yes, then
+design yes: that's the go, and mh3 starts. No contract, price or payment is part of it. If you and a client agree
+one, that's yours, outside the play.
 
 **Example:** Company A wants a job tracker. You don't start with `/sh1`. You type `/uh`, the front
 door. It sets up their profile, their CRM record, the objective and discovery, then hands over
@@ -47,11 +47,11 @@ to SH1.
 - At each STOP, find out whose yes it is before you do anything else. The list is in [gates](../plugins/super-harness/play/gates.md).
 - Look up a step by its number, like mh3.2. The Agents tab of the Super Harness Book shows them all.
 
-**Check:** The client approved the designs but hasn't signed the contract. Can the code start?
+**Check:** The client agreed the scope but hasn't seen the designs. Can the code start?
 
 <details><summary>Answer</summary>
 
-No. No code before the signature.
+No. Scope yes, then design yes, then code.
 
 </details>
 
@@ -72,7 +72,7 @@ The shorthand came first, and its stages became the steps of mh3:
 
 `/4go` takes whatever's left through to live. It has three uses:
 
-- **Alone, for one small look-only change on one screen.** It skips mh1 and mh2 and goes straight to code. The design catches up once it's live. On a client's app it needs a signed contract, and the change has to be in scope.
+- **Alone, for one small look-only change on one screen.** It skips mh1 and mh2 and goes straight to code. The design catches up once it's live. On someone else's app it needs their yes to that change on record.
 - **After the mh2 STOP, when the designs are approved.** It runs mh3. `/4go all` means everything in flight in that session.
 - **After a list of questions.** "Yes to all of those, keep moving." It takes the default on each.
 
@@ -116,8 +116,8 @@ Each company gets one record, ever. Search before you add. The record needs:
 - their consent, before any outreach
 - a phase
 
-The phases run left to right: Prospect, Proposal sent, Contract sent, Contract signed, Payment
-received. Move the phase the same day it changes. Lost is the way out of any phase, with a reason.
+The phases run left to right: Prospect, Scope agreed, In delivery, Live. Move the phase the same day it
+changes. Lost and left are the ways out of any phase, with a reason. Your own business needs no record of itself.
 
 **Example:** Company A asks for a quote on Monday. You search, find nothing and add them as a
 Prospect. The next touch is Thursday, a call about their job list. If Thursday isn't written
@@ -283,7 +283,7 @@ More: [efficiency](../plugins/super-harness/play/efficiency.md),
 1. **Give notice:** everyone hears that the call is being recorded, from the app's own announcement (Zoom's "Recording in progress") or from you at the start. Check your state's recording law. If someone objects, stop recording and write notes by hand.
 2. **The call lands in your CRM,** however it arrives, and its notes and items are written. Nobody has to say yes out loud for that. Emailed one with no sign that people were told? File it, mark it "notice not confirmed", and ask the sender. If someone wasn't told, check [the recording rule](../plugins/super-harness/play/sh2/outbound-compliance.md) before you use it.
 3. **The CRM breaks it into items.** The client's Mac mini opens a session for mh1 and mh2.
-4. **It STOPs after mh2.** Your phone buzzes: a prototype link and numbered questions. If the firm owner hasn't written a line in `overrides.md` to join them, the price STOP comes first, on its own.
+4. **It STOPs after mh2.** Your phone buzzes: a prototype link and numbered questions. If the firm owner hasn't written a line in `overrides.md` to join them, the scope STOP comes first, on its own.
 5. **Look, fix, then type `4go`** in that session. It ships what you saw. Fixes get shown again first.
 
 **Every item from a call you were on is approved to build,** unless you say to hold it, so say "hold
@@ -291,7 +291,7 @@ that" or "later" out loud on the call. Later items go on a concept epic and neve
 Any other call needs your yes first.
 
 The STOP isn't asking whether to build those items. It's your look at everything about to ship, and
-it keeps the agents honest. Gates, contracts, new scope, prices, dates and promises still need a
+it keeps the agents honest. Gates, new scope, prices, dates and promises still need a
 yes.
 
 **Is your `4go` enough for the design?** Only when the firm owner wrote that in the run's
@@ -348,7 +348,7 @@ it open and ties it to that PR.
 **Do this:**
 
 - Read the outstanding table first, then the orphans. Answer by number. Nothing gets built or closed until you say yes.
-- Send small look-only fixes down the [short path](../plugins/super-harness/play/lanes.md): draw the change, then build it. The rest run `/sh1`. Anything outside the signed scope gets a price first.
+- Send small look-only fixes down the [short path](../plugins/super-harness/play/lanes.md): draw the change, then build it. The rest run `/sh1`. Anything outside the agreed scope needs its own yes first.
 - Close mh4 within two weeks of going live. The true-up names why each ask was missed, and you approve the fix to the intake or handoff at the end of mh4. The client's next build can't start until it closes.
 - After a change goes live, have the design updated to match the app, so the next build starts from what's real.
 
@@ -372,7 +372,7 @@ You're ready when you've done these for real, not when you've read them:
 - [ ] One company is in your CRM with a phase and a dated next touch.
 - [ ] You've read one build's verb list and found a missing verb, or confirmed there isn't one.
 - [ ] You've taken one small look-only change live with `/4go` and seen it on the real site.
-- [ ] You've run one `/sh1` to the design STOP, got the design yes from whoever owns it (on a client build, with the contract signed) and carried it through mh3.
+- [ ] You've run one `/sh1` to the design STOP, got the design yes from whoever owns it (on a client build, the client) and carried it through mh3.
 - [ ] You've shipped one batch: one branch, one commit per feature, one PR.
 - [ ] You've run `/hygiene` and answered its list by number.
 - [ ] One call is in your CRM, with notice of recording given, and you've followed one of its items to live.

@@ -9,7 +9,7 @@ mode, SH1 mh1.1i done (a bought tool gets no board).
 Agent: writer `design`, `marketer` (the campaign boards' words) · checkers `critic`, `compliance` (those words, with SH2 in the mode) · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions` · `marketing:draft-content`, `design:ux-copy` (only with SH2 in the mode)
 STOP: the client picks the look. A STOP, skipped only by an override line ([overrides](overrides.md)); none when UH0.7a counts zero boards.
-When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH2 is in the mode, else with the proposal (SH1 mh1.3 or SH3 mh1.0b3), unless the firm owner wrote an earlier date in `run.md` (UH0.7j). Full SH1 design (mh2.1 to mh2.4) follows the proposal and comes before the contract.
+When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH2 is in the mode, else with the scope packet (SH1 mh1.3 or SH3 mh1.0b3), unless the firm owner wrote an earlier date in `run.md` (UH0.7j). Full SH1 design (mh2.1 to mh2.4) follows the scope yes and comes before code.
 
 ## Input
 - `interview.md` (brand, surfaces), `intake.md` (their site, their words), `scope.md` § Build or
@@ -26,7 +26,7 @@ When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH
 - UH0.7g Name each board's layout, type family and density. Any two boards in a set differ on at least two of the three. Color alone never makes a new direction.
 - UH0.7h Measure each board's contrast and type sizes on the rendered colors before showing it.
 - UH0.7i Fix a failing board, or show it beside its passing version with both numbers.
-- UH0.7j Show every board to the client in one sitting, inside the firm's frame ([two tracks](../design-rules.md)): at the SH2 mh1.4 STOP when SH2 is in the mode, else with the proposal (SH1 mh1.3 or SH3 mh1.0b3), unless the firm owner wrote an earlier date in run.md.
+- UH0.7j Show every board to the client in one sitting, inside the firm's frame ([two tracks](../design-rules.md)): at the SH2 mh1.4 STOP when SH2 is in the mode, else with the scope packet (SH1 mh1.3 or SH3 mh1.0b3), unless the firm owner wrote an earlier date in run.md.
 - UH0.7k The client picks one board per set of three. The app board is shown for a yes, not a pick.
 - UH0.7l Record each pick, who picked, the date, and what they said about it, in their words.
 - UH0.7m Write § The look: palette, type family, layout, density, and which pick each later asset uses (site, CRM and app screens, decks from the site pick or the app board; landing pages, ads and social from the campaign pick).

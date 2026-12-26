@@ -8,14 +8,12 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 
 | Harness | STOP | Whose yes |
 |---|---|---|
-| UH0 | UH0.2 the client agrees the objective | the client (the firm owner for the firm's own runs) |
+| UH0 | UH0.2 the client agrees the objective | the client (on your own business, you) |
 | UH0.7 | the client picks the look (at the SH2 mh1.4 STOP when SH2 is in the mode) | the client |
-| SH1 | mh1.3 size tier confirmed and terms set (a starter CRM from mh1.1m rides in it as its own build) | the builder |
-| SH1 | mh2.4 design frozen (before the contract) | the client; or the operator's `4go`, when the firm owner said so in the run's brief ([CM.5](uh/comms-loop.md)) or an `overrides.md` line |
-| Price and terms | P5: the client's own model, rungs, prices and terms (at SH2 mh2.2, or SH1 mh2.4 in SH1 go to market alone; never at mh1.3 or SH2 d2) | the client |
-| SH1 | mh1.4 contract signed | the client |
+| SH1 | mh1.3 the scope, the cut list and the running costs agreed (a starter CRM from mh1.1m rides in it as its own build; with SH3 in the mix, its size and data handling too) | the client; or the operator's `4go`, when the firm owner said so in the run's brief or an `overrides.md` line |
+| SH1 | mh2.4 design frozen: this yes, with mh1.3's, is [the go](glossary.md) for code | the client; or the operator's `4go`, when the firm owner said so in the run's brief ([CM.5](uh/comms-loop.md)) or an `overrides.md` line |
 | SH1 | mh4.4 new rules | the builder |
-| SH2 | the STOPs in [sh2/README.md](sh2/README.md) (mh1.4 scripts and deck, mh2.2 campaign, the deal's d2 and d3, the mh2.4h testimonial, mh3.3 the pass bar, mh4.4) | per that index |
+| SH2 | the STOPs in [sh2/README.md](sh2/README.md) (mh1.4 scripts and deck, mh2.2 campaign, the mh2.4h testimonial, mh3.3 the pass bar, mh4.4) | per that index |
 | SH3 | the STOPs in [sh3/README.md](sh3/README.md) | per that index |
 | SH4 | none of its own; the steps it runs keep theirs ([sh4/README.md](sh4/README.md)) | per each step |
 

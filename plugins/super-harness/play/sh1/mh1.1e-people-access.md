@@ -6,7 +6,7 @@ invited, given a role, or trust the terms; this scopes all of it into the first 
 Runs in: every mode with SH1, inside UH0 discovery as SH1's add-on, for any build with users. Entry: UH0.6 done.
 Agent: writer `scout` · checker `critic`, plus `compliance` when UH0.4e marked regulated data
 Skills: `discovery`
-STOP: none (the owner approves the fine print with the contract at mh1.4)
+STOP: none (the owner approves the fine print in the mh2.4 packet)
 
 ## Input
 - `interview.md` (surfaces, people), `intake.md` (data counts, stack map), `starting-point.md`

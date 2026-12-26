@@ -4,24 +4,23 @@ Serves: both lines of `objective.md`. Short term: the 90 day line is sized to wh
 can actually run, so it isn't missed for lack of people. Long term: the company runs the ring
 itself by month 12 at the depth it bought.
 Runs in: every mode with SH3. Entry: the headcount in `intake.md` § People
-([UH0.5i](../uh/uh0.5-intake.md)); picked at SH3 mh1.0b1 alone, or read from the combo's one proposal.
+([UH0.5i](../uh/uh0.5-intake.md)); picked at SH3 mh1.0b1, or for the SH1 mh1.3 packet.
 Agent: writer `operator` · checkers `ledger` (the count against the cutoffs), `critic` (who runs it)
 Skills: none
-STOP: none here; the size is part of the contract the client signs
+STOP: none here; the owner agrees the size with the scope (SH1 mh1.3 or SH3 mh1.0b3)
 
-The same ring at three depths. The headcount cutoffs, the price and the term have one copy:
-[SH1 mh1.3b2](../sh1/mh1.3-proposal.md).
+The same ring at three depths. The cutoffs, one copy, by employees and contractors: small under 10, midsize
+10 to 100, enterprise over 100.
 
 ## Input
 - the headcount and its source in `<run>/intake.md` § People ([UH0.5i](../uh/uh0.5-intake.md)); `objective.md`
 
 ## Do
-- SH3 sz1 Read the headcount from UH0.5i and pick the size by the cutoffs in
-  [SH1 mh1.3b2](../sh1/mh1.3-proposal.md).
+- SH3 sz1 Read the headcount from UH0.5i and pick the size by the cutoffs above.
 - SH3 sz2 Name who runs it by person, and who holds the STOPs.
-- SH3 sz3 Write the size and its depth into the scope and the contract, with any option taken.
+- SH3 sz3 Write the size and its depth into the scope, with any option taken.
 
-| Size ([cutoffs](../sh1/mh1.3-proposal.md)) | Who runs it | Depth |
+| Size | Who runs it | Depth |
 |---|---|---|
 | Small | the owner, with their own agent after Setup Code ([setup code](../uh/setup-code.md)) | mh1; mh2.2 Cadence in full; mh2.1 Governance from the confirmed org map; mh3 as a self-run close and payroll prep; mh4 once a quarter with the firm |
 | Midsize | the firm runs it; the owner holds the STOPs and gates | the full ring; the firm drafts every mh3 month |
@@ -34,10 +33,10 @@ Options, midsize and up:
 
 ## Output
 - `run.md`: SH3's size, the headcount it rests on with its source, any option taken; the same
-  line in the scope and the contract
+  line in the scope
 
 ## Exit
-- `ledger` rejects a size that doesn't match the UH0.5i headcount against the mh1.3b2 cutoffs, a
-  headcount with no source, and a contract whose size doesn't match `run.md`
+- `ledger` rejects a size that doesn't match the UH0.5i headcount against the cutoffs above, a
+  headcount with no source, and a scope whose size doesn't match `run.md`
 - `critic` rejects a size with no "who runs it" named by person, and the weekly video in a small
   company's scope or in any scope that doesn't list it as an option

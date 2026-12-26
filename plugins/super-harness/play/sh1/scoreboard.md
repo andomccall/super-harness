@@ -18,8 +18,8 @@ Every number comes from a source: git dates, the walkthrough change log, `live-v
 
 - **Build:** client and build name, with a link to its run folder.
 - **Type:** Net new, IP to software, Extend, Replace (mh1.1i).
-- **Discovery to signature:** days from UH0.4 to the mh1.4 signature.
-- **Signature to live:** days from the signature to the mh3.4 live date.
+- **Discovery to the go:** days from UH0.4 to the mh2.4 yes.
+- **The go to live:** days from the mh2.4 yes to the mh3.4 live date.
 - **Walkthrough changes:** the count in `walkthrough.md` § Changes.
 - **Verb misses live:** verbs found missing at the mh3.4 live recheck.
 - **Drift fixed:** drift rows fixed at mh4.1.
@@ -31,7 +31,7 @@ Every number comes from a source: git dates, the walkthrough change log, `live-v
 
 ## Rows
 
-| Build | Type | Discovery to signature | Signature to live | Walkthrough changes | Verb misses live | Drift fixed | LCP first, after | Incidents, 30 days | Spend vs caps | Live to mh4.4 | Objective, 90 days |
+| Build | Type | Discovery to the go | The go to live | Walkthrough changes | Verb misses live | Drift fixed | LCP first, after | Incidents, 30 days | Spend vs caps | Live to mh4.4 | Objective, 90 days |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 
 ## Input

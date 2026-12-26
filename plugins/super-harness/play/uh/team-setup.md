@@ -5,7 +5,7 @@ or the people who use what it builds can't get in. One standard set of commands 
 runs the same way whoever types it.
 Runs in: every mode, once per client, in two passes. Pass 1, the owner: right after UH0.1, before
 UH0.2. Pass 2, the team: once SH1 mh1.1e (people and access) is written, or the UH0.5 intake when
-the run has no SH1; again for each person who joins later. Entry: the CRM record (UH0.1).
+the run has no SH1; again for each person who joins later. Entry: UH0.1 done.
 Agent: writer `scout` · checkers `critic`, `compliance` (only when a seat reaches regulated data)
 Skills: none · the person's own session runs [Setup Code](setup-code.md)
 STOP: none; gates: every access grant, and every invite sent to a person ([../gates.md](../gates.md))
@@ -16,7 +16,7 @@ STOP: none; gates: every access grant, and every invite sent to a person ([../ga
 - `intake.md` (UH0.5): the stack map and the people count
 
 ## Do
-- team1 The owner first. Name the one person who decides for the client and signs. Mark whether
+- team1 The owner first. Name the one person who decides for the client. Mark whether
   they will run the agent themselves. If they will: [Setup Code](setup-code.md) on their own
   machine, the plugin installed, their own accounts (GitHub, Vercel, Supabase, the Claude plan),
   every login theirs ([../rules.md](../rules.md), the client owns every account). If the client

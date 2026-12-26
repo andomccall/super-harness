@@ -4,8 +4,8 @@ Serves: `objective.md`, both lines. Short term: every seller learns the product,
 the deck in one place, so nobody but a certified seller works a live lead and the funnel's rates
 hold. Long term: every new seller after them trains the same way, from the same lessons.
 Runs in: any mode with SH2, solo or combo; when the owner is the only seller, mh3 runs for the
-owner alone. Starts once the deal is signed and runs beside mh2.4. Entry: the mh1.4 STOP cleared
-(`stop-mh1.4.md`); the contract signed (d3, or SH1 mh1.4 in a combo).
+owner alone. Runs beside mh2.4. Entry: the mh1.4 STOP cleared
+(`stop-mh1.4.md`) and the campaign yes (`stop-mh2.2.md`).
 Agent: writer `marketer` · checkers `critic`, `compliance` (call recordings and personal data in lessons)
 Skills: none
 STOP: none (building the Training page is SH1's work, and every seat or invite is a gate in [../gates.md](../gates.md))

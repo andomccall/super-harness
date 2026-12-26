@@ -1,9 +1,7 @@
-# Price and terms: the client's own price
+# Price and terms: the business's own price
 
-A module, the one copy. It prices **the client's** product or service for **their** buyers and
-writes the terms those buyers sign. It's never the firm's price: that stays one flat size tier
-([../sh1/mh1.3-proposal.md](../sh1/mh1.3-proposal.md) mh1.3b), and no figure from here appears
-in the firm's proposal.
+A module, the one copy. It prices the business's product or service for **its** customers and
+writes the terms those customers sign. It gates nothing: no step, STOP or line of code waits on a price.
 
 ## The idea
 
@@ -26,18 +24,17 @@ is a product on day one, not a quote, and a contract that matches it.
 
 - **Any mode with SH2:** SH2 mh1.2a0 runs P1 to P5 if `pricing.md` doesn't exist yet.
 - **SH1 go to market** (the client sells what's built): SH1 mh1.1k5 runs P1 to P3. With SH2 in the
-  mix, SH2 mh1.2a0 runs P4 and P5. SH1 alone: SH1 mh2.4d runs P4 and P5 before the freeze STOP,
+  mix, SH2 mh1.2a0 runs P4 and P5. SH1 alone: SH1 mh2.4d runs P4 and P5,
   because the model and rungs are scope (plan gating, seats, billing, the pricing page).
 - **Not run:** an SH1 internal build with no buyer, and SH3 alone. UH0.0h still gathers
   competitor prices on every run; a pricing gap seen there becomes a UH0.0j opening.
 
 ## Who decides
 
-The client picks the model, the rungs, the prices and the terms. In any mode with SH2, that's in
-the SH2 mh2.2 STOP packet. In SH1 go to market alone, it's the SH1 mh2.4 freeze STOP, before
-the contract.
-Until then every figure and term is marked draft. Never at SH1 mh1.3 or SH2 d2: those are the
-builder's STOPs on the firm's own price ([../gates.md](../gates.md)).
+The client picks the model, the rungs, the prices and the terms, whenever they're ready. A price already in
+force is copied in as it stands and is picked already; P1 to P5 fill only what's missing. The SH2 mh2.2 and SH1
+mh2.4 packets show the card when there is one. Until a figure is picked it's marked draft and stays off anything
+public; the rest of the work goes on.
 
 ## Output
 
@@ -49,7 +46,7 @@ Other files link these and never copy a figure.
 ## Logging (rule 38)
 
 One Step log row per P step, even when another step calls the module: Step cell "P3 (via SH2
-mh1.2a0)". A P step that runs before its STOP leaves P5e for the STOP's step to close.
+mh1.2a0)". P5e is logged when the client picks.
 
 ## Checkers
 

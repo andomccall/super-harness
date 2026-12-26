@@ -24,12 +24,9 @@ Every run starts at [UH0](../uh/README.md), whatever the mode: the public profil
 ## Run modes
 
 - **SH1 alone:** software only.
-- **Any combination:** SH1 with SH2, SH3 or both, declared at UH0.3. One proposal (mh1.3) and
-  one contract (mh1.4) cover the whole mix.
-- **Order:** full design runs before the contract: mh1.3 Proposal, then
-  mh2.1 to mh2.4, then mh1.4 Contract with the decks built from the frozen design. The deck
-  shows screens that are already designed, so the design is what closes the deal. Still no
-  code before mh1.4.
+- **Any combination:** SH1 with SH2, SH3 or both, declared at UH0.3. One scope yes (mh1.3) covers the whole mix.
+- **Order:** mh1.3 the scope yes, then mh2.1 to mh2.4, the design yes. Those two are [the go](../glossary.md):
+  code starts after them, and mh1.4 (the Build Hub and decks) runs beside it, from the frozen design.
 - **Lanes:** a Full ring item runs every step below; a Pilot push item runs the short path: mh2.1a0, mh3.1 to mh3.4, then [mh3.4c As built](mh3.4c-as-built.md). Neither lane skips SH1 or design ([rule 39](../rules.md)); SH2 follows when the mode has it.
 
 ## Steps
@@ -44,8 +41,8 @@ Every run starts at [UH0](../uh/README.md), whatever the mode: the public profil
 | [mh1.1m Starter CRM](mh1.1m-starter-crm.md) (when the client has none) | | | |
 | [mh1.2 Concept](mh1.2-concept.md), [plan template](plan-template.md) | | | |
 | [mh1.2c Verb sweep](mh1.2c-verb-sweep.md) | | | |
-| [mh1.3 Proposal](mh1.3-proposal.md) | | | |
-| [mh1.4 Contract](mh1.4-contract.md), [Build Hub](build-hub.md) | | | |
+| [mh1.3 Scope and running costs](mh1.3-scope.md) | | | |
+| [mh1.4 Build Hub and decks](mh1.4-build-hub.md) (after mh2.4), [Build Hub](build-hub.md) | | | |
 
 The mh1.1 letters a to d now live in UH0 discovery and UH0.7 (label map: [glossary](../glossary.md)).
 
@@ -54,9 +51,8 @@ The mh1.1 letters a to d now live in UH0 discovery and UH0.7 (label map: [glossa
 | Step | Whose | The one thing they do |
 |---|---|---|
 | UH0.7 (before SH1) | the client | picks the look |
-| mh1.3 | the builder | confirms the size tier and sets the payment terms |
+| mh1.3 | the client, or the operator's `4go` when the firm owner set it so ([gates](../gates.md)) | agrees the scope, the cut list and the running costs |
 | mh2.4 | the client, or the operator's `4go` when the firm owner set it so ([gates](../gates.md)) | signs off the frozen design |
-| mh1.4 | the client | signs the contract |
 | mh3.1 to mh3.4 | per [gates](../gates.md) | says yes to a gated action |
 | mh4.4 | the builder | approves the new rules |
 
@@ -64,4 +60,14 @@ Between mh4.2 and mh4.3, every build runs [the true-up](../uh/trueup.md) (TU): e
 design and the scope, checked against the live app. `/trueup` runs it any other time.
 
 Every STOP ships a recap ([stop recap](../uh/stop-recap.md)). A STOP is skipped only with one
-line in the run's `overrides.md` ([overrides](../uh/overrides.md)). No code before mh1.4; design (mh2) is not code and runs before it.
+line in the run's `overrides.md` ([overrides](../uh/overrides.md)). No code before the go (mh1.3, then mh2.4); design (mh2) is not code and runs before it.
+
+## Old labels (before 2.35.0)
+
+Taken out, never reused. A row that logs one is history: nothing owes it.
+
+| Old label | Where it went |
+|---|---|
+| SH1 mh1.3b1, b2, b4 to b8, d1 and e1 (price, size tier, term, payment terms) | out; whatever a builder and a client agree is one line in `business.md` ([business terms](../uh/business-terms.md)) |
+| SH1 mh1.4a (contract, a1 to a7) and mh1.4d (its STOP recap) | out; the run folder moves at the go ([glossary](../glossary.md)) |
+| SH1 mh1.4 Contract | SH1 mh1.4 Build Hub and decks: mh1.4b and mh1.4c, unchanged |

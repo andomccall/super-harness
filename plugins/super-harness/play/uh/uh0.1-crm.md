@@ -1,34 +1,33 @@
-# UH0.1 The client in the firm's CRM
+# UH0.1 Who it's for, and the client in the CRM
 
-Serves: both lines in `objective.md`. Nothing gets nurtured, priced or built toward either line
-for someone who isn't in the CRM; this is the firm's own house first (rule 33).
+Serves: both lines in `objective.md`. Names who the work is for and what they've agreed, and keeps an
+outside client where nobody forgets them (rule 33).
 Runs in: every run, every mode, after UH0.0 or [UH0.8](uh0.8-resume.md) (and after [Setup Code](setup-code.md) for anyone not on Claude
 Code). Entry: a name and one way to reach them, and `profile.md` from [UH0.0](uh0.0-profile.md) (or [UH0.8](uh0.8-resume.md) marked UH0.0 past).
 Agent: writer: the main session (needs Write for run.md and access to the CRM) · checker `critic`
-Skills: `crm-setup`
+Skills: `crm-setup` (when the work is for an outside client)
 STOP: none
 
 ## The phase bar
 
-Five phases, left to right, like an install tracker. One is current; the ones
-before it show done with their date.
+Your own business needs no client record: skip the bar. For an outside client, four phases, left to right, like an
+install tracker. One is current; the ones before it show done with their date.
 
 | Phase | Moves here when | Moves the step |
 |---|---|---|
 | Prospect | the record is made (statuses inside it: new, nurturing, call booked) | UH0.1 |
-| Proposal sent | the proposal goes to the client | SH1 mh1.3, or SH2 d2 or SH3 mh1.0 with no SH1 |
-| Contract sent | the contract goes to the client | SH1 mh1.4a, or SH2 d3 or SH3 mh1.0 with no SH1 |
-| Contract signed | the client signs | the contract STOP |
-| Payment received | the first payment clears in billing | SH2 d4, or the first invoice paid |
+| Scope agreed | the client says yes to the scope | SH1 mh1.3, else SH2 mh2.2, else SH3 mh1.0b3 |
+| In delivery | the first step after the go starts | SH1 mh3.1, SH2 mh2.3 or SH3 mh1.0d |
+| Live | the first thing is in use | SH1 mh3.4 or SH2 mh2.3 |
 
-Lost is an exit from any phase, with a reason. No deposit gate: Payment received is
-tracked, never a gate. No deposit line or clause is written unless the firm owner sets one at the price
-STOP, and work waits on payment only when the signed contract says so.
+Lost and left are exits from any phase, with a reason. No phase waits on a paper or a payment. A CRM with its own phases keeps
+them; map these four onto it.
 
 ## Input
-- the lead: name, company, how they came in (source), one contact
+- `profile.md`; for an outside client, the lead: name, company, how they came in (source), one contact
 
 ## Do
+- UH0.1a0 Make the run folder and run [business terms](business-terms.md). It says who the work is for. Your own business: skip UH0.1a to e; the brand stays in `profile.md`.
 - UH0.1a Search the CRM for the company first; never make a second record.
 - UH0.1a2 Link `profile.md` on the record and fill vertical and source from it.
 - UH0.1a3 Fill the company's Brand card from UH0.0e: the logo file (saved from their site, SVG or PNG), palette with hex, type, and the source URL.
@@ -38,29 +37,25 @@ STOP, and work waits on payment only when the signed contract says so.
 - UH0.1d Set the consent fields before any outreach: who said yes, to what, how, when
   ([../sh2/outbound-compliance.md](../sh2/outbound-compliance.md)).
 - UH0.1e Set a nurture: the next touch date and what it is. No date, no nurture.
-- UH0.1f Make the run folder `docs/clients/<slug>/` with `run.md` (mode blank until UH0.3, § Open questions and § Decisions empty, in the shape of [questions.md](../questions.md) § Tables).
+- UH0.1f Write `run.md` in the run folder (mode blank until UH0.3, § Open questions and § Decisions empty, in the shape of [questions.md](../questions.md) § Tables).
 - UH0.1g Make the company mod `docs/sh/<slug>.md` from the 14 audit items, each filled or "unknown", and add its row to the firm's mods table.
-- UH0.1h Write in `run.md` who will own the repo, the Vercel team and the Supabase org. After signing the run moves where the [glossary](../glossary.md)'s Run folder line puts it.
+- UH0.1h Write in `run.md` who will own the repo, the Vercel team and the Supabase org. The run sits, and moves after the go, where the [glossary](../glossary.md)'s Run folder line puts it.
 - UH0.1i Resumed at [UH0.8](uh0.8-resume.md): skip UH0.1a2 to a4, c, e and f; fill the record from the
-  client repo's `run.md`. Set the phase to Contract signed with the contract's date (Payment received
-  with the first paid invoice's date when there is one). The next touch is the next
-  monthly check-in's date ([SH4 mh1.5](../sh4/mh1.5-check-in.md)). Earlier phases without a date read "before the play". Hand the record URL
+  client repo's `run.md`. Set the phase to In delivery, or Live with the live date, whichever the evidence shows. The next
+  touch is the next monthly check-in's date ([SH4 mh1.5](../sh4/mh1.5-check-in.md)). Earlier phases without a date read "before the play". Hand the record URL
   and the UH0.1h owners to the client's session, which writes them into that `run.md` as the client.
 
 ## Output
-- the CRM record on its phase, `docs/clients/<slug>/run.md` (resumed: none), and `docs/sh/<slug>.md`
+- `business.md` and `run.md` in the run folder (resumed: none), `docs/sh/<slug>.md`, and for an outside client the CRM record on its phase
 
 ## Exit
-- one record for the company, phase set, owner set, next touch dated (resumed: per UH0.1i)
+- `business.md` names who the work is for; an outside client has one record for the company, phase set, owner set, next touch dated (resumed: per UH0.1i)
 - consent filled in its fields, or marked "no outreach yet"
-- `run.md` exists, links the record (resumed: the URL handed to the client's session), and names the repo, Vercel and Supabase owners
+- `run.md` exists, links the record when there is one (resumed: the URL handed to the client's session), and names the repo, Vercel and Supabase owners
 - the mod exists with all 14 items filled or "unknown", and has its row in the mods table
 
-## If the CRM lacks the phase bar or the fields
+## A record from before 2.35.0
 
-A CRM pipeline that holds new, nurturing, call booked, proposal, contract out, signed, lost, with
-no Payment received phase and no bar, maps:
-Prospect = new, nurturing or call booked; Proposal sent = proposal; Contract sent = contract
-out; Contract signed = signed; Payment received = the first paid invoice in billing.
-Prospect fields (source, vertical, owner, consent, recording consent, opt-out, lost reason) belong
-in real fields; a CRM without one keeps it in the next step line until the field exists.
+Its phase isn't rewritten. Proposal sent and Contract sent read as Prospect; Contract signed and Payment received read as In
+delivery, or Live once something is in use. The next move uses the new bar. Prospect fields (source, vertical, owner, consent, recording
+consent, opt-out, lost reason) belong in real fields; a CRM without one keeps it in the next step line until the field exists.

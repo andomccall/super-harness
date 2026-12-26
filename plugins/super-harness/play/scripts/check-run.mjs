@@ -6,7 +6,7 @@
 // names the step's writer (or says "rule 38 flex"); every required skill on the step's Skills
 // line is in the Skills cell in backticks; every required checker is in the Checker cell and
 // no named checker's own last verdict is fail and the cell's last verdict is pass; a step `design` writes has both rule 40 skills. A sub-step
-// (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). SH2's deal is `SH2 d1` to `d4`;
+// (mh1.3b3, UH0.5d) is checked against its step file (mh1.3, UH0.5). A step taken out in 2.35.0 (§ Old labels) is history;
 // an SH2 row dated before 2.22.0 is read through sh2/README.md § Old labels. A skill logged "not called", a
 // writer logged as "not `x`", a logged rule 38 miss and "main session wrote" all count as misses. Ids only mentioned in the
 // Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. A row tagged
@@ -37,10 +37,10 @@ const groups = (text) =>
     optional: /\bwhen\b|\balso\b|\bfor any\b|\bon mh\d|\(anything\b|\(code\)/i.test(seg),
   })).filter((g) => g.any.length);
 
-// Index every step file by id: "uh0.2", "uh0", "sh1 mh1.3", "sh2 mh1.3", and SH2's deal, "sh2 d1".
+// Index every step file by id: "uh0.2", "uh0", "sh1 mh1.3", "sh2 mh1.3".
 // Two SH2 devices are opened at a sub-step of mh2.4, so a row logging that sub-step is checked
 // against the device's own file.
-const UH_DEVICES = { "trueup.md": [null, "tu"] }; // the true-up logs as TU, TU4, TU5a
+const UH_DEVICES = { "trueup.md": [null, "tu"], "business-terms.md": [null, "uh0.1a0"] }; // the true-up logs as TU, TU4, TU5a
 const DEVICE_STEPS = { "proof-testimonial-reviews.md": [null, "mh2.4h"], "referral.md": [null, "mh2.4i"] };
 // SH2 labels before 2.22.0 (sh2/README.md § Old labels): a row dated before the cutoff is read
 // through this map, so an old run log is checked against the step it meant.
@@ -55,6 +55,12 @@ const oldSh2 = (id) => {
 // SH4's labels meant other steps before 2.33.0 (sh4/README.md § Old labels), and those files are gone. A row dated
 // before it keys as "old sh4 mh1.4": never a check-in or a closing, never a missing step file. uh-scan.mjs reads the same keys.
 const SH4_OLD_BEFORE = "2026-12-26";
+// Steps taken out in 2.35.0 (each README's § Old labels). Their labels are never reused, so a row that logs one is
+// history on any date: a machine on an older plugin may still write one. SH1 mh1.4 kept its label for the Build Hub and
+// decks, so its row is history when it's older than the change, or names the contract.
+const REMOVED = { sh1: /^mh1\.3(?:b[1245678]|d1$|e1)|^mh1\.4[ad]/, sh2: /^d[1-4]/, sh3: /^mh1\.0(?:b[45]|c2)/ };
+const MH14_BEFORE = "2026-12-27"; // the day 2.35.0 merges
+const removed = (hk, id, date, text) => !!REMOVED[hk]?.test(id) || (hk === "sh1" && /^mh1\.4/.test(id) && (date < MH14_BEFORE || /\bcontract\b/i.test(text)));
 // The part of a Step cell that names the row's own step: drop anything in parentheses, and stop at a
 // colon or at words that point at another step ("at the mh1.3 STOP", "from mh1.2", "feeds SH1 mh2.1").
 // "(with mh1.2c verbs)" does log mh1.2c alongside, so it's kept apart.
@@ -74,7 +80,7 @@ export const stepIds = (text, harness, date, noNumber = false) => {
     let id = raw.toLowerCase();
     const hk = /^(uh|tu)/.test(id) ? "" : (h || harness).toLowerCase();
     if (hk === "sh2" && date < SH2_OLD_BEFORE) id = oldSh2(id);
-    const old = hk === "sh4" && date < SH4_OLD_BEFORE;
+    const old = (hk === "sh4" && date < SH4_OLD_BEFORE) || removed(hk, id, date, text);
     out.push({ raw, id, key: hk ? `${old ? "old " : ""}${hk} ${id}` : id, index, whole, old });
   }
   return out;
@@ -270,7 +276,7 @@ for (const dir of ["uh", "sh1", "sh2", "sh3", "sh4"]) {
   let files = [];
   try { files = readdirSync(join(SH, dir)); } catch { continue; }
   for (const f of files) {
-    const m = f.match(/^(uh\d+(?:\.\d+)?|mh\d\.\d+[a-z]?)-/i) || (dir === "sh2" && (f.match(/^deal-(d\d)-/) || DEVICE_STEPS[f])) || (dir === "uh" && UH_DEVICES[f]);
+    const m = f.match(/^(uh\d+(?:\.\d+)?|mh\d\.\d+[a-z]?)-/i) || (dir === "sh2" && DEVICE_STEPS[f]) || (dir === "uh" && UH_DEVICES[f]);
     if (!m) continue;
     const text = readFileSync(join(SH, dir, f), "utf8");
     const line = (k) => (text.match(new RegExp(`^${k}:([^\\n]*(?:\\n(?![A-Z][a-z]+:|\\n|#)[^\\n]*)*)`, "m")) || [])[1] || "";

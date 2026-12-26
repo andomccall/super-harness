@@ -7,7 +7,7 @@ Runs in: every mode with SH1, after mh1.1l, when the call (mh1.1l5) names it: th
 CRM of its own (UH0.4b), or asked for one at intake. Entry: `scope.md` § Recommendation (mh1.1l).
 Agent: writer `scout` · checker `critic`, then `compliance` on the consent fields and comms routes
 Skills: `verb-sweep`
-STOP: none (it rides in the mh1.3 proposal as its own build, and the client signs it at mh1.4)
+STOP: none (it rides in the mh1.3 packet as its own build)
 
 ## Input
 - `starting-point.md` (UH0.4b), `scope.md` § Recommendation, `intake.md`, `objective.md`, the

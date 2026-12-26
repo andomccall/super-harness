@@ -5,7 +5,7 @@ that lands and keep clean books before the first customer in the 90 days. Long t
 company the 12 month line builds is set up the way a buyer, a bank or an investor expects.
 Runs in: every mode, when UH0.4b's asset inventory shows any piece below missing (always at
 stage 0 and 1), at UH0.4h; each missing piece is owed before the run's first step that needs it
-(the contract, the first payment, the first send, the first hire). Entry: `starting-point.md`
+(its first agreement with a customer, the first payment, the first send, the first hire). Entry: `starting-point.md`
 (UH0.4b).
 Agent: writer `scout` · checkers `compliance` (every legal and tax fact against its primary
 source), `ledger` (the cap table's math), `critic`
@@ -34,7 +34,7 @@ the checklist and never enters a credential, an account number or an ID.
 
 ## Exit
 - every piece SU1 to SU8 is done with its evidence or owed with its owner and the step that needs it
-- SU1 done or owed before SH1 mh1.4 or price P5 (SH2 mh1.2a0); SU4 and SU6 done before SH2 d4; SU7 done before SH2 mh2.3 (the client's first outbound, at launch); SU2's employer accounts done before SH3 mh3.2c (onboard). An owed SU1 never holds mh1.4: the client signs as a person, and the contract assigns to the entity once it's formed
+- SU1 done or owed before the business's first agreement with a customer (price P5); SU4 and SU6 done before its first payment from one; SU7 done before SH2 mh2.3 (the first outbound, at launch); SU2's employer accounts done before SH3 mh3.2c (onboard). An owed piece holds only the step that needs it, never the build
 - the cap table's shares add to 100 percent (`ledger`)
 - `compliance` passed every legal and tax fact against its primary source
 - `business-setup.md` holds no EIN, account or routing number, credential or key; documents are cited by path

@@ -3,7 +3,7 @@
 Serves: both lines in `objective.md`: every build step after SH1 mh2.4 runs on a machine whose
 every login is the client's, always on, reachable from anywhere, so a build never waits on the
 operator's laptop and the handover is the machine itself.
-Runs in: any mode with SH1, once per client, after the SH1 mh1.4 STOP and before SH1 mh3.1; again
+Runs in: any mode with SH1, once per client, after the SH1 mh2.4 STOP and before SH1 mh3.1; again
 whenever the operator's setup changes (a new snapshot) or the machine is replaced. Entry: the
 client's Mac mini, at the client's site with a screen for the first hour, and `business-setup.md`
 (SU8: the client's accounts).

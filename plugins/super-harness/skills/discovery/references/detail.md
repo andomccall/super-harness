@@ -60,14 +60,10 @@ is at the top of `build.py`.
 python3 <plugin>/skills/discovery/build.py --pitch <run-folder>/discovery/pitch.html
 ```
 
-## Phase 6: pricing notes
+## Phase 6: the scope and what it costs to run
 
-The client facing proposal ships without pricing; it says pricing follows once specs and
-scope are locked together. Work the price out internally in `BUILD_PLAN.md` from the
-start. Size it to the client's cash, say when it's a friendship rate, and always name who
-owns the code. Reference points: `references/pricing-examples.md`, and the operator's own
-`~/.claude/pricing-examples.local.md` when that machine keeps one (real past prices, never in the plugin). Draft the cover email
-with an approach `.md` for the client's own agent.
+The scope ships with its running costs, each on the client's own account with a cap (SH1 mh1.3). Say who
+owns the code. Draft the cover email with an approach `.md` for the client's own agent.
 
 ## Then build for that number, not for the demo
 
