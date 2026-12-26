@@ -10,10 +10,10 @@ already live in. Shared rules: [rules](../rules.md), [gates](../gates.md), [lane
 
 | Name | The question | What it checks | Command |
 |---|---|---|---|
-| **mh1 True-up** | Did we deliver everything they asked for? | every ask against the live app, unfinished code, what slipped, the monthly check-in | `/trueup` |
-| **mh2 Security** | Can anyone get in who shouldn't? | the app, the company's accounts, the computer, our access when a client leaves | `/sh4 mh2` |
-| **mh3 Hygiene** | Is the setup clear, lean and in use? | agent roles, skills, tools and jobs, the code, the machines | `/hygiene` |
-| **mh4 Process adherence** | Did we follow our own process? | each step's writer and checker, whose instructions to fix, the fixes | `/observe` |
+| **mh1 True-up** | Did we deliver everything they asked for? | every ask against the live app, unfinished code, what slipped, the monthly check-in | all of it: `/sh4 mh1`; without the check-in: `/trueup` |
+| **mh2 Security** | Can anyone get in who shouldn't? | the app, the company's accounts, the computer, our access when a client leaves | `/sh4 mh2`; when a client leaves: `/sh4 mh2.4` |
+| **mh3 Hygiene** | Is the setup clear, lean and in use? | agent roles, skills, tools and jobs, the code, the machines | all of it: `/sh4 mh3`; without the code: `/hygiene` |
+| **mh4 Process adherence** | Did we follow our own process? | each step's writer and checker, whose instructions to fix, the fixes | all of it: `/sh4 mh4`; only the process: `/observe` |
 
 The number is the name, not the running order: that's § When each runs. mh3 checks the setup; mh4
 checks what happened in the runs.
@@ -49,7 +49,7 @@ One `/trueup` run covers mh1.1 to mh1.4 and logs one TU row. Its file: [true-up]
 |---|---|---|---|---|---|
 | mh1.1 What they asked for | every ask in email, calls, designs, feedback and the agreed scope | `/trueup` (TU1 to TU3) | TU | `sweep`, `scout` · `review`, `critic` | close; monthly once a PR has merged |
 | mh1.2 What's live | each ask tried in the running app: done, partial or missing | `/trueup` (TU4, TU5, TU8) | TU | the same | the same |
-| mh1.3 Unfinished code | open PRs and branches nobody finished | `/trueup open` (TU2f) | TU | the same | the same |
+| mh1.3 Unfinished code | open PRs and branches nobody finished; asks still open are checked again | `/trueup open` (TU2f) | TU | the same | the same |
 | mh1.4 What slipped | why an ask was missed, and what stops the next one | `/trueup` (TU6) | TU | the same | the same |
 | [mh1.5 The check-in](mh1.5-check-in.md) | the monthly progress and deliverables note; the owner sends it | `/sh4 mh1.5` | SH4 mh1.5 | `marketer` · `critic`, `ledger`, `compliance` | monthly from the day delivery starts |
 
@@ -120,7 +120,7 @@ own needs the owner's yes.
   fails stays open until its own row passes.
 - SH1 mh4.4 runs as its § In a quarter says.
 - A fix it finds takes its [lane](../lanes.md). One that needs a migration is Full ring as support,
-  and holds the client's next build until its own mh4.4 closes ([rule 28](../rules.md)).
+  and holds the client's next build until its own SH1 mh4.4 closes ([rule 28](../rules.md)).
 
 ## The next build
 

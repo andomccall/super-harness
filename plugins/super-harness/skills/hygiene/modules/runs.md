@@ -12,7 +12,7 @@ crontab -l
 tmux ls
 ```
 
-Plus the claude.ai scheduled tasks (`list_scheduled_tasks`), cloud scheduled tasks
+Plus the connectors switched on (`claude mcp list`), the claude.ai scheduled tasks (`list_scheduled_tasks`), cloud scheduled tasks
 (`/schedule` list), and any repo's `vercel.json` crons.
 
 For each launchd job read the plist: `ProgramArguments`, `RunAtLoad`, `KeepAlive`,

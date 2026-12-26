@@ -43,7 +43,8 @@ Read each file's frontmatter (`name`, `description`, `tools`) and body for the r
 11. **Tools fit the step.** Each step that names the agent: its Do lines need tools the
    agent has (Write for a new file, Bash, Skill to call a skill, the browser). A writer
    without Write, or an agent told to call skills without the Skill tool, is a finding.
-   So is a tool in its `tools` line that no step it's named in needs: propose removing it.
+   So is a tool in its `tools` line that no step it's named in needs: propose removing it. No `tools` line means it gets
+   every tool: propose the list its steps need.
 12. **Writes stay in its lane.** Every Output path the agent writes is inside the repo or
    run folder its step names, never `~/` or another repo.
 13. **Available where it runs.** Every agent a step names resolves on the machine that
