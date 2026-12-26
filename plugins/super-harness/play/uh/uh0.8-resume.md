@@ -59,7 +59,7 @@ A closed list. A step not named here is met only by its own Output file at a com
 - UH0.8h Write `resume.md` § Due: each recurring step its own Runs in line makes due today, with
   its last date and that line. Where its Entry isn't met, write its Entry step as owed instead
   (SH4 mh2.3 with no SH4 mh1.3 written: SH4 mh1 is owed). SH1 mh4.1 and mh4.2 are owed once SH1
-  mh3.4 is met and no sweep is on file.
+  mh3.4 is met and no sweep is on file; mh4.2 is owed again when its last one is from before 2.31.0.
 - UH0.8i Write each harness's current step in `run.md` § Mode: its first owed step. A due step
   whose Entry is met runs beside the owed UH0 steps, not behind them. A step marked met or past
   isn't rerun ([rule 30](../rules.md)).

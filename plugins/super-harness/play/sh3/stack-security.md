@@ -17,8 +17,8 @@ this covers everything else. CIS numbers read as in [mh4.2](../sh1/mh4.2-securit
 
 ## Do
 - SH3 ss1 For every login in `org-map.md` (SH3 mh1.1c; `governance.md` mh2.1e once written), write whether two-factor sign-in is on for every user and whether the company owns the account. The admin owner is read from there, never written here. (CIS 5.1, 6.3, 6.5 G1)
-- SH3 ss2 Write where shared passwords live today; the fix is one password manager the company owns. (CIS 5.2 G1)
-- SH3 ss3 Write the backup for every system of record (the books, the CRM, files, email): what's backed up, how often, where, and the last time a restore was tested. (CIS 11.1, 11.2 G1, 11.5 G2)
+- SH3 ss2 Write where shared passwords live today; the fix is one password manager the company owns. (CIS near 5.2 G1)
+- SH3 ss3 Write the backup for every system of record (the books, the CRM, files, email): what's backed up, how often, where, and the last time a restore was tested. (CIS 11.2 G1; near 11.1 G1, 11.5 G2)
 - SH3 ss4 Write the offboarding list: every tool, in order, a leaver loses access to on their last day, so SH3 mh3.2's exits run from it. (CIS 6.2 G1)
 - SH3 ss5 Mark regulated data (health, payments, HR, kids) and where it lives, for `compliance`. (CIS 3.2 G1)
 - SH3 ss6 Each quarter at SH3 mh4.1g, re-check ss1 to ss4 and ss7 to ss8 and list what changed.
@@ -35,5 +35,5 @@ this covers everything else. CIS numbers read as in [mh4.2](../sh1/mh4.2-securit
 - every system of record has a backup and a restore test date, or `[no backup]` flagged first in the file
 - the offboarding list covers every tool on the stack map
 - `compliance` passed the regulated data lines
-- every computer has an owner and its five answers; everyone with a login has a read date or is listed as owed
+- every computer has an owner and its four answers (encryption, lock, updates, virus protection); everyone with a login has a read date or is listed as owed
 - no access or setting was changed by the agent

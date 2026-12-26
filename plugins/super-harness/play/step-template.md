@@ -68,6 +68,8 @@ Templates: optional: each template the step fills that its body doesn't link
   that rule links to it in the same diff (critic, UH0.8 round 3, 2026-12-08).
 - A data condition from one harness holds back that harness's subfolder, never the whole run
   folder (critic, UH0.8 round 4, 2026-12-08).
+- A Do line that tests a live system says which copy it runs on and what it must never touch. A step with
+  blocking lines marks each one, and its Exit adds no others (critic, SH1 mh4.2, 2026-12-25).
 - The objective line is specific to the step, never "supports the objective".
 - No em or en dashes. Contractions fine. Light theme only for anything visual.
 
