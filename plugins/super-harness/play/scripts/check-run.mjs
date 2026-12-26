@@ -33,6 +33,7 @@ export const ticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
 export const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s); // a /skill counts too
 // The ways out of a skill or checker, each only where the step file offers it: no outside client (UH0.1, SH1 mh1.3), nobody to
 // show a deck to (SH1 mh1.4), one scope yes for the whole mix (SH3 mh1.0). play-registry.mjs fails a step file that offers another.
+// It's a claim the row makes, not a fact this script can see: `critic` checks "own business" against `business.md`.
 export const WAYS_OUT = ["own business", "no deck", "SH1 mh1.3 covers SH3"];
 const OUT = `\\bn/a: (${WAYS_OUT.join("|").replace(/\./g, "\\.")})\\b`, WAIVED = new RegExp(OUT, "i"), WAIVER = new RegExp(`(?:\`([\\w:-]+)\`[\\s·:(]*)?\`?${OUT}\`?\\)?`, "gi");
 const waiversIn = (cell) => [...cell.matchAll(WAIVER)].map((m) => ({ name: m[1] || "", why: m[2].toLowerCase() })); // name: what it's written beside, "" when it stands alone
@@ -297,7 +298,7 @@ for (const dir of ["uh", "sh1", "sh2", "sh3", "sh4"]) {
     const m = f.match(/^(uh\d+(?:\.\d+)?|mh\d\.\d+[a-z]?)-/i) || (dir === "sh2" && DEVICE_STEPS[f]) || (dir === "uh" && UH_DEVICES[f]);
     if (!m) continue;
     const text = readFileSync(join(SH, dir, f), "utf8");
-    const line = (k) => (text.match(new RegExp(`^${k}:([^\\n]*(?:\\n(?![A-Z][a-z]+:|\\n|#)[^\\n]*)*)`, "m")) || [])[1] || "";
+    const line = (k) => (text.match(new RegExp(`^${k}:([^\\n]*(?:\\n(?![A-Z][A-Za-z]+:|\\n|#)[^\\n]*)*)`, "m")) || [])[1] || "";
     const agent = line("Agent");
     const writerPart = (agent.split(/·/)[0] || "").replace(/^\s*writers?\s*/i, "");
     const checkerPart = (agent.match(/checkers?\s+(.*)$/is) || [])[1] || "";

@@ -97,9 +97,9 @@ const header = (text, k) => ((text.match(new RegExp(`^${k}:([^\\n]*(?:\\n(?![A-Z
 // A header line holding two fields ("Tools: x · Templates: y") splits at the second.
 const field = (text, k) => {
   const own = header(text, k);
-  if (own) return own.split(/ · (?=[A-Z][a-z]+:)/)[0];
+  if (own) return own.split(/ · (?=[A-Z][A-Za-z]+:)/)[0];
   const m = text.match(new RegExp(`· ${k}:([^\\n]*)`));
-  return m ? m[1].split(/ · (?=[A-Z][a-z]+:)/)[0].trim() : "";
+  return m ? m[1].split(/ · (?=[A-Z][A-Za-z]+:)/)[0].trim() : "";
 };
 const plain = (s) => (s || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\|/g, "/").trim();
 const base = (p) => p.replace(/^.*\//, "");
