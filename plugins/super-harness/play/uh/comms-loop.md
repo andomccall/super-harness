@@ -27,7 +27,7 @@ STOP: none. Connecting a mailbox, a recording integration or a webhook is a gate
   - Shared files: the share notice, matched to the person who shared it.
   - Anything else recorded on a computer: a watched drop folder that uploads each new file.
 - CM.1c Name each channel with no route as a gap with an owner (often: Google Meet, Teams and FaceTime on a laptop), or close it with a route into the same intake.
-- CM.1d Ask for recording consent per [outbound compliance](../sh2/outbound-compliance.md) § Recording consent.
+- CM.1d Write how each recorded channel gives notice, per [outbound compliance](../sh2/outbound-compliance.md) § Recording consent: check the state's law, then the app's own announcement or a person saying it out loud. A client's standing agreement to record is noted once on their record. A missing spoken yes never keeps a call out of the CRM or holds its notes or items.
 - CM.2a Send every route to one inbox in the CRM, never one per app.
 - CM.2b Store each item once, by its source id.
 - CM.2c Keep only email from people already in the CRM. A call with no match goes to Unsorted (CM.3c).
@@ -52,13 +52,13 @@ STOP: none. Connecting a mailbox, a recording integration or a webhook is a gate
 - CM.5f The session marks each item in the CRM as it moves, to live or declined. A held item is neither: it stays open there, on its concept epic.
 
 ## Output
-- `comms.md` in the run folder: each channel, its route, its consent, its gaps, the inbox, the
+- `comms.md` in the run folder: each channel, its route, its notice, its gaps, the inbox, the
   statuses and spend cap, what the parser pulls out, the push and pause lists, and what watches for new calls to
   build (CM.5)
 
 ## Exit
 - every channel in CM.1a has a route or a named gap with an owner
-- every recorded channel has its consent line, and `compliance` passed it
+- every recorded channel has its notice line, and `compliance` passed it
 - one inbox; items stored once; email only from known senders; unmatched calls go to Unsorted; no video kept; the audio rule or its gap written
 - every status is named, and the monthly spend cap is named for the parsing model
 - the notes, the pulled-out items and the Unsorted rule (with a reason) are each written in `comms.md`
