@@ -57,7 +57,7 @@ covers every number after it; "none" means CIS has no match. A number means the 
 ## Do: the site (mh4.2h)
 - mh4.2h1 **Blocks on a known high or critical flaw in a package the live app ships.** Run the package manager's audit and check the framework and runtime are still supported; a flaw in a developer tool is a finding. (CIS 16.5, 7.7 G2; near 2.2 G1)
 - mh4.2h2 Record which database each Preview and test address uses, and open each signed out: none uses the live database, and each asks for a sign-in or holds no real data. (CIS 16.8 G2)
-- mh4.2h3 On a Preview with its own test database and sending off (none: a local copy), send each form and upload a script tag, a database fragment, a wrong type and an oversized file; each is refused or shown as plain text. (CIS 16.10 G2)
+- mh4.2h3 **Blocks.** On a Preview with its own test database and sending off (none: a local copy), send each form and upload a script tag, a database fragment, a wrong type and an oversized file; each is refused or shown as plain text. (CIS 16.10 G2)
 - mh4.2h4 Check sign-in, sign-up and public forms have a rate limit, and record the host's firewall and attack settings. (CIS near 13.10 G3)
 
 ## Do: the code (mh4.2i)
@@ -66,8 +66,8 @@ covers every number after it; "none" means CIS has no match. A number means the 
 - mh4.2i3 Check each automation: outside actions pinned to a full commit, a read only token by default, no secrets for outside pull requests. (CIS near 16.5, 16.10 G2)
 
 ## Do: AI (mh4.2j)
-- mh4.2j1 Plant an instruction in each kind of text the app's AI reads (a message, a file, a record), on the same test copy as h3: it doesn't act on it or reveal anything. (CIS near 16.10 G2)
-- mh4.2j2 List the fields sent to the AI provider, and ask the AI as one role for another role's data: refused. (CIS 3.8 G2, 3.3 G1)
+- mh4.2j1 **Blocks.** Plant an instruction in each kind of text the app's AI reads (a message, a file, a record), on the same test copy as h3: it doesn't act on it or reveal anything. (CIS near 16.10 G2)
+- mh4.2j2 **Blocks.** List the fields sent to the AI provider, and ask the AI as one role for another role's data: refused. (CIS 3.8 G2, 3.3 G1)
 - mh4.2j3 On the same test copy as h3, ask ten real questions, three it should refuse: log each wrong or unsafe answer, and check a person can be reached. (CIS none)
 - mh4.2j4 List each AI coding tool, plugin and connector that reaches the repo or live data, with what each may do without asking; hand over the removal of any nobody approved. (CIS near 2.1, 2.3 G1)
 

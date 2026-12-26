@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.31.2
+
+- Recording: notice given out loud is the default, from the app's announcement or a person, after checking the state's law. A missing spoken yes no longer keeps a call, its notes or its items out of the CRM.
+- SH1 mh4.2 h3, j1 and j2 now block.
+
 ## 2.31.1
 
 - The Build Hub's security line says the checks don't cover the whole CIS standard. CIS Controls® carries its mark and an independence note in SH1 mh4.2, the README and the Book.

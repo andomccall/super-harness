@@ -280,8 +280,8 @@ More: [efficiency](../plugins/super-harness/play/efficiency.md),
 
 ## 8. From a Zoom call to live
 
-1. **Get the yes to record** from everyone at the start of every recorded call, AI notetakers included, and keep it in the recording. No yes, no recording: write notes by hand.
-2. **The call lands in your CRM,** however it arrives. Emailed one? Find the yes in it, or have the sender confirm in writing that everyone agreed. No yes, don't file it: write the request down.
+1. **Give notice:** everyone hears that the call is being recorded, from the app's own announcement (Zoom's "Recording in progress") or from you at the start. Check your state's recording law. If someone objects, stop recording and write notes by hand.
+2. **The call lands in your CRM,** however it arrives, and its notes and items are written. Nobody has to say yes out loud for that. Emailed one with no sign that people were told? File it, mark it "notice not confirmed", and ask the sender. If someone wasn't told, check [the recording rule](../plugins/super-harness/play/sh2/outbound-compliance.md) before you use it.
 3. **The CRM breaks it into items.** The client's Mac mini opens a session for mh1 and mh2.
 4. **It STOPs after mh2.** Your phone buzzes: a prototype link and numbered questions. If the firm owner hasn't written a line in `overrides.md` to join them, the price STOP comes first, on its own.
 5. **Look, fix, then type `4go`** in that session. It ships what you saw. Fixes get shown again first.
@@ -375,6 +375,6 @@ You're ready when you've done these for real, not when you've read them:
 - [ ] You've run one `/sh1` to the design STOP, got the design yes from whoever owns it (on a client build, with the contract signed) and carried it through mh3.
 - [ ] You've shipped one batch: one branch, one commit per feature, one PR.
 - [ ] You've run `/hygiene` and answered its list by number.
-- [ ] One call is in your CRM, with everyone's yes to record in the recording or in writing, and you've followed one of its items to live.
+- [ ] One call is in your CRM, with notice of recording given, and you've followed one of its items to live.
 - [ ] You've run `/trueup` and can say why one request was missed, or show that none were.
 - [ ] You've closed one mh4 within two weeks of going live.
