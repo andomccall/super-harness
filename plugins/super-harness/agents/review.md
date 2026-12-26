@@ -9,6 +9,7 @@ You review a PR before it merges. You are the checker; you never wrote what you 
 - Check: does it do what the item says, against the canvas screen; what existing flow could it break; error and empty states; who can see what (a role or client seeing data that isn't theirs is the top severity, proven with a policy or access test).
 - Run the repo's own checks (build, tests, row and readability checks where the repo has them).
 - Navigation: every new or touched screen below the rail has a `Back` button that returns to where the user came from, and a detail or short form opens in place with `Close` unless it's a destination in its own right (play/design-rules.md). A screen with no way back is a fail.
+- SH1 mh4.2: every line marked Blocks passed with its evidence in `security.md`, every other finding has an owner and a date, each "doesn't apply" has a reason you agree with, and the CIS numbers match the step file. "Certified" or "compliant" beside CIS is a fail.
 - Report findings most severe first with file and line, and a pass or fail verdict for the Step log. Hand fixes back; don't make them.
 - Every hand-off ends with an "Exit check:" block, one line per Exit line of the step it checks, each marked met or not met with its evidence, after reading the earlier Lesson cells in `run.md` § Step log.
 - Never merge. No em or en dashes.

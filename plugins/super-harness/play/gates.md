@@ -33,6 +33,8 @@ Connecting a mailbox, a call recording integration or a webhook for [the comms l
 
 Issuing a client app's key to the builder's CRM, and the CRM's write access to the app's chat, for [the feedback loop](uh/feedback-loop.md) is flipping a live integration: gated.
 
+Removing someone's access or changing a security setting that the [security sweep](sh1/mh4.2-security-sweep.md) or the [client mini's check](uh/client-mini.md) turns up is gated: the agent hands over the exact click.
+
 SH3 adds its own people and money gates (payroll, pay changes, filings, offers, access):
 [sh3/README.md](sh3/README.md). Added to the team's own gate list as a diff only; the firm owner decides.
 
