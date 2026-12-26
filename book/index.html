@@ -157,7 +157,7 @@ Stop: builder approves new rules.
 
 Not on Claude Code yet? Run the pre-harness first: the Setup Code tab at the top.
 
-STOP means Show The Owner Progress. Every mini harness ends at one, and it's a full check-in, never a formality: what was built against the plan and the frozen design, anything that drifted or got skipped, what's still owed, the questions this work needs in one batch, and the one decision only the owner can make. The check-in is what keeps an agent from drifting or cutting corners.
+STOP means Show The Owner Progress. Every mini harness has one, and it's a full check-in, never a formality: what was built against the plan and the frozen design, anything that drifted or got skipped, what's still owed, the questions this work needs in one batch, and the one decision only the owner can make. The check-in is what keeps an agent from drifting or cutting corners.
 </pre>
 
 <svg viewBox="0 0 440 440" width="440" role="img" aria-label="The super harness: four mini harnesses in a ring, mh1 Prelim to mh2 Design to mh3 Dev to mh4 Post and back to mh1">
@@ -286,7 +286,7 @@ What a business charges its own customers, and the terms they agree to. Nothing 
   P2 The model: how they charge (project, custom build, subscription, retainer, usage, outcome or hybrid), with the cost to deliver one unit and the value to the buyer, each sourced. One recommended, with the reason a buyer would accept.
   P3 Three ways to buy: Entry, Standard, Premium, each with the trade it makes against the rung above ("48 hour turnaround, not same day"), its price against the band and its margin. Then add-on services, a Priority add-on with a cap per period, and a custom quote route.
   P4 The terms: payment timing, commitment and cancelling, guarantee or refund, price changes, late payment. The guarantee in words a buyer can test.
-  P5 The card and the contract: one line per rung, Standard marked as the pick, then the add-ons. The customer terms template filled with only the modules that match the model and the terms (a three day cancel module for in-home sales). A bracket with no source stays open.
+  P5 The card and the customer terms: one line per rung, Standard marked as the pick, then the add-ons. The customer terms are filled from the template with only the modules that match the model and the terms (a three day cancel module for in-home sales). A bracket with no source stays open.
 Where it runs: any mode with SH2, at SH2 mh1.2a0. A go to market build runs P1 to P3 at mh1.1i, then P4 and P5 at SH2 mh1.2a0, or at mh2.4d with no SH2. Not run for an internal build.
 Who decides: the client picks the model, the rungs, the prices and the terms, whenever they're ready. A price already in force is copied in as it stands. Until a figure is picked it's marked draft and stays off anything public, and the rest of the work goes on.
 Checkers: the critic on every step, the ledger on every figure, and the compliance checker on P4 and P5 for each state the client sells to: online renewal consent and cancelling (ROSCA, state auto renewal laws such as California's), the FTC Cooling-Off Rule for in-home sales, sales tax on subscriptions, refund and guarantee words. The FTC's click to cancel rule was vacated in 2025, so its status is re-checked at each use.
@@ -618,7 +618,7 @@ SH2 mh1.2 Offer and message:
   mh1.2b The message: one core message and three variants.
   mh1.2c The paper test: each variant against each audience picks two finalists.
   mh1.2d The real test, after the campaign yes (at mh2.3a): five real people who fit, or a live A/B test with its sample size, pick the winner. The agent never grades its own message alone.
-  mh1.2f Rep comp: when anyone but the owner sells, or will, open rep comp and the rep agreement (below), from this step's price. Its choices are set at the mh1.4 STOP.
+  mh1.2f Rep comp: when anyone but the owner sells, or will, open rep comp and the rep agreement (below), from this step's price, draft or picked. Its choices are set at the mh1.4 STOP.
 SH2 mh1.3 Sales scripts:
   mh1.3a One playbook per vertical that has a real three. A vertical without one waits.
   mh1.3b Who sells: the owner, the reps, any AI caller, any autodialer or prerecorded voice. None besides the owner is a valid answer.
@@ -649,7 +649,7 @@ SH2 mh2.2 Timeline and metrics:
   mh2.2b The metrics: every funnel rate, the scripts' stage rates among them, becomes a metric with its counter, owner and target.
   mh2.2c Missing baselines: "baseline needed" with a named owner, never guessed.
   The system of record: the client's own place to manage customers (a CRM, a platform's own, or the admin built into the client's product), checked before the STOP. The funnel sheet, no orphan lead, the ask ledger and the scoreboard all live in it. Spreadsheets and inboxes count as none.
-  STOP: the client approves the campaign and what it costs to run, quoted and dated. Nothing is loaded, sent or launched before this yes.
+  STOP: the client approves the campaign and what it costs to run, each cost with its source and date. Nothing is loaded, sent or launched before this yes.
 SH2 mh2.3 Launch:
   mh2.3a The real message test: five people who fit read each finalist, or a live A/B test, picks the winner.
   mh2.3b The deliverable list: worked in order, each item closed with what shipped, where, and the link. Words first for every asset. Images, voice and video come through the AI media pipeline (below).
@@ -755,7 +755,7 @@ Written at mh1.3, approved at the mh1.4 STOP, taught at mh3.2, certified at mh3.
 Compliance, before anything goes live. In the US, AI voices count as an artificial voice under the TCPA (the FCC's ruling, February 2024). Marketing calls or texts to a cell phone that use an autodialer, and marketing calls that use an AI or prerecorded voice, need prior express written consent. Lists are checked against the National Do Not Call Registry at least every 31 days and against the company's own list. No sales calls before 8 a.m. or after 9 p.m., local time. An opt out ("stop" counts) is honored within 10 business days. AI and prerecorded calls name the caller at the start. Marketing email follows CAN-SPAM: a real sender, an honest subject line, a postal address, an opt out honored within 10 business days, and hiring a vendor doesn't move the liability. States and other countries add their own rules. Consent is a tracked field on every lead, the compliance checker passes every sequence and AI script, and opt-in nurture is the safe default.
 
 REP COMP AND THE REP AGREEMENT (SH2 mh1.2f)
-When anyone but the owner sells, or will: a rep, a setter, a closer, a partner on referral. Opened once the offer has a price, set by the owner at the mh1.4 STOP. The operator agent writes it; the ledger checker ties every number to its source, and the compliance checker reads the status, the bonuses and the pay samples.
+When anyone but the owner sells, or will: a rep, a setter, a closer, a partner on referral. Opened with the offer and set by the owner at the mh1.4 STOP. A draft price is enough to start: pay figures stay draft until the price is picked. The operator agent writes it; the ledger checker ties every number to its source, and the compliance checker reads the status, the bonuses and the pay samples.
   rc1 The seats: setter, closer, one person doing both, a partner on referral, a manager on override, and the lead sources each one touches.
   rc2 Benchmarks per seat: on target earnings, the base and variable split, commission rates for this industry and deal size, what a commission only contractor gets. Two sources at least, each dated. A figure with no source isn't used.
   rc3 The split by lead source: self generated, set by a setter, a company lead, a referral. The percent to each seat, and the total the company pays on that deal.
@@ -779,7 +779,7 @@ TESTIMONIAL AND REVIEWS (SH2 mh2.4h, tr1 to tr5)
 
 REFERRAL (SH2 mh2.4i, rf1 to rf4)
   rf1 The audience's referrals: inside the campaign, on the client's terms.
-  rf2 The client's own referrals: other businesses like theirs, no fee. It's goodwill from a happy client, asked only after a win.
+  rf2 The buyer's referrals: customers who'd introduce someone like them, to the client. Drafted for the client to send, asked only after a win, and logged in the client's CRM.
   rf4 The ledger row: every ask in the ask ledger.
 
 THE AI MEDIA PIPELINE (SH2 mh2.3b and mh3.2f)
@@ -792,7 +792,7 @@ How campaign and training media get made, by an admin trained in AI media, in th
 The same pipeline makes the SH2 lesson videos and SH3's weekly video. Tools are examples, not requirements: Midjourney, Runway, Magnific, ElevenLabs, D-ID, Splice, Figma. Every face and voice is AI made or used with the person's written yes, and anything public goes through the mh2.4h STOP.
 
 BUYER RENEWALS (SH2 mh2.4g)
-For a client whose buyers renew, reorder or come back for service. Name the renewal event (a term end, a membership year, a service due date, the usual time to buy again). Put every current buyer on a renewal calendar in the client's CRM with a date, an amount and an owner. Draft the asks in the client's voice: 60 days out with the value they got, 30 days out with the renewal offer, 7 days out as a reminder, and a win back the day after it lapses. Quote the renewal notice and cancel path from the contract the buyers signed, checked against each state's automatic renewal law. Every buyer who leaves gets a reason code and a win back date. The numbers: renewal rate (renewed over due that month) and revenue kept (this month's revenue from buyers active a year ago over the same month last year). The agent drafts; a person sends.
+For a client whose buyers renew, reorder or come back for service. Name the renewal event (a term end, a membership year, a service due date, the usual time to buy again). Put every current buyer on a renewal calendar in the client's CRM with a date, an amount and an owner. Draft the asks in the client's voice: 60 days out with the value they got, 30 days out with the renewal offer, 7 days out as a reminder, and a win back the day after it lapses. Quote the renewal notice and cancel path from the customer terms the buyers agreed to, checked against each state's automatic renewal law. Every buyer who leaves gets a reason code and a win back date. The numbers: renewal rate (renewed over due that month) and revenue kept (this month's revenue from buyers active a year ago over the same month last year). The agent drafts; a person sends.
 
 <span id="s2a"></span>COMPANY A, SH2
 After the CRM goes live, Company A adds a campaign for its roofing and repair work. The numbers are a sample.
@@ -807,7 +807,7 @@ SH2 mh3.3 STOP client: the owner takes the quiz and the role play first and sets
 SH2 mh3.4 Agent: two weeks of live leads. One estimator presents under rate, takes the Presenting lesson again and is re-scored before more inspections reach him.
 SH2 mh2.4 Agent: day 30. 214 leads, median response 7 minutes, 38 jobs. Day 60: the next step drafted, gutters and solar prep for the same homes.
 SH2 mh2.4h STOP client: all 38 customers get the Google review link at the final walkthrough. 19 leave one, the rating goes from 4.3 to 4.6, and every review gets a reply inside 2 days. The owner approves 6 photo reviews for the site.
-SH2 mh2.4i Agent: $250 per closed referral, on Company A's terms: 11 referred jobs. The owner intros 2 contractors from their trade group, as goodwill.
+SH2 mh2.4i Agent: $250 per closed referral, on Company A's terms: 11 referred jobs. Each one goes into Company A's own CRM with who sent them.
 SH2 Q2 close: 71 jobs against 60. Objective hit.
 SH2 mh4.3 Agent: ad leads closed at 17 percent, not 30, so ad CAC ran $529, not $300. Root cause: leads after 5pm waited until morning.
 SH2 mh4.4 STOP builder: new rule, an after hours auto text and a first call by 8am. Company B starts with it.
@@ -832,7 +832,7 @@ Biz dev, finance, compliance, taxes, and GCCO.</pre>
 <a href="#s3a">Company A, SH3</a>
 
 </pre>
-<pre class="w">Discovery runs first, as it always does. Then the owner's yes to how their records are kept, then the intake addendum: the payroll, bank and HR exports. They stay in a sources folder git never sees. The files hold totals and cite each source by path. Run a mini harness by its name (SH3 mh2) and every step and sub-step under it runs in order.
+<pre class="w">Discovery runs first, as it always does. Then one yes from the owner: the scope, the size, the running costs and how their records are kept. When SH1 runs too, its scope yes covers all four. After that, the intake addendum: the payroll, bank and HR exports. They stay in a sources folder git never sees. The files hold totals and cite each source by path. Run a mini harness by its name (SH3 mh2) and every step and sub-step under it runs in order.
 </pre>
 <svg viewBox="0 0 440 350" width="440" role="img" aria-label="SH3 Team and scale: mh1 Baseline with a stop when the owner confirms, mh2 Operating system one GCCO letter at a time with stops at pay and the year target, mh3 Monthly run under the gates, mh4 Scale and learn each quarter with a stop for edits">
   <rect x=".5" y=".5" width="439" height="349" class="f"/>
@@ -1106,11 +1106,10 @@ Learning AI is like learning to type. Gibberish at first: you hunt for keys, you
 
 You're never screwed. Before anything else you set up the undo. Nothing on this path deletes a file, and every level adds a safety before it adds a power.
 </pre>
-<svg viewBox="0 0 440 96" width="440" role="img" aria-label="The growth path: 0 Goals, 1 Harness, 2 Mini, 3 Super, 4 Ultra, with the paid line before Super">
+<svg viewBox="0 0 440 96" width="440" role="img" aria-label="The growth path: 0 Goals, 1 Harness, 2 Mini, 3 Super, 4 Ultra">
   <rect x=".5" y=".5" width="439" height="95" class="f"/>
   <path d="M40,40H400" class="fat"/>
-  <circle cx="40" cy="40" r="7" class="f" stroke-width="1.6"/><circle cx="130" cy="40" r="7" class="f" stroke-width="1.6"/><circle cx="220" cy="40" r="7" class="f" stroke-width="1.6"/><circle cx="310" cy="40" r="7" class="k"/><circle cx="400" cy="40" r="7" class="k"/>
-  <path d="M265,20V60" class="dash"/>
+  <circle cx="40" cy="40" r="7" class="f" stroke-width="1.6"/><circle cx="130" cy="40" r="7" class="f" stroke-width="1.6"/><circle cx="220" cy="40" r="7" class="f" stroke-width="1.6"/><circle cx="310" cy="40" r="7" class="f" stroke-width="1.6"/><circle cx="400" cy="40" r="7" class="f" stroke-width="1.6"/>
   <text x="40" y="66" text-anchor="middle">0 Goals</text><text x="130" y="66" text-anchor="middle">1 Harness</text><text x="220" y="66" text-anchor="middle">2 Mini</text><text x="310" y="66" text-anchor="middle">3 Super</text><text x="400" y="66" text-anchor="middle">4 Ultra</text>
   <text x="40" y="84" text-anchor="middle" class="dim">20 min</text><text x="130" y="84" text-anchor="middle" class="dim">minutes</text><text x="220" y="84" text-anchor="middle" class="dim">&lt; 30 min</text><text x="310" y="84" text-anchor="middle" class="dim">~1 hour</text><text x="400" y="84" text-anchor="middle" class="dim">3 to 5 h</text>
 </svg>
@@ -1124,7 +1123,7 @@ You're never screwed. Before anything else you set up the undo. Nothing on this 
 You move up on the pass check, never on time spent.
 
 LEVEL 0: GOALS
-20 minutes. Free. Write down what you want AI to do for your business. That page drives every harness after it.
+20 minutes. Write down what you want AI to do for your business. That page drives every harness after it.
   1 Back up your computer (Time Machine or a cloud backup). Restore one file from it to prove it works.
   2 Make a folder called ai in your home folder. In it write goals.md: three jobs you do by hand every week, how long each takes, what done looks like.
 PASS CHECK
@@ -1133,7 +1132,7 @@ PASS CHECK
   [ ] You can say which job you'd hand off first.
 
 LEVEL 1: HARNESS (NEWBIE)
-Minutes. Free. The harness is the loop: you command, it thinks, it fetches, it answers, repeat. Watch it work, slowly, until it stops being magic.
+Minutes. The harness is the loop: you command, it thinks, it fetches, it answers, repeat. Watch it work, slowly, until it stops being magic.
   1 Set up Claude Code (<a href="#setup">Setup Code</a>).
   2 Add this line to ~/ai/CLAUDE.md: Never delete a file. Move it to ~/ai/_trash instead.
   3 Ask it to read goals.md and say which job it could help with first, and why. Watch every step it shows you.
@@ -1164,7 +1163,7 @@ Finish by showing me the folder tree and what's in each file.
 <script>(function(){var b=document.getElementById("l1-starter"),m=document.getElementById("msg-l1-starter");var t="Set me up as a brand new Claude Code user. Go one step at a time and show me each step before you do it.\n\n1. Safety first: confirm I have a backup (Time Machine or cloud). If not, stop and tell me how to make one.\n2. Make two folders in my home folder: ~/personal and ~/work. Never delete a file anywhere; anything I'd throw away goes to ~/ai/_trash.\n3. In each folder, create a CLAUDE.md with that rule, plus what the folder is for. Keep personal and work info apart.\n4. In each folder, create STATUS.md: one line per project (name, where it stands, next step, waiting on). Ask me for my current projects and fill it in.\n5. In ~/work, create VOICE.md: ask me 5 questions about how I write and talk (tone, length, words I use, words I never use), then write it as rules for drafting in my voice.\n6. Check Claude Code runs from Terminal with `claude --version`, and tell me how to start it in each folder.\n7. Ask me whether I use Outlook for work and Gmail for personal. Walk me through connecting each one, but I do every sign-in myself. Work mail goes with ~/work, Gmail with ~/personal.\n\nFinish by showing me the folder tree and what's in each file.";b.addEventListener("click",async function(){var ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){ok=typeof window.smCopy=="function"&&window.smCopy(t)}if(ok){m.textContent="Copied. Paste it into Claude Code.";return}var x=document.createElement("textarea");x.value=t;x.setAttribute("aria-label","Starter prompt");x.style.cssText="width:100%;height:220px;font:16px ui-monospace,Menlo,monospace";m.textContent="Copy this and paste it into Claude Code:";m.after(x);x.select()})})();</script>
 <pre class="w">
 LEVEL 2: MINI HARNESS (BEGINNER)
-Under 30 minutes. Free. A few loops in a row that end with a learn step: the run writes down what it learned, so the next run starts smarter. The first one organizes your desktop. Paste this:
+Under 30 minutes. A few loops in a row that end with a learn step: the run writes down what it learned, so the next run starts smarter. The first one organizes your desktop. Paste this:
 
 Organize my Desktop folder in four loops, and stop after each one to show me.
 1 Research: list every file and folder on my Desktop, with its type and last opened date.
@@ -1178,7 +1177,7 @@ PASS CHECK
   [ ] A second run, a week later, follows rules.md without being told.
 
 LEVEL 3: SUPER HARNESS (INTERMEDIATE)
-About an hour per mini. Paid content: guided episodes and prompts for each mini. Several minis in sequence: discovery, design (brand, wireframes, prototype, finals), production (a local scratch database, GitHub, PRs, a Vercel deploy). The <a href="#sh1">SH1 tab</a> is the free reference for this level.
+About an hour per mini. Guided episodes and prompts for each mini. Several minis in sequence: discovery, design (brand, wireframes, prototype, finals), production (a local scratch database, GitHub, PRs, a Vercel deploy). The <a href="#sh1">SH1 tab</a> is the reference for this level.
 3P THE PRODUCTION ON-RAMP
   Before the production mini, on a throwaway project: a repo, a commit, a branch, a pull request, a scratch database you can throw away, a deploy. Each one once, slowly.
 WHAT UNLOCKS HERE
@@ -1231,7 +1230,7 @@ UH0.0 The profile, from public sources only, before the first meeting. Never sig
   Output: profile.md.
 Team setup, the owner: right after UH0.1, before UH0.2. The rest of the team comes once people and access are written (<a href="#team">Team setup</a>).
 UH0.1 Who it's for, and the client in the CRM.
-  UH0.1a0 Business terms: who the work is for, whose yes counts, and what the business already agrees with its own customers. Written down once, and it holds nothing up.
+  UH0.1a0 Business terms: who the work is for, whose yes counts, and what the business already agrees with its own customers. The first two have no default: the agent asks until you answer. The rest holds nothing up.
   The phase bar, for an outside client: Prospect, Scope agreed, In delivery, Live. Lost and left are exits, with a reason. Your own business needs no record of itself.
   UH0.1a Search first, never a second record. Link profile.md.
   UH0.1b The Brand card from UH0.0e: the logo file, the palette with hex, the type, the source link.
@@ -1249,13 +1248,13 @@ The order when a company runs all of them:
 1 SH1 mh1.1l the recommendation and mh1.2 Concept: scope, the one page plan. SH2 and SH3 read these and never re-run them.
 2 SH2 mh1 Sell, then SH2 mh2.1 and mh2.2: the buyer, the offer with the business's own price (P1 to P5), the scripts and the deck, the campaign and the funnel sheet. Files only until the campaign yes at mh2.2.
 3 The go: one scope yes at SH1 mh1.3 for every super harness in the run, then full SH1 mh2 Design, mh2.1 to mh2.4, and its yes.
-4 SH3: the yes to how records are kept, the intake addendum (payroll, bank, HR exports), then SH3 mh1 Baseline.
+4 SH3: the intake addendum (payroll, bank, HR exports), asked for only after the yes that covers how records are kept, then SH3 mh1 Baseline.
 5 SH1 mh3 Dev, epic by epic, with the Build Hub and decks (mh1.4) beside it. SH2 mh2.3 launches the campaign; its software runs through SH1 mh2 and mh3. SH2 mh3 Train runs beside it.
 6 SH3 mh2: GCCO, letter by letter, the work starting with Cadence. SH3 mh3 starts the month the MIC runs.
 7 SH2 mh2.4: follow ups, reviews, referrals, and the first live leads (SH2 mh3.4).
 8 Each closes its own mh4: SH1 mh4.4 within two weeks of going live, SH2 mh4 after day 90, SH3 mh4 every quarter at the QCA.
-10 SH4 Assurance: the true-up and the check-in every month, then security, hygiene and process every quarter (<a href="#sh4">the four checks</a>). A next build starts again at UH0.0 on the same client record (the profile refreshes), and only the new harness's add-on runs.
-11 The play's own mh4, every quarter.
+9 SH4 Assurance: the true-up and the check-in every month, then security, hygiene and process every quarter (<a href="#sh4">the four checks</a>). A next build starts again at UH0.0 on the same client record (the profile refreshes), and only the new harness's add-on runs.
+10 The play's own mh4, every quarter.
 Report every step with its prefix: SH1 mh3.2, SH2 mh1.4, SH3 mh2.2b.
 
 <span id="sh4"></span>SH4 ASSURANCE
@@ -1482,8 +1481,8 @@ Verb sweep: every action on every thing a user touches, listed before scope lock
 Intake: the first half of Discovery. The agent reads everything that exists and pre-fills the questions.
 Replacement inventory: every module, report, automation, integration and setting in use in the old system, one row each, Rebuild by default.
 P1 to P4 (Build Hub): the pillars.
-P1 to P5 (the business's own price): market, model, three ways to buy, terms, the card and the contract its customers sign. Nothing waits on it.
-Customer terms: the contract a business's own customers sign, filled at P5.
+P1 to P5 (the business's own price): market, model, three ways to buy, terms, the card and the customer terms. Nothing waits on it.
+Customer terms: what a business's own customers agree to, filled at P5.
 As built: the canvas version redrawn from the live app, mh3.4c. The next change starts from it.
 Step log: one row per step run, in run.md (rule 38).
 Lessons: lessons.md, one id per lesson, reused on a repeat.
@@ -1581,7 +1580,7 @@ SH1 is the super harness that builds software. It's made of 4 minis:
 </table>
 <pre class="w">There's a built-in STOP after mh2. STOP means Show The Owner Progress: the work pauses so you can see it and fix it before production. It moves on with a yes. On a client build, that yes is the client's (lesson 2 has the one exception). On your own build, it's yours.
 
-Before the design there's one more STOP: the scope, the cut list and what it costs to run each month. Scope yes, then design yes: that's the go, and mh3 starts. No contract, price or payment is part of it. If you and a client agree one, that's yours, outside the play.
+Before the design there's one more STOP: the scope, the cut list and what it costs to run each month. Scope yes, then design yes: that's the go, and mh3 starts. No contract, price or payment is part of it.
 
 <b>Example:</b> Company A wants a job tracker. You don't start with /sh1. You type /uh, the front door. It sets up their profile, their CRM record, the objective and discovery, then hands over to SH1.
 
@@ -1647,7 +1646,7 @@ Each company gets one record, ever. Search before you add. The record needs:
 
 The phases run left to right: Prospect, Scope agreed, In delivery, Live. Move the phase the same day it changes. Lost and left are the ways out of any phase, with a reason. Your own business needs no record of itself.
 
-<b>Example:</b> Company A asks for a quote on Monday. You search, find nothing and add them as a Prospect. The next touch is Thursday, a call about their job list. If Thursday isn't written down, you aren't following up. You're hoping.
+<b>Example:</b> Company A calls on Monday about a job tracker. You search, find nothing and add them as a Prospect. The next touch is Thursday, a call about their job list. If Thursday isn't written down, you aren't following up. You're hoping.
 
 <b>Do this:</b> tell Claude "add them to the CRM" and give it the name, the company, the contact and the source. The crm-setup skill writes the record and makes the run folder. It never sends anything to the prospect.
 
@@ -2561,8 +2560,9 @@ const APPLY_SH3=`APPLY SH3, TEAM AND SCALE
 
 Read SH3 and the rules below in full, then run SH3 on the company this folder is for.
 0. Check for the UH0 Front door and its discovery (intake.md with the
-   stack map and the people). Missing: run it first. Then ask for my yes to
-   how my bank, payroll and HR records are kept. No yes: ask for none of them.
+   stack map and the people). Missing: run it first. Then ask for my yes,
+   in one packet, to the scope, the size, the running costs and how my bank,
+   payroll and HR records are kept. No yes: ask for none of those records.
 1. Before any export is requested, add sources/ to .gitignore. Raw payroll,
    bank and HR files never go in git; the files hold totals and cite each
    source by path. Never write a pay value, SSN or account number into a file.
@@ -2585,7 +2585,8 @@ the three loops, UH0 Front door, UH1 Win and build, UH2 Scale.
 2. Place each one at the step it has really reached, with its prefix, from
    evidence. Owed earlier steps still count as owed.
 3. Run from the earliest open step in the complete run order, every step
-   and sub-step. One scope yes covers every super harness.
+   and sub-step. One scope yes covers the whole mix. The design and the
+   campaign each get their own yes.
 4. Stop only at the STOPs and the gates. Ask the questions the work needs in
    one batch, the rule 48 way. Report every update as the step, with its prefix.
 
