@@ -34,7 +34,8 @@ design plugin's accessibility-review and design-critique; check a run with
 | Type | Does | Stops at |
 |---|---|---|
 | `/uh` | scans the machine and repo, runs the next due step | every STOP and gate |
-| `/sh1` (or `/sh2`, `/sh3`, `/sh4`) | runs that super harness from the next step to its mh4 end | every STOP and gate |
+| `/sh1` (or `/sh2`, `/sh3`) | runs that super harness from the next step to its mh4 end | every STOP and gate |
+| `/sh4` | runs every Assurance check that's due today | every STOP and gate |
 | `/sh1 mh2` | runs SH1 through the end of mh2 (the design freeze), then stops | the end of mh2 |
 | `/sh1 mh1-mh2`, `/sh1 mh1.3` | a range from mh1, or through one step | the named end |
 | `/4go` (or `/4go all`) | takes the work in hand live: a small change from idea to production, or, after the SH1 mh2 STOP, the approved designs through mh3 | every gate, the next STOP, or a change too big for it |

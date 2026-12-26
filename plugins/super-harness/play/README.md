@@ -11,10 +11,10 @@ Index: [uh/README.md](uh/README.md).
 |---|---|---|
 | **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below (UH0.8 for a signed client with no run file) |
 | **UH1 Win and build** | win the client and build the software | [SH1 Build](sh1/README.md), [SH2 Sales and marketing](sh2/README.md) |
-| **UH2 Scale** | run the organization, then keep and grow the client | [SH3 Team and scale](sh3/README.md), [SH4 Retain and expand](sh4/README.md) |
+| **UH2 Scale** | run the organization, and prove the work is safe, clean, by the book and complete | [SH3 Team and scale](sh3/README.md), [SH4 Assurance](sh4/README.md) |
 
-The play isn't legal, tax or financial advice: each business makes those calls with its own advisers. SH4 closes the loop back to UH0 for the next build. Each super harness runs alone or in any
-combination, declared at UH0.3. "Ultra harness" names the run, never a price.
+The play isn't legal, tax or financial advice: each business makes those calls with its own advisers. The next build starts back at UH0. SH1, SH2 and SH3 run alone or in any
+combination, declared at UH0.3; SH4 runs for every signed client. "Ultra harness" names the run, never a price.
 
 ## UH0 Front door
 
@@ -53,20 +53,20 @@ combination, declared at UH0.3. "Ultra harness" names the run, never a price.
 | [uh/play-mh4.md](uh/play-mh4.md) | the play's own post, and the new model pass |
 | [uh/business-setup.md](uh/business-setup.md) | business setup: the entity, cap table, bank account, books, Stripe, domain and email, before the step that needs each |
 | [templates/cookie-consent.md](templates/cookie-consent.md) | the cookie banner and policy for any app or site with non-essential cookies |
-| [uh/feedback-loop.md](uh/feedback-loop.md) | the feedback loop: a button in every app sends a note and screenshot to the builder's CRM, with status and replies back to the user |
+| [uh/feedback-loop.md](uh/feedback-loop.md) | the feedback loop: a button in every app sends a note and screenshot to the builder's CRM, with status and replies back to the user; and every client's requests, read each business day |
 | [uh/trueup.md](uh/trueup.md) | the true-up (`/trueup`): every ask from mail, calls, design and the scope against the live app; what's outstanding, what was missed, the fix and the leak |
 | [uh/comms-loop.md](uh/comms-loop.md) | the comms loop: every call, meeting, email and share captured, ingested, parsed, then pushed or paused for a yes |
 
 ## The super harnesses
 
-Each is a ring of four mini harnesses, mh1 to mh4. Each runs alone or in any combination.
+Each is a ring of four mini harnesses, mh1 to mh4.
 
 | Harness | For | Index |
 |---|---|---|
 | SH1 Build | software: prelim (after UH0 discovery and UH0.7), design, dev, post | [sh1/README.md](sh1/README.md) |
 | SH2 Sales and marketing | win the client, deliver, turn the result into the next client | [sh2/README.md](sh2/README.md) |
 | SH3 Team and scale | the organization: GCCO, money, compliance, people | [sh3/README.md](sh3/README.md) |
-| SH4 Retain and expand | keep and grow the client after launch: support, renewals, new builds, referrals | [sh4/README.md](sh4/README.md) |
+| SH4 Assurance | prove the work: secure, clean, by the book, complete; the monthly check-in; closing access | [sh4/README.md](sh4/README.md) |
 
 ## Companies
 

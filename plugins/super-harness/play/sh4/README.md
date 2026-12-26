@@ -1,86 +1,105 @@
-# SH4: the Retain and expand super harness
+# SH4: the Assurance super harness
 
 Loop: UH2 Scale ([index](../README.md)), with SH3.
 
-SH4 keeps and grows the client after the first delivery is live: support, the monthly health
-read, the renewal, the next build and referrals to the firm. It closes the loop back to
-[UH0](../uh/README.md) for the next build. Index only. Shared rules:
-[rules](../rules.md), [gates](../gates.md), [lanes](../lanes.md), [glossary](../glossary.md).
-Money it relies on lives once, in [SH1 mh1.3b](../sh1/mh1.3-proposal.md) (mh1.3b2 the term,
-mh1.3b6 support and next builds); SH4 never states a firm figure.
+The objective: prove that what we built, and how we built it, is safe, clean, by the book and
+complete. Index only: two steps have a file here, the rest link to the file they already live in.
+Shared rules: [rules](../rules.md), [gates](../gates.md), [lanes](../lanes.md), [glossary](../glossary.md).
 
-## Where SH4 starts
+## The four rings
 
-SH4 has no discovery add-on and no proposal of its own: it runs on the contract the client
-already signed. Its first step, mh1.1, starts the day the run's first delivery is live:
+| Ring | What it answers |
+|---|---|
+| mh1 Secure | Can anyone get in who shouldn't? When a client leaves, is our access really off? |
+| mh2 Clean | Is there dead code, a slow page, or clutter on the machines? |
+| mh3 By the book | Did every step get its writer and its checker? Which agent's instructions need fixing? |
+| mh4 Complete | Is everything they asked for live? What slipped, and what stops it next time? |
 
-- SH1 in the mode: the live date in `run.md` (SH1 mh3.4).
-- SH2 without SH1: `sh2/delivered.md` (SH2 mh2.3).
-- SH3 without SH1 or SH2: the first MIC page (SH3 mh2.2b).
-- **SH4 alone:** a client with something live from an earlier run or from before this play, and a
-  signed contract that carries a monthly tier and § 4b Support and renewal. A contract without them
-  gets an amendment first (contract template § 8b, through SH1 mh1.3 and mh1.4); the client signing
-  it is their yes to the mode. It runs UH0.0 to UH0.7 first like any mode ([rule 37](../rules.md); UH0.7
-  has zero boards unless a new screen is drawn), or [UH0.8 Resume](../uh/uh0.8-resume.md) in their
-  place when the client has no run file yet. A client with no contract starts a new run at
-  UH0.0 for a build, never SH4.
+## Who gets it
 
-## Run modes
+SH4 isn't picked at [UH0.3](../uh/uh0.3-run-mode.md) and has no price of its own. It runs for every
+signed client while they're with the firm. It isn't sold alone to a company the firm didn't build for.
 
-- **In a combo:** declared at UH0.3. SH4 runs beside each harness's own mh4; it never replaces
-  SH1 mh4.4, SH2 mh4 or SH3 mh4.
-- **Where it lives:** `<run>/sh4/` (the client's repo `run/` when the client has a repo, else `docs/clients/<slug>/`).
-  A step that runs more than once dates its output: `renewal-YYYY-MM-DD.md`, `stop-sh4-mh3.1-YYYY-MM-DD.md`.
-- **Open items:** one place, `run.md` § Open questions.
-- **Access:** every system SH4 reads is the client's, read through access the client granted at
-  SH4 mh1.2; a system with no access granted is read by the client
-  on a call, never by a login of the firm's.
-- **Agents:** writers `scout` (handover, account map, support log, next build, edit diffs),
-  `operator` (health, cadence, results, fail points, root cause), `marketer` (check-in, renewal,
-  expansion, proof and referral), `build` (fixes). Checkers `critic`, `ledger` (numbers),
-  `compliance` (anything public), `review` (code); never the writer. `build-hub` and `crm-setup`
-  need the Artifact tool or a browser, so the main session calls them.
+- **A client with software:** all four rings.
+- **A client with no software:** mh3.1, the check-in (mh4.3) and closing access (mh1.4), plus the
+  company stack (mh1.2) when SH3 runs.
+- **The firm:** its own stack (mh1.2), its machines (mh1.3, mh2.2) and its agents (mh3.2), each quarter.
+- **A client from before the play:** enters at [UH0.8 Resume](../uh/uh0.8-resume.md). With no signed
+  contract, the owner's dated line on rate and term stands in, for SH4 only.
 
 ## Steps
 
-| mh1 Handover (once) | mh2 Support (monthly, intake daily) | mh3 Renew and expand | mh4 Learn (quarterly) |
-|---|---|---|---|
-| [mh1.1 Handover](mh1.1-handover.md) | [mh2.1 Support log](mh2.1-support-log.md) | [mh3.1 Renewal](mh3.1-renewal.md) | [mh4.1 Results](mh4.1-results.md) |
-| [mh1.2 Account map](mh1.2-account-map.md) | [mh2.2 Fixes](mh2.2-fixes.md) | [mh3.2 Expansion](mh3.2-expansion.md) | [mh4.2 Fail points](mh4.2-fail-points.md) |
-| [mh1.3 Health baseline](mh1.3-health-baseline.md) | [mh2.3 Health read](mh2.3-health-read.md) | [mh3.3 Proof and referral](mh3.3-proof-referral.md) | [mh4.3 Root cause](mh4.3-root-cause.md) |
-| [mh1.4 Cadence](mh1.4-cadence.md) | [mh2.4 Check-in](mh2.4-check-in.md) | [mh3.4 Next build](mh3.4-next-build.md) | [mh4.4 Edits](mh4.4-edits.md) |
-| | | | [Scoreboard](scoreboard.md) |
+A linked step runs as its own file says and logs under its own label ("Logs as"), never as an SH4
+step, so nothing has two addresses. Writer first, then the checkers.
 
-mh2.1 runs each business day on the support channel and mh2.2 the day a bug is typed; mh2.3 and
-mh2.4 run monthly. mh3.1 fires 60 days before each term end, or at once when that date has
-passed. mh3.2 to mh3.4 run when mh2 or mh3.1 turns up a next build. mh4 runs every quarter from
-the live date and once more after each renewal. The trigger table is mh1.4's.
+| Step | File it uses | Logs as | Writer · checker | Runs |
+|---|---|---|---|---|
+| mh1.1 The build | [security sweep](../sh1/mh4.2-security-sweep.md) | SH1 mh4.2 | `build`, `db` · `review`, `compliance` | close, quarter |
+| mh1.2 The company stack | [stack security](../sh3/stack-security.md) | SH3 mh4.1 | `operator` · `compliance`, `critic` | quarter: it's SH3 mh4.1g, never run twice; and the firm's own |
+| mh1.3 The machine | [client mini](../uh/client-mini.md) ms1 to ms5 | ms1 to ms5 | the lead takes the readings · `critic` | close (inside mh1.1); quarter on the operator's own machines |
+| [mh1.4 Closing access](mh1.4-closing-access.md) | its own | SH4 mh1.4 | `scout` · `critic` | a client leaves or takes over |
+| mh2.1 The code | [code and speed sweep](../sh1/mh4.1-code-speed-sweep.md) | SH1 mh4.1 | `build`, `db` · `review` | close, quarter |
+| mh2.2 The machines | [hygiene](../uh/hygiene.md) | HH | `operator`, `observer`, `scout` · `critic` | quarter |
+| mh3.1 The process | `check-run.mjs` and `/observe`, run on `run.md` | SH1 mh4.3 at the close; "The process" in a quarter | `observer` · `critic` | close (inside [SH1 mh4.3](../sh1/mh4.3-post-mortem.md)), quarter |
+| mh3.2 The agents | `agent-scores.mjs`, as `/observe agents` runs it | "The agents", in the firm's own run | the script, filed by the main session | quarter, every run together |
+| mh4.1 The true-up | [true-up](../uh/trueup.md) | TU | `sweep`, `scout` · `review`, `critic` | close; monthly once a PR has merged |
+| mh4.2 The fixes | [upskill](../sh1/mh4.4-upskill.md), [the play's mh4](../uh/play-mh4.md) | SH1 mh4.4 | `scout`, or the main session for the play · `critic` | close, quarter |
+| [mh4.3 The check-in](mh4.3-check-in.md) | its own | SH4 mh4.3 | `marketer` · `critic`, `ledger`, `compliance` | monthly from signing |
 
-## The loop back to UH0
+Requests aren't a step here: they're read every business day at
+[FB8 and FB9](../uh/feedback-loop.md), and a fix takes its [lane](../lanes.md).
 
-[mh3.4](mh3.4-next-build.md) is where SH4 hands back. On the builder's yes it opens a new run
-on the same CRM record at [UH0.0](../uh/uh0.0-profile.md): the profile refreshes, UH0.2 sets the
-new objective, UH0.3 the new mode, and discovery runs only the new harness's add-on
-([rule 37](../rules.md)). A build waits on the last SH1 mh4.4 closing ([rule 28](../rules.md)).
-When the long term line's date falls inside the next term, mh3.1 queues a UH0.2 refresh.
+## When each runs
 
-## STOPs
+- **The close:** SH1 mh4.1, mh4.2, the true-up, mh4.3 and mh4.4, in that order, with their own
+  Entry lines. That is this harness's close pass. SH1 never waits on SH4.
+- **Each month:** the true-up first, then the check-in. With SH3, the check-in goes on the monthly
+  meeting date.
+- **Each quarter:** the quarter pass, below. The first is due a quarter after SH1 mh4.4 closes; with
+  no software, a quarter after signing.
+- **When a client leaves or takes over:** mh1.4, and nothing recurring after it.
 
-| Step | Whose | The one thing they do |
-|---|---|---|
-| mh1.1 | the builder | sets the support terms the contract leaves open |
-| mh3.1d | the builder | renews as is, or proposes a tier change |
-| mh3.1f (tier change only) | the client | signs the written amendment |
-| mh3.3 | the client | approves anything public about them, word for word |
-| mh3.4 | the builder | opens the next run at UH0.0 |
-| mh4.4d | the client | signs any change to their support terms, as a written amendment |
-| mh4.4e | the builder | approves edits to `health.md`, the company mod and the play |
+`uh-scan.mjs` shows what's due and what has never run. A routine that starts any of these on its
+own needs the owner's yes.
 
-Every STOP ships a [recap](../uh/stop-recap.md); a skip takes an [override](../uh/overrides.md)
-line. A client STOP packet reaches the client only on the firm owner's send.
+## The quarter pass
 
-## SH4's gates
+- Its files go in `<run>/sh4/quarters/YYYY-QN/`: `security.md`, `sweep.md` and `upskill.md`. A
+  closed build stays closed: the close's own files aren't touched, except `incident-plan.md`,
+  which is kept current.
+- Its Step cell ends "quarter YYYY-QN", and a monthly row's ends "month YYYY-MM":
+  `SH1 mh4.2 Security sweep, quarter 2027-Q1`, `TU The true-up, month 2027-02`. A later fail then
+  never reopens a closed step.
+- A quarter that fails stays open until its own row passes.
+- From SH1 mh4.4 it runs the diffs and the STOP only (mh4.4a, mh4.4d). The scoreboard row and the
+  two week gate belong to a build.
+- A fix it finds takes its [lane](../lanes.md). One that needs a migration is Full ring as support,
+  and holds the client's next build until its own mh4.4 closes ([rule 28](../rules.md)).
 
-Everything sent to the client (handover, replies, check-in, renewal, amendment, asks) goes on
-the firm owner's send. Starting a routine is the builder's yes. Invoices and payments follow the contract
-and are never sent or moved by an agent. Fixes follow SH1's gates ([../gates.md](../gates.md)).
+## The next build
+
+SH4 sells nothing. A new ask comes from the true-up (TU9) or `requests.md`, and the owner's yes
+opens the next run at [UH0.0](../uh/uh0.0-profile.md).
+
+## STOPs and gates
+
+No STOP of its own; the linked steps keep theirs. Gates: the check-in goes out only on the owner's
+send, and every removal at mh1.4 is a person's yes ([gates](../gates.md)).
+
+## Old labels (before 2.33.0)
+
+`SH4 mhN.N` meant something else before 2.33.0. The old files are in the repo's history.
+
+| Old label | Where it went |
+|---|---|
+| SH4 mh1.1 Handover | terms: [contract](../templates/contract.md) § 4b; who answers: [FB9](../uh/feedback-loop.md); the note: cut |
+| SH4 mh1.2 Account map | accounts and caps: [SH1 mh4.2](../sh1/mh4.2-security-sweep.md) d and g; the access ask: [SH4 mh4.3](mh4.3-check-in.md) |
+| SH4 mh1.3 Health baseline, SH4 mh2.3 Health read | speed: [SH1 mh4.1](../sh1/mh4.1-code-speed-sweep.md); the color and usage: cut |
+| SH4 mh1.4 Cadence | § When each runs, above |
+| SH4 mh2.1 Support log | [FB8 and FB9](../uh/feedback-loop.md), `requests.md` |
+| SH4 mh2.2 Fixes | [lanes](../lanes.md): Pilot push, or Full ring as support |
+| SH4 mh2.4 Check-in | [SH4 mh4.3](mh4.3-check-in.md) |
+| SH4 mh3.1 Renewal | cut: it's automatic (contract § 4b); the headcount and the objective's date: [SH4 mh4.3](mh4.3-check-in.md) |
+| SH4 mh3.2 Expansion, SH4 mh3.4 Next build | [TU9](../uh/trueup.md) or `requests.md`, then UH0.0 |
+| SH4 mh3.3 Proof and referral | SH2's [testimonial](../sh2/proof-testimonial-reviews.md), [referral](../sh2/referral.md) and [ask ledger](../sh2/ask-ledger.md), in modes with SH2 only |
+| SH4 mh4.1 to mh4.4, the scoreboard | mh4.2 above; a support term change: contract § 8b |

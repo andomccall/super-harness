@@ -1,6 +1,6 @@
 # SH3: the Team and scale super harness
 
-Loop: UH2 Scale ([index](../README.md)), with SH4.
+Loop: UH2 Scale ([index](../README.md)), with [SH4](../sh4/README.md), whose quarterly company stack check is this harness's mh4.1g.
 
 SH3 runs the company that carries the build and the customers: GCCO (Governance, Cadence,
 Compensation, Objectives and key results), money, compliance, people, the client's pipeline.

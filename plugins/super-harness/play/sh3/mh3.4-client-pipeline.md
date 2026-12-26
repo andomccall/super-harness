@@ -11,8 +11,8 @@ Skills: `small-business:grow-pipeline`, `small-business:lead-triage`,
 `small-business:reactivate` (each unverified until SH3 mh1.0f) · `funnel-sheet` (read only)
 STOP: none; gate: anything sent goes out as the person it's from, on their send
 
-The client's own new business, worked in the client's CRM. The firm's own next build for this
-client goes to SH4 mh3.2 when SH4 runs, else to SH2.
+The client's own new business, worked in the client's CRM. A next build the firm would do for this
+client goes to `<run>/requests.md` ([FB8](../uh/feedback-loop.md)), and the owner's yes opens it at UH0.0.
 
 ## Input
 - the client's CRM pipeline, by export path or connector
@@ -41,4 +41,4 @@ client goes to SH4 mh3.2 when SH4 runs, else to SH2.
   from the SH2 funnel sheet when SH2 runs
 - `critic` rejects a pipeline with no owner or two, outreach with a claim that has no source,
   outreach marked sent with no sender's yes, and the firm's own next build worked here instead
-  of in SH4 mh3.2 (or SH2 when SH4 doesn't run)
+  of in `<run>/requests.md`

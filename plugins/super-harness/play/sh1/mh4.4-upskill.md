@@ -2,7 +2,7 @@
 
 Serves: both lines in `objective.md`. Turns this run's lessons into rules before the client's
 next build starts, so the next short term line is reached with fewer misses.
-Runs in: every mode with SH1. Entry: mh4.3 done, `sh1-post.md` exists.
+Runs in: every mode with SH1; and again each quarter, mh4.4a and mh4.4d only ([SH4](../sh4/README.md) § The quarter pass). Entry: mh4.3 done, `sh1-post.md` exists.
 Agent: writer `scout` (diffs into `upskill.md`) · checker `critic` · gatekeeper: the main session
 per `run.md` (the rule 28 block)
 Skills: `observe` · `recap`

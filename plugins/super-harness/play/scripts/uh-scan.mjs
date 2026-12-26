@@ -135,12 +135,41 @@ if (found.length) {
   const last = (re) => [...log.matchAll(/^[^\n]*$/gm)].filter((m) => re.test(m[0])).flatMap((m) => m[0].match(/\d{4}-\d{2}-\d{2}/g) || []).sort().pop();
   const days = (d) => Math.round((Date.now() - Date.parse(d)) / 864e5);
   const due = [];
-  // Cadences from each step's own Runs in line: SH4 mh2.3 monthly, SH4 mh4.1 quarterly. The SH1
-  // sweeps have none: they run once after mh3.4, so only their last date is shown.
-  for (const [label, re, every] of [["SH4 mh2.3 Health read", /SH4 mh2\.3/, 31], ["SH4 mh4.1 Results", /SH4 mh4\.1/, 92], ["SH1 mh4.1 Speed sweep", /(SH1 )?mh4\.1 (Code|Speed)/i, 0], ["SH1 mh4.2 Security sweep", /(SH1 )?mh4\.2 Security/i, 0]]) {
+  // SH4's dates (sh4/README.md § When each runs), read from the Step log: its own Step cell, and only
+  // rows whose last verdict is a pass. `resume.md` § Steps rows marked met count as passed.
+  const cells = (l) => l.split("|").slice(1, -1).map((c) => c.trim());
+  const logRows = section(run, "Step log").split("\n").filter((l) => l.startsWith("|")).map(cells);
+  const head = (logRows.shift() || []).map((h) => h.toLowerCase());
+  const at = (r, name) => r[head.findIndex((h) => h.startsWith(name))] || "";
+  const steps = logRows.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(at(r, "date"))).map((r) => ({ date: at(r, "date"), step: at(r, "step"), pass: (at(r, "checker").replace(/\([^()]*\)/g, "").match(/\b(?:pass|fail)\b/gi) || []).pop()?.toLowerCase() === "pass", yes: /\bSTOP\b.*\byes\b/i.test(`${at(r, "step")} ${at(r, "writer")}`) }))
+    .concat(section(resume, "Steps").split("\n").filter((l) => l.startsWith("|") && /\|\s*met\b/i.test(l)).map((l) => ({ date: (l.match(/\d{4}-\d{2}-\d{2}/) || [])[0], step: cells(l)[0], pass: true, yes: true })).filter((r) => r.date));
+  const on = (re, ok) => steps.filter((r) => re.test(r.step) && ok(r)).map((r) => r.date).sort();
+  const passed = (re) => on(re, (r) => r.pass).pop();
+  const QUARTER = /\bquarter \d{4}-Q[1-4]\b/i;
+  // The contract's yes, else the owner's dated line for a client from before the play (UH0.8b).
+  const signed = on(/(?<!SH[2-4] )\bmh1\.4\b|SH2 d3\b|SH3 mh1\.0b/i, (r) => r.yes)[0] || (section(run, "Mode").match(/Rate and term:\D{0,4}(\d{4}-\d{2}-\d{2})/i) || [])[1];
+  const software = steps.some((r) => /(?<!SH[2-4] )\bmh3\.[1-4]/i.test(r.step));
+  const merged = on(/(?<!SH[2-4] )\bmh3\.[34]/i, (r) => r.pass || r.yes)[0];
+  const closed = on(/(?<!SH[2-4] )\bmh4\.4\b/i, (r) => (r.pass || r.yes) && !QUARTER.test(r.step))[0];
+  const left = passed(/SH4 mh1\.4\b/i);
+  // Each with the step, its last pass, how often, and the day its first one counts from.
+  const quarterRow = software ? /(?<!SH[2-4] )\bmh4\.2\b.*\bquarter \d{4}-Q[1-4]\b/i : QUARTER;
+  for (const [label, d, every, from, wait] of [
+    ["SH4 mh4.3 Check-in", passed(/SH4 mh4\.3\b/i), 31, signed, "no signing date in this run"],
+    ["TU True-up", passed(/^TU\b/i), 31, merged, "no merged PR in this run"],
+    ["SH4 Quarter pass", passed(quarterRow), 92, software ? closed : signed, software ? "waits on SH1 mh4.4 closing" : "no signing date in this run"],
+  ]) {
+    const word = every === 31 ? "month" : "quarter", name = label.split(" ").slice(0, 2).join(" ");
+    if (left) row("INFO", label, `access closed ${left} (SH4 mh1.4): nothing recurring`);
+    else if (d && days(d) > every) { row("DUE", label, `last ${d} (${days(d)} days), runs every ${word}`); due.push(label.startsWith("TU") ? "TU" : name); }
+    else if (d) row("INFO", label, `last ${d} (${days(d)} days)`);
+    else if (from && days(from) > every) { row("DUE", label, `never run, and one is due every ${word} from ${from} (${days(from)} days)`); due.push(label.startsWith("TU") ? "TU" : name); }
+    else row("INFO", label, from ? `none yet, first due ${every} days after ${from}` : wait);
+  }
+  // The SH1 sweeps run at a build's close and in the quarter pass, so only their last date is shown.
+  for (const [label, re] of [["SH1 mh4.1 Speed sweep", /(SH1 )?mh4\.1 (Code|Speed)/i], ["SH1 mh4.2 Security sweep", /(SH1 )?mh4\.2 Security/i]]) {
     const d = last(re);
-    if (d && every && days(d) > every) { row("DUE", label, `last ${d} (${days(d)} days), its Runs in line: every ${every === 31 ? "month" : "quarter"}`); due.push(label.split(" ").slice(0, 2).join(" ")); }
-    else row("INFO", label, d ? `last ${d} (${days(d)} days)` : "no date in this run");
+    row("INFO", label, d ? `last ${d} (${days(d)} days)` : "no date in this run");
   }
   const curText = one ? clean(one).slice(0, 80) : per.length ? per.map(([h, c]) => `${clean(h)}: ${clean(c).slice(0, 40)}`).join("; ") : "read run.md § Mode";
   next = `the run's current step (${curText})${due.length ? `, with ${due.join(" and ")} due beside it` : ""}`;
@@ -148,8 +177,9 @@ if (found.length) {
   row("INFO", "run.md", "this is the firm's own repo: its runs sit in docs/clients/<slug>/ and docs/sh/runs/");
   next = "pass --run <path to run.md> for the run to read";
 } else {
-  // No run.md anywhere for this client. A signed contract means UH0.8 Resume; a repo with history
-  // but no contract is a question (a legacy codebase can belong to a new prospect).
+  // No run.md anywhere for this client. A signed contract means UH0.8 Resume; with none, the owner's
+  // dated line on rate and term does, for SH4 only. A repo with history but no contract is a question
+  // (a legacy codebase can belong to a new prospect).
   const commits = top ? Number(git("rev-list", "--count", "HEAD") || 0) : 0;
   const files = ls(base).concat(ls(join(base, "docs")).map((f) => `docs/${f}`));
   const signed = files.filter((f) => /(\bcontract\b|contrato|\bsow\b|firmad)[^/]*\.(pdf|docx?|md|txt)$/i.test(f));
@@ -157,8 +187,8 @@ if (found.length) {
   row("INFO", "signed contract", signed.length ? signed.slice(0, 4).join(", ") : "no contract file found");
   row("INFO", "history", `${commits} commits`);
   next = signed.length ? `UH0.8 Resume if ${signed[0]} is the signed contract and no run exists${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"} (else ask: is this a signed client?)`
-    : commits >= 50 ? `ask: is this a signed client with no run file${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"}? yes: UH0.8 Resume with the contract; no: UH0.0 The profile`
-    : "UH0.0 The profile (a new client)";
+    : commits >= 50 ? `ask: is this a signed client with no run file${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"}? yes: UH0.8 Resume with the contract, or with no signed contract the owner's dated line on rate and term (SH4 only); no: UH0.0 The profile`
+    : "UH0.0 The profile (a new client); a client from before the play with no signed contract: UH0.8 Resume on the owner's dated line on rate and term (SH4 only)";
 }
 
 console.log(`\nnext: ${fails ? `fix the ${fails} FAIL row(s) above, then ${next}` : next}`);

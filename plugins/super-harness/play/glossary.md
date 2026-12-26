@@ -60,7 +60,7 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
   discovery, the picked look. UH0.8 Resume stands in for the parts already met when a signed
   client has no run file.
 - **UH1 Win and build:** SH1 Build and SH2 Sales and marketing.
-- **UH2 Scale:** SH3 Team and scale and SH4 Retain and expand; SH4 closes back to UH0 for the next build.
+- **UH2 Scale:** SH3 Team and scale and SH4 Assurance; the next build starts back at UH0.
 - **SH2 Sales and marketing:** the client's own sales and marketing, in the order Sell (mh1:
   buyer, offer, scripts, deck), Market (mh2: campaign, timeline, launch, follow up), Train (mh3:
   the LMS, lessons, certification, first live leads), Learn (mh4).
@@ -68,12 +68,14 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
   contract, payment and hand-off. Runs after the SH2 mh2.2 STOP and before mh2.3 Launch.
 - **LMS:** learning management system, where a client's sellers take lessons, the quiz and the
   certification (SH2 mh3.1).
-- **SH4 Retain and expand:** support, renewals, new builds and referrals after launch.
+- **SH4 Assurance:** proof that what was built, and how, is secure, clean, by the book and complete, for every signed client ([sh4/README.md](sh4/README.md)).
+- **Quarter pass:** SH4's checks run again each quarter, in their own dated folder; a closed build stays closed.
+- **Requests:** `<run>/requests.md`, one row per thing the client asks for, read every business day ([uh/feedback-loop.md](uh/feedback-loop.md) FB8).
 - **UH0 discovery (UH0.4 to UH0.6):** the core every client gets once, plus each harness's add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).
 - **Add-on:** a harness's own discovery files, run inside UH0 discovery only when that harness is in the mode.
 - **UH0.7 Design:** the boards and the client's pick of the look ([uh/uh0.7-design.md](uh/uh0.7-design.md)).
 - **SH, a super harness:** four mini harnesses in a ring, mh1 to mh4. SH1 Build, SH2 Sales and
-  marketing, SH3 Team and scale, SH4 Retain and expand.
+  marketing, SH3 Team and scale, SH4 Assurance.
 - **mh, a mini harness:** four steps, mhN.1 to mhN.4. SH1 mh1's add-on files (mh1.1e, mh1.1f,
   mh1.1i, mh1.1l) are sub-steps of mh1.1, and mh1.2c of mh1.2, never extra steps.
 - **Price and terms:** the client's price for their own product: the model (how they charge), three rungs (Entry, Standard, Premium) each with the trade it makes, add-ons, a capped Priority, the terms, and the contract their buyers sign ([price/README.md](price/README.md)). Never the firm's price.

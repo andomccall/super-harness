@@ -2,7 +2,7 @@
 
 Serves: the long term line in `objective.md`. Clears what slows the live app and the next build, so the 12 month line
 isn't carried on dead code, drift and slow pages.
-Runs in: every mode with SH1. Entry: mh3.4 done, `live-vs-design.md` exists.
+Runs in: every mode with SH1; and again each quarter after the build closes ([SH4](../sh4/README.md) § The quarter pass). Entry: mh3.4 done, `live-vs-design.md` exists.
 Agent: writer `build` (`db` for indexes) · checker `review`
 Skills: `speed-test` · `engineering:tech-debt`
 STOP: none
@@ -31,7 +31,7 @@ STOP: none
 
 ## Output
 - `sweep.md` in the run folder: knip results and removals, drift fixed, debt list, the speed
-  table (page, LCP, INP, CLS, slowest API, before and after)
+  table (page, LCP, INP, CLS, slowest API, before and after); a quarter's goes in `<run>/sh4/quarters/YYYY-QN/`, never over this one
 
 ## Exit
 - `knip` output is attached and every finding is removed or kept with a reason
