@@ -134,6 +134,7 @@ function sh4Dates(file, run) {
 
   // Each step's passes, one entry per label in the row. A step is done when every checker it names passed
   // last, counting its earlier rows; a STOP's yes counts when no checker is left on a fail.
+  const LEFT = /^sh4 mh2\.4$/;
   // "TU open" (/trueup open) skips the source search, so it's kept apart: never the month's true-up, pass or fail.
   const OPEN_ONLY = /\bTU\W{0,2}open\b|\/trueup open\b|\btrue-?up\W{0,2}open\b(?=\W*(?:$|month\b|quarter\b|re-?run\b))/i;
   const seen = [], state = new Map(), undated = new Set();
@@ -145,14 +146,16 @@ function sh4Dates(file, run) {
     const yes = /\bSTOP\b.*\byes\b/i.test(`${step} ${at(r, "writer")}`), { period } = periodOf(step), verdicts = lastVerdicts(checker);
     if (isWait(step, at(r, "writer")) && !yes) continue;
     for (const read of labelsOf(withoutFix(step), date, harness).labels) {
-      const key = OPEN_ONLY.test(step) ? read.replace(/^tu\b/, "tu open") : read;
+      // This label was the monthly check-in before 2.33.0, and an old plugin still logs it so: kept apart from closing access.
+      const key = OPEN_ONLY.test(step) ? read.replace(/^tu\b/, "tu open") : /check-?in/i.test(step) && !/closing access/i.test(step) ? read.replace(/^sh4 mh2\.4\b/, "$& check-in") : read;
       const checkers = state.get(key) || new Map();
       state.set(key, checkers);
       for (const [name, v] of verdicts) checkers.set(name, v);
       const entry = { key, label: period ? key.slice(0, -period.length - 2) : key, period, date, step }, last = [...checkers.values()];
       seen.push(entry);
-      // A later fail reopens its own quarter or month. An untagged step stays closed once it passed.
-      if (period && last.includes("fail")) done = done.filter((e) => e.key !== key);
+      // A later fail reopens its own quarter or month, and closing access whatever its tag: a way in is back.
+      // Any other untagged step stays closed once it passed.
+      if (last.includes("fail")) done = done.filter((e) => (LEFT.test(entry.label) ? !LEFT.test(e.label) : !period || e.key !== key));
       if (isPending(checker) || last.includes("fail")) continue;
       if (verdicts.size ? last.every((v) => v === "pass") : yes || (/^the agents\b/.test(key) && at(r, "end"))) done.push({ ...entry, yes: !verdicts.size && yes });
     }
@@ -174,7 +177,7 @@ function sh4Dates(file, run) {
 
   const dates = (list, re, ok = () => true) => list.filter((e) => e.date && re.test(e.label) && ok(e)).map((e) => e.date).sort();
   const quarter = (e) => e.period.startsWith("quarter"), passed = (e) => !e.yes, noDate = (re) => [...undated].some((l) => re.test(l));
-  const MERGE = /^sh1 mh3\.[34]/, CODE = /^sh1 mh4\.1$/, SWEEP = /^sh1 mh4\.2$/, CLOSE = /^sh1 mh4\.4$/, TRUEUP = /^tu9?$/, CHECKIN = /^sh4 mh1\.5$/, LEFT = /^sh4 mh2\.4$/;
+  const MERGE = /^sh1 mh3\.[34]/, CODE = /^sh1 mh4\.1$/, SWEEP = /^sh1 mh4\.2$/, CLOSE = /^sh1 mh4\.4$/, TRUEUP = /^tu9?$/, CHECKIN = /^sh4 mh1\.5$/;
   // Delivery starts at the first SH1 mh3, SH2 mh2.3 or SH3 mh1.1 row, or with what UH0.8 found live.
   const DELIVERY = /^sh1 mh3\b|^sh2 mh(?:2\.[34]|[34]\.\d)|^sh3 mh(?:1\.[1-4]|[2-4]\.\d)/;
   const waiting = noDate(DELIVERY) ? "being delivered from a date resume.md doesn't give" : "nothing being delivered yet";
@@ -185,7 +188,7 @@ function sh4Dates(file, run) {
   // Read only while no quarter has passed, so every SH1 mh4.4 here is a build's own close.
   const closed = [...dates(done, CLOSE), ...(liveBefore ? swept : [])].sort()[0];
   // Access closed ends everything recurring, until work is delivered again after it.
-  // The name must match too: before 2.33.0 this label was the monthly check-in, and an old plugin still logs it so.
+  // The name must match too: only a row named Closing access closes it.
   const closing = dates(done, LEFT, (e) => passed(e) && /closing access/i.test(e.step)).pop(), left = closing && !dates(seen, DELIVERY, (e) => e.date > closing).length ? closing : undefined;
   // Software that was live before this run owes its first sweeps and true-up now (UH0.8h).
   const owed = liveBefore && !left, due = [];

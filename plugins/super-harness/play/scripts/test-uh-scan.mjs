@@ -62,6 +62,11 @@ const cases = {
   "a full true-up beside a failed open one": ["", [...build, [6, "TU The true-up, month 2027-06"], [5, "TU open, month 2027-06", "`critic` · r1 fail (work: x)"]], ["DUE never", "INFO last", "INFO waits on"]],
   "a full true-up that names open PRs": ["", [...build, [6, "TU The true-up, open PRs listed"]], ["DUE never", "INFO last", "INFO waits on"]],
   "an old check-in logged after the cutoff": ["", [...closed, [90, "SH4 mh2.4 Check-in"]], ["DUE never", "DUE never", "DUE never"]],
+  "a closed access whose re-run fails": ["", [...closed, [90, "SH4 mh2.4 Closing access"], [40, "SH4 mh2.4 Closing access, re-run", "`critic` · r2 fail (work: a key still works)"]], ["DUE never", "DUE never", "DUE never"]],
+  "a closed access whose quarter re-run fails": ["", [...closed, [90, "SH4 mh2.4 Closing access"], [40, "SH4 mh2.4 Closing access, quarter 2027-Q2", "`critic` · r1 fail (work: a key still works)"]], ["DUE never", "DUE never", "DUE never"]],
+  "a failed closing re-run, then its fix": ["", [...closed, [90, "SH4 mh2.4 Closing access"], [40, "SH4 mh2.4 Closing access, re-run", "`critic` · r2 fail (work: a key still works)"], [39, "Fix round 3: SH4 mh2.4 Closing access", "`critic` · r3 pass"]], [`INFO access closed ${ago(39)}`, "INFO access closed", "INFO access closed"]],
+  "a failed old check-in never reopens access": ["", [...closed, [90, "SH4 mh2.4 Closing access"], [40, "SH4 mh2.4 Check-in", "`critic` · r1 fail (work: long)"]], ["INFO access closed", "INFO access closed", "INFO access closed"]],
+  "closing access that mentions the check-in": ["", [...closed, [90, "SH4 mh2.4 Closing access and the last check-in"]], ["INFO access closed", "INFO access closed", "INFO access closed"]],
   "access closed": ["", [...build, [90, "SH4 mh2.4 Closing access"]], ["INFO access closed", "INFO access closed", "INFO access closed"]],
 };
 for (const [name, [mode, rows, want, resume, sweeps, says]] of Object.entries(cases)) {
