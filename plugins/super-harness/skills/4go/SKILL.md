@@ -22,10 +22,11 @@ Take the first that fits, and say it back in one line with what's going live. Do
 |---|---|---|
 | a super harness run, active and paused at a STOP | that STOP is approved | § At a STOP |
 | an active run, not at a STOP | keep going, no check-ins | the harness's own command (`sh1`) from its next step to its next STOP, with its epics, agents and Step log |
-| questions waiting, no active run | yes to each, as asked | § Questions |
+| a batch of questions waiting, no active run | yes to each, as asked | § Questions |
 | a change named in the message, no active run | build it and ship it | § A standalone change |
 | unfinished work from this session, no active run | finish it and ship it | § A standalone change, from its stage |
 | a bare `/4go`, and an open STOP this session never showed | nothing is approved yet | show that packet, then wait |
+| only a quick idea, a set aside question, a weekly row or a side chat offer | nothing: `/4go` never answers one | say so in one line, and ask what to take live |
 | none of these | nothing to ship | ask what to take live |
 
 A run is active only when this session ran it or was handed it (rule 49), and then it comes first. A
@@ -65,7 +66,7 @@ standalone. If it touches something that run is changing, say so in one line bef
 
 ## Questions
 
-Each question's default, or the option you recommended, is now the answer: log it with the date.
+This covers the batch in front of you, never a quick idea, a set aside question or a weekly row. Each deciding question's default, or the option you recommended, is now the answer, then its dependents on that branch only. The other branch closes as "not needed". Log each with the date.
 Still open, so ask again by number: a price, pay or task rule (rule 14: a default never settles one,
 here or at a STOP), a question with no default (rule 47), one marked `LO`, and any gate. Then go on with the work they belong to, by its own case.
 

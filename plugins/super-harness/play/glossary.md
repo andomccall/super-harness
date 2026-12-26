@@ -84,7 +84,10 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 - **Override:** a logged line that lets a STOP be skipped ([uh/overrides.md](uh/overrides.md)).
 - **Run folder:** `docs/clients/<slug>/` before signing; after signing, `run/` in the client's repo when the client has one, in any mode; with no client repo it stays in `docs/clients/<slug>/`. One exception: `<run>/sh3/` moves only when [SH3 data handling](sh3/data-handling.md) dh2 allows, else it stays in `docs/clients/<slug>/sh3/`. `run.md` and
   `objective.md` at its top.
-- **Open questions:** one place only, `run.md` § Open questions, each with a default (rule 14).
+- **Open questions:** one place only, `run.md` § Open questions, each with a topic and a default, or why it has none (rule 14). An answer moves the row to § Decisions ([questions.md](questions.md)).
+- **Set aside:** a question the work in hand can be finished without. It waits under its topic and comes back when that topic is the work, or at the weekly review.
+- **Late:** a question the epic needed that turned up after its batch went out. It's counted, to show how well the questions were worked first.
+- **Side chat:** a separate chat session for a concept that needs more than a short answer and isn't the work in hand. It changes nothing, and ends in one line: a decision, a weekly row, or dropped ([questions.md](questions.md) § Side chat).
 - **Objective:** the short term and long term lines every step serves ([uh/uh0.2-objective.md](uh/uh0.2-objective.md)).
 - **Phase bar:** Prospect, Proposal sent, Contract sent, Contract signed, Payment received.
 - **Three docs:** the canvas, the prototype, live vs design.
@@ -100,4 +103,6 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
 - Ship stage: where a change stands, 0 to 4, reported as N/4. 0 Discovery, scope, design (before code; ends in a proposal); 1 Branch (local, committed or not); 2 Push (on GitHub, a side branch); 3 Merge (the PR lands in main; Vercel builds Production); 4 Deploy (the Production build live on the project's own domain, read from its Vercel config).
 - `LO` (leave open), as an answer to a rule 48 question: not answered now and not dropped. It stays in `run.md` § Open questions marked LO, and the epic can't close until it's answered or `DQ`'d.
 - `DQ` (delete question): drop the question, logged with the date; the agent builds without it.
-- `Ngo` (`4go`, `go4`): take the work to ship stage N with no check-in per stage; `4go` includes the PR, the merge and the confirmed Production build. STOPs and gates still hold. `/4go` is the command (the `4go` skill): in a session that's on a run it carries that run on; otherwise, a small change from idea to live without running SH1; at a STOP, that STOP approved, so after SH1 mh2.4 it runs SH1 mh3; after questions, yes to each as asked; `/4go all`, everything in flight in this session. The other numbers are words, not commands.
+- `weekly`: answer this at the weekly review, not now. No answer to a quick idea means the same.
+- `weekly review`: show every weekly and set aside row in this repo as one list, by topic. Each gets an answer, another week, or `DQ` ([questions.md](questions.md) § Weekly).
+- `Ngo` (`4go`, `go4`): take the work to ship stage N with no check-in per stage; `4go` includes the PR, the merge and the confirmed Production build. STOPs and gates still hold. `/4go` is the command (the `4go` skill): in a session that's on a run it carries that run on; otherwise, a small change from idea to live without running SH1; at a STOP, that STOP approved, so after SH1 mh2.4 it runs SH1 mh3; after a batch of questions, yes to each as asked, never to a quick idea, a set aside question or a weekly row; `/4go all`, everything in flight in this session. The other numbers are words, not commands.

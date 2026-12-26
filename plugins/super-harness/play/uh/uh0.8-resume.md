@@ -55,8 +55,8 @@ A closed list. A step not named here is met only by its own Output file at a com
   only the STOP it answered; a builder's summary of a call meets none. Never write an override
   line ([rule 35](../rules.md)).
 - UH0.8f Write a client STOP the build has made moot (a look pick or a freeze on an app already
-  live) to `run.md` § Open questions with a default, batched to the firm owner, who decides
-  whether to override it ([overrides.md](overrides.md)). It stays owed until they do.
+  live) to `run.md` § Open questions as an `open` row ([questions.md](../questions.md) § Tables) with a
+  default, batched to the firm owner, who decides whether to override it ([overrides.md](overrides.md)). It stays owed until they do.
 - UH0.8g Copy the objective into `objective.md` only when UH0.2's row is met.
 - UH0.8h Write `resume.md` § Due: each recurring step its own Runs in line makes due today, with
   its last date and that line. Where its Entry isn't met, write its Entry step as owed instead
@@ -86,7 +86,7 @@ A closed list. A step not named here is met only by its own Output file at a com
 - every met row has its evidence pasted in § Evidence, and the evidence supports it
 - every past row names the table line that makes it past
 - no STOP met on a yes to another question or on a builder's summary; no override line written
-- every moot client STOP is in § Open questions with a default
+- every moot client STOP is an `open` row in § Open questions with a default
 - `objective.md` exists only when UH0.2 is met; otherwise UH0.2 is a current step
 - every harness in the mode has its current step, with its prefix
 - live software has an SH1 mh3.3 and an SH1 mh3.4 row in § Steps, whatever the mode

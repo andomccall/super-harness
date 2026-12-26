@@ -19,8 +19,9 @@ STOP: the client owner confirms the baseline is true
   alone ([omi.md](omi.md), omi4).
 - SH3 mh1.4c Write what the gap says in one paragraph: what's in place, what's missing, the
   fastest items to close.
-- SH3 mh1.4d Write the STOP packet: what was built against the play, drift and skips, every
-  open question in `run.md` § Open questions in one batch with a default, and the one decision.
+- SH3 mh1.4d Write the STOP packet: what was built against the play, drift and skips, the
+  open questions this STOP needs from `run.md` § Open questions in one batch, each with a default or
+  why it has none, and the one decision.
   The packet reaches the owner only on your send.
 - SH3 mh1.4e Render the recap ([stop recap](../uh/stop-recap.md)).
 - SH3 mh1.4f On the owner's answers, fold each into its map with "<owner>, <date>", re-score,
@@ -34,6 +35,6 @@ STOP: the client owner confirms the baseline is true
 ## Exit
 - `ledger` rejects per [omi.md](omi.md), and any score that changed after the answers without
   a re-count
-- `critic` rejects an item scored met with no evidence, a packet with an open question and no
-  default, and a recap that doesn't match the packet
+- `critic` rejects an item scored met with no evidence, a packet missing an open question this
+  STOP needs, or giving one no default and no reason, and a recap that doesn't match the packet
 - the owner's yes, in chat, dated in the packet; no override line, no skip

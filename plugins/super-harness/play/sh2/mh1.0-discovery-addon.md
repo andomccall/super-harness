@@ -26,7 +26,7 @@ STOP: none
 - mh1.0g Write the system of record for leads: the tool the client manages leads in today, its owner and login holder, or "none" (as [UH0.4b](../uh/uh0.4-starting-point.md) counts it).
 - mh1.0h Write the offer inputs the core lacks: past results, and the count `objective.md` is measured in, with how the client counts it today.
 - mh1.0i Mark any count without a source `[baseline needed]` with a named owner.
-- mh1.0j Add every open item to `run.md` § Open questions as `[CLIENT: ...]` or `[FIRM: ...]`.
+- mh1.0j Add every open item to `run.md` § Open questions ([questions.md](../questions.md) § Tables), its Who column `client` or `owner`.
 
 ## Output
 - `docs/clients/<slug>/sh2/discovery-addon.md` (buyer inputs, audience inputs, past deals,

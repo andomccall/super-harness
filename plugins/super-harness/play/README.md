@@ -36,6 +36,7 @@ combination, declared at UH0.3; SH4 runs once something is live or being deliver
 |---|---|
 | [rules.md](rules.md) | the agent rules, numbered |
 | [gates.md](gates.md) | every STOP and gate, and whose yes |
+| [questions.md](questions.md) | how questions are asked, kept and brought back: talk or instruction, the batch, § Open questions and § Decisions, the weekly review, the side chat |
 | [lanes.md](lanes.md) | Pilot push and Full ring |
 | [templates/contract.md](templates/contract.md) | the one contract for any mix |
 | [templates/customer-terms.md](templates/customer-terms.md) | the contract the client's buyers sign, by price model |

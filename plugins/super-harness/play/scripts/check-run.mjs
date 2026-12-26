@@ -15,6 +15,9 @@
 // last lines total agent time, time waiting on a person (STOP rows) and wall clock. --json prints
 // the totals and timed rows for analytics instead. A row dated from 2027-01-01 also gives each verdict
 // its round, each fail its reason and a Lesson that isn't blank (rule 38f). Read only.
+// It also reads § Open questions and § Decisions (questions.md § Tables): a blank cell, a topic that isn't on the
+// business map, "this build" or "other: <name>", and an If or Replaces that points at no row are misses. It counts the
+// rows late, set aside and weekly. --questions runs only this part, on a STATUS.md too. A run without the tables prints "old list" and passes.
 // agent-scores.mjs imports the functions marked export, so a Step log is read one way; the check runs only as a command.
 import { readFileSync, readdirSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -179,6 +182,46 @@ export const lastVerdicts = (checker) => {
   if (!out.size && words(t).length) set("", t);
   return out;
 };
+// The rows of a question table under a heading, by column name, or null when the section has no such table (an old list).
+const tableIn = (text, name, needs) => {
+  let head = null, rows = null;
+  for (const line of (text.split(new RegExp(`^## ${name}\\b.*$`, "m"))[1] || "").split(/^## /m)[0].split("\n")) {
+    if (!line.trim().startsWith("|")) { head = null; continue; }
+    const cells = cellsOf(line.trim());
+    if (!head) { head = cells.map((c) => c.toLowerCase()); if (needs.every((n) => head.includes(n))) rows ||= []; else head = [""]; continue; }
+    if (head[0] === "" || cells.every((c) => !c || /^:?-+:?$/.test(c))) continue;
+    rows.push(Object.fromEntries(head.map((h, i) => [h.split(" ")[0], cells[i] || ""])));
+  }
+  return rows;
+};
+// § Open questions and § Decisions, checked: { misses, counts }, or counts null when neither table is there.
+export const questionsIn = (text, map) => {
+  const open = tableIn(text, "Open questions", ["raised", "topic", "question"]), decided = tableIn(text, "Decisions", ["topic", "decided", "from"]), misses = [];
+  if (!open && !decided) return { misses, counts: null };
+  const plain = (c) => (c || "").replace(/[`*]/g, "").trim(), blank = (c) => !/[\p{L}\p{N}]/u.test(plain(c)); // a lone dash is blank
+  const id = (c) => plain(c).toLowerCase().replace(/^[qd](?=\d)/, ""), state = (r) => plain(r.state).toLowerCase().replace("-", " ");
+  const nodes = [...map.matchAll(/^\| \d+ \| ([^|]+) \|/gm)].map((m) => m[1].trim().toLowerCase());
+  const topic = (at, r) => {
+    if (blank(r.topic)) misses.push(`${at}: Topic is blank (rule 14)`);
+    else if (!["this build", ...nodes].includes(plain(r.topic).toLowerCase()) && !/^other:\s*\S/i.test(plain(r.topic))) misses.push(`${at}: topic "${plain(r.topic)}" isn't on the business map, "this build" or "other: <name>" (rule 14)`);
+  };
+  // From names the question a decision answered: "Q7", or "Q7, late".
+  const from = (decided || []).map((r) => plain(r.from).toLowerCase().split(/[,;]/).map((x) => x.trim()));
+  const known = new Set([...(open || []).map((r) => id(r["#"])), ...from.flat().map(id)]), made = new Set((decided || []).map((r) => id(r["#"])));
+  for (const r of open || []) {
+    const at = `question ${plain(r["#"]) || "with no #"}`;
+    for (const c of ["Raised", "Who", "State", ...(state(r).startsWith("weekly") ? [] : ["Today", "Default"])]) if (blank(r[c.toLowerCase()])) misses.push(`${at}: ${c} is blank (questions.md § Tables)`);
+    topic(at, r);
+    if (!blank(r.if) && !/^none\b/i.test(plain(r.if))) { const parent = id(plain(r.if).split("=")[0]); if (!known.has(parent) || parent === id(r["#"])) misses.push(`${at}: If "${plain(r.if)}" points at no question in either table`); }
+  }
+  for (const r of decided || []) {
+    const at = `decision ${plain(r["#"]) || "with no #"}`;
+    topic(at, r);
+    if (!blank(r.replaces) && !/^none\b/i.test(plain(r.replaces))) for (const old of plain(r.replaces).split(/[,;]|\band\b/)) if (old.trim() && (!made.has(id(old)) || id(old) === id(r["#"]))) misses.push(`${at}: Replaces "${old.trim()}" points at no decision`);
+  }
+  const count = (word) => (open || []).filter((r) => new RegExp(`^${word}\\b`).test(state(r))).length;
+  return { misses, counts: { late: count("late") + from.filter((f) => f.includes("late")).length, setAside: count("set aside"), weekly: count("weekly") } };
+};
 const formOf = (checker, lesson, at) => {
   const out = [], parts = partsOf(checker), told = new Set(), numbers = numberedIn(checker);
   for (const p of parts) {
@@ -194,7 +237,14 @@ const formOf = (checker, lesson, at) => {
 function main() { // the check itself, down to the end of the file
 const json = process.argv.includes("--json");
 const runPath = process.argv.filter((a) => !a.startsWith("--"))[2];
-if (!runPath) { console.error("usage: node scripts/check-run.mjs <run.md>"); process.exit(2); }
+if (!runPath) { console.error("usage: node scripts/check-run.mjs [--questions] [--json] <run.md>"); process.exit(2); }
+const run = readFileSync(runPath, "utf8");
+const mapPath = join(SH, "business-map.md"), asked = questionsIn(run, existsSync(mapPath) ? readFileSync(mapPath, "utf8") : "");
+const tally = asked.counts ? `late: ${asked.counts.late}, set aside: ${asked.counts.setAside}, weekly: ${asked.counts.weekly}` : "old list";
+if (process.argv.includes("--questions")) {
+  console.log(json ? JSON.stringify({ run: runPath, ok: !asked.misses.length, misses: asked.misses, questions: asked.counts }, null, 2) : `${asked.misses.join("\n") || "ok"}\nquestions: ${tally}`);
+  process.exit(asked.misses.length ? 1 : 0);
+}
 const steps = new Map();
 for (const dir of ["uh", "sh1", "sh2", "sh3", "sh4"]) {
   let files = [];
@@ -226,7 +276,6 @@ const find = (key) => {
   }
 };
 
-const run = readFileSync(runPath, "utf8");
 const log = stepLog(run);
 if (!log.trim()) { console.log(`${runPath}: no § Step log (rule 38)`); process.exit(1); }
 const rows = log.split("\n").filter((l) => l.startsWith("|")).map(cellsOf);
@@ -318,7 +367,7 @@ for (const r of dataRows) {
 }
 const flagged = (o) => [...latest].some(([key, list]) => latestRow.get(key) === o.row && list.some((m) => m.endsWith(`\`${o.name}\` verdict is fail`)));
 formMiss.push(...new Set([...openFails.values()].filter((o) => o.last === "fail" && !flagged(o)).map((o) => `${o.at}: \`${o.name}\` ends on a fail with no pass after it (rule 38f)`)));
-const miss = [...latest.values()].flat().concat(timeMiss, formMiss);
+const miss = [...latest.values()].flat().concat(timeMiss, formMiss, asked.misses);
 const hm = (m) => `${Math.floor(m / 60)} h ${m % 60} m`;
 const span = (t) => [t.startMs, t.startMs + t.minutes * 60000];
 // The minutes covered by at least one row in the list (overlapping rows count once).
@@ -333,11 +382,12 @@ const gap = Math.max(0, wall - logged);
 const est = timed.filter((t) => t.estimated).length;
 if (json) {
   console.log(JSON.stringify({ run: runPath, ok: !miss.length, misses: miss, offset, timedRows: timed.length, openRows, estimatedRows: est,
-    wallMinutes: wall, busyMinutes: busy, agentMinutes: agentHours, waitingMinutes: wait, unloggedMinutes: gap,
+    wallMinutes: wall, busyMinutes: busy, agentMinutes: agentHours, waitingMinutes: wait, unloggedMinutes: gap, questions: asked.counts,
     rows: timed.map(({ startMs, ...t }) => t) }, null, 2));
 } else {
   console.log(miss.length ? miss.join("\n") : "ok");
   if (timed.length) console.log(`time: ${hm(wall)} wall clock; agents busy ${hm(busy)} and did ${hm(agentHours)} of work (parallel rows add up); ${hm(wait)} waiting on a person; ${hm(gap)} with no row; ${timed.length} timed rows${est ? `, ${est} estimated (~)` : ""}${openRows ? `, ${openRows} still open` : ""}`);
+  console.log(`questions: ${tally}`);
 }
 process.exit(miss.length ? 1 : 0);
 }

@@ -22,7 +22,7 @@ STOP: the client approves the scripts and the deck, and sets the rep comp ([rep-
 - mh1.4d Use a past customer as proof only with that customer's yes on record (the date and where it's filed).
 - mh1.4e Show the price shape as the `pricing.md` § Card, marked draft; the figures the client picks at the mh2.2 STOP go on the slide at mh2.3e.
 - mh1.4f Make the deck in the UH0.7 board the firm owner recommends; when the client picks another at this STOP, reset it into the picked look before the step closes.
-- mh1.4g Write the STOP packet: the scripts by stage (`playbook.md` and its version), the deck, the objection sheet, the UH0.7 boards, the rep comp (`rep-comp.md`: the split, the money test, the three pay scenarios, each bonus option with `compliance`'s read), the open questions from `run.md` with defaults.
+- mh1.4g Write the STOP packet: the scripts by stage (`playbook.md` and its version), the deck, the objection sheet, the UH0.7 boards, the rep comp (`rep-comp.md`: the split, the money test, the three pay scenarios, each bonus option with `compliance`'s read), the open questions this STOP needs from `run.md`, each with a default or why it has none.
 - mh1.4h Bring the UH0.7 boards to this STOP and record the pick per UH0.7k to UH0.7m ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
 - mh1.4i Render the 60 second audio recap with the `recap` skill ([../uh/stop-recap.md](../uh/stop-recap.md)). Hand the packet and audio to the firm owner; they reach the client only on their send.
 - mh1.4j Record the client's answer and the date in the packet.

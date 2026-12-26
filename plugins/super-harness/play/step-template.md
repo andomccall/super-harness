@@ -76,8 +76,8 @@ Templates: optional: each template the step fills that its body doesn't link
 ## The run folder (outputs land here)
 
 `docs/clients/<slug>/` before signing, then where the [glossary](glossary.md)'s Run folder line puts it. One `run.md` at its top: the mode (which
-SHs), the current step per SH, § Open questions (the only place for them, rule 14), the
-link to `objective.md`, and § Step log (rule 38), one row per step run:
+SHs), the current step per SH, § Open questions (the only place for them, rule 14) and § Decisions (what each answer settled), both
+in the shape of [questions.md](questions.md) § Tables, the link to `objective.md`, and § Step log (rule 38), one row per step run:
 
 | Date | Start (-05:00) | End (-05:00) | Step | Writer | Skills called | Checker · verdict | Lesson | Output |
 |---|---|---|---|---|---|---|---|---|
