@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, isName, isWait, labelsOf, numberedIn, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
+import { FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, isName, isWait, labelsOf, numberedIn, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const UNKNOWN = "[unknown]", MAIN = "main session", VISUAL = "visual check";
@@ -59,7 +59,7 @@ const chargedTo = (cell) => {
 };
 
 // ---- Which step it is
-const FIX = /\bfix round\b|\bfix pass\b|\blast fixes\b|\bcontinued\b|\bre-check\b|\bsame,/i;
+const FIX = new RegExp(`\\b${FIX_WORDS}`, "i");
 
 // ---- What a checker said
 // The text with parentheses dropped, except "(round 2 ...)", kept as a mark. `at` maps each character back to the cell.

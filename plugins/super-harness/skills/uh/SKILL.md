@@ -76,7 +76,7 @@ From the step's registry row:
 - The named writer agent writes the Output, line by line through the Do section. A session
   writes only where the step's Agent line names one, or, once the person types `/harness-off`, under the rule 38 flex (a Pilot push, or
   the firm's own run with no client and no build price), and its row says so. A session that writes a step writes the Exit check block too.
-- The named checkers get the writer's Exit check block and check every Exit line. Ask each for a reason with any fail: work, logging, or handoff from the agent whose output didn't fit (rule 38f). A fail goes back to the writer, then a
+- The named checkers get the writer's Exit check block and check every Exit line. Ask each for a reason with any fail: work, logging, or handoff from the agent whose output didn't fit, written exactly as `play/step-template.md` § The run folder gives it (rule 38f). A fail goes back to the writer, then a
   re-check. A fix with no re-check is not a pass. Where `design` writes, a session that isn't the writer
   runs the visual check and measures again itself (rule 40).
 - At a STOP, write the STOP packet and the recap (`recap` skill) and hand it to the person who

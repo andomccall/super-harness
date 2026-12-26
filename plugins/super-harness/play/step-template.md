@@ -105,7 +105,9 @@ for the same step carries on the count. Every fail opens with its reason, which 
 `work` (the output was wrong or short), `logging` (only the row, a link or a filed copy was missing)
 or `handoff from design` (what that agent handed over didn't fit). Lesson is never blank: an id from
 [lessons.md](lessons.md), a run id with its words (`L-r3 (...)`), or `none`; a fail for `work` or
-`handoff` needs an id. A run started before then with no Lesson column adds it at its next row and
+`handoff` needs an id. Write it exactly: `(work: ...)`, `(logging: ...)`, `(handoff from <agent>: ...)`, or
+`(work, handoff from design: ...)`. Nothing else counts. A checker named outside parentheses needs a
+numbered verdict. A later row keeps the step's own words. A run started before then with no Lesson column adds it at its next row and
 leaves its old cells blank. `play/scripts/agent-scores.mjs` scores each agent's instructions from these cells.
 
 A row whose Writer or Skills differ from the step file says why in the Output cell (a tool the

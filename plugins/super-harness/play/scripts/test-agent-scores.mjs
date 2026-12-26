@@ -132,6 +132,8 @@ same("a lesson dated after the row", scores(early).repeats.map((r) => r.text), [
 same("the same, with the firm's list", scores(early, "--lessons", firm).repeats.map((r) => r.text), ["the firm's own words (firm.md)", "[unknown]"]);
 same("a repeat on the lesson's own date", scores(log("own date", [row("UH0.2", "`scout`", PASS, "L-009", "2026-12-05"), row("UH0.3", "`scout`", PASS, "L-009", "2026-12-05"), row("UH0.4", "`scout`", PASS, "L-008", "2026-12-05"), row("UH0.5", "`scout`", PASS, "L-010", "2026-12-06")])).repeats.map((r) => `${r.id} ${r.labels[0]}`), ["L-009 uh0.3", "L-010 uh0.5"]);
 
+same("a handoff from the main session, scored", scores(log("from main", [row("UH0.2", "`scout`", "`critic` · r1 fail (handoff from main session: no list), r2 pass", "L-r1 (x)")])).handoffs, { fails: 1, handoffs: 1, lines: [{ line: "main session -> scout", count: 1 }] });
+
 // Rows that can't be read are listed, and the rows after them still count.
 const odd = log("odd", [row("UH0.2", "`scout`", "`critic` · r1 fail (work: a \\| b), r2 pass", "L-r1 (x)"), "| 2027-02-01 | 10:00 | 11:00 | UH0.3 | `scout` | `critic` · r1 pass | a | b | none |", row("UH0.4", "`scout`", PASS, "none", "soon"), row("UH0.5", "`scout`", PASS, "none", "", "11:00", "12:00"), row("UH0.6", "`scout`", PASS, "none", D, "12:00", "12:30")]);
 for (const args of [[], ["--since", D]]) {
@@ -172,6 +174,7 @@ const FORM = [
   ["the visual check's two skills", "rule 40 visual check by the main session: `design:accessibility-review` and `design:design-critique` · r1 pass", "none"],
   ["a reason that only starts like one", "`critic` · r1 fail (work was thin), r2 pass", "L-r1 (x)", "r1 fail has no reason"],
   ["an open fail", "`critic` · r1 pass; `ledger` · r1 fail (work: thin)", "L-r1 (x)", "", "ends on a fail"],
+  ["a handoff from the main session", "`critic` · r1 fail (handoff from main session: no list), r2 pass", "L-r1 (x)"],
   ["a handoff fail with no id", "`critic` · r1 fail (handoff from scout: no list), r2 pass", "none", "has no lesson id"],
 ];
 const check = (date, checker, lesson) => {
@@ -191,6 +194,10 @@ if (!open.some((m) => m.includes("verdict is fail"))) bad(`an open r2 fail reads
 const later = join(tmp, "later.md");
 writeFileSync(later, `## Step log\n\n| Date | Start (-05:00) | End (-05:00) | Step | Writer | Skills called | Checker · verdict | Lesson |\n|---|---|---|---|---|---|---|---|\n${[["Tidy", "`critic` · r1 fail (work: x)"], ["Tidy, fix round 2", "`critic` · r2 pass"], ["SH1 mh3.1, E1 one", "`review` · r1 fail (work: x)"], ["SH1 mh3.1, E2 two", "`review` · r1 pass"], ["Sort", "`critic` · r1 fail (work: x)"], ["Sort (re-run)", "`critic` · pending"]].map(([s, v]) => `| 2027-01-02 | 09:00 | 09:30 | ${s} | \`scout\` | none | ${v} | L-r1 (x) |`).join("\n")}\n`);
 same("an open fail across rows", JSON.parse(node("check-run.mjs", "--json", later).stdout).misses.filter((m) => m.includes("ends on a fail")).map((m) => m.split(":")[0]), ["2027-01-02 SH1 mh3.1, E1 one", "2027-01-02 Sort"]);
+const again = (...pairs) => { writeFileSync(later, `## Step log\n\n| Date | Start (-05:00) | End (-05:00) | Step | Writer | Skills called | Checker · verdict | Lesson |\n|---|---|---|---|---|---|---|---|\n${pairs.map((s, i) => `| 2027-01-02 | 09:00 | 09:30 | ${s} | \`scout\` | none | \`critic\` · ${i ? "r2 pass" : "r1 fail (work: x)"} | L-r1 (x) |`).join("\n")}\n`);
+  return JSON.parse(node("check-run.mjs", "--json", later).stdout).misses.filter((m) => m.includes("ends on a fail")).length; };
+for (const [first, second, left] of [["Tidy the list", "Fix round 2: Tidy the list", 0], ["Tidy", "Tidy, last fixes", 0], ["Tidy", "Tidy (continued)", 0], ["Tidy the list", "Fix round 2: Tidy the lists page", 1],
+  ["Tidy", "Tidy the list, last fixes", 1], ["Tidy the re-check list", "Tidy the re-check form", 1]]) same(`"${second}" after a fail on "${first}"`, again(first, second), left);
 const quiet = check("2027-01-01", "`critic` · r1 fail (work: a `ledger` fail), r2 pass (one fail noted)", "L-r1 (x)");
 if (quiet.some((m) => /verdict/.test(m))) bad(`words in a reason changed the verdict: ${JSON.stringify(quiet)}`);
 

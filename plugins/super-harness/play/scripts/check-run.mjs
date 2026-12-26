@@ -115,7 +115,7 @@ export const NAME = /(?<![\w:/-])`?(critic|review|ledger|compliance)\b`?(?![-\w]
 // The reasons a fail opens with, read from the text right after the verdict: "(work, handoff from design: ...)".
 export const reasonsAfter = (text) => {
   const open = text.match(/^\s*/)[0].length, end = text[open] === "(" ? closing(text, open) : -1;
-  return end < 0 ? [] : text.slice(open + 1, end).split(":")[0].split(",").map((r) => r.replace(/`/g, "").trim().toLowerCase()).filter((r) => /^(?:work|logging|handoff from [a-z][a-z-]*)$/.test(r));
+  return end < 0 ? [] : text.slice(open + 1, end).split(":")[0].split(",").map((r) => r.replace(/`/g, "").trim().toLowerCase().replace(/^handoff from the main session$/, "handoff from main session")).filter((r) => /^(?:work|logging|handoff from (?:main session|[a-z][a-z-]*))$/.test(r));
 };
 // Every numbered verdict in a raw Checker cell, outside parentheses, with its reasons.
 export const numberedIn = (raw) => {
@@ -125,6 +125,13 @@ export const numberedIn = (raw) => {
     return { index: m.index, end, text: m[0], round: +m[1], verdict, reasons: verdict === "fail" ? reasonsAfter(raw.slice(end)) : [] };
   });
 };
+// The words that mark a row as more work on an earlier step. One list, for both scripts.
+export const FIX_WORDS = "(?:fix round\\b|fix pass\\b|last fixes\\b|continued\\b|re-check\\b|same,)";
+// A Step cell without them, at either end only: "Tidy the re-check list" is its own step.
+const AGAIN = `(?:${FIX_WORDS}|re-?run\\b)`;
+const FIX_FIRST = new RegExp(`^\\s*${AGAIN}\\s*\\d*(?:\\s*[:,;]\\s*|\\s+(?:of|on|to|for)\\s+|(?<=,)\\s*)(?=\\S)`, "i");
+const FIX_LAST = new RegExp(`(?<=\\S)(?:\\s*[,;:(]\\s*${AGAIN}.*|\\s+${AGAIN}\\s*\\d*\\s*)$`, "i");
+const withoutFix = (step) => step.replace(FIX_FIRST, "").replace(FIX_LAST, "");
 const isPending = (checker) => /\bpending\b/i.test(bare(checker));
 // What each checker a cell names says for itself: { name, text }. A bare name counts only when a verdict
 // follows it; names in a list share what follows. The text runs to the next name or to "main session".
@@ -249,8 +256,8 @@ for (const r of dataRows) {
   // An old id in "(with ...)" with no step file is skipped rather than flagged.
   const { text, withIds } = ownStep(cell("step"));
   // A checker's last numbered verdict on each step, so a fail with no pass after it shows on a row with
-  // no step number too. "A step, fix round 2" carries on "A step".
-  const { labels } = labelsOf(cell("step").replace(/[,;(\s]*\b(?:fix (?:round|pass)|continued|re-check|re-?run)\b.*$/i, "") || cell("step"), cell("date"), harness);
+  // no step number too. "A step, fix round 2" and "Fix round 2: A step" carry on "A step".
+  const { labels } = labelsOf(withoutFix(cell("step")), cell("date"), harness);
   if (isNew) for (const p of partsOf(cell("checker"))) {
     const last = [...p.text.matchAll(/\br\d+ (pass|fail)\b/gi)].at(-1)?.[1].toLowerCase();
     if (last) for (const l of labels) openFails.set(`${l}|${p.name}`, { last, name: p.name, row: r, at: `${r[0]} ${cell("step")}` });
