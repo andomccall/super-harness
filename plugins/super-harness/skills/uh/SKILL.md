@@ -25,9 +25,9 @@ step up in the registry, then read its file for the sub-step's own line before s
 
 ## uhgo: scan, then run only what's due
 
-When someone types `uhgo`, read and follow
-`${CLAUDE_PLUGIN_ROOT}/skills/uh/references/uhgo.md`: it scans the machine and the repo with `uh-scan.mjs`,
-fixes what it can, then runs every step that's due. STOPs and gates still hold.
+Scan this machine and the client's repo first, on any machine:
+`node ${CLAUDE_PLUGIN_ROOT}/play/scripts/uh-scan.mjs <client repo>`. Then follow
+`${CLAUDE_PLUGIN_ROOT}/skills/uh/references/uhgo.md`: fix what it can, then run every step that's due. STOPs and gates still hold.
 
 ## 1. Find the step
 

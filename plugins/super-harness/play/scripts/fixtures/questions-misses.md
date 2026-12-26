@@ -16,6 +16,14 @@ Checked by `node scripts/test-questions.mjs`, with what's expected written there
 | 8 | 2027-01-04 | owner | other: | | Other, with no name | none | yes | open |
 | 9a | 2027-01-04 | owner | Delivery | 9=A | A parent in neither table | none | yes | open |
 | 10 | | owner | Delivery | | A weekly row still needs its date | | | weekly |
+| 11 | 2027-01-04 | owner | Delivery | | A state misspelled | none | yes | set asied |
+| 12 | 2027-01-04 | owner | Delivery | | A state that isn't one | none | yes | parked |
+| 13 | 2027-01-04 | owner | Delivery | | Two states | none | yes | open, late |
+| 14 | 2027-01-04 | owner | Delivery | | Bikes | scooters, the pipe not escaped | none | yes | late |
+
+| 15 | 2027-01-04 | owner | Delivery | | A blank line above, and no reason | none | none: | set aside |
+| 15 | 2027-01-04 | owner | Delivery | | A number used twice | none | yes | open |
+| 16 | 2027-01-04 | owner | Delivery | | | none | yes | open |
 
 ## Decisions
 
@@ -23,6 +31,8 @@ Checked by `node scripts/test-questions.mjs`, with what's expected written there
 |---|---|---|---|---|---|---|
 | D1 | 2027-01-04 | Bikes | A topic that isn't on the map | Q20 | nothing | none |
 | D2 | 2027-01-05 | Delivery | Replaces a row that isn't there | Q21, late | nothing | D9 |
+| D3 | 2027-01-05 | Delivery | | Q22 | nothing | none |
+| D4 | 2027-01-05 | Delivery | No From | | nothing | none |
 
 ## Step log
 

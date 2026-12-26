@@ -7,8 +7,8 @@
 - A quick idea, one a day at most, can be answered or left for the weekly list. Type `weekly review` to see every weekly and set aside question in one list. `/4go` never answers any of them.
 - A side chat: a separate session for a concept that needs more than a short answer. It's offered, never opened unasked, changes nothing, and ends in one line to take back.
 - `run.md` gets § Decisions beside § Open questions: what was decided, what it changed, and what it replaced. Nothing is erased. A run from before this moves its open rows over at its next batch.
-- `check-run.mjs` flags a blank cell, an unknown topic and a broken link in those two tables, and counts the late, set aside and weekly rows. `--questions` runs only that, on a `STATUS.md` too. A run without the tables prints "old list" and passes as before.
-- `uh-scan.mjs`: `/trueup open`, logged as `TU open`, no longer counts as the month's true-up, since it searches no source. Closing access reopens when a later re-run fails.
+- `check-run.mjs` flags a missing column, a row that doesn't fit its header, a number used twice, a blank cell, an unknown topic or state, and a broken link in those two tables, and counts the late, set aside and weekly rows. `--questions` runs only that, on a `STATUS.md` too. A run without the tables prints "old list" and passes as before.
+- `uh-scan.mjs`: `/trueup open`, logged as `TU open`, and a run of some lanes, logged as `TU only <lanes>`, no longer count as the month's true-up. Closing access reopens when a later re-run fails.
 - The `trueup` and `uh` skills are under 100 lines, with the detail in a reference file each.
 
 ## 2.33.0

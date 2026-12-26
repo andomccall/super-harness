@@ -1,7 +1,6 @@
 # uhgo: scan, then run only what's due
 
-Scan this machine and the client's repo first, on any machine:
-`node ${CLAUDE_PLUGIN_ROOT}/play/scripts/uh-scan.mjs <client repo>`.
+Run the scan first, on any machine: the command is in the `uh` skill, § uhgo.
 
 Fix each FAIL row it can: install or update the plugin, move a stale copy to `~/.claude/spares/`
 (never delete it), pull. Name the rest as blocks (a login, the owner's identity); never change

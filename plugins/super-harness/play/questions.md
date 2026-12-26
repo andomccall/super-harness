@@ -67,7 +67,7 @@ Both sit in the run's `run.md`. Work with no run folder uses the same tables in 
 | `weekly` | a quick idea, a talked-through idea, or a concept out in a side chat | the owner, at the weekly review or by answering sooner | no |
 | `LO` | the person said leave open | the person only, by an answer or `DQ` | yes, its close |
 
-`node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs --questions <file>` flags a blank cell, an unknown topic and a broken link, and counts the rows that are late, set aside and weekly.
+`play/scripts/check-run.mjs --questions <file>`, in the plugin, flags a missing column, a row that doesn't fit its header, a number used twice, a blank cell, `none` with no reason, an unknown topic or state, and a broken link, and counts the rows that are late, set aside and weekly.
 
 A run from before these tables: its still-open rows move in at its next batch, each with a topic, and the old list stays below as "Old list". Old answers aren't copied. One gets a § Decisions row only when a new decision replaces it.
 

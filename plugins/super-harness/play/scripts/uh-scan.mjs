@@ -135,8 +135,8 @@ function sh4Dates(file, run) {
   // Each step's passes, one entry per label in the row. A step is done when every checker it names passed
   // last, counting its earlier rows; a STOP's yes counts when no checker is left on a fail.
   const LEFT = /^sh4 mh2\.4$/;
-  // "TU open" (/trueup open) skips the source search, so it's kept apart: never the month's true-up, pass or fail.
-  const OPEN_ONLY = /\bTU\W{0,2}open\b|\/trueup open\b|\btrue-?up\W{0,2}open\b(?=\W*(?:$|month\b|quarter\b|re-?run\b))/i;
+  // "TU open" searched no source and "TU only mail" just some, so they're kept apart: never the month's true-up, pass or fail.
+  const OPEN_ONLY = /\bTU\d*[a-z]?\W{0,2}(?:open|only)\b|\/trueup (?:open|mail|calls|design|record|code)\b|\btrue-?up\W{0,2}(?:only\b|open\b(?=\W*(?:$|month\b|quarter\b|re-?run\b)))/i;
   const seen = [], state = new Map(), undated = new Set();
   let done = [];
   const [head = [], ...rows] = table(stepLog(run)), at = (r, name) => r[head.findIndex((h) => h.toLowerCase().startsWith(name))] || "";
@@ -147,7 +147,7 @@ function sh4Dates(file, run) {
     if (isWait(step, at(r, "writer")) && !yes) continue;
     for (const read of labelsOf(withoutFix(step), date, harness).labels) {
       // This label was the monthly check-in before 2.33.0, and an old plugin still logs it so: kept apart from closing access.
-      const key = OPEN_ONLY.test(step) ? read.replace(/^tu\b/, "tu open") : /check-?in/i.test(step) && !/closing access/i.test(step) ? read.replace(/^sh4 mh2\.4\b/, "$& check-in") : read;
+      const key = OPEN_ONLY.test(step) ? read.replace(/^tu/, "part tu") : /check-?in/i.test(step) && !/closing access/i.test(step) ? read.replace(/^sh4 mh2\.4\b/, "$& check-in") : read;
       const checkers = state.get(key) || new Map();
       state.set(key, checkers);
       for (const [name, v] of verdicts) checkers.set(name, v);
