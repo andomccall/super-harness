@@ -280,7 +280,7 @@ aside, ts1).
   sessions there.
 
 ## The security check
-At mini7, and again at every SH1 mh4.2 (mh4.2k4). Read only: each fix is a gate, handed over as the
+At mini7, again at every SH1 mh4.2 (mh4.2k4), and each quarter on the operator's own machines ([SH4](../sh4/README.md) mh2.3). Read only: each fix is a gate, handed over as the
 exact click. CIS numbers read as in [mh4.2](../sh1/mh4.2-security-sweep.md); a finding gets an owner and a date.
 - ms1 Who can reach it: no port is forwarded on the router (mini1a4), every sharing switch nobody uses is off, the firewall is on
   (`/usr/libexec/ApplicationFirewall/socketfilterfw --getglobalstate`), and the Tailscale account has two-step sign-in. (CIS 4.4, 6.4 G1, 4.8 G2; near 4.5 G1)
@@ -313,7 +313,7 @@ exact click. CIS numbers read as in [mh4.2](../sh1/mh4.2-security-sweep.md); a f
 - the mini is on the operator's tailnet (ts1), or the client's and shared to the operator (ts2);
   `run.md` names the tailnet and its owner. A client taking the mini over gets it on their own
   tailnet (ts4)
-- handover or offboarding: the client removes the operator's line from `~/.ssh/authorized_keys`;
+- handover or offboarding ([SH4 mh2.4](../sh4/mh2.4-closing-access.md)): the client removes the operator's line from `~/.ssh/authorized_keys`;
   a mini on the operator's tailnet moves to the client's (ts4), one on the client's has its share
   revoked (ts5). If the operator's Claude account ran it (mini0d), sign it out of the Claude app
   and the CLI, delete `~/.claude-token`, and the client signs in with their own

@@ -9,7 +9,8 @@
 // (mh1.3b5, UH0.5d) is checked against its step file (mh1.3, UH0.5). SH2's deal is `SH2 d1` to `d4`;
 // an SH2 row dated before 2.22.0 is read through sh2/README.md § Old labels. A skill logged "not called", a
 // writer logged as "not `x`", a logged rule 38 miss and "main session wrote" all count as misses. Ids only mentioned in the
-// Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. Prints one line per miss
+// Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. A row tagged
+// "quarter YYYY-QN" or "month YYYY-MM" (sh4/README.md) is that period's own pass, apart from the step's other rows. Prints one line per miss
 // and exits 1, or prints "ok". Every row also carries Start and End clock times (rule 38e); the
 // last lines total agent time, time waiting on a person (STOP rows) and wall clock. --json prints
 // the totals and timed rows for analytics instead. A row dated from 2027-01-01 also gives each verdict
@@ -47,6 +48,9 @@ const oldSh2 = (id) => {
   const m = id.match(/^(mh\d\.\d)(.*)$/);
   return m && SH2_OLD[m[1]] ? SH2_OLD[m[1]] + m[2] : id;
 };
+// SH4's labels meant other steps before 2.33.0 (sh4/README.md § Old labels), and those files are gone. A row dated
+// before it keys as "old sh4 mh1.4": never a check-in or a closing, never a missing step file. uh-scan.mjs reads the same keys.
+const SH4_OLD_BEFORE = "2026-12-26";
 // The part of a Step cell that names the row's own step: drop anything in parentheses, and stop at a
 // colon or at words that point at another step ("at the mh1.3 STOP", "from mh1.2", "feeds SH1 mh2.1").
 // "(with mh1.2c verbs)" does log mh1.2c alongside, so it's kept apart.
@@ -57,16 +61,27 @@ export const ownStep = (step) => ({
 // The step ids in a text, an old SH2 label read through the map. "mh3" with no step number counts only when asked for.
 export const stepIds = (text, harness, date, noNumber = false) => {
   const out = [];
-  for (const { 0: whole, 1: h, 2: raw, index } of text.matchAll(noNumber ? /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|mh\d|d\d[a-z]*\d*)\b/gi
+  let last; // "SH3 mh1.1 to mh1.4": an id in a list or a range keeps the harness named before it
+  for (const { 0: whole, 1: named, 2: raw, index } of text.matchAll(noNumber ? /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|mh\d|d\d[a-z]*\d*)\b/gi
     : /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
+    const h = named || (last && /^\s*(?:to|and|&|,(?:\s*and)?)\s*$/i.test(text.slice(last.end, index)) ? last.h : "");
+    last = { h, end: index + whole.length };
     if (/^d/i.test(raw) && (h || "").toUpperCase() !== "SH2") continue; // a deal label always carries SH2
     let id = raw.toLowerCase();
     const hk = /^(uh|tu)/.test(id) ? "" : (h || harness).toLowerCase();
     if (hk === "sh2" && date < SH2_OLD_BEFORE) id = oldSh2(id);
-    out.push({ raw, id, key: hk ? `${hk} ${id}` : id, index, whole });
+    const old = hk === "sh4" && date < SH4_OLD_BEFORE;
+    out.push({ raw, id, key: hk ? `${old ? "old " : ""}${hk} ${id}` : id, index, whole, old });
   }
   return out;
 };
+// SH4's tag, read from anywhere in the whole Step cell: the cell without it, and "quarter 2027-Q1" or "month 2027-02".
+const PERIOD = "\\b(quarter|month) (\\d{4}-Q[1-4]|\\d{4}-(?:0[1-9]|1[0-2]))\\b(?!-)";
+const TAGGED = new RegExp(`\\s*\\(\\s*${PERIOD}\\s*\\)|(?<=^\\s*|\\(\\s*)${PERIOD}[\\s,;:]*|[\\s,;:]*${PERIOD}`, "i");
+export const periodOf = (step) => { const m = step.match(TAGGED), [word, when] = m ? m.slice(1).filter(Boolean) : [];
+  return m ? { rest: step.replace(m[0], ""), period: `${word.toLowerCase()} ${when.toUpperCase()}` } : { rest: step, period: "" }; };
+// A step's key in its period. Both scripts build it here, so two quarters of one step never read as a retry.
+export const inPeriod = (key, period) => (period ? `${key}, ${period}` : key);
 export const harnessOf = (path) => (/\/sh([234])\//.test(path) ? `sh${RegExp.$1}` : "sh1");
 export const stepLog = (text) => (text.split(/^## Step log.*$/m)[1] || "").split(/^## /m)[0];
 export const cellsOf = (line) => line.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim().replace(/\\\|/g, "|")); // "\|" is a pipe inside a cell
@@ -93,7 +108,11 @@ export const fill = (text, ids) => ids.flatMap(({ value, index, raw }, i) => {
   return prev && /^`?\s+to\s+`?$/i.test(text.slice(prev.index + prev.raw.length, index)) ? range(prev.value, value).slice(1) : [value];
 });
 export const flat = (s) => s.replace(/\s+/g, " ").trim().toLowerCase();
-export const labelsOf = (step, date, harness) => {
+export const labelsOf = (cell, date, harness) => {
+  const { rest: step, period } = periodOf(cell), { labels, has } = labelsIn(step, date, harness);
+  return { labels: labels.map((l) => inPeriod(l, period)), has };
+};
+const labelsIn = (step, date, harness) => {
   const { text, withIds } = ownStep(step);
   const at = (t) => stepIds(t, harness, date, true).map((x) => ({ value: x.key, index: x.index, raw: x.whole }));
   const ids = [...new Set([...fill(text, at(text)), ...fill(withIds, at(withIds))])];
@@ -131,8 +150,9 @@ export const FIX_WORDS = "(?:fix round\\b|fix pass\\b|last fixes\\b|continued\\b
 const AGAIN = `(?:${FIX_WORDS}|re-?run\\b)`;
 const FIX_FIRST = new RegExp(`^\\s*${AGAIN}\\s*\\d*(?:\\s*[:,;]\\s*|\\s+(?:of|on|to|for)\\s+|(?<=,)\\s*)(?=\\S)`, "i");
 const FIX_LAST = new RegExp(`(?<=\\S)(?:\\s*[,;:(]\\s*${AGAIN}.*|\\s+${AGAIN}\\s*\\d*\\s*)$`, "i");
-const withoutFix = (step) => step.replace(FIX_FIRST, "").replace(FIX_LAST, "");
-const isPending = (checker) => /\bpending\b/i.test(bare(checker));
+// The tag is lifted off first: it can sit after the words that get cut.
+export const withoutFix = (step) => { const { rest, period } = periodOf(step); return inPeriod(rest.replace(FIX_FIRST, "").replace(FIX_LAST, ""), period); };
+export const isPending = (checker) => /\bpending\b/i.test(bare(checker));
 // What each checker a cell names says for itself: { name, text }. A bare name counts only when a verdict
 // follows it; names in a list share what follows. The text runs to the next name or to "main session".
 const partsOf = (checker) => {
@@ -147,6 +167,16 @@ const partsOf = (checker) => {
     n.said = listed ? `${t.slice(n.start, next.start)}${next.said}` : t.slice(n.start, n.end) + n.text.split(";")[0];
     out.unshift(n);
   }
+  return out;
+};
+// Each named checker's own last verdict in a cell: "pass", "fail", or "" when it has none. A cell that names no
+// checker gives its last verdict under "".
+export const lastVerdicts = (checker) => {
+  const out = new Map(), t = bare(checker), set = (name, text) => out.set(name, words(text).at(-1) || out.get(name) || "");
+  for (const p of partsOf(checker)) set(p.name, p.text);
+  const split = t.split(/`([^`]+)`/); // any other name in backticks counts once it has a verdict
+  for (let i = 1; i < split.length; i += 2) if (isName(split[i]) && !out.has(split[i]) && words(split[i + 1]).length) set(split[i], split[i + 1]);
+  if (!out.size && words(t).length) set("", t);
   return out;
 };
 const formOf = (checker, lesson, at) => {
@@ -254,7 +284,7 @@ for (const r of dataRows) {
     return i < 0 ? null : words(parts[i + 1] || "").at(-1) || null;
   };
   // An old id in "(with ...)" with no step file is skipped rather than flagged.
-  const { text, withIds } = ownStep(cell("step"));
+  const { rest, period } = periodOf(cell("step")), { text, withIds } = ownStep(rest);
   // A checker's last numbered verdict on each step, so a fail with no pass after it shows on a row with
   // no step number too. "A step, fix round 2" and "Fix round 2: A step" carry on "A step".
   const { labels } = labelsOf(withoutFix(cell("step")), cell("date"), harness);
@@ -262,13 +292,15 @@ for (const r of dataRows) {
     const last = [...p.text.matchAll(/\br\d+ (pass|fail)\b/gi)].at(-1)?.[1].toLowerCase();
     if (last) for (const l of labels) openFails.set(`${l}|${p.name}`, { last, name: p.name, row: r, at: `${r[0]} ${cell("step")}` });
   }
-  for (const { raw, id, key } of stepIds(text + " " + withIds, harness, cell("date"))) {
+  for (const { raw, id, key: step, old } of stepIds(text + " " + withIds, harness, cell("date"))) {
+    if (old) continue; // no file to check it against
+    const key = inPeriod(step, period);
     latestRow.set(key, r);
-    const s = find(key);
-    const at = `${r[0]} ${raw}`;
+    const s = find(step);
+    const at = `${r[0]} ${inPeriod(raw, period)}`;
     const miss = [];
     latest.set(key, miss);
-    if (!s) { if (withIds.includes(raw)) latest.delete(key); else miss.push(`${at}: no step file for ${key}`); continue; }
+    if (!s) { if (withIds.includes(raw)) latest.delete(key); else miss.push(`${at}: no step file for ${step}`); continue; }
     const writer = s.subWriters[id] || s.writer;
     // "not `scout`" doesn't name the writer, and a logged miss is a miss whoever else the cell names.
     if (writer && (!cell("writer").replace(/\bnot\s+`[^`]+`/gi, "").includes(writer) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))

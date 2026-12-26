@@ -16,6 +16,7 @@ description: >-
 # Hygiene harness
 
 The play step: `${CLAUDE_PLUGIN_ROOT}/play/uh/hygiene.md` (who runs and checks each module).
+First line back, before running: one plain sentence on what this checks.
 Argument: module names, or none for all nine in order. Each module is a file in
 `modules/` (under 100 lines, read it before running it). Scripts in
 `${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/` do the counting; you do the judgment.

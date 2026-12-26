@@ -1,44 +1,45 @@
 ---
 name: sh4
-description: Run SH4 Retain and expand for the current client run, whole or up to a stop point. Use when someone types "/sh4", "/sh4 mh2", "/sh4 mh1-mh2", "/sh4 mh1.3", "sh4.mh2", or says "run SH4", "push SH4 to mh2".
+description: Run SH4 Assurance for the current run or our own machines, everything due today, or one mini harness or step. Use when someone types "/sh4", "/sh4 mh2", "/sh4 mh1.5", "/sh4 quarter", "sh4.mh2", or says "run SH4", "send the monthly check-in", "run the quarter pass", "close our access".
 ---
 
-# /sh4: run SH4 Retain and expand
+# /sh4: run SH4 Assurance
 
-The play's runner is the `uh` skill. This command only sets where SH4 starts and where it stops,
-then runs every step in between the way `uh` runs one step (rule 38: the registry row, its writer,
-its checkers, its skills, the Step log, `check-run.mjs` "ok").
+The step table, when each step runs and what each kind of client gets:
+`${CLAUDE_PLUGIN_ROOT}/play/sh4/README.md`. The runner is the `uh` skill: this command only picks
+the steps, then runs each the way `uh` runs one step (rule 38: its writer, its checkers, its
+skills, the Step log, `check-run.mjs`).
 
 ## Read the argument
 
-| Typed | Starts | Stops |
-|---|---|---|
-| `/sh4` | the first SH4 step the run's § Step log doesn't show passed | the end of SH4 mh4 |
-| `/sh4 mh2` (also `sh4.mh2`) | as above | the last step of mh2 (mh2.4), and its STOP if it has one |
-| `/sh4 mh1-mh2` | the first unpassed step of mh1 | the end of mh2 |
-| `/sh4 mh1.3` | as above | after step mh1.3 |
+| Typed | Runs |
+|---|---|
+| `/sh4` | every SH4 step due today, by the DUE rows of `uh-scan.mjs`; none due: say so, with the next date |
+| `/sh4 quarter` | the quarter pass, due or not, in the README's order; in our own run: mh2.2, mh2.3, one `/hygiene`, then mh4.2 |
+| `/sh4 mh2` (also `sh4.mh2`) | that mini harness's steps, due or not; `/sh4 mh1-mh2` runs both |
+| `/sh4 mh1.5` | that one step, due or not |
 
-A label is an address (rule 30): every step and sub-step between start and stop runs, in order.
-Nothing is skipped because it isn't named. A step the log shows passed, or one UH0.8 Resume marked
-met or past, isn't rerun. A step that failed runs again first.
+mh2.4 Closing access runs only when it's named or a client is leaving, never as part of a wider range.
+Steps that share a command run it once: mh1.1 to mh1.4 are one `/trueup`, mh3 one `/hygiene` plus mh3.4.
+A linked step runs from the file the table names and logs under that file's own label.
 
 ## Before the first step
 
 1. Find the run: the `run.md` the repo's `AGENTS.md` or the person names. No run: say so and
-   offer `/uh` (it starts at UH0.0, or UH0.8 Resume for a signed client).
-2. Check SH4 is in the run's mode (UH0.3). If it isn't, stop and say so: a mode change is the
-   owner's call.
-3. Check the front door: UH0.0 to UH0.7 met or passed for this client (or UH0.8 Resume). A missing
-   one runs first, by `uh`.
-4. Say back the range in full addresses before starting: "SH4 mh1.1 to SH4 mh2.4, stops at the
-   SH4 mh2.4 STOP".
+   offer `/uh` (its scan says where to start). When
+   the person means their own business's machines and agents, it's the own run the README names; make
+   it if it's missing.
+2. Check something is live or being delivered (the README's § Who gets it). Nothing yet: say so and
+   name the step that starts it. Our own run skips this. SH4 isn't picked at UH0.3, so there's no mode to check.
+3. A build still in SH1 mh4: its close is that harness's own (`/sh1`). Only the check-in and the
+   true-up can run beside it.
+4. Say back the steps in full before starting: "TU month 2027-02, then SH4 mh1.5 month 2027-02".
 
 ## Run
 
-Hand each step to `uh` § 2 to § 4, one at a time. At the end of each mini harness, start
-a fresh session for the next and carry on there, or here if you can't start one (rule 49). STOPs and gates still hold: at a STOP, write the
-packet and the recap and wait for the person's yes; at a gate, write the exact command or diff and
-stop. Reaching the stop point is the end of the command: write the next step into `run.md` and
-report the range run, each step's verdict, and the stop it ended on.
+Hand each step to `uh` § 2 to § 4, one at a time: the true-up before the check-in, always. A
+quarter's Step cell has "quarter YYYY-QN" in it and a monthly one's "month YYYY-MM". At a STOP, write
+the packet and the recap and wait for the person's yes; at a gate, write the exact command, click
+or draft and stop. Then report each step's verdict, what it found, and what's due next.
 
 The full command card, the same for everyone on the team: `${CLAUDE_PLUGIN_ROOT}/play/uh/team-setup.md` § The command card.

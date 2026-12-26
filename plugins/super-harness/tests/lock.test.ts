@@ -140,9 +140,9 @@ test('names, lead files and merges', async () => {
   ]) expect(leadMayWrite(p)).toBe(true)
   for (const p of [
     'docs/sh/acme.md', 'client.env', 'mini/client-names.txt', 'scratchpad/main-mh1.3/script.txt', 'docs/clients/a/logo.svg',
-    'docs/clients/a/sh4/health.md',
+    'docs/sh/scores/agents-2027-03-31.md',
   ]) expect(leadMayWrite(p)).toBe(true)
-  for (const p of ['src/stop-sign.tsx', 'src/handoff.ts', 'docs/scope.md', 'src/run.ts', '/tmp/../Users/x/scope.md', 'CALL-NOTES.md', 'docs/prerun.md']) {
+  for (const p of ['src/stop-sign.tsx', 'src/handoff.ts', 'docs/scope.md', 'src/run.ts', '/tmp/../Users/x/scope.md', 'CALL-NOTES.md', 'docs/prerun.md', 'docs/clients/a/sh4/health.md', 'docs/clients/a/sh4/handover.md', 'docs/sh/sh4/README.md', 'docs/scores/a.md']) {
     expect(leadMayWrite(p)).toBe(false)
   }
   expect(isShippingMerge('gh pr merge 12 --merge')).toBe(true)

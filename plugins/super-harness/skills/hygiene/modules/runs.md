@@ -12,7 +12,7 @@ crontab -l
 tmux ls
 ```
 
-Plus the claude.ai scheduled tasks (`list_scheduled_tasks`), cloud scheduled tasks
+Plus the connectors switched on (`claude mcp list`), the claude.ai scheduled tasks (`list_scheduled_tasks`), cloud scheduled tasks
 (`/schedule` list), and any repo's `vercel.json` crons.
 
 For each launchd job read the plist: `ProgramArguments`, `RunAtLoad`, `KeepAlive`,
@@ -28,6 +28,7 @@ For each launchd job read the plist: `ProgramArguments`, `RunAtLoad`, `KeepAlive
 | Log over 100M | No rotation | Truncate a stopped job's log; add rotation. |
 | Documented as scheduled (runbook, CLAUDE.md, STATUS) but not in any scheduler | The cleanup never runs | Decision list: schedule it, or fix the doc. |
 | Scheduled but not documented | Nobody knows it exists | Add a line to the project's runbook. |
+| A scheduled job or connector that serves no Super Harness step or named business task | It runs, costs or holds access for nothing | Decision list: name the step, or retire it. |
 
 ## 3. Leftovers per run
 

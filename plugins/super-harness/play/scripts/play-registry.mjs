@@ -185,7 +185,7 @@ for (const s of steps) {
   }
   if ([...s.writer, ...s.subAgents].includes("design") && !["design:accessibility-review", "design:design-critique"].every((k) => s.checkers.includes(k)))
     err(path, "`design` writes here, so the checkers need `design:accessibility-review` and `design:design-critique` (rule 40)");
-  const copySteps = ["sh2/mh1.2-offer-message.md", "sh2/deal-d2-proposal.md", "sh2/mh2.4-follow-up.md", "sh2/referral.md", "sh1/mh1.3-proposal.md", "sh3/mh1.0-entry.md", "sh3/mh3.2-people.md", "sh3/mh3.4-client-pipeline.md", "sh3/talent-funnel.md", "sh3/buyer-support.md"];
+  const copySteps = ["sh2/mh1.2-offer-message.md", "sh2/deal-d2-proposal.md", "sh2/mh2.4-follow-up.md", "sh2/referral.md", "sh1/mh1.3-proposal.md", "sh3/mh1.0-entry.md", "sh3/mh3.2-people.md", "sh3/mh3.4-client-pipeline.md", "sh3/talent-funnel.md", "sh3/buyer-support.md", "sh4/mh1.5-check-in.md"];
   if ((copySteps.includes(path) || (path.startsWith("sh2/") && [...s.writer, ...s.subAgents].includes("design"))) && !s.checkers.includes("compliance"))
     err(path, "writes copy people outside the firm see, so the checkers need `compliance` (rule 47)");
   if (path.startsWith("sh2/") && [...s.writer, ...s.subAgents].includes("design")) {
@@ -264,7 +264,7 @@ for (const [r, ps] of refMiss) warn([...ps].join(", "), `cites ${r}, which no st
 
 // ---- Registry ----------------------------------------------------------------------------------
 const names = (a) => (a.length ? a.map((x) => `\`${x}\``).join(", ") : "none");
-const TITLES = { UH: "UH: the front door and the loops under every run", P: "Price and terms (P1 to P5)", SH1: "SH1 Build", SH2: "SH2 Sales and marketing", SH3: "SH3 Team and scale", SH4: "SH4 Retain and expand" };
+const TITLES = { UH: "UH: the front door and the loops under every run", P: "Price and terms (P1 to P5)", SH1: "SH1 Build", SH2: "SH2 Sales and marketing", SH3: "SH3 Team and scale", SH4: "SH4 Assurance" };
 const out = [];
 for (const h of Object.keys(HARNESS_ORDER)) {
   const rows = steps.filter((s) => s.harness === h);

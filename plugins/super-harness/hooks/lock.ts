@@ -89,7 +89,7 @@ export function handoffCommand(text: string): string | undefined {
 /**
  * A file the lead writes itself: the run's log and claims, a STOP packet, a handoff, memory,
  * scratch, and the files of the steps whose own Agent line names the session (UH0.1 and the
- * company mod, the client mini's settings, SH4 mh1.4 and mh4.4's approved edits).
+ * company mod, the client mini's settings, and the agent scores a script prints, SH4 mh4.2).
  */
 export function leadMayWrite(path: string): boolean {
   const p = path.replace(/^['"]|['"]$/g, '')
@@ -99,10 +99,10 @@ export function leadMayWrite(path: string): boolean {
   if (/(^|\/)scratchpad\//.test(p)) return true
   if (/(^|\/)(node_modules|supabase\/\.temp)(\/|$)/.test(p)) return true
   if (/\/\.claude\/(projects\/[^/]+\/memory|plans|spares)(\/|$)/.test(p)) return true
-  if (/(^|\/)docs\/sh\/[\w.-]+\.md$/.test(p)) return true
+  if (/(^|\/)docs\/sh\/(scores\/)?[\w.-]+\.md$/.test(p)) return true
   const base = p.slice(p.lastIndexOf('/') + 1)
   return (
-    /^(run|STATUS|crm|overrides|handover|health)\.md$/.test(base) ||
+    /^(run|STATUS|crm|overrides)\.md$/.test(base) ||
     /^(client\.env|client-names\.txt)$/.test(base) ||
     /^logo[\w.-]*\.(svg|png|jpe?g|webp|pdf|ai|eps)$/i.test(base) ||
     /^(stop-|handoff)[\w.-]*\.(md|txt|m4a|mp3|html|json)$/i.test(base) ||

@@ -43,8 +43,8 @@ STOP, and work waits on payment only when the signed contract says so.
 - UH0.1h Write in `run.md` who will own the repo, the Vercel team and the Supabase org. After signing the run moves where the [glossary](../glossary.md)'s Run folder line puts it.
 - UH0.1i Resumed at [UH0.8](uh0.8-resume.md): skip UH0.1a2 to a4, c, e and f; fill the record from the
   client repo's `run.md`. Set the phase to Contract signed with the contract's date (Payment received
-  with the first paid invoice's date when there is one). The next touch is SH4 mh1.4's cadence date
-  when SH4 is in the mode, else none. Earlier phases without a date read "before the play". Hand the record URL
+  with the first paid invoice's date when there is one). The next touch is the next
+  monthly check-in's date ([SH4 mh1.5](../sh4/mh1.5-check-in.md)). Earlier phases without a date read "before the play". Hand the record URL
   and the UH0.1h owners to the client's session, which writes them into that `run.md` as the client.
 
 ## Output

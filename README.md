@@ -1,7 +1,7 @@
 # Super Harness plugin
 
 The Super Harness play for Claude Code: 13 agents, 25 skills, the Hygiene panel and the step files from UH0.0
-Profile to SH1 mh4.4 Upskill, plus SH2 (sales), SH3 (team and scale) and SH4 (retain and expand).
+Profile to SH1 mh4.4 Upskill, plus SH2 (sales), SH3 (team and scale) and SH4 (assurance).
 
 ## Install
 

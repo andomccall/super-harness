@@ -2,7 +2,8 @@
 
 Checked by `node scripts/test-run-misses.mjs`; expected misses are in `run-misses.expected.json`.
 Each row that says a skill wasn't called, or that someone other than the named writer wrote the
-step, is flagged; the clean rows and the rule 38 flex row aren't.
+step, is flagged; the clean rows and the rule 38 flex row aren't, nor is
+an SH4 label from before 2.33.0, whose step file is gone.
 
 ## Step log
 
@@ -14,6 +15,7 @@ step, is flagged; the clean rows and the rule 38 flex row aren't.
 | 2026-12-08 | 09:30 | 09:40 | UH0.3 a logged miss | `scout`, rule 38 miss | none | `critic` · pass | none | d |
 | 2026-12-08 | 09:40 | 09:50 | SH1 mh1.2 the session wrote it | `scout` · `goals`, main session wrote the fixes | `discovery`, `verb-sweep` | `critic` · pass | none | e |
 | 2026-12-08 | 09:50 | 10:00 | SH1 mh4.2 a slash skill missed | `build` | none | `review` · pass | none | f |
-| 2026-12-08 | 10:00 | 10:10 | SH4 mh4.2 the flex | main session (rule 38 flex), not `operator` | none | `critic` · pass | none | g |
+| 2026-12-08 | 10:00 | 10:05 | SH1 mh4.3 the flex | main session (rule 38 flex), not `observer` | `observe` | `critic` · pass, `ledger` · pass | none | g |
+| 2026-12-08 | 10:05 | 10:10 | SH4 mh1.4 an old SH4 label | `operator` | none | `critic` · pass | none | g |
 | 2026-12-08 | 10:10 | 10:20 | TU the true-up | `sweep` · `scout` | `trueup` | `review` · pass, `critic` · pass | none | h |
 | 2026-12-08 | 10:20 | 10:30 | TU4 the wrong writer, no review | `build` | `trueup` | `critic` · pass | none | i |

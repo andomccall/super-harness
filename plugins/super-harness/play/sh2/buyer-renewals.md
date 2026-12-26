@@ -12,8 +12,7 @@ notices and cancel rules)
 Skills: `funnel-sheet` (the method, for the rates)
 STOP: none; gates: anything sent to a buyer, any change to a renewal or billing setting
 
-The client keeping its own buyers. SH4 mh3.1 is the builder keeping the client; this is the
-client keeping its customers.
+The client keeping its own buyers and customers, never the builder keeping the client.
 
 ## Input
 - `offer.md`, `customer-terms.md` (P5), the client's CRM customer list with start dates, terms and

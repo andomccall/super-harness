@@ -9,8 +9,8 @@ Agent: writer `operator` · checkers `critic`, `compliance` (the FAQ and saved r
 Skills: `small-business:ticket-deflector` (unverified until SH3 mh1.0f)
 STOP: none; gates: anything sent to a buyer, publishing the FAQ, a new support tool's account
 
-The client's help desk for its own buyers. SH4 mh2 is the builder supporting the client; this
-is the client supporting its customers.
+The client's help desk for its own buyers. The firm answering the client is
+[FB8 and FB9](../uh/feedback-loop.md); this is the client supporting its customers.
 
 ## Input
 - `org-map.md`, the stack map, the inboxes and numbers buyers write and call today, by export path
@@ -21,7 +21,7 @@ is the client supporting its customers.
 - SH3 bs3 Set the response times: the first reply inside N business hours, solved inside N business days, by request type. A number the client sets; `[CLIENT: response times]` until they do.
 - SH3 bs4 Write the answers to the ten questions buyers ask most, from the inboxes, as an FAQ page and saved replies in the client's voice.
 - SH3 bs5 Write the escalation path: what goes to the owner the same day (a safety issue, a refund ask, a legal threat, a public complaint).
-- SH3 bs6 Tag every request by cause, and send repeated causes to the SOP library (a process fix) or to SH4 mh2.1 (a product fix); when neither exists yet, to `run.md` § Open questions.
+- SH3 bs6 Tag every request by cause, and send repeated causes to the SOP library (a process fix) or to `<run>/requests.md` ([FB8](../uh/feedback-loop.md), a product fix).
 - SH3 bs7 Each month at SH3 mh3.4e: requests in, median first reply, share solved inside the target, the top three causes.
 
 ## Output

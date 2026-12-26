@@ -6,20 +6,25 @@
 //   --claude <dir>    read another ~/.claude (a fixture), for testing the play checks
 //   --git-email <e>   the owner's git email (else ~/mini-kit/client.env GIT_EMAIL)
 //   --firm <repo>     the firm's repo, to find a run in its docs/clients/ (--slug <slug> to pick one)
+//   --today <date>    read the run as on this date (YYYY-MM-DD), for tests
 // Exits with the FAIL count.
 
-import { readFileSync, existsSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync, realpathSync, statSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
+import { cellsOf, harnessOf, isPending, isWait, labelsOf, lastVerdicts, periodOf, stepLog, withoutFix } from "./check-run.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
 const runArg = opt("--run");
-const repo = resolve(args.find((a, i) => !a.startsWith("--") && !["--run", "--claude", "--git-email", "--firm", "--slug"].includes(args[i - 1])) || process.cwd());
+const repo = resolve(args.find((a, i) => !a.startsWith("--") && !["--run", "--claude", "--git-email", "--firm", "--slug", "--today"].includes(args[i - 1])) || process.cwd());
 const HOME = homedir();
 const C = opt("--claude") ? resolve(opt("--claude")) : join(HOME, ".claude");
+const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "") && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
+const pad = (n) => String(n).padStart(2, "0"), clock = new Date();
+const TODAY = isDay(opt("--today")) ? opt("--today") : `${clock.getFullYear()}-${pad(clock.getMonth() + 1)}-${pad(clock.getDate())}`; // the log's dates are local too
 let fails = 0;
 const row = (s, item, note) => { if (s === "FAIL") fails++; console.log(`${s.padEnd(5)} ${item.padEnd(28)} ${note}`); };
 const read = (p) => { try { return readFileSync(p, "utf8"); } catch { return ""; } };
@@ -110,8 +115,104 @@ const firm = opt("--firm") ? resolve(opt("--firm")) : existsSync(join(here, ".."
 const remote = (git("remote", "get-url", "origin") || "").replace(/\.git$/, "").split(/[/:]/).slice(-2).join("/");
 const firmRuns = firm ? ls(join(firm, "docs", "clients")).map((d) => join(firm, "docs", "clients", d, "run.md")).filter(existsSync) : [];
 const mine = firmRuns.filter((p) => opt("--slug") ? p.includes(`/clients/${opt("--slug")}/`) : base !== firm && ((remote && read(p).includes(remote)) || read(p).includes(`/dev/${base.split("/").pop()}`)));
+// Our own machines' run (sh4/README.md § Who gets it) gets its own row, so it never stands in for a product's run.
+const OURS = "SH4 Quarter, our machines";
+const ownRun = join(base, "docs", "sh", "runs", "own", "run.md");
+const samePath = (a, b) => { try { return realpathSync(a) === realpathSync(b); } catch { return false; } };
 const found = [runArg, join(base, "run", "run.md"), join(base, "run.md"), ...mine].filter((p) => p && existsSync(p));
-const isFirm = existsSync(join(base, "docs", "sh", "step-registry.md"));
+const isFirm = existsSync(join(base, "docs", "sh", "step-registry.md")) || existsSync(join(base, "docs", "clients"));
+// The SH4 rows of one run, from its Step log and the resume.md beside it (UH0.8 keeps what was met there). The log is
+// read with check-run.mjs's own functions, so a label, a verdict or a quarter means the same in both.
+// Prints a row per recurring check and returns the names of the ones due, in the order to run them.
+function sh4Dates(file, run) {
+  const section = (t, name) => (t.split(new RegExp(`^## ${name}.*$`, "m"))[1] || "").split(/^## /m)[0];
+  const table = (t) => t.split("\n").map((l) => l.trim()).filter((l) => l.startsWith("|")).map(cellsOf);
+  const isLine = (r) => /^:?-+:?$/.test(r[0]);
+  const days = (d) => Math.round((Date.parse(TODAY) - Date.parse(d)) / 864e5), harness = harnessOf(file);
+  const why = (d) => (!d ? "no date" : !isDay(d) ? "not a date" : d > TODAY ? "a date still to come" : "");
+  const own = samePath(file, ownRun) || /^\W*(?:mode\W+)?our own run\W*$/im.test(section(run, "Mode"));
+
+  // Each step's passes, one entry per label in the row. A step is done when every checker it names passed
+  // last, counting its earlier rows; a STOP's yes counts when no checker is left on a fail.
+  const seen = [], state = new Map(), undated = new Set();
+  let done = [];
+  const [head = [], ...rows] = table(stepLog(run)), at = (r, name) => r[head.findIndex((h) => h.toLowerCase().startsWith(name))] || "";
+  for (const r of rows.filter((x) => !isLine(x))) {
+    const date = at(r, "date"), step = at(r, "step"), checker = at(r, "checker");
+    if (why(date)) { row("INFO", "Step log row skipped", `${why(date)}: "${date}", ${step}`.slice(0, 160)); continue; }
+    const yes = /\bSTOP\b.*\byes\b/i.test(`${step} ${at(r, "writer")}`), { period } = periodOf(step), verdicts = lastVerdicts(checker);
+    if (isWait(step, at(r, "writer")) && !yes) continue;
+    for (const key of labelsOf(withoutFix(step), date, harness).labels) {
+      const checkers = state.get(key) || new Map();
+      state.set(key, checkers);
+      for (const [name, v] of verdicts) checkers.set(name, v);
+      const entry = { key, label: period ? key.slice(0, -period.length - 2) : key, period, date, step }, last = [...checkers.values()];
+      seen.push(entry);
+      // A later fail reopens its own quarter or month. An untagged step stays closed once it passed.
+      if (period && last.includes("fail")) done = done.filter((e) => e.key !== key);
+      if (isPending(checker) || last.includes("fail")) continue;
+      if (verdicts.size ? last.every((v) => v === "pass") : yes || (/^the agents\b/.test(key) && at(r, "end"))) done.push({ ...entry, yes: !verdicts.size && yes });
+    }
+  }
+  // resume.md § Steps, by its State column: only "met" counts, and a met row needs a date that has been.
+  let col = 1;
+  table(section(read(join(dirname(file), "resume.md")), "Steps")).forEach((r, i, all) => {
+    if (isLine(r)) return;
+    if (all[i + 1] && isLine(all[i + 1])) { const c = r.findIndex((h) => /^\W*(?:state|status)\b/i.test(h)); col = c < 0 ? 1 : c; return; }
+    if (!/^\W*met\b/i.test(r[col] || "")) return;
+    const date = (r.slice(1).join(" ").match(/\d{4}-\d{2}-\d{2}/g) || []).find((d) => !why(d));
+    if (!date) row("INFO", "resume.md row, no date", `"${r[0]}" is met with no date that has been: add it`);
+    for (const label of labelsOf(r[0], date || TODAY, harness).labels) {
+      const entry = { key: label, label, period: "", date, met: true };
+      seen.push(entry);
+      if (date) done.push(entry); else undated.add(label);
+    }
+  });
+
+  const dates = (list, re, ok = () => true) => list.filter((e) => e.date && re.test(e.label) && ok(e)).map((e) => e.date).sort();
+  const quarter = (e) => e.period.startsWith("quarter"), passed = (e) => !e.yes, noDate = (re) => [...undated].some((l) => re.test(l));
+  const MERGE = /^sh1 mh3\.[34]/, CODE = /^sh1 mh4\.1$/, SWEEP = /^sh1 mh4\.2$/, CLOSE = /^sh1 mh4\.4$/, TRUEUP = /^tu9?$/, CHECKIN = /^sh4 mh1\.5$/, LEFT = /^sh4 mh2\.4$/;
+  // Delivery starts at the first SH1 mh3, SH2 mh2.3 or SH3 mh1.1 row, or with what UH0.8 found live.
+  const DELIVERY = /^sh1 mh3\b|^sh2 mh(?:2\.[34]|[34]\.\d)|^sh3 mh(?:1\.[1-4]|[2-4]\.\d)/;
+  const waiting = noDate(DELIVERY) ? "being delivered from a date resume.md doesn't give" : "nothing being delivered yet";
+  const started = dates(seen, DELIVERY)[0], software = seen.some((e) => /^sh1 mh[1-3]\b/.test(e.label));
+  // Live before this run: UH0.8 marked the merge or the deploy met. A fix shipped since changes nothing.
+  const liveBefore = seen.some((e) => e.met && MERGE.test(e.label));
+  const merged = dates(done, MERGE)[0], swept = dates(done, SWEEP, passed);
+  // Read only while no quarter has passed, so every SH1 mh4.4 here is a build's own close.
+  const closed = [...dates(done, CLOSE), ...(liveBefore ? swept : [])].sort()[0];
+  // Access closed ends everything recurring, until work is delivered again after it.
+  // The name must match too: before 2.33.0 this label was the monthly check-in, and an old plugin still logs it so.
+  const closing = dates(done, LEFT, (e) => passed(e) && /closing access/i.test(e.step)).pop(), left = closing && !dates(seen, DELIVERY, (e) => e.date > closing).length ? closing : undefined;
+  // Software that was live before this run owes its first sweeps and true-up now (UH0.8h).
+  const owed = liveBefore && !left, due = [];
+  // A quarter is done on its last step: SH1 mh4.4, or for our own run the agent scores (a script, so no verdict).
+  const quarters = dates(done, own ? /^the agents\b/ : CLOSE, quarter);
+  // The SH1 sweeps run at a build's close and in the quarter pass, so only their last date is shown.
+  if (!own) for (const [label, re] of [["SH1 mh4.1 Speed sweep", CODE], ["SH1 mh4.2 Security sweep", SWEEP]]) {
+    const d = dates(done, re, passed).pop();
+    if (d) row("INFO", label, `last ${d} (${days(d)} days)`);
+    else if (noDate(re)) row("INFO", label, "met in resume.md with no date");
+    else if (owed) { row("DUE", label, "never run, and owed now (UH0.8h)"); due.push(label.split(" ").slice(0, 2).join(" ")); }
+    else row("INFO", label, "no passed row in this run");
+  }
+  // Each with its name in the next: line, its last pass, how often, the day its first one counts from, whether it's owed now, and a pass with no date.
+  for (const [label, name, d, every, from, wait, now, lost] of [
+    ...(own ? [] : [["TU True-up", "TU", dates(done, TRUEUP, passed).pop(), 31, merged, "no merged PR in this run", owed, noDate(TRUEUP)],
+      ["SH4 mh1.5 Check-in", "SH4 mh1.5", dates(done, CHECKIN, passed).pop(), 31, started, waiting, false, noDate(CHECKIN)]]),
+    [own ? OURS : "SH4 Quarter pass", own ? "the quarter pass on our own machines" : "the SH4 quarter pass", quarters.pop(), 92, software ? closed : started, !software ? waiting : liveBefore ? "counts from the first SH1 mh4.2" : "waits on SH1 mh4.4 closing", own],
+  ]) {
+    const word = every === 31 ? "month" : "quarter";
+    if (left) row("INFO", label, `access closed ${left} (SH4 mh2.4): nothing recurring`);
+    else if (d && days(d) > every) { row("DUE", label, `last ${d} (${days(d)} days), runs every ${word}`); due.push(name); }
+    else if (d) row("INFO", label, `last ${d} (${days(d)} days)`);
+    else if (lost) row("INFO", label, "met in resume.md with no date");
+    else if (now) { row("DUE", label, "never run, and owed now"); due.push(name); }
+    else if (from && days(from) > every) { row("DUE", label, `never run, and one is due every ${word} from ${from} (${days(from)} days)`); due.push(name); }
+    else row("INFO", label, from ? `none yet, first due ${every} days after ${from}` : wait);
+  }
+  return due;
+}
 let next;
 if (found.length) {
   const run = read(found[0]);
@@ -127,26 +228,12 @@ if (found.length) {
   if (one) row("INFO", "current step", clean(one).slice(0, 160));
   for (const [h, c] of per) row("INFO", `current step ${clean(h)}`.slice(0, 28), clean(c).slice(0, 140));
   if (!one && !per.length) row("INFO", "current step", "no Current step row or table: read run.md § Mode (UH0.3c)");
-  // Last dates: the Step log, and resume.md beside run.md (UH0.8 keeps met evidence there).
-  const section = (t, name) => (t.split(new RegExp(`^## ${name}.*$`, "m"))[1] || "").split(/^## /m)[0];
-  const resume = read(join(dirname(found[0]), "resume.md"));
-  // Done dates only: the Step log, and resume.md's § Steps and § Evidence, never § Due's next dates.
-  const log = [section(run, "Step log"), section(resume, "Steps"), section(resume, "Evidence")].join("\n");
-  const last = (re) => [...log.matchAll(/^[^\n]*$/gm)].filter((m) => re.test(m[0])).flatMap((m) => m[0].match(/\d{4}-\d{2}-\d{2}/g) || []).sort().pop();
-  const days = (d) => Math.round((Date.now() - Date.parse(d)) / 864e5);
-  const due = [];
-  // Cadences from each step's own Runs in line: SH4 mh2.3 monthly, SH4 mh4.1 quarterly. The SH1
-  // sweeps have none: they run once after mh3.4, so only their last date is shown.
-  for (const [label, re, every] of [["SH4 mh2.3 Health read", /SH4 mh2\.3/, 31], ["SH4 mh4.1 Results", /SH4 mh4\.1/, 92], ["SH1 mh4.1 Speed sweep", /(SH1 )?mh4\.1 (Code|Speed)/i, 0], ["SH1 mh4.2 Security sweep", /(SH1 )?mh4\.2 Security/i, 0]]) {
-    const d = last(re);
-    if (d && every && days(d) > every) { row("DUE", label, `last ${d} (${days(d)} days), its Runs in line: every ${every === 31 ? "month" : "quarter"}`); due.push(label.split(" ").slice(0, 2).join(" ")); }
-    else row("INFO", label, d ? `last ${d} (${days(d)} days)` : "no date in this run");
-  }
+  const due = sh4Dates(found[0], run);
   const curText = one ? clean(one).slice(0, 80) : per.length ? per.map(([h, c]) => `${clean(h)}: ${clean(c).slice(0, 40)}`).join("; ") : "read run.md § Mode";
-  next = `the run's current step (${curText})${due.length ? `, with ${due.join(" and ")} due beside it` : ""}`;
+  next = `the run's current step (${curText})${due.length ? `, with ${due.join(", then ")} due beside it` : ""}`;
 } else if (isFirm) {
   row("INFO", "run.md", "this is the firm's own repo: its runs sit in docs/clients/<slug>/ and docs/sh/runs/");
-  next = "pass --run <path to run.md> for the run to read";
+  next = "pass --run <path to run.md> for a client's run";
 } else {
   // No run.md anywhere for this client. A signed contract means UH0.8 Resume; a repo with history
   // but no contract is a question (a legacy codebase can belong to a new prospect).
@@ -159,6 +246,13 @@ if (found.length) {
   next = signed.length ? `UH0.8 Resume if ${signed[0]} is the signed contract and no run exists${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"} (else ask: is this a signed client?)`
     : commits >= 50 ? `ask: is this a signed client with no run file${firm ? "" : " (check the firm's docs/clients/ from the builder's machine)"}? yes: UH0.8 Resume with the contract; no: UH0.0 The profile`
     : "UH0.0 The profile (a new client)";
+}
+
+// Our own machines, beside whatever run was found, unless --run already named that run.
+if (!runArg || !samePath(runArg, ownRun)) {
+  if (existsSync(ownRun)) { if (sh4Dates(ownRun, read(ownRun)).length) next += "; the quarter pass on our own machines is due too: /sh4 quarter"; }
+  else if (isFirm) { row("DUE", OURS, "never run: no docs/sh/runs/own/run.md"); next += "; for our own machines, /sh4 quarter makes that run and starts it"; }
+  else row("INFO", OURS, "no docs/sh/runs/own/run.md here: in our private repo, /sh4 quarter makes that run and starts it");
 }
 
 console.log(`\nnext: ${fails ? `fix the ${fails} FAIL row(s) above, then ${next}` : next}`);

@@ -2,7 +2,7 @@
 
 Serves: the long term line in `objective.md`. One leaked record or runaway bill ends trust faster than any feature
 builds it; this proves the live app holds its keys, roles, data and spend.
-Runs in: every mode with SH1; once more on a build that went live before 2.31.0, for the lines added then. Entry: mh4.1 done.
+Runs in: every mode with SH1; once more on a build that went live before 2.31.0, for the lines added then; and each quarter ([SH4](../sh4/README.md) mh2.1). Entry: mh4.1 done.
 Agent: writer `build` (`db` for policies) · checker `review`, plus `compliance` when UH0.4e marked regulated data
 Skills: `/security-review`
 STOP: none (a key rotation, a live integration flip, removing someone's access or changing a security setting found here is a gate: [gates](../gates.md))
@@ -15,7 +15,7 @@ covers every number after it; "none" means CIS has no match. A number means the 
 
 ## Input
 - the live app and its repo, `people-access.md` (role by route matrix), the spend inventory,
-  the Vercel and Supabase projects; admin console readings the agent can't reach, taken by the lead
+  the Vercel and Supabase projects; admin console readings the agent can't reach, taken by the lead. No `people-access.md`: follow [UH0.8h](../uh/uh0.8-resume.md)
 
 ## Do: keys (mh4.2a)
 - mh4.2a1 **Blocks on an open high finding.** Run `/security-review` on the repo. It reads a branch's pending changes, so on a clean `main` point it at the whole app, and record which files it read. (CIS 16.12 G3)
@@ -40,6 +40,7 @@ covers every number after it; "none" means CIS has no match. A number means the 
 - mh4.2d1 List every paid service the build wired, with its named cap. (CIS near 15.1 G1)
 - mh4.2d2 Mark each cap "unverified" with its billing URL; setting it is the builder's click. (CIS none)
 - mh4.2d3 **Blocks.** Check every route that spends money on someone else's behalf has a rate limit. (CIS none)
+- mh4.2d4 Read the month's bill for each service against its cap; over the cap is a finding. (CIS none)
 
 ## Do: regulated data (mh4.2e)
 - mh4.2e1 **Blocks.** When regulated data is marked, run `compliance` on the live fields, logs and fine print; log each finding and its fix. (CIS none)
@@ -81,6 +82,7 @@ covers every number after it; "none" means CIS has no match. A number means the 
 - `security.md` in the run folder: every line above with its CIS number, pass, finding or "doesn't apply" and why; the role by route matrix as
   tested, the RLS results, the spend table, the `compliance` pass when any; at the top, the line [the Build Hub](build-hub.md) hub8a shows
 - `incident-plan.md` in the run folder
+- in a quarter, `security.md` goes in `<run>/sh4/quarters/YYYY-QN/`; `incident-plan.md` is kept current where it is
 
 ## Exit
 - every line marked Blocks passed, or doesn't apply for a reason the checker agrees with; `/security-review` has no open high finding

@@ -100,6 +100,9 @@ covers), and `--json` gives the same, row by row, for analytics. Rows dated befo
 aren't held to the times; a run started before then adds the two columns at its next row and
 leaves its old rows' cells blank.
 
+A row run in a quarter pass has "quarter YYYY-QN" in its Step cell, and a monthly row "month YYYY-MM"
+([SH4](sh4/README.md) § The quarter pass). `check-run.mjs` and `agent-scores.mjs` read each period as its own pass.
+
 From 2027-01-01 (rule 38f) every verdict carries its round, `r1 pass` or `r1 fail`, and a later row
 for the same step carries on the count. Every fail opens with its reason, which the checker gives:
 `work` (the output was wrong or short), `logging` (only the row, a link or a filed copy was missing)

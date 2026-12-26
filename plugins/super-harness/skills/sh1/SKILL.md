@@ -20,7 +20,9 @@ its checkers, its skills, the Step log, `check-run.mjs` "ok").
 
 A label is an address (rule 30): every step and sub-step between start and stop runs, in order.
 Nothing is skipped because it isn't named. A step the log shows passed, or one UH0.8 Resume marked
-met or past, isn't rerun. A step that failed runs again first.
+met or past, isn't rerun. A step that failed runs again first. One exception: `/sh1 mh4.1` or `/sh1 mh4.2` on
+software that's already live with its build closed, or built before this run, runs only that sweep again
+(SH4's quarter, its Step cell tagged "quarter YYYY-QN", or UH0.8h), with no mode or front door check.
 
 ## Before the first step
 

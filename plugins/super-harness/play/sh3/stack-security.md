@@ -3,8 +3,9 @@
 Serves: both lines of `objective.md`. Short term: no lost login, departed employee or missing
 backup stops the work the 90 day line needs. Long term: the company's data survives people
 leaving, tools changing and someone getting hacked.
-Runs in: every mode with SH3, at SH3 mh1.3f, and re-checked each quarter at SH3 mh4.1g. Entry:
-the stack map (UH0.5) and the logins in `org-map.md` (SH3 mh1.1c).
+Runs in: every mode with SH3, at SH3 mh1.3f, and re-checked each quarter at SH3 mh4.1g; and each quarter on
+our own stack ([SH4](../sh4/README.md) mh2.2). Entry: the stack map (UH0.5) and the logins in `org-map.md` (SH3 mh1.1c);
+for our own stack with neither, none: its first pass lists its tools, logins and admin owners at the top of the Output, names only, and every line below reads from that list.
 Agent: writer `operator` · checkers `compliance` (regulated data), `critic`
 Skills: none
 STOP: none; gates: every access grant or removal, any change to a security setting

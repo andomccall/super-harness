@@ -7,6 +7,8 @@ Agent: writer `observer` · checker `critic`, and `ledger` on what it cost
 Skills: `observe`
 STOP: none (the builder approves rules at mh4.4)
 
+This is [SH4](../sh4/README.md) mh4.1 at the close. Each quarter after, that step logs as "The process" instead.
+
 ## Input
 - `run.md`, `objective.md`, `plan.md`, `walkthrough.md`, `live-vs-design.md`, `sweep.md`,
   `security.md`, `trueup.md` (§ Outstanding, § Leaks), the repo's git log and PRs, the session transcripts, the feedback memories

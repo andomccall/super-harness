@@ -6,9 +6,9 @@ Three loops, each made of micro loops. "Ultra harness" names the run, never a pr
 |---|---|
 | UH0 Front door | UH0.0 to UH0.7, below, once per client (UH0.8 Resume for a signed client with no run file) |
 | UH1 Win and build | [SH1 Build](../sh1/README.md), [SH2 Sales and marketing](../sh2/README.md) |
-| UH2 Scale | [SH3 Team and scale](../sh3/README.md), [SH4 Retain and expand](../sh4/README.md), which closes back to UH0 |
+| UH2 Scale | [SH3 Team and scale](../sh3/README.md), [SH4 Assurance](../sh4/README.md); the next build starts back at UH0 |
 
-Each super harness runs alone or in any combination, in the order UH0.3 declares.
+SH1, SH2 and SH3 run alone or in any combination, in the order UH0.3 declares; SH4 runs once something is live or being delivered.
 
 ## UH0 Front door
 
@@ -35,7 +35,8 @@ Each super harness runs alone or in any combination, in the order UH0.3 declares
 | [overrides.md](overrides.md) | a STOP is skipped on purpose |
 | [setup-code.md](setup-code.md) | a person isn't on Claude Code yet (runs once, before UH0) |
 | [client-mini.md](client-mini.md) | a client's own build machine, after SH1 mh1.4 and before mh3.1 (the kit is `mini/` at the repo root, outside the plugin) |
-| [trueup.md](trueup.md) | after SH1 mh4.2 on every build, and any time on `/trueup` |
+| [trueup.md](trueup.md) | after SH1 mh4.2 on every build, monthly once a PR has merged ([SH4](../sh4/README.md)), and any time on `/trueup` |
+| [feedback-loop.md](feedback-loop.md) FB8, FB9 | every business day, once something is live or being delivered: requests read, logged and answered |
 | [play-mh4.md](play-mh4.md) | each quarter, on a new super harness, and on a new model |
 
 ## The run folder

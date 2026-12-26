@@ -17,7 +17,7 @@ an override line ([uh/overrides.md](uh/overrides.md)).
 | SH1 | mh4.4 new rules | the builder |
 | SH2 | the STOPs in [sh2/README.md](sh2/README.md) (mh1.4 scripts and deck, mh2.2 campaign, the deal's d2 and d3, the mh2.4h testimonial, mh3.3 the pass bar, mh4.4) | per that index |
 | SH3 | the STOPs in [sh3/README.md](sh3/README.md) | per that index |
-| SH4 | the STOPs in [sh4/README.md](sh4/README.md) (mh1.1, mh3.1d, mh3.1f, mh3.3, mh3.4, mh4.4d, mh4.4e) | per that index |
+| SH4 | none of its own; the steps it runs keep theirs ([sh4/README.md](sh4/README.md)) | per each step |
 
 At the SH1 mh2.4 STOP of a run started by a call the operator was on, the items they didn't hold are already approved ([CM.4b1](uh/comms-loop.md)). The STOP is
 there to see the work and fix it before production.
@@ -34,6 +34,8 @@ Connecting a mailbox, a call recording integration or a webhook for [the comms l
 Issuing a client app's key to the builder's CRM, and the CRM's write access to the app's chat, for [the feedback loop](uh/feedback-loop.md) is flipping a live integration: gated.
 
 Removing someone's access or changing a security setting that the [security sweep](sh1/mh4.2-security-sweep.md) or the [client mini's check](uh/client-mini.md) turns up is gated: the agent hands over the exact click.
+
+SH4 adds two: the monthly check-in goes out only on the owner's send ([SH4 mh1.5](sh4/mh1.5-check-in.md)), and when a client leaves or takes over, every removal of the firm's access is its account holder's own yes and click ([SH4 mh2.4](sh4/mh2.4-closing-access.md)).
 
 SH3 adds its own people and money gates (payroll, pay changes, filings, offers, access):
 [sh3/README.md](sh3/README.md). Added to the team's own gate list as a diff only; the firm owner decides.
