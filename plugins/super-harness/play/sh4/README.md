@@ -20,8 +20,8 @@ Shared rules: [rules](../rules.md), [gates](../gates.md), [lanes](../lanes.md), 
 SH4 isn't picked at [UH0.3](../uh/uh0.3-run-mode.md). It runs once something is live or being
 delivered: a client's work, or our own build. Delivery starts at the first SH1 mh3, SH2 mh2.3 or
 SH3 mh1.1 row, or with whatever [UH0.8](../uh/uh0.8-resume.md) finds live. It checks work we built or
-deliver, not someone else's. "We" is the business running this play; "the client" is whoever the
-work is for, and with no outside client that's the owner.
+deliver, not someone else's. "We" and "the firm" are the business running this play; "the client" is
+whoever the work is for, and with no outside client that's the owner.
 
 - **Work with software:** all four rings.
 - **Work with no software:** mh3.1 and the fixes it finds (mh4.2), the check-in (mh4.3) and

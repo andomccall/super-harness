@@ -26,9 +26,9 @@ const cases = {
   "no software, a quarter done": ["", [[100, "SH2 mh2.3 Launch"], [5, "The process, quarter 2027-Q1"], [4, "SH1 mh4.4 Upskill, quarter 2027-Q1"]], ["DUE never run", "INFO no merged", "INFO last"]],
   "live before its run file": ["", [[9, "UH0.8 Resume"]], ["DUE never run", "DUE never run, and owed now", "INFO counts from"], LIVE, ["DUE never run, and owed now", "DUE never run, and owed now"]],
   "live before its run file, swept a quarter ago": ["", [[100, "SH1 mh4.1 Code and speed sweep"], [99, "SH1 mh4.2 Security sweep"], [9, "TU The true-up"]], ["DUE never run", "INFO last", "DUE never run"], LIVE, ["INFO last", "INFO last"]],
-  "our own run, new": ["Our own run", [], ["no row", "no row", "DUE never run, and owed now"]],
-  "our own run, done": ["Our own run", [[6, "Stack security, quarter 2027-Q1"], [5, "The agents, quarter 2027-Q1", "none, a script"]], ["no row", "no row", "INFO last"]],
-  "our own run, scores still running": ["Our own run", [[100, "The agents, quarter 2026-Q4", "none, a script"], [5, "The agents, quarter 2027-Q1", "pending"]], ["no row", "no row", "DUE last"]],
+  "live before its run file, a fix shipped since": ["", [[100, "SH1 mh4.1 Code and speed sweep"], [99, "SH1 mh4.2 Security sweep"], [98, "SH1 mh3.3 Merge, a fix"], [9, "TU The true-up"]], ["DUE never run", "INFO last", "DUE never run"], LIVE, ["INFO last", "INFO last"]],
+  "live before its run file, a fix shipped mid sweep": ["", [[10, "SH1 mh4.1 Code and speed sweep"], [9, "SH1 mh3.3 Merge, a fix"]], ["DUE never run", "DUE never run, and owed now", "INFO counts from"], LIVE, ["INFO last", "DUE never run, and owed now"]],
+  "live before its run file, a new build closed since": ["", [[99, "SH1 mh4.2 Security sweep"], [50, "SH1 mh3.3 Merge, a new page"], [40, "SH1 mh4.4 Upskill"]], ["DUE never run", "DUE never run, and owed now", "DUE never run"], LIVE],
   "access closed": ["", [...build, [90, "SH4 mh1.4 Closing access"]], ["INFO access closed", "INFO access closed", "INFO access closed"]],
 };
 for (const [name, [mode, rows, want, resume, sweeps]] of Object.entries(cases)) {
@@ -42,6 +42,32 @@ for (const [name, [mode, rows, want, resume, sweeps]] of Object.entries(cases)) 
     const got = (out.find((l) => l.includes(label)) || "no row").replace(label, "").replace(/\s+/g, " ");
     if (!got.startsWith(want[i])) bad.push(`${name}, ${label}: got "${got}", want "${want[i]}"`);
   });
+}
+// Our own run beside a product's run, alone, in the firm's repo, and missing: [the runs, does the repo
+// look like the firm's, our row, the product's quarter row, words in the next: line].
+const OWN = join("docs", "sh", "runs", "own", "run.md"), log = (mode, rows) => `# Run\n\n## Mode\n\n${mode}\n\n## Step log\n\n${HEAD}\n${rows.map(line).join("\n")}\n`;
+const product = log("", build), ours = (...rows) => log("Our own run", rows);
+const scored = [5, "The agents, quarter 2027-Q1", "none, a script"], old = [100, "The agents, quarter 2026-Q4", "none, a script"];
+for (const [name, files, firm, own, theirs, next, args = []] of [
+  ["a product's run and our own", { "run.md": product, [OWN]: ours(scored) }, false, "INFO last", "INFO waits on", "the run's current step"],
+  ["a product's run and our own, due", { "run.md": product, [OWN]: ours(old) }, false, "DUE last", "INFO waits on", "our own machines is due too"],
+  ["a product's run and no run of ours", { "run.md": product }, false, "INFO no docs/sh/runs/own/run.md here: in our private repo, /sh4 quarter", "INFO waits on", "the run's current step"],
+  ["our own run alone isn't the product's", { [OWN]: ours() }, false, "DUE never run, and owed now", "no row", "UH0.0 The profile"],
+  ["our own run in the firm's repo", { [OWN]: ours([6, "Stack security, quarter 2027-Q1"], scored) }, true, "INFO last", "no row", "pass --run"],
+  ["our own scores still running", { [OWN]: ours(old, [5, "The agents, quarter 2027-Q1", "pending"]) }, true, "DUE last", "no row", "our own machines is due too"],
+  ["the firm's repo, no run of ours", {}, true, "DUE never run: no docs/sh/runs/own/run.md", "no row", "/sh4 quarter makes that run"],
+  ["our own run named by --run", { [OWN]: ours(old) }, true, "DUE last", "no row", "the quarter pass on our own machines due beside it", ["--run", OWN]],
+]) {
+  const dir = join(tmp, name.replace(/\W+/g, "-"));
+  mkdirSync(join(dir, "docs", firm ? "clients" : "notes"), { recursive: true });
+  for (const [f, text] of Object.entries(files)) { mkdirSync(dirname(join(dir, f)), { recursive: true }); writeFileSync(join(dir, f), text); }
+  const out = spawnSync("node", [join(here, "uh-scan.mjs"), dir, "--claude", tmp, ...args.map((a) => a === OWN ? join(dir, a) : a)], { encoding: "utf8" }).stdout.split("\n");
+  for (const [label, want] of [["SH4 Quarter, our machines", own], ["SH4 Quarter pass", theirs]]) {
+    const rows = out.filter((l) => l.includes(label)).map((l) => l.replace(label, "").replace(/\s+/g, " "));
+    if (rows.length > 1 || !(rows[0] || "no row").startsWith(want)) bad.push(`${name}, ${label}: got ${JSON.stringify(rows)}, want "${want}"`);
+  }
+  const said = out.find((l) => l.startsWith("next:")) || "";
+  if (!said.includes(next)) bad.push(`${name}: got "${said}", want "${next}"`);
 }
 rmSync(tmp, { recursive: true });
 console.log(bad.length ? bad.join("\n") : "ok");
