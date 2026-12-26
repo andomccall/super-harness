@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.35.0
+
+- No step waits on a contract, a signature, a price or a payment. Building starts on a yes to the scope, then a yes to the design; marketing on a yes to the campaign; bank and payroll records on a yes to how they're handled. The firm's own proposal, contract, deposit and size tier steps are out of the public play.
+
 ## 2.34.1
 
 - Four hygiene modules and the discovery detail page gave commands with a path that's only filled in on a skill's own page, so they failed in an installed copy. They now say `<plugin>`, and each skill's page gives the real path to put there. `kickoff` fills the same mark in a new project's `AGENTS.md`.
