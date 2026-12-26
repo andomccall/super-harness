@@ -57,6 +57,10 @@ const cases = {
   "a failed merge starts no true-up": ["", [[100, "SH1 mh3.3 Merge", "`review` · r1 fail (work: x)"]], ["DUE never", "INFO no merged", "INFO waits on"]],
   "access closing that failed": ["", [...closed, [90, "SH4 mh2.4 Closing access", "`critic` · r1 fail (work: a key left)"]], ["DUE never", "DUE never", "DUE never"]],
   "work again after access closed": ["", [...closed, [150, "SH4 mh2.4 Closing access"], [100, "SH1 mh3.1 Branch E5", "`review` · r1 fail (work: x)"]], ["DUE never", "DUE never", "DUE never"]],
+  "an open re-check is no full true-up": ["", [...build, [40, "TU The true-up, month 2027-05"], [5, "TU open, month 2027-06"], [4, "TU, open"], [3, "TU The true-up, open"], [2, "Fix round 2: TU (open)"]], ["DUE never", "DUE last", "INFO waits on"]],
+  "only open re-checks": ["", [...build, [5, "TU open"]], ["DUE never", "DUE never run", "INFO waits on"]],
+  "a full true-up beside a failed open one": ["", [...build, [6, "TU The true-up, month 2027-06"], [5, "TU open, month 2027-06", "`critic` · r1 fail (work: x)"]], ["DUE never", "INFO last", "INFO waits on"]],
+  "a full true-up that names open PRs": ["", [...build, [6, "TU The true-up, open PRs listed"]], ["DUE never", "INFO last", "INFO waits on"]],
   "an old check-in logged after the cutoff": ["", [...closed, [90, "SH4 mh2.4 Check-in"]], ["DUE never", "DUE never", "DUE never"]],
   "access closed": ["", [...build, [90, "SH4 mh2.4 Closing access"]], ["INFO access closed", "INFO access closed", "INFO access closed"]],
 };
