@@ -90,7 +90,7 @@ From the step's registry row:
 
 Add a row to `run.md` § Step log: date, Start and End (local clock time; Start when the writer
 is spawned, End when the last checker passes), step, writer, skills, checker with verdict, lesson
-id from `play/lessons.md` (a repeat reuses its id; a fail for work or a handoff always has one, else none), output. Each verdict carries its round and each fail its reason (rule 38f). A STOP's row runs from the packet reaching the person to
+id from `play/lessons.md` (a repeat reuses its id; a fail for work or a handoff always has one, and so does a pass that changed a template; else none), output. Each verdict carries its round and each fail its reason (rule 38f). A STOP's row runs from the packet reaching the person to
 their yes; a wait for an answer mid-step gets its own row, its Step starting "waiting:" (rule 38e).
 Then run `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run folder>/run.md`. Ship the step only on "ok". The `time:` line under it is the run so far: wall clock, agent
 busy time and waits on a person (`--json` for analytics). Write the next step into `run.md`.

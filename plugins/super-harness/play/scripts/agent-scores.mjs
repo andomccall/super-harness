@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { SH, bare, cellsOf, harnessOf, isName, isWait, ownStep, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
+import { NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, isName, isWait, labelsOf, numberedIn, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const UNKNOWN = "[unknown]", MAIN = "main session", VISUAL = "visual check";
@@ -33,7 +33,7 @@ for (let i = 2; i < process.argv.length; i++) {
   else inputs.push(a);
 }
 if (!inputs.length) stop("no run given");
-const inWindow = (date) => !since || date >= since;
+const inWindow = (date) => isDate(date) && (!since || date >= since); // a row with no readable date is under Not counted
 
 const findRuns = (p) => {
   let dir;
@@ -59,41 +59,11 @@ const chargedTo = (cell) => {
 };
 
 // ---- Which step it is
-// Every id from a to b when only the last number or letter differs (mh2.1 to mh2.3, L-x1a to L-x1d), else just the two.
-const range = (a, b) => {
-  const [x, y] = [a, b].map((s) => s.match(/^(.*?)(\d+|[a-z])$/i));
-  if (!x || !y || x[1] !== y[1] || /\d/.test(x[2]) !== /\d/.test(y[2])) return [a, b];
-  const num = /\d/.test(x[2]), from = num ? +x[2] : x[2].charCodeAt(0), to = num ? +y[2] : y[2].charCodeAt(0);
-  if (to < from || to - from > 60) return [a, b];
-  return Array.from({ length: to - from + 1 }, (_, i) => x[1] + (num ? String(from + i).padStart(x[2].length, "0") : String.fromCharCode(from + i)));
-};
-// A list of ids in a text, each range filled in.
-const fill = (text, ids) => ids.flatMap(({ value, index, raw }, i) => {
-  const prev = ids[i - 1];
-  return prev && /^`?\s+to\s+`?$/i.test(text.slice(prev.index + prev.raw.length, index)) ? range(prev.value, value).slice(1) : [value];
-});
-const flat = (s) => s.replace(/\s+/g, " ").trim().toLowerCase();
-const labelsOf = (step, date, harness) => {
-  const { text, withIds } = ownStep(step);
-  const at = (t) => stepIds(t, harness, date, true).map((x) => ({ value: x.key, index: x.index, raw: x.whole }));
-  const ids = [...new Set([...fill(text, at(text)), ...fill(withIds, at(withIds))])];
-  if (!ids.length) return { labels: [flat(bare(step))], has: false };
-  const items = itemsOf(text);
-  return { has: true, labels: ids.flatMap((id) => (!/^sh1 mh3\b/.test(id) ? [id] : items.length ? items.map((it) => `${id} ${it}`) : [`${id} ${flat(bare(step))}`])) };
-};
-// A build row's items: "E1", or "Epic 1 batch B B5" in full.
-const itemsOf = (text) => {
-  const epic = (text.match(/\bEpic \d+(?: batch [A-Z]\b)?/i) || [""])[0];
-  const list = (text.match(/\b[A-Z]\d+\b(?:(?:\s*,\s*|\s+)(?:(?:and|to)\s+)?[A-Z]\d+\b)*/) || [""])[0];
-  const ids = fill(list, [...list.matchAll(/[A-Z]\d+/g)].map((m) => ({ value: m[0], index: m.index, raw: m[0] })));
-  return (ids.length ? ids.map((x) => `${epic} ${x}`) : [epic]).map(flat).filter(Boolean);
-};
 const FIX = /\bfix round\b|\bfix pass\b|\blast fixes\b|\bcontinued\b|\bre-check\b|\bsame,/i;
 
 // ---- What a checker said
 // The text with parentheses dropped, except "(round 2 ...)", kept as a mark. `at` maps each character back to the cell.
 const M0 = "\u0001", M1 = "\u0002";
-const closing = (s, i) => { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === "(") d++; else if (s[j] === ")" && !--d) return j; } return -1; };
 const clean = (raw) => {
   let t = "";
   const at = [];
@@ -133,13 +103,11 @@ const phrasesIn = (t) => {
   for (const p of all) if (!out.length || p.start >= out.at(-1).end) out.push(p);
   return out;
 };
-const NUMBERED = /\br(\d+) (pass|fail)\b/gi;
-const NAME = /(?<![\w:/-])`?(critic|review|ledger|compliance)\b`?(?![-\w])|`?design:(accessibility-review|design-critique)`?|\brule 40(?: visual check)?\b|\bvisual check\b/gi;
 const SKIP = new RegExp(`^(?:\\s|${M0}\\d+${M1})*`);
 // The verdicts in one Checker cell: { checker, skill, text span, first, last, round, reasons } in cell order.
 const verdictsIn = (raw) => {
   const { t, at } = clean(raw);
-  const numbered = new RegExp(NUMBERED.source, "i").test(t);
+  const numbers = numberedIn(raw);
   const names = [...t.matchAll(NAME)].map((m) => ({ checker: m[1]?.toLowerCase() || VISUAL, skill: m[2]?.toLowerCase(), start: m.index, end: m.index + m[0].length }));
   // A name heads a verdict when a dot, a colon or a verdict word follows it.
   for (const [i, n] of names.entries()) {
@@ -168,19 +136,14 @@ const verdictsIn = (raw) => {
     const rounds = [...text.matchAll(new RegExp(`${M0}(\\d+)${M1}`, "g"))].map((m) => +m[1]);
     const phrases = phrasesIn(text), known = phrases.filter((p) => p.first !== "none");
     const wordsAfter = (e) => raw.slice(at[n.text + e], at[end]);
-    if (numbered) {
-      const all = [...text.matchAll(NUMBERED)].map((m) => {
-        const from = at[n.text + m.index + m[0].length - 1] + 1, open = from + raw.slice(from).match(/^\s*/)[0].length;
-        const why = raw[open] === "(" ? raw.slice(open + 1, closing(raw, open)).split(":")[0] : "";
-        return { round: +m[1], verdict: m[2].toLowerCase(), after: wordsAfter(m.index + m[0].length),
-          reasons: m[2].toLowerCase() === "fail" ? why.split(",").map((r) => r.trim().toLowerCase()).filter((r) => /^(?:work|logging|handoff from [a-z-]+)$/.test(r)) : [] };
-      });
+    if (numbers.length) {
+      const all = numbers.filter((v) => v.index >= at[n.text] && v.index < at[end]).map((v) => ({ ...v, after: raw.slice(v.end, at[end]) }));
       if (!all.length) return { ...out, first: phrases.length && !known.length ? "none" : "unknown", last: "unknown", rounds: [] };
       return { ...out, first: all[0].verdict, last: all.at(-1).verdict, round: all[0].round, lastRound: all.at(-1).round, rounds: all.map((a) => a.round), reasons: all[0].reasons, after: all[0].after };
     }
     if (!known.length) return { ...out, first: phrases.length ? "none" : "unknown", last: phrases.length ? "none" : "unknown", rounds };
     const round = text.slice(known[0].end, known[1]?.start).match(new RegExp(`^[^,;.]*?${M0}(\\d+)${M1}`))?.[1];
-    return { ...out, first: known[0].first, last: known.at(-1).last, round: round ? +round : undefined, rounds, reasons: [], after: wordsAfter(known[0].end) };
+    return { ...out, first: known[0].first, last: known.at(-1).last, round: round ? +round : undefined, rounds, implied: known[0].first !== known[0].last, reasons: [], after: wordsAfter(known[0].end) };
   });
 };
 // One checker's part of a row. The visual check is two skills: it fails when either one does.
@@ -211,20 +174,24 @@ const besideId = (cell, id) => {
   const rest = cell.slice(m.index + m[0].length), shut = rest[0] === "(" ? closing(rest, 0) : -1;
   return (shut > 0 ? rest.slice(1, shut) : rest.split(/[;,]?\s*\bL-/)[0]).replace(/^[\s:,;·-]+|[\s,;]+$/g, "").replace(/^(?:to|and)$/i, "");
 };
-const table = new Map(); // play id -> { date, texts }
+// play id -> one { date, text, from } per meaning, the earliest date of each, and the earliest date of all.
+const table = new Map();
 for (const f of [join(SH, "lessons.md"), ...lessonFiles]) for (const l of read(f).split("\n").filter((x) => /^\|\s*L-/.test(x))) {
-  const [id, date, text] = cellsOf(l);
-  const has = table.get(id);
-  if (!has) table.set(id, { date, texts: [text] });
-  else { if (!has.texts.some((t) => flat(t) === flat(text))) has.texts.push(text); if (date < has.date) has.date = date; }
+  const [id, date, text] = cellsOf(l), known = table.get(id) || { date, meanings: [] }, same = known.meanings.find((m) => flat(m.text) === flat(text));
+  if (!same) known.meanings.push({ date, text, from: basename(f) });
+  else if (date < same.date) same.date = date;
+  if (date < known.date) known.date = date;
+  table.set(id, known);
 }
 
 // ---- Read the runs
 const runs = new Map(), noLog = [], copies = [];
 const section = (text, name) => (text.split(new RegExp(`^## ${name}\\b.*$`, "m"))[1] || "").split(/^## /m)[0];
-const tableIn = (text) => {
+// The rows of the first table in a text, or null when a column it needs isn't there.
+const tableIn = (text, needs) => {
   const rows = text.split("\n").filter((l) => l.startsWith("|")).map(cellsOf);
   const head = (rows.shift() || []).map((h) => h.toLowerCase());
+  if (!needs.every((n) => head.some((h) => h.startsWith(n)))) return null;
   return rows.filter((r) => !/^:?-+:?$/.test(r[0])).map((r) => (name) => r[head.findIndex((h) => h.startsWith(name))] || "");
 };
 for (const path of [...new Set(inputs.flatMap(findRuns).map((p) => resolve(p)))]) {
@@ -237,8 +204,9 @@ for (const path of [...new Set(inputs.flatMap(findRuns).map((p) => resolve(p)))]
   const missing = ["step", "writer", "checker"].filter((k) => at[k] < 0);
   if (heading < 0 || !head.length) { noLog.push({ run: name, why: "no Step log" }); continue; }
   if (missing.length) { noLog.push({ run: name, why: `no ${missing.map((k) => k[0].toUpperCase() + k.slice(1)).join(" or ")} column` }); continue; }
-  const rows = lines.filter((r) => !/^:?-+:?$/.test(r.cells[0]));
-  const run = { name, path, dir, text, at, rows, steps: [] };
+  const data = lines.filter((r) => !/^:?-+:?$/.test(r.cells[0])), rows = data.filter((r) => r.cells.length === head.length);
+  const ragged = data.filter((r) => r.cells.length !== head.length).map((r) => ({ run: name, line: r.line, cells: r.cells.length, columns: head.length }));
+  const run = { name, path, dir, text, at, rows, ragged, steps: [] };
   const other = runs.get(name);
   if (other) { const [kept, left] = rows.length > other.rows.length ? [run, other] : [other, run]; copies.push({ run: name, used: kept.path, notUsed: left.path }); runs.set(name, kept); }
   else runs.set(name, run);
@@ -246,7 +214,7 @@ for (const path of [...new Set(inputs.flatMap(findRuns).map((p) => resolve(p)))]
 const counted = [...runs.values()];
 
 // ---- Rows into steps
-const events = [], noIdRows = [];
+const events = [], noIdRows = [], noDate = [];
 for (const run of counted) {
   const harness = harnessOf(run.path);
   for (const row of run.rows) {
@@ -254,6 +222,7 @@ for (const run of counted) {
     Object.assign(row, { date: cell("date"), start: cell("start"), end: cell("end"), step: cell("step"), writer: cell("writer"), checker: cell("checker"), output: cell("output") });
     row.wait = isWait(row.step, row.writer);
     if (row.wait) continue;
+    if (!isDate(row.date)) noDate.push({ run: run.name, line: row.line });
     row.writers = chargedTo(row.writer);
     const lessons = lessonsOf(row.cells, run.at);
     if (lessons.noId) noIdRows.push(row);
@@ -267,7 +236,7 @@ for (const run of counted) {
     else if (FIX.test(row.step)) step = has ? holding(labels, true) : undefined;
     else if (!(step = holding(labels))) run.steps.push(step = { run: run.name, line: row.line, date: row.date, labels, writers: row.writers, who, wrote: row.writer, checkers: {}, rows: [], lessons: new Set() });
     if (!step) continue; // minutes only
-    step.rows.push(row);
+    step.rows.push(row); row.of = step;
     const said = verdictsIn(row.checker);
     for (const c of CHECKERS) {
       const v = partOf(said, c);
@@ -275,8 +244,10 @@ for (const run of counted) {
       const mine = step.checkers[c];
       if (mine) { mine.last = v.last; mine.lastRound = v.lastRound; continue; }
       // A pass marked round 2 or later with no earlier round in the log: the earlier one was a fail.
-      const implied = v.first === "pass" && v.round > 1 && Math.min(step.early?.[c] ?? Infinity, ...v.rounds) >= v.round;
-      step.checkers[c] = { round1: implied ? "fail" : v.first, reasons: v.reasons || [], last: v.last, lastRound: v.lastRound, after: v.after || "", said: v.said, line: row.line };
+      // Unless another writer had the step first: that fail was theirs, and this one is judged on its own first try.
+      const taken = run.steps.some((s) => s !== step && s.checkers[c] && s.line < step.line && step.labels.every((l) => s.labels.includes(l)));
+      const implied = v.implied || (v.first === "pass" && v.round > 1 && Math.min(step.early?.[c] ?? Infinity, ...v.rounds) >= v.round);
+      step.checkers[c] = { round1: implied ? (taken ? "pass" : "fail") : v.first, reasons: v.reasons || [], last: v.last, lastRound: v.lastRound, after: v.after || "", said: v.said, line: row.line };
     }
     for (const id of lessons.ids) if (!step.lessons.has(id)) { step.lessons.add(id); events.push({ id, run, step, date: row.date, line: row.line, cell: lessons.cell }); }
   }
@@ -288,21 +259,22 @@ for (const run of counted) {
     s.rounds = all.length && rounds.every(Boolean) ? Math.max(...rounds) : undefined;
   }
 }
-const allSteps = counted.flatMap((r) => r.steps).filter((s) => inWindow(s.date));
+const allSteps = counted.flatMap((r) => r.steps).filter((s) => inWindow(s.date)); // a step is dated by its first row
 const steps = allSteps.filter((s) => s.writers.length);
 const isChecked = (s) => s.result === "passed" || s.result === "failed";
 
 // ---- Repeat lessons
 const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+// A lesson dated after the row can't be the one the row means. Two that could be: neither is quoted.
 const textOf = (e) => {
-  const known = table.get(e.id);
-  if (known?.texts.length === 1) return known.texts[0];
+  const known = table.get(e.id), could = known?.meanings.filter((m) => m.date <= e.date) || [];
+  if (could.length === 1) return could[0].text + (known.meanings.length > 1 ? ` (${could[0].from})` : "");
   const bullet = e.run.text.match(new RegExp(`^\\s*[-*]\\s+[*\`]*${escaped(e.id)}(?![\\w-]|\\.\\w)[*\`]*[\\s:.,-]*(.+(?:\\n[ \\t]+(?![-*] ).+)*)`, "m"));
   return bullet?.[1].replace(/\s*\n\s*/g, " ").trim() || besideId(e.cell, e.id) || UNKNOWN;
 };
 const repeats = [], unclear = [];
 for (const id of new Set(events.map((e) => e.id))) {
-  const all = events.filter((e) => e.id === id).sort(byDate), known = table.get(id), seen = new Set(), clash = known?.texts.length > 1;
+  const all = events.filter((e) => e.id === id).sort(byDate), known = table.get(id), seen = new Set(), clash = known?.meanings.length > 1;
   all.forEach((e, i) => {
     const first = !seen.has(e.run); seen.add(e.run);
     if (clash) { if (!first) repeats.push(e); else if (i > 0 || e.date > known.date) unclear.push(e); }
@@ -312,7 +284,7 @@ for (const id of new Set(events.map((e) => e.id))) {
 const repeatsIn = repeats.filter((e) => inWindow(e.date)), unclearIn = unclear.filter((e) => inWindow(e.date));
 
 // ---- Checker misses
-const misses = [], breaksUnknown = [], gaps = [], withFile = new Set(), late = new Set();
+const misses = [], breaksUnknown = [], gaps = [], badFiles = [], withFile = new Set(), late = new Set();
 const checkerName = (c) => { const n = c.replace(/`/g, "").trim().toLowerCase(); return /^design:|^rule 40|^visual check/.test(n) ? VISUAL : n; };
 const prsIn = (s) => [...s.matchAll(/\bPRs?\s+(#?\d+(?:(?:\s*,\s*|\s+)(?:and\s+)?#?\d+\b)*)|\/pull\/(\d+)/gi)].flatMap((m) => (m[1] || m[2]).match(/\d+/g));
 for (const run of counted) {
@@ -321,27 +293,32 @@ for (const run of counted) {
   const charge = (found, checker, b) => (found.length && CHECKERS.includes(checker) && found.every((s) => s.checkers[checker]?.last === "pass") ? misses : breaksUnknown).push({ run: run.name, checker, ...b });
   if (existsSync(post)) {
     const text = section(read(post), "What broke");
-    if (text.trim()) withFile.add(run);
-    for (const r of tableIn(text)) {
+    const rows = tableIn(text, ["date", "what", "source", "step", "checker"]);
+    if (rows) withFile.add(run); else badFiles.push({ run: run.name, file: "sh1-post.md", why: "no § What broke table with Date, What broke, Source, Step and Checker" });
+    for (const r of rows || []) {
       for (const t of r("source").match(/\bT-\d+\b/g) || []) tied.add(t);
+      if (!isDate(r("date"))) { badFiles.push({ run: run.name, file: "sh1-post.md", why: `no readable date on "${r("what")}"` }); continue; }
       if (!inWindow(r("date"))) continue;
       late.add(run);
       const b = { date: r("date"), what: r("what"), source: r("source") };
       if (/^none$/i.test(r("step"))) { gaps.push({ run: run.name, ...b }); continue; }
       const { labels, has } = labelsOf(r("step"), r("date"), "sh1");
       const found = has ? named.filter((s) => labels.every((l) => s.labels.includes(l))) : [];
-      for (const c of new Set(r("checker").split(/,|\band\b/).map(checkerName).filter(Boolean))) charge(found, c, b);
+      const said = [...new Set(r("checker").split(/,|\band\b/).map(checkerName).filter(Boolean))];
+      for (const c of said.length ? said : ["not named"]) charge(found, c, b);
     }
   }
   const dir = join(run.dir, "trueup");
   for (const d of existsSync(dir) ? readdirSync(dir).filter((x) => /^\d{4}-\d{2}-\d{2}/.test(x)).sort() : []) {
     const [app, again] = ["app.md", "recheck.md"].map((f) => join(dir, d, f));
-    if (!existsSync(again) || !existsSync(app)) continue;
+    if (!existsSync(again)) continue;
+    const before = existsSync(app) ? tableIn(read(app), ["row", "verdict", "pr"]) : null, after = tableIn(read(again), ["row", "verdict"]);
+    const bad = !after?.length ? "recheck.md" : !before?.length ? "app.md" : "";
+    if (bad) { badFiles.push({ run: run.name, file: `trueup/${d}/${bad}`, why: "no table with Row and Verdict, so its recheck isn't read" }); continue; }
     withFile.add(run);
     if (!inWindow(d.slice(0, 10))) continue;
     late.add(run);
-    const before = tableIn(read(app));
-    for (const r of tableIn(read(again))) {
+    for (const r of after) {
       const id = r("row"), was = before.find((x) => x("row") === id);
       if (was?.("verdict").toLowerCase() !== "live" || !["partial", "not live", "preview"].includes(r("verdict").toLowerCase()) || tied.has(id)) continue;
       tied.add(id);
@@ -366,9 +343,9 @@ for (const run of windowRuns) {
   } catch { noClock.push(run.name); continue; }
   let next = 0;
   for (const row of run.rows) {
-    const t = timed[next];
-    if (t && ["date", "start", "end", "step", "writer"].every((k) => t[k] === row[k])) {
-      next++;
+    const found = timed.findIndex((t, i) => i >= next && ["date", "start", "end", "step", "writer"].every((k) => t[k] === row[k])), t = timed[found];
+    if (t) {
+      next = found + 1;
       row.from = stamp(row.date, row.start, "Z").t; row.to = row.from + t.minutes * 60000; row.estimated = t.estimated;
     } else if (!row.wait && inWindow(row.date)) (row.end ? noTime : noEnd).push(row);
   }
@@ -376,33 +353,41 @@ for (const run of windowRuns) {
   for (const row of run.rows) {
     if (row.wait || row.from === undefined || !row.writers.length || !inWindow(row.date)) continue;
     const who = row.writers.join(" + "), spell = `${who}|${row.from}|${row.to}`;
+    const m = minutes.get(who) || { total: 0, estimated: 0, steps: new Set() };
+    minutes.set(who, m);
+    if (row.of?.who === who) m.steps.add(row.of);
     if (spells.has(spell)) continue; // several rows logged on one span
     spells.add(spell);
     let ms = row.to - row.from, end = -Infinity;
     for (const w of waits) if (w.from >= row.from && w.to <= row.to && w.to > end) { ms -= w.to - Math.max(w.from, end); end = w.to; }
-    const m = minutes.get(who) || { total: 0, estimated: 0 };
     m.total += ms / 60000; if (row.estimated) m.estimated += ms / 60000;
-    minutes.set(who, m);
   }
 }
 
 // ---- Add up
+const hasReason = (s) => Object.values(s.checkers).every((c) => c.round1 !== "fail" || c.reasons.length);
 const tally = (list) => {
-  const checked = list.filter(isChecked), failed = checked.filter((s) => s.result === "failed"), rounds = checked.map((s) => s.rounds).filter(Boolean);
+  const checked = list.filter(isChecked), kept = checked.filter((s) => !s.loggingOnly), failed = checked.filter((s) => s.result === "failed"), rounds = checked.map((s) => s.rounds).filter(Boolean);
   return { passed: checked.length - failed.length, checked: checked.length, unknown: list.filter((s) => s.result === "unknown").length, notChecked: list.filter((s) => s.result === "not checked").length,
-    loggingOnly: failed.filter((s) => s.loggingOnly).length, roundsToPass: rounds.length ? rounds.reduce((a, b) => a + b, 0) / rounds.length : null, roundsKnown: rounds.length,
+    failed: failed.length, loggingOnly: failed.filter((s) => s.loggingOnly).length, withReason: failed.filter(hasReason).length,
+    kept: kept.length, keptRuns: new Set(kept.map((s) => s.run)).size, roundsToPass: rounds.length ? rounds.reduce((a, b) => a + b, 0) / rounds.length : null, roundsKnown: rounds.length,
     runs: new Set(checked.map((s) => s.run)).size };
 };
-const groups = [...new Set([...steps.map((s) => s.who), ...minutes.keys()])].map((who) => ({
-  who, names: who.split(" + "), ...tally(steps.filter((s) => s.who === who)), repeats: repeatsIn.filter((e) => e.step.who === who).length, minutes: minutes.get(who) || null }))
-  .sort((a, b) => (a.who === MAIN) - (b.who === MAIN) || b.checked - a.checked || (a.who < b.who ? -1 : 1));
-const enough = (w) => w.checked >= MIN_STEPS && w.runs >= MIN_RUNS;
+const groups = [...new Set([...steps.map((s) => s.who), ...minutes.keys()])].map((who) => {
+  const mine = steps.filter((s) => s.who === who), t = tally(mine), said = events.filter((e) => e.step.who === who && inWindow(e.date)), m = minutes.get(who);
+  const withId = new Set(said.map((e) => e.step)), timed = m?.steps || new Set(), or = (known, v) => (known ? v : null);
+  return { who, names: who.split(" + "), ...t, loggingOnly: or(t.withReason || (t.checked && !t.failed), t.loggingOnly),
+    repeats: or(withId.size, repeatsIn.filter((e) => e.step.who === who).length), stepsWithId: withId.size, steps: new Set([...mine, ...withId]).size,
+    minutes: m ? { total: m.total, estimated: m.estimated, steps: timed.size, of: new Set([...mine, ...timed]).size } : null };
+}).sort((a, b) => (a.who === MAIN) - (b.who === MAIN) || b.checked - a.checked || (a.who < b.who ? -1 : 1));
+// Enough to call once the fails for logging only are out.
+const enough = (w) => w.kept >= MIN_STEPS && w.keptRuns >= MIN_RUNS;
 const writers = groups.filter((g) => g.names.length === 1).map((g) => ({ ...g, eligible: g.who !== MAIN && enough(g) }));
 const shared = groups.filter((g) => g.names.length > 1);
 const checkers = CHECKERS.map((c) => {
   const known = steps.map((s) => s.checkers[c]?.round1).filter((v) => v === "pass" || v === "fail");
-  return { checker: c, checked: known.length, failed: known.filter((v) => v === "fail").length, misses: reach ? misses.filter((m) => m.checker === c).length : null };
-}).filter((c) => c.checked || c.misses);
+  return { checker: c, checked: known.length, unknown: steps.filter((s) => s.checkers[c]?.round1 === "unknown").length, failed: known.filter((v) => v === "fail").length, misses: reach ? misses.filter((m) => m.checker === c).length : null };
+}).filter((c) => c.checked || c.unknown || c.misses);
 const reasoned = steps.flatMap((s) => Object.values(s.checkers).filter((c) => c.round1 === "fail" && c.reasons.length).map((c) => ({ s, from: c.reasons.filter((r) => r.startsWith("handoff")).map((r) => r.slice(13)) })));
 const lines = new Map();
 for (const { s, from } of reasoned) if (s.writers.length === 1) for (const f of from) lines.set(`${f} -> ${s.who}`, (lines.get(`${f} -> ${s.who}`) || 0) + 1);
@@ -410,24 +395,27 @@ const handoffs = { fails: reasoned.length, handoffs: reasoned.filter((r) => r.fr
 
 // ---- The pick
 const LOG_ROW = /\b(?:no|missing) (?:Step )?log row\b/i;
+const ONLY_COUNT = /^(?:(?:then|pass(?:ed|es)?|fail(?:ed|s)?|on|the|and|after|\d+(?:st|nd|rd|th)|second|third|checks?|re-check|twice|r\d+|\(\d+\)|\(rounds? \d+(?: to \d+)?\))[\s,;.]*)*$/i;
 const behind = (who) => {
   const failed = steps.filter((s) => s.who === who && s.result === "failed"), kept = failed.filter((s) => !s.loggingOnly);
   const old = kept.filter((s) => Object.values(s.checkers).some((c) => c.round1 === "fail" && !c.reasons.length));
-  const ids = [...new Set(kept.flatMap((s) => [...s.lessons]))].map((id) => {
-    const e = events.find((x) => x.id === id && kept.includes(x.step));
-    return { id, steps: kept.filter((s) => s.lessons.has(id)).length, repeat: repeatsIn.some((r) => r.id === id && r.step.who === who), text: textOf(e) };
-  }).sort((a, b) => b.repeat - a.repeat || b.steps - a.steps || (a.id < b.id ? -1 : 1));
+  // An id can mean two things, a run id in two runs or a play id in two tables: one line per meaning.
+  const byMeaning = new Map();
+  for (const e of events.filter((x) => kept.includes(x.step))) {
+    const text = textOf(e), key = `${e.id}|${table.has(e.id) ? text : e.run.name}`, l = byMeaning.get(key) || { id: e.id, steps: 0, repeat: false, text };
+    l.steps++; l.repeat ||= repeatsIn.includes(e); byMeaning.set(key, l);
+  }
+  const ids = [...byMeaning.values()].sort((a, b) => b.repeat - a.repeat || b.steps - a.steps || (a.id < b.id ? -1 : 1));
   const withId = kept.filter((s) => s.lessons.size).length;
-  const firstFail = (s) => Object.entries(s.checkers).find(([, c]) => c.round1 === "fail");
-  const quotes = withId * 2 >= kept.length ? [] : [...kept].sort((a, b) => byDate(b, a) || (a.run === b.run ? b.line - a.line : a.run < b.run ? -1 : 1)).slice(0, 5).map((s) => {
-    const [checker, c] = firstFail(s), trim = (x) => x.replace(/^[\s,;:.·]+|[\s,;:·]+$/g, ""), words = trim(c.after) || trim(c.said);
-    return { run: s.run, line: c.line, checker, words: words.length > 160 ? `${words.slice(0, 157)}...` : words || UNKNOWN };
-  });
+  // Words that only count the tries ("pass on the 4th check", "then pass") say nothing about the work.
+  const wordsOf = (s) => Object.entries(s.checkers).filter(([, c]) => c.round1 === "fail").map(([checker, c]) => ({ run: s.run, line: c.line, checker, words: c.after.replace(/^[\s,;:.·]+|[\s,;:·]+$/g, "") })).find((q) => !ONLY_COUNT.test(q.words));
+  const quotes = withId * 2 >= kept.length ? [] : [...kept].sort((a, b) => byDate(b, a) || (a.run === b.run ? b.line - a.line : a.run < b.run ? -1 : 1)).map(wordsOf).filter(Boolean).slice(0, 5)
+    .map((q) => ({ ...q, words: q.words.length > 160 ? `${q.words.slice(0, 157)}...` : q.words }));
   return { who, failed: kept.length, checkers: CHECKERS.map((c) => ({ checker: c, failed: kept.filter((s) => s.checkers[c]?.round1 === "fail").length })).filter((c) => c.failed).sort((a, b) => b.failed - a.failed),
     loggingOnly: failed.length - kept.length, oldFails: old.length, logRow: old.filter((s) => Object.values(s.checkers).some((c) => c.round1 === "fail" && LOG_ROW.test(c.said))).map((s) => ({ run: s.run, line: s.line })),
     withId, lessons: ids.slice(0, 5), quotes };
 };
-const ranked = writers.filter((w) => w.eligible && w.checked > w.loggingOnly).map((w) => ({ who: w.who, passed: w.passed, checked: w.checked - w.loggingOnly, failed: w.checked - w.loggingOnly - w.passed }))
+const ranked = writers.filter((w) => w.eligible).map((w) => ({ who: w.who, passed: w.passed, checked: w.kept, failed: w.kept - w.passed }))
   .sort((a, b) => a.passed / a.checked - b.passed / b.checked || b.failed - a.failed || (a.who < b.who ? -1 : 1));
 const points = (w) => (100 * w.passed) / w.checked;
 let pick = { call: "too few", agents: [], close: [] };
@@ -449,10 +437,10 @@ const notCounted = {
   rowsWithNoEnd: noEnd.length, rowsWithNoTime: noTime.length, runsWithNoTimes: noClock,
   lessonsWithNoId: noIdRows.filter((r) => inWindow(r.date)).length,
   lessonsWithTwoMeanings: unclearIn.map((e) => ({ id: e.id, run: e.run.name, line: e.line })),
-  runs: noLog, copies,
+  rowsWithNoDate: noDate, raggedRows: counted.flatMap((r) => r.ragged), files: badFiles, runs: noLog, copies,
 };
 if (json) {
-  const event = (e) => ({ id: e.id, run: e.run.name, line: e.line, date: e.date, writers: e.step.writers, text: textOf(e) });
+  const event = (e) => ({ id: e.id, labels: e.step.labels, run: e.run.name, line: e.line, date: e.date, writers: e.step.writers, text: textOf(e) });
   console.log(JSON.stringify({
     window: { from, to: today, since: since || null }, runs: windowRuns.map((r) => ({ run: r.name, path: r.path, rows: r.rows.length })),
     steps: allSteps.map((s) => ({ run: s.run, line: s.line, date: s.date, labels: s.labels, writers: s.writers, result: s.result, loggingOnly: s.loggingOnly, rounds: s.rounds ?? null, lessons: [...s.lessons],
@@ -467,7 +455,9 @@ const pct = (a, b) => `${Math.round((100 * a) / b)}%`;
 const rate = (w) => (w.checked ? `${w.passed} of ${w.checked} (${pct(w.passed, w.checked)})` : UNKNOWN);
 const some = (k, one, many = `${one}s`) => `${n(k)} ${k === 1 ? one : many}`;
 const tick = (who) => (who === MAIN || who === VISUAL ? who : `\`${who}\``);
-const mins = (m) => (!m ? UNKNOWN : `${n(m.total)}${m.estimated ? ` (${pct(m.estimated, m.total)} estimated)` : ""}`);
+const mins = (m) => (!m ? UNKNOWN : `${n(m.total)} on ${m.steps} of ${some(m.of, "step")}${m.estimated ? ` (${n(m.estimated)} estimated, ${pct(m.estimated, m.total)})` : ""}`);
+const logging = (w) => (w.loggingOnly === null ? UNKNOWN : `${w.loggingOnly}${w.withReason < w.failed ? ` (${w.withReason} of ${some(w.failed, "failed step")} ${w.withReason === 1 ? "gives" : "give"} a reason)` : ""}`);
+const again = (w) => (w.repeats === null ? UNKNOWN : `${w.repeats} (${w.stepsWithId} of ${some(w.steps, "step")} ${w.stepsWithId === 1 ? "carries" : "carry"} an id)`);
 const refs = (list) => [...new Set(list.map((x) => x.run))].map((run) => `${run} ${list.filter((x) => x.run === run).map((x) => x.line).join(", ")}`).join("; ");
 const o = [`# Agent scores, ${today}`, "", `Window: ${from} to ${today}. ${some(windowRuns.length, "run")}, ${some(checkedSteps, "checked step")}. Read the count before the percentage.`, ""];
 if (pick.call === "too few") o.push(`**Too few to call.** No agent has ${MIN_STEPS} checked steps across ${MIN_RUNS} runs in the window.`);
@@ -479,7 +469,7 @@ else {
     const lead = pick.agents.length > 1 ? `${tick(a.who)}: ` : "", log = [];
     o.push(`${lead}${a.passed} of ${a.checked} passed round one (${pct(a.passed, a.checked)}).${pick.close.length ? ` Close to it: ${pick.close.map((w) => `${tick(w.who)}, ${rate(w)}`).join("; ")}.` : ""}`);
     if (a.loggingOnly || !a.oldFails) log.push(`Left out: ${some(a.loggingOnly, "step")} that failed only on logging.`);
-    if (a.oldFails) log.push(`Failed only on logging: ${UNKNOWN}${a.loggingOnly || a.oldFails < a.failed ? ` for ${a.oldFails}` : ""}, old rows give no reason; ${a.logRow.length} mention a missing log row${a.logRow.length ? ` (${refs(a.logRow)})` : ""}.`);
+    if (a.oldFails) log.push(`Failed only on logging: ${UNKNOWN}${a.loggingOnly || a.oldFails < a.failed ? ` for ${a.oldFails}` : ""}, old rows give no reason; ${a.logRow.length ? `at least ${a.logRow.length} mention a missing log row (${refs(a.logRow)})` : "none mentions a missing log row"}.`);
     o.push(`Failed by: ${a.checkers.map((c) => `${tick(c.checker)} ${c.failed}`).join(", ")}. ${log.join(" ")}`, "");
     o.push(`Lessons behind it (${a.withId} of ${some(a.failed, "failed step")} carry an id)${a.lessons.length ? ":" : "."}`, ...a.lessons.map((l) => `- ${l.id}, ${some(l.steps, "step")}${l.repeat ? ", repeat" : ""}: ${l.text}`));
     if (a.quotes.length) o.push("", "Newest, not most common:", ...a.quotes.map((q) => `- ${q.run} line ${q.line}, ${tick(q.checker)}: ${q.words}`));
@@ -488,25 +478,31 @@ else {
 }
 const few = (g) => (g.checked && !enough(g) ? ", too few" : "");
 o.push("", "## Writers", "| Agent | First pass | Unknown | Logging only | Rounds to pass | Runs | Repeats | Minutes on its steps |", "|---|---|---|---|---|---|---|---|",
-  ...writers.map((w) => `| ${tick(w.who)} | ${rate(w)}${w.who === MAIN ? ", no agent file" : few(w)} | ${w.unknown} | ${w.loggingOnly} | ${w.roundsKnown ? `${w.roundsToPass.toFixed(1)} (${w.roundsKnown} known)` : UNKNOWN} | ${w.runs} | ${w.repeats} | ${mins(w.minutes)} |`));
-const alone = (name) => { const w = writers.find((x) => x.who === name); return `${tick(name)} ${w?.checked ? pct(w.passed, w.checked) : UNKNOWN}`; };
+  ...writers.map((w) => `| ${tick(w.who)} | ${rate(w)}${w.who === MAIN ? ", no agent file" : few(w)} | ${w.unknown} | ${logging(w)} | ${w.roundsKnown ? `${w.roundsToPass.toFixed(1)} (${w.roundsKnown} known)` : UNKNOWN} | ${w.runs} | ${again(w)} | ${mins(w.minutes)} |`));
+const alone = (name) => { const w = writers.find((x) => x.who === name); return `${tick(name)} ${w ? rate(w) : UNKNOWN}`; };
 o.push("", "## Shared steps");
-if (shared.length) o.push("| Together | First pass | Each alone | Minutes on its steps |", "|---|---|---|---|", ...shared.map((g) => `| ${g.names.map(tick).join(" + ")} | ${rate(g)}${few(g)} | ${g.names.map(alone).join(", ")} | ${mins(g.minutes)} |`));
+if (shared.length) o.push("| Together | First pass | Each alone | Repeats | Minutes on its steps |", "|---|---|---|---|---|", ...shared.map((g) => `| ${g.names.map(tick).join(" + ")} | ${rate(g)}${few(g)} | ${g.names.map(alone).join("; ")} | ${again(g)} | ${mins(g.minutes)} |`));
 else o.push("No step was written by two agents together.");
 o.push("", handoffs.fails ? `Handoffs: ${handoffs.handoffs} of ${some(handoffs.fails, "round one fail")} with a reason (${pct(handoffs.handoffs, handoffs.fails)}).${handoffs.lines.length ? ` ${handoffs.lines.map((l) => `${l.line.split(" -> ").map(tick).join(" -> ")} ${l.count}`).join(", ")}.` : ""}`
   : `Handoffs: ${UNKNOWN}, no round one fail carries a reason.`, "Old rows don't say why a shared step failed, which agent caused it, or whether a solo step failed on what it was handed.");
-o.push("", "## Checkers", "| Checker | Steps checked | Failed round one | Misses found later |", "|---|---|---|---|",
-  ...checkers.map((c) => `| ${tick(c.checker)} | ${c.checked} | ${c.failed} | ${c.misses === null ? UNKNOWN : `${c.misses} (${reach} of ${some(windowRuns.length, "run")} ${reach === 1 ? "has" : "have"} a file)`} |`),
+const idSteps = new Set(events.filter((e) => inWindow(e.date)).map((e) => e.step)).size;
+o.push("", "## Repeat lessons", ...(repeatsIn.length ? [...repeatsIn].sort(byDate).map((e) => `- ${e.id}, ${e.step.writers.map(tick).join(" + ") || "writer not named"}, ${e.run.name} line ${e.line} (${e.step.labels.join(", ")}), ${e.date}: ${textOf(e)}`)
+  : [idSteps ? `None, on the ${some(idSteps, "step")} that carry an id.` : `${UNKNOWN}, no step carries an id.`]));
+o.push("", "## Checkers", "| Checker | Steps checked | Failed round one | Unknown | Misses found later |", "|---|---|---|---|---|",
+  ...checkers.map((c) => `| ${tick(c.checker)} | ${c.checked} | ${c.failed} | ${c.unknown} | ${c.misses === null ? UNKNOWN : `${c.misses} (${reach} of ${some(windowRuns.length, "run")} ${reach === 1 ? "has" : "have"} a file)`} |`),
   "", reach ? `Tied to no checker: ${breaksUnknown.length}${breaksUnknown.length ? ` ${UNKNOWN}` : ""}. No step covers it: ${gaps.length}.` : `Misses are ${UNKNOWN}: no run has a § What broke table or a true-up recheck.`,
   ...gaps.map((g) => `- no step covers it, ${g.run}, ${g.date}: ${g.what}`));
 const out = [
   notCounted.notChecked.length && `${some(notCounted.notChecked.length, "step")} no agent checked.`,
   unnamed.length && `${some(unnamed.length, "step")} with the writer not named (${refs(unnamed)}).`,
+  noDate.length && `${some(noDate.length, "row")} with no readable date (${refs(noDate)}).`,
+  notCounted.raggedRows.length && `${some(notCounted.raggedRows.length, "row")} whose cells don't match the header, an unescaped pipe or a missing one (${refs(notCounted.raggedRows)}).`,
   noEnd.length && `${some(noEnd.length, "row")} with no End.`,
   noTime.length && `${some(noTime.length, "row")} with no clock time to read.`,
   noClock.length && `Minutes are ${UNKNOWN} for ${some(noClock.length, "run")} with no times.`,
   notCounted.lessonsWithNoId && `${some(notCounted.lessonsWithNoId, "lesson")} with no id.`,
   unclearIn.length && `${some(new Set(unclearIn.map((e) => e.id)).size, "lesson id")} with two meanings (${[...new Set(unclearIn.map((e) => e.id))].join(", ")}): repeats across runs are ${UNKNOWN}.`,
+  ...badFiles.map((f) => `${f.run}, ${f.file}: ${f.why}.`),
   ...noLog.map((r) => `${r.run}: ${r.why}.`),
   ...copies.map((c) => `${c.run}: two copies, the one with more rows is used, not ${c.notUsed}.`),
 ].filter(Boolean);

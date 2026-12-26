@@ -5,7 +5,7 @@
 - Agent scoring. `/observe agents` runs `play/scripts/agent-scores.mjs`, which reads the runs' Step logs and shows each writer agent's first pass rate with its count, repeat lessons and minutes, then says whose instructions to fix next, or that it's too close or too few to call. The play's own mh4 runs it each quarter on the steps since the last report. It never edits an agent.
 - A collaboration score: how often steps two agents write together pass on round one, beside each one's own rate, and the share of fails that were handoffs.
 - Checker misses: SH1 mh4.3 § What broke is now a table naming the step and the checker that passed each break. The script counts those, and what a true-up's recheck found.
-- Rule 38(f): from 2027-01-01 a verdict carries its round, a fail its reason (work, logging, handoff), and the Lesson cell is never blank. `check-run.mjs` flags a new row without them, and reads only numbered verdicts where a cell has them. Older rows aren't held to it.
+- Rule 38(f): from 2027-01-01 a verdict carries its round, a fail its reason (work, logging, handoff), and the Lesson cell is never blank. `check-run.mjs` flags a new row without them and a fail with no pass after it, and reads only numbered verdicts where a cell has them. Older rows aren't held to it.
 
 ## 2.31.2
 
