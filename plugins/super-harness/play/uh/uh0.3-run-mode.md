@@ -61,4 +61,4 @@ SH4 Assurance isn't picked here: it runs once something is live or being deliver
 - every chosen harness names the objective line it moves
 - every harness left out has its one line why
 - `run.md` shows the current step for each, with its prefix (UH0.4, SH2 mh1.1)
-- a note that needs the firm owner goes into the next STOP's question batch with a default, never only in § Mode
+- a note that needs the firm owner goes in `run.md` § Open questions with a default, sorted by [rule 14](../rules.md), never only in § Mode
