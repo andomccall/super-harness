@@ -196,7 +196,7 @@ refused. Nothing's broken. The fix goes back to `scout`, then `critic` reads it 
 - Type `/uh` once and get your machine to "ok".
 - Let the lead start a fresh session for each mini. It writes the handoff and carries on.
 - Take questions in one numbered list, each with a default. Answer by number. `LO` leaves one open, and that work can't close until it's settled. `DQ` drops it.
-- Brainstorm in a side session. Bring back the decision.
+- Brainstorm in a side chat. Bring back the decision.
 
 `/harness-status` shows which agents have run. `/harness-off` lifts the lock. Never use it on a
 client run: the fix goes back to the agent that wrote it.
