@@ -1,7 +1,7 @@
 # Fixture: steps taken out in 2.35.0
 
 Checked by `node scripts/test-old-steps.mjs`. Every row before the last two logs a step that's gone, or the contract half of SH1 mh1.4, some with
-a writer, skill or checker missing on purpose, and one from a machine still on an older plugin. All are history, so the run is "ok".
+a writer, skill or checker missing on purpose, and one from a machine still on an older plugin. All are history, so the run is "ok". The mh1.4b row is live: only its old writer and skills are let off.
 
 ## Step log
 
@@ -9,7 +9,7 @@ a writer, skill or checker missing on purpose, and one from a machine still on a
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-20 | 09:00 | 09:20 | SH1 mh1.4 Contract | `scout` | `recap` | `critic` · pass | none | `contract.md` |
 | 2026-12-20 | 09:20 | 09:30 | SH1 mh1.4 STOP: yes, signed | client | none | none | none | `contract.md` |
-| 2026-12-20 | 09:30 | 09:40 | SH1 mh1.4b Build Hub | `scout` | none | `critic` · pass | none | hub |
+| 2026-12-20 | 09:30 | 09:40 | SH1 mh1.4b Build Hub | `scout` | none | `critic` · pass, `design:accessibility-review` · pass, `design:design-critique` · pass | none | hub |
 | 2026-12-21 | 09:00 | 09:10 | SH1 mh1.3b8 Starter CRM line | `scout` | none | `critic` · fail | none | `proposal.md` |
 | 2026-12-24 | 09:00 | 09:10 | SH2 d1 Pitch | `marketer` | none | `critic` · fail | none | `pitch.md` |
 | 2026-12-24 | 09:10 | 09:20 | SH2 d3a Contract | `marketer` | none | `critic` · pass | none | `contract.md` |

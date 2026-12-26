@@ -6,7 +6,8 @@
 // names the step's writer (or says "rule 38 flex"); every required skill on the step's Skills
 // line is in the Skills cell in backticks; every required checker is in the Checker cell and
 // no named checker's own last verdict is fail and the cell's last verdict is pass; a step `design` writes has both rule 40 skills. A sub-step
-// (mh1.3b3, UH0.5d) is checked against its step file (mh1.3, UH0.5). A step taken out in 2.35.0 (§ Old labels) is history;
+// (mh1.3b3, UH0.5d) is checked against its step file (mh1.3, UH0.5). A step taken out in 2.35.0 (§ Old labels) is history.
+// "n/a: own business" or "n/a: no deck" stands in for a skill or checker only where the step file offers it;
 // an SH2 row dated before 2.22.0 is read through sh2/README.md § Old labels. A skill logged "not called", a
 // writer logged as "not `x`", a logged rule 38 miss and "main session wrote" all count as misses. Ids only mentioned in the
 // Step cell (in parentheses, or after "from", "feeds", "at the") aren't the step being logged. A row tagged
@@ -30,11 +31,19 @@ export const SH = existsSync(join(here, "..", "docs", "sh")) ? join(here, "..", 
 
 export const ticks = (s) => [...s.matchAll(/`([^`]+)`/g)].map((x) => x[1]);
 export const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s); // a /skill counts too
+// The ways out of a skill or checker, each only where the step file offers it: no outside client (UH0.1, SH1 mh1.3), nobody
+// to show a deck to (SH1 mh1.4).
+const WAIVED = /\bn\/a: (own business|no deck)\b/i, WAIVER = /(?:`([\w:-]+)`[\s·:(]*)?`?\bn\/a: (own business|no deck)\b`?\)?/gi;
+const waiversIn = (cell) => [...cell.matchAll(WAIVER)].map((m) => ({ name: m[1] || "", why: m[2].toLowerCase() })); // name: what it's written beside, "" when it stands alone
 // A segment like "`schedule` or `loop`" needs one of them; "(when ...)" or "also" makes it optional.
 const groups = (text) =>
-  text.split(/ · |;|,\s*(?=`)/).map((seg) => ({
+  text.split(/ · |;|,\s*(?=`)/).reduce((out, seg) => { // a waiver after a ";" belongs to the name before it
+    if (out.length && WAIVED.test(seg) && !ticks(seg).filter(isName).length) out[out.length - 1] += seg; else out.push(seg);
+    return out;
+  }, []).map((seg) => ({
     any: ticks(seg).filter(isName),
-    optional: /\bwhen\b|\balso\b|\bfor any\b|\bon mh\d|\(anything\b|\(code\)/i.test(seg),
+    waiver: (seg.match(WAIVED) || [])[1]?.toLowerCase() || "",
+    optional: !WAIVED.test(seg) && /\bwhen\b|\balso\b|\bfor any\b|\bon mh\d|\(anything\b|\(code\)/i.test(seg),
   })).filter((g) => g.any.length);
 
 // Index every step file by id: "uh0.2", "uh0", "sh1 mh1.3", "sh2 mh1.3".
@@ -55,12 +64,18 @@ const oldSh2 = (id) => {
 // SH4's labels meant other steps before 2.33.0 (sh4/README.md § Old labels), and those files are gone. A row dated
 // before it keys as "old sh4 mh1.4": never a check-in or a closing, never a missing step file. uh-scan.mjs reads the same keys.
 const SH4_OLD_BEFORE = "2026-12-26";
-// Steps taken out in 2.35.0 (each README's § Old labels). Their labels are never reused, so a row that logs one is
-// history on any date: a machine on an older plugin may still write one. SH1 mh1.4 kept its label for the Build Hub and
-// decks, so its row is history when it's older than the change, or names the contract.
-const REMOVED = { sh1: /^mh1\.3(?:b[1245678]|d1$|e1)|^mh1\.4[ad]/, sh2: /^d[1-4]/, sh3: /^mh1\.0(?:b[45]|c2)/ };
-const MH14_BEFORE = "2026-12-27"; // the day 2.35.0 merges
-const removed = (hk, id, date, text) => !!REMOVED[hk]?.test(id) || (hk === "sh1" && /^mh1\.4/.test(id) && (date < MH14_BEFORE || /\bcontract\b/i.test(text)));
+// Steps taken out in 2.35.0 (each README's § Old labels), with what follows each. Their labels are never reused, so a row that
+// logs one is history on any date: a machine on an older plugin may still write one. uh-scan.mjs reads the same list.
+const REMOVED = [
+  ["sh1", /^mh1\.3(?:b[1245678]|d1$|e1)/, "SH1 mh1.3, now the scope and running costs"], ["sh1", /^mh1\.4[ad]/, "SH1 mh3.1 once SH1 mh1.3 and mh2.4 have their yes"],
+  ["sh2", /^d[1-4]/, "SH2 mh2.3 once SH2 mh2.2 has its yes"], ["sh3", /^mh1\.0(?:b[45]|c2)/, "SH3 mh1.0c1"],
+];
+// SH1 mh1.4 kept its label for the Build Hub (mh1.4b) and decks (mh1.4c), which are live on any date. A plain mh1.4 is the old
+// contract step when its words name the paper, or its STOP, before they name a hub or a deck.
+const OLD_MH14 = /^(?:(?!\b(?:hub|decks?)\b).)*?(?:\bcontract\b|\bsignatures?\b|\bsign(?:s|ed|ing)?\b(?![\s-]*(?:in|off|out|up)\b)|\bSTOP\b)/i;
+const MH14_BEFORE = "2026-12-27"; // the day 2.35.0 merges: an earlier hub row was written by another agent, with other skills
+// What follows a step that's gone, or "". `after` is the text from the label to the next one.
+export const goneTo = (hk, id, after = "") => REMOVED.find(([h, re]) => h === hk && re.test(id))?.[2] || (hk === "sh1" && id === "mh1.4" && OLD_MH14.test(after) ? REMOVED[1][2] : "");
 // The part of a Step cell that names the row's own step: drop anything in parentheses, and stop at a
 // colon or at words that point at another step ("at the mh1.3 STOP", "from mh1.2", "feeds SH1 mh2.1").
 // "(with mh1.2c verbs)" does log mh1.2c alongside, so it's kept apart.
@@ -72,16 +87,18 @@ export const ownStep = (step) => ({
 export const stepIds = (text, harness, date, noNumber = false) => {
   const out = [];
   let last; // "SH3 mh1.1 to mh1.4": an id in a list or a range keeps the harness named before it
-  for (const { 0: whole, 1: named, 2: raw, index } of text.matchAll(noNumber ? /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|mh\d|d\d[a-z]*\d*)\b/gi
-    : /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)) {
+  const found = [...text.matchAll(noNumber ? /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|mh\d|d\d[a-z]*\d*)\b/gi
+    : /\b(?:(SH[1-4])\s+)?(UH\d+(?:\.\d+)?[a-z]?\d*|TU\d*[a-z]?|mh\d\.\d+[a-z]*\d*|d\d[a-z]*\d*)\b/gi)];
+  for (const [n, { 0: whole, 1: named, 2: raw, index }] of found.entries()) {
     const h = named || (last && /^\s*(?:to|and|&|,(?:\s*and)?)\s*$/i.test(text.slice(last.end, index)) ? last.h : "");
     last = { h, end: index + whole.length };
     if (/^d/i.test(raw) && (h || "").toUpperCase() !== "SH2") continue; // a deal label always carries SH2
     let id = raw.toLowerCase();
     const hk = /^(uh|tu)/.test(id) ? "" : (h || harness).toLowerCase();
     if (hk === "sh2" && date < SH2_OLD_BEFORE) id = oldSh2(id);
-    const old = (hk === "sh4" && date < SH4_OLD_BEFORE) || removed(hk, id, date, text);
-    out.push({ raw, id, key: hk ? `${old ? "old " : ""}${hk} ${id}` : id, index, whole, old });
+    const gone = goneTo(hk, id, text.slice(index + whole.length, found[n + 1]?.index));
+    const old = (hk === "sh4" && date < SH4_OLD_BEFORE) || !!gone;
+    out.push({ raw, id, key: hk ? `${old ? "old " : ""}${hk} ${id}` : id, index, whole, old, gone });
   }
   return out;
 };
@@ -165,8 +182,8 @@ export const withoutFix = (step) => { const { rest, period } = periodOf(step); r
 export const isPending = (checker) => /\bpending\b/i.test(bare(checker));
 // What each checker a cell names says for itself: { name, text }. A bare name counts only when a verdict
 // follows it; names in a list share what follows. The text runs to the next name or to "main session".
-const partsOf = (checker) => {
-  const t = bare(checker), names = [...t.matchAll(NAME)].map((m) => ({ name: (m[1] || (m[2] ? `design:${m[2]}` : "visual check")).toLowerCase(), ticked: m[0].startsWith("`"), start: m.index, end: m.index + m[0].length }))
+const partsOf = (whole) => {
+  const checker = whole.replace(WAIVER, ""), t = bare(checker), names = [...t.matchAll(NAME)].map((m) => ({ name: (m[1] || (m[2] ? `design:${m[2]}` : "visual check")).toLowerCase(), ticked: m[0].startsWith("`"), start: m.index, end: m.index + m[0].length }))
     .filter((n) => !/^['’]s\b/.test(t.slice(n.end)));
   const out = [];
   for (let i = names.length - 1; i >= 0; i--) {
@@ -182,7 +199,7 @@ const partsOf = (checker) => {
 // Each named checker's own last verdict in a cell: "pass", "fail", or "" when it has none. A cell that names no
 // checker gives its last verdict under "".
 export const lastVerdicts = (checker) => {
-  const out = new Map(), t = bare(checker), set = (name, text) => out.set(name, words(text).at(-1) || out.get(name) || "");
+  const out = new Map(), t = bare(checker.replace(WAIVER, "")), set = (name, text) => out.set(name, words(text).at(-1) || out.get(name) || "");
   for (const p of partsOf(checker)) set(p.name, p.text);
   const split = t.split(/`([^`]+)`/); // any other name in backticks counts once it has a verdict
   for (let i = 1; i < split.length; i += 2) if (isName(split[i]) && !out.has(split[i]) && words(split[i + 1]).length) set(split[i], split[i + 1]);
@@ -345,10 +362,14 @@ if ((C.start < 0 || C.end < 0) && dataRows.some((r) => (C.date >= 0 ? r[C.date] 
 for (const r of dataRows) {
   const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
   if ((/\byes\b/i.test(cell("step") + " " + cell("writer")) || isWait(cell("step"), cell("writer"))) && !/\bre-?run\b/i.test(cell("step"))) continue; // records a STOP's answer or a wait
-  const isNew = cell("date") >= RULE_38F && !isPending(cell("checker"));
+  const own = stepIds(ownStep(periodOf(cell("step")).rest).text, harness, cell("date")), past = own.length && own.every((x) => x.old); // history isn't held to its form
+  const isNew = cell("date") >= RULE_38F && !isPending(cell("checker")) && !past;
   if (isNew) formMiss.push(...formOf(cell("checker"), cell("lesson"), `${r[0]} ${cell("step")}`));
   const called = new Set(ticks(cell("skills").replace(/`[^`]+`\s+not called/gi, ""))); // "`x` not called" isn't a call
-  const checkedBy = new Set(ticks(cell("checker")));
+  const checkedBy = new Set(ticks(cell("checker"))), waived = { skills: waiversIn(cell("skills")), checker: waiversIn(cell("checker")) };
+  for (const { name } of waived.skills) called.delete(name);
+  for (const { name } of waived.checker) checkedBy.delete(name);
+  const letOff = (g, col) => waived[col].some((w) => w.why === g.waiver && (!w.name || g.any.includes(w.name)));
   const numbered = /\br\d+ (?:pass|fail)\b/i.test(bare(cell("checker")));
   const checkerText = numbered ? bare(cell("checker")) : cell("checker"); // a reason can hold any word
   const verdicts = words(checkerText);
@@ -365,7 +386,7 @@ for (const r of dataRows) {
   const { labels } = labelsOf(withoutFix(cell("step")), cell("date"), harness);
   if (isNew) for (const p of partsOf(cell("checker"))) {
     const last = [...p.text.matchAll(/\br\d+ (pass|fail)\b/gi)].at(-1)?.[1].toLowerCase();
-    if (last) for (const l of labels) openFails.set(`${l}|${p.name}`, { last, name: p.name, row: r, at: `${r[0]} ${cell("step")}` });
+    if (last) for (const l of labels.filter((x) => !/^old /.test(x))) openFails.set(`${l}|${p.name}`, { last, name: p.name, row: r, at: `${r[0]} ${cell("step")}` });
   }
   for (const { raw, id, key: step, old } of stepIds(text + " " + withIds, harness, cell("date"))) {
     if (old) continue; // no file to check it against
@@ -378,11 +399,12 @@ for (const r of dataRows) {
     if (!s) { if (withIds.includes(raw)) latest.delete(key); else miss.push(`${at}: no step file for ${step}`); continue; }
     const writer = s.subWriters[id] || s.writer;
     // "not `scout`" doesn't name the writer, and a logged miss is a miss whoever else the cell names.
-    if (writer && (!cell("writer").replace(/\bnot\s+`[^`]+`/gi, "").includes(writer) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
+    const early = /^sh1 mh1\.4/.test(step) && cell("date") < MH14_BEFORE;
+    if (!early && writer && (!cell("writer").replace(/\bnot\s+`[^`]+`/gi, "").includes(writer) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
       miss.push(`${at}: writer should be \`${writer}\` (${s.file}), row says "${cell("writer")}"`);
-    for (const g of s.skills) if (!g.optional && !g.any.some((k) => called.has(k)))
+    for (const g of s.skills) if (!early && !g.optional && !letOff(g, "skills") && !g.any.some((k) => called.has(k)))
       miss.push(`${at}: skill \`${g.any.join("` or `")}\` not called`);
-    for (const g of s.checkers) if (!g.optional && !g.any.some((k) => checkedBy.has(k)))
+    for (const g of s.checkers) if (!g.optional && !letOff(g, "checker") && !g.any.some((k) => checkedBy.has(k)))
       miss.push(`${at}: checker \`${g.any.join("` or `")}\` missing`);
     for (const k of checkedBy) if (verdictOf(k) === "fail") miss.push(`${at}: \`${k}\` verdict is fail`);
     if (!verdicts.length) miss.push(`${at}: no checker verdict`);

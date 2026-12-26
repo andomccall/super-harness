@@ -14,7 +14,7 @@ import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import { execFileSync } from "node:child_process";
-import { cellsOf, harnessOf, isPending, isWait, labelsOf, lastVerdicts, periodOf, stepLog, withoutFix } from "./check-run.mjs";
+import { cellsOf, harnessOf, isPending, isWait, labelsOf, lastVerdicts, periodOf, stepIds, stepLog, withoutFix } from "./check-run.mjs";
 
 const args = process.argv.slice(2);
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
@@ -181,7 +181,7 @@ function sh4Dates(file, run) {
   // Delivery starts at the first SH1 mh3, SH2 mh2.3 or SH3 mh1.1 row, or with what UH0.8 found live.
   const DELIVERY = /^sh1 mh3\b|^sh2 mh(?:2\.[34]|[34]\.\d)|^sh3 mh(?:1\.[1-4]|[2-4]\.\d)/;
   const waiting = noDate(DELIVERY) ? "being delivered from a date resume.md doesn't give" : "nothing being delivered yet";
-  const started = dates(seen, DELIVERY)[0], software = seen.some((e) => /^sh1 mh[1-3]\b/.test(e.label));
+  const started = dates(seen, DELIVERY)[0], software = seen.some((e) => /^(?:old )?sh1 mh[1-3]\b/.test(e.label));
   // Live before this run: UH0.8 marked the merge or the deploy met. A fix shipped since changes nothing.
   const liveBefore = seen.some((e) => e.met && MERGE.test(e.label));
   const merged = dates(done, MERGE)[0], swept = dates(done, SWEEP, passed);
@@ -235,11 +235,15 @@ if (found.length) {
   for (const [h, c] of per) row("INFO", `current step ${clean(h)}`.slice(0, 28), clean(c).slice(0, 140));
   if (!one && !per.length) row("INFO", "current step", "no Current step row or table: read run.md § Mode (UH0.3c)");
   const due = sh4Dates(found[0], run);
-  const curText = one ? clean(one).slice(0, 80) : per.length ? per.map(([h, c]) => `${clean(h)}: ${clean(c).slice(0, 40)}`).join("; ") : "read run.md § Mode";
-  // A run can still point at a step taken out in 2.35.0 (each README's § Old labels): say so, and name what follows.
-  const gone = /\bSH2 d[1-4]\b/i.test(curText) ? "SH2 mh2.3 once SH2 mh2.2 has its yes" : /\bmh1\.4[ad]\b|\bmh1\.4\b[^;]*contract/i.test(curText) ? "SH1 mh3.1 once SH1 mh1.3 and mh2.4 have their yes"
-    : /\bmh1\.0(?:b[45]|c2)\b/i.test(curText) ? "SH3 mh1.0c1" : "";
-  if (gone) row("INFO", "current step", `taken out in 2.35.0: go to ${gone}`);
+  // A run can still point at a step taken out in 2.35.0 (each README's § Old labels). Its first label says so: name what follows,
+  // and keep a removed step that's only mentioned later out of the next: line.
+  const step = (text, h) => {
+    const t = /^(?:mh|d)\d/i.test(text) ? `${h.toUpperCase()} ${text}` : text, ids = stepIds(t, h, TODAY, true), k = ids.findIndex((x) => x.gone);
+    if (k === 0) { row("INFO", "current step", `taken out in 2.35.0: go to ${ids[0].gone}`); return ids[0].gone; }
+    return k < 0 ? text : t.slice(0, ids[k].index).replace(/[\s,;:(.]*(?:\b(?:next|then|after|before|and|to|from|the|at|with|for)\b[\s,;:(.]*)*$/i, "");
+  };
+  const h1 = harnessOf(found[0]), hOf = (h) => (clean(h).match(/\bSH[1-4]\b/i) || [h1])[0].toLowerCase();
+  const curText = one ? step(clean(one), h1).slice(0, 80) : per.length ? per.map(([h, c]) => `${clean(h)}: ${step(clean(c), hOf(h)).slice(0, 40)}`).join("; ") : "read run.md § Mode";
   next = `the run's current step (${curText})${due.length ? `, with ${due.join(", then ")} due beside it` : ""}`;
 } else if (isFirm) {
   row("INFO", "run.md", "this is the firm's own repo: its runs sit in docs/clients/<slug>/ and docs/sh/runs/");

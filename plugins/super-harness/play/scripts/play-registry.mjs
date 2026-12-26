@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
+import { blocks, gatesIn, paperIn } from "./gates-lint.mjs";
 
 // The play sits at ../docs/sh in the firm's own repo, or one level up in the plugin (play/scripts).
 const here = dirname(fileURLToPath(import.meta.url));
@@ -259,30 +260,28 @@ for (const p of allFiles) {
 for (const [r, ps] of refMiss) warn([...ps].join(", "), `cites ${r}, which no step defines`);
 
 // ---- Lint: nothing waits on a contract, a price or a payment (2.35.0) ------------------------------
-// Read on what can hold a step up: every step's Entry, STOP and Runs in, the STOPs tables, and any line that says "before", "after" or
-// "until" one. A business's own contracts with its customers, staff and vendors stay; those files are named here, each with why.
-const PAPER = /\bcontracts?\b|\bsign(?:s|ed)\b(?!\s*(?:in|off|out|up)\b)|\bsignatures?\b|\bdeposits?\b|\bsize tier\b|\binvoices?\b|\bpayments?\b|\b(?:sets?|confirms?|agrees?|picks?) (?:the |a |their )?(?:prices?|tier|term)\b/i;
-const WAITS = /\b(?:before|after|until|once|unless)\b[^.;:|]{0,40}\b(?:the (?:signature|contract|proposal)|sign(?:s|ed|ing)\b(?!\s*(?:in|off|out|up)\b))|\b(?:signed|unsigned) (?:client|contract|scope|asset|list|line)\b|\bno code before (?:the signature|(?:SH1 )?mh1\.4)\b|\bprice STOP\b|\bsize tier\b/i;
-const OWN_PAPER = {
-  "price/": "the business's own prices and the contract its customers sign", "templates/customer-terms.md": "that contract",
-  "uh/business-setup.md": "the entity, bank and accounts a business needs before its own first customer pays",
-  "sh2/rep-comp.md": "reps' pay", "sh2/outbound-compliance.md": "a lead's own signed consent to calls and texts", "sh2/buyer-renewals.md": "customers' renewals",
-  "sh3/": "a company's own staff, vendor, filing and payment gates (mh1.0, the README's STOPs table and data handling are still read)",
-};
-const READ_ANYWAY = /^sh3\/(?:README|mh1\.0-entry|mh1\.0d-addendum|data-handling|sizes)\.md$/;
-const ownPaper = (p) => !READ_ANYWAY.test(p) && Object.keys(OWN_PAPER).some((k) => p.startsWith(k));
-const noOldLabels = (t) => t.replace(/^## (?:Old labels|A record from before)[\s\S]*?(?=^## |(?![\s\S]))/gm, "");
+// Every line of every play, agent and skill file, read by gates-lint.mjs; an Entry and a STOP can't name a paper at all. The
+// exceptions are exact sentences, each with why, so a new gate in the same file still fails.
+const OK_LINES = new Map([
+  ["glossary.md", "Papers a client signed before this count as their scope yes (SH1 mh1.3), and as the yes to data handling (SH3 mh1.0c1) when they name it: nothing is asked again.", "reads a paper from before 2.35.0 as a yes already given"],
+  ["rules.md", "A build with users isn't scoped until its people, onboarding, payment, access and fine print are ([sh1/mh1.1e-people-access.md]).", "how the app's own users pay, a part of the scope"],
+  ["sh3/legal-risk.md", "Short term: no lapsed entity filing, expired contract or unowned trademark stops the work the 90 day line needs.", "the business's own papers kept current, the reason SH3 has this step"],
+  ["templates/customer-terms.md", "- Deposit: [%] before work starts, not refundable once work starts unless 7 says so.", "a business's own terms with its customer"],
+].map(([f, line, why]) => [`${f}: ${line}`, why]));
+const RULE = "nothing waits on a contract, a price or a payment";
+const noOldLabels = (t) => t.replace(/^## (?:Old labels|A record from before)[\s\S]*?(?=^## |(?![\s\S]))/gm, (m) => m.replace(/[^\n]/g, ""));
 const noTable = (t) => t.replace(/^\| .*\b(?:payroll|payments?|offers|filing)\b.*$/gim, ""); // SH3's gates table: a business's own money and people
-for (const s of steps) if (!ownPaper(s.path)) for (const [k, v] of [["Entry", s.entry], ["STOP", s.stop], ["Runs in", s.runsIn]]) {
-  const hit = v.match(PAPER); if (hit) err(s.path, `${k} names "${hit[0]}": nothing waits on a contract, a price or a payment`);
+for (const s of steps) for (const [k, v] of [["Entry", s.entry], ["STOP", /^none\b/i.test(s.stop) ? "" : s.stop]]) {
+  const hit = paperIn(v); if (hit) err(s.path, `${k} names "${hit}": ${RULE}`);
 }
 for (const p of ["gates.md", "sh1/README.md", "sh2/README.md", "sh3/README.md"]) {
-  const t = readFileSync(join(SH, p), "utf8").split(/^## STOPs\b.*$/m)[1];
-  const hit = t && t.split(/^## /m)[0].match(PAPER); if (hit) err(p, `§ STOPs names "${hit[0]}": nothing waits on a contract, a price or a payment`);
+  const t = readFileSync(join(SH, p), "utf8").split(/^## STOPs\b.*$/m)[1], own = (t || "").split(/^## /m)[0];
+  for (const l of (p === "sh3/README.md" ? noTable(own) : own).split("\n")) if (l.startsWith("|") && paperIn(l)) err(p, `§ STOPs names "${paperIn(l)}": ${RULE}`);
 }
-const readers = [...allFiles.filter((p) => !isRecord(p) && !ownPaper(p)).map((p) => [p, join(SH, p)])];
+const readers = allFiles.filter((p) => !isRecord(p) && !p.startsWith("scripts/")).map((p) => [p, join(SH, p)]);
 for (const d of ["agents", "skills"]) { const dig = (rel) => { for (const f of listDir(join(ROOT, rel))) { const r = `${rel}/${f}`; isDir(join(ROOT, r)) ? dig(r) : f.endsWith(".md") && readers.push([r, join(ROOT, r)]); } }; if (!inRepo) dig(d); }
-for (const [p, file] of readers) noTable(noOldLabels(readFileSync(file, "utf8"))).split("\n").forEach((l) => { const hit = l.match(WAITS); if (hit) err(p, `"${hit[0]}" reads as a gate: nothing waits on a contract, a price or a payment`); });
+for (const [p, file] of readers) for (const { line, text } of blocks(noOldLabels(readFileSync(file, "utf8")))) for (const c of gatesIn(text))
+  if (!OK_LINES.has(`${p}: ${c}`)) err(`${p}:${line}`, `"${c.length > 160 ? `${c.slice(0, 160)}...` : c}" reads as a gate: ${RULE}`);
 
 // ---- Registry ----------------------------------------------------------------------------------
 const names = (a) => (a.length ? a.map((x) => `\`${x}\``).join(", ") : "none");
