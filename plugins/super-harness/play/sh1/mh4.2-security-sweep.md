@@ -68,7 +68,7 @@ covers every number after it; "none" means CIS has no match. A number means the 
 ## Do: AI (mh4.2j)
 - mh4.2j1 Plant an instruction in each kind of text the app's AI reads (a message, a file, a record), on the same test copy as h3: it doesn't act on it or reveal anything. (CIS near 16.10 G2)
 - mh4.2j2 List the fields sent to the AI provider, and ask the AI as one role for another role's data: refused. (CIS 3.8 G2, 3.3 G1)
-- mh4.2j3 Ask ten real questions, three it should refuse: log each wrong or unsafe answer, and check a person can be reached. (CIS none)
+- mh4.2j3 On the same test copy as h3, ask ten real questions, three it should refuse: log each wrong or unsafe answer, and check a person can be reached. (CIS none)
 - mh4.2j4 List each AI coding tool, plugin and connector that reaches the repo or live data, with what each may do without asking; hand over the removal of any nobody approved. (CIS near 2.1, 2.3 G1)
 
 ## Do: ready to respond (mh4.2k)
@@ -87,7 +87,7 @@ covers every number after it; "none" means CIS has no match. A number means the 
 - every other finding has an owner and a date; every "doesn't apply" says why
 - every matrix cell is tested and matches `people-access.md`; every API route returns the expected code with no session
 - every paid service has a cap or "unverified" with its URL; every spending route has a rate limit
-- the restore has a date, both row counts and the scratch copy's deletion; no test wrote to live data
+- the restore has a date, both row counts and the scratch copy's deletion; no test changed, sent or deleted a real customer's record
 - `incident-plan.md` exists; a blank in it is a finding
 - regulated data: the `compliance` pass is recorded with every finding closed
 - no access, setting or key was changed by the agent
