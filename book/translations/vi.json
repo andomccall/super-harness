@@ -278,7 +278,7 @@
 "21c0342760fd": "mh4.1b Lệch: mọi màn hình so với thiết kế đã đóng băng.",
 "669f53f55fe5": "mh4.1c Nợ kỹ thuật.",
 "196a71c3397d": "mh4.1d Rà tốc độ: trên app đang chạy, đo các trang chậm nhất và truy vấn chậm nhất, rồi sửa các nguyên nhân thường gặp: ảnh không đúng kích thước hoặc không ở định dạng hiện đại, code và gói không dùng, phần nặng được tải trước khi cần, không cache gì, truy vấn chậm không có index, truy vấn chạy một lần cho mỗi dòng. Đo lại trên tên miền chạy thật và ghi số trước và sau.",
-"523a0747eb18": "mh4.2 Rà bảo mật, những gì được kiểm tra (vấn đề nghiêm trọng được sửa trước khi đóng bước; vấn đề khác có người phụ trách và ngày hẹn):",
+"ea9da02e6972": "mh4.2 Rà bảo mật, những gì được kiểm tra (một số mục phải đạt trước khi đóng bước; vấn đề ở bất kỳ mục nào khác có người phụ trách và ngày hẹn):",
 "ae047d53caf7": "mh4.2a Khóa: trong tài liệu chỉ ghi tên, không khóa nào bị lộ.",
 "9c057f2e727a": "mh4.2b Quyền.",
 "2e1f12539c2b": "mh4.2c Truy cập theo từng dòng (row level) và tệp: thực thi trong cơ sở dữ liệu, tệp riêng tư được đóng kín.",

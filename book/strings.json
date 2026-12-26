@@ -278,7 +278,7 @@
 "21c0342760fd": ["line", "mh4.1b Drift: every screen against the frozen design."],
 "669f53f55fe5": ["line", "mh4.1c Tech debt."],
 "196a71c3397d": ["line", "mh4.1d The speed sweep: on the live app, profile the slowest pages and the slowest queries, then fix the usual causes: images not sized or not in a modern format, unused code and packages, heavy parts loaded before they're needed, nothing cached, a slow query with no index, a query run once per row. Re-measure on the live domain and record before and after."],
-"523a0747eb18": ["line", "mh4.2 Security sweep, what it checks (a serious problem is fixed before the step closes; any other gets an owner and a date):"],
+"ea9da02e6972": ["line", "mh4.2 Security sweep, what it checks (some checks must pass before the step closes; a problem on any other gets an owner and a date):"],
 "ae047d53caf7": ["line", "mh4.2a Keys: names only in docs, none exposed."],
 "9c057f2e727a": ["line", "mh4.2b Permissions."],
 "2e1f12539c2b": ["line", "mh4.2c Row level access and files: enforced in the database, private files closed."],

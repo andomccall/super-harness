@@ -278,7 +278,7 @@
 "21c0342760fd": "mh4.1b Desvíos: cada pantalla contra el diseño congelado.",
 "669f53f55fe5": "mh4.1c Deuda técnica.",
 "196a71c3397d": "mh4.1d El barrido de velocidad: en la app en vivo, perfila las páginas más lentas y las consultas más lentas, y arregla las causas de siempre: imágenes sin el tamaño correcto o sin formato moderno, código y paquetes sin usar, partes pesadas que se cargan antes de necesitarse, nada en caché, una consulta lenta sin índice, una consulta que corre una vez por fila. Vuelve a medir en el dominio en vivo y registra el antes y el después.",
-"523a0747eb18": "mh4.2 Barrido de seguridad, qué revisa (un problema grave se arregla antes de cerrar el paso; cualquier otro recibe un responsable y una fecha):",
+"ea9da02e6972": "mh4.2 Barrido de seguridad, qué revisa (algunas revisiones deben pasar antes de cerrar el paso; un problema en cualquier otra recibe un responsable y una fecha):",
 "ae047d53caf7": "mh4.2a Llaves: en los documentos solo nombres, ninguna expuesta.",
 "9c057f2e727a": "mh4.2b Permisos.",
 "2e1f12539c2b": "mh4.2c Acceso a nivel de fila y archivos: se aplica en la base de datos, los archivos privados están cerrados.",

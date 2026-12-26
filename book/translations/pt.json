@@ -278,7 +278,7 @@
 "21c0342760fd": "mh4.1b Desvios: cada tela contra o design congelado.",
 "669f53f55fe5": "mh4.1c Dívida técnica.",
 "196a71c3397d": "mh4.1d A varredura de velocidade: no app no ar, levante o perfil das páginas e das consultas mais lentas e corrija as causas de sempre: imagens sem tamanho definido ou fora de um formato moderno, código e pacotes não usados, partes pesadas carregadas antes da hora, nada em cache, uma consulta lenta sem índice, uma consulta rodando uma vez por linha. Meça de novo no domínio no ar e registre o antes e o depois.",
-"523a0747eb18": "mh4.2 Varredura de segurança, o que ela verifica (um problema grave é corrigido antes de fechar a etapa; qualquer outro ganha um responsável e uma data):",
+"ea9da02e6972": "mh4.2 Varredura de segurança, o que ela verifica (algumas verificações precisam passar antes de fechar a etapa; um problema em qualquer outra ganha um responsável e uma data):",
 "ae047d53caf7": "mh4.2a Chaves: só os nomes nos documentos, nenhuma exposta.",
 "9c057f2e727a": "mh4.2b Permissões.",
 "2e1f12539c2b": "mh4.2c Acesso por linha e arquivos: garantido no banco de dados, arquivos privados fechados.",

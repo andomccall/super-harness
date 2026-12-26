@@ -278,7 +278,7 @@
 "21c0342760fd": "mh4.1b Drif: elke skerm teen die gevriesde ontwerp.",
 "669f53f55fe5": "mh4.1c Tegniese skuld.",
 "196a71c3397d": "mh4.1d Die spoed-sweep: profileer op die live app die stadigste bladsye en die stadigste navrae, en maak dan die gewone oorsake reg: beelde nie op grootte of in 'n moderne formaat nie, ongebruikte kode en pakkette, swaar dele wat gelaai word voordat hulle nodig is, niks in die kas nie, 'n stadige navraag sonder 'n indeks, 'n navraag wat een keer per ry loop. Meet weer op die live domein en teken voor en na aan.",
-"523a0747eb18": "mh4.2 Sekuriteit-sweep, wat dit nagaan ('n ernstige probleem word reggemaak voor die stap sluit; enige ander kry 'n eienaar en 'n datum):",
+"ea9da02e6972": "mh4.2 Sekuriteit-sweep, wat dit nagaan (sommige kontroles moet slaag voor die stap sluit; 'n probleem by enige ander kry 'n eienaar en 'n datum):",
 "ae047d53caf7": "mh4.2a Keys: net name in dokumente, geen blootgestel nie.",
 "9c057f2e727a": "mh4.2b Toestemmings.",
 "2e1f12539c2b": "mh4.2c Toegang op ryvlak en lêers: afgedwing in die databasis, private lêers gesluit.",

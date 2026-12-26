@@ -278,7 +278,7 @@
 "21c0342760fd": "mh4.1b Eltérés: minden képernyő a lezárt dizájnhoz képest.",
 "669f53f55fe5": "mh4.1c Technikai adósság.",
 "196a71c3397d": "mh4.1d A sebességátnézés: az élő appon mérd fel a leglassabb oldalakat és lekérdezéseket, aztán javítsd a szokásos okokat: nem méretezett vagy nem modern formátumú képek, nem használt kód és csomagok, a szükségesnél korábban betöltött nehéz részek, semmi nincs gyorsítótárazva, lassú lekérdezés index nélkül, soronként egyszer lefutó lekérdezés. Mérd újra az élő domainen, és jegyezd fel az előtte és utána értékeket.",
-"523a0747eb18": "mh4.2 Biztonsági átnézés, amit ellenőriz (a súlyos hibát a lépés lezárása előtt javítjuk; minden más kap egy felelőst és egy dátumot):",
+"ea9da02e6972": "mh4.2 Biztonsági átnézés, amit ellenőriz (egyes ellenőrzéseknek a lépés lezárása előtt át kell menniük; bármely más ellenőrzés hibája kap egy felelőst és egy dátumot):",
 "ae047d53caf7": "mh4.2a Kulcsok: a dokumentumokban csak nevek, egy sem kiszivárogva.",
 "9c057f2e727a": "mh4.2b Jogosultságok.",
 "2e1f12539c2b": "mh4.2c Sorszintű hozzáférés és fájlok: az adatbázisban kikényszerítve, a privát fájlok lezárva.",

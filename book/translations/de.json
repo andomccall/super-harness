@@ -278,7 +278,7 @@
 "21c0342760fd": "mh4.1b Abweichung: jeder Screen gegen das eingefrorene Design.",
 "669f53f55fe5": "mh4.1c Technische Schulden.",
 "196a71c3397d": "mh4.1d Der Speed-Sweep: profiliere in der Live-App die langsamsten Seiten und die langsamsten Abfragen, dann behebe die üblichen Ursachen: Bilder ohne passende Größe oder ohne modernes Format, ungenutzter Code und ungenutzte Pakete, schwere Teile, die geladen werden, bevor sie gebraucht werden, nichts gecacht, eine langsame Abfrage ohne Index, eine Abfrage, die einmal pro Zeile läuft. Miss auf der Live-Domain neu und halte vorher und nachher fest.",
-"523a0747eb18": "mh4.2 Sicherheits-Sweep, was er prüft (ein ernstes Problem wird behoben, bevor der Schritt schließt; jedes andere bekommt einen Verantwortlichen und ein Datum):",
+"ea9da02e6972": "mh4.2 Sicherheits-Sweep, was er prüft (manche Prüfungen müssen bestanden sein, bevor der Schritt schließt; ein Problem bei jeder anderen bekommt einen Verantwortlichen und ein Datum):",
 "ae047d53caf7": "mh4.2a Keys: in Dokumenten nur Namen, keiner offengelegt.",
 "9c057f2e727a": "mh4.2b Berechtigungen.",
 "2e1f12539c2b": "mh4.2c Zugriff auf Zeilenebene und Dateien: in der Datenbank durchgesetzt, private Dateien geschlossen.",
