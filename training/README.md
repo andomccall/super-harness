@@ -34,8 +34,7 @@ see it and fix it before production. It moves on with a yes. On a client build, 
 On your own build, it's yours.
 
 Before the design there's one more STOP: the scope, the cut list and what it costs to run each month. Scope yes, then
-design yes: that's the go, and mh3 starts. No contract, price or payment is part of it. If you and a client agree
-one, that's yours, outside the play.
+design yes: that's the go, and mh3 starts. No contract, price or payment is part of it.
 
 **Example:** Company A wants a job tracker. You don't start with `/sh1`. You type `/uh`, the front
 door. It sets up their profile, their CRM record, the objective and discovery, then hands over
@@ -119,8 +118,8 @@ Each company gets one record, ever. Search before you add. The record needs:
 The phases run left to right: Prospect, Scope agreed, In delivery, Live. Move the phase the same day it
 changes. Lost and left are the ways out of any phase, with a reason. Your own business needs no record of itself.
 
-**Example:** Company A asks for a quote on Monday. You search, find nothing and add them as a
-Prospect. The next touch is Thursday, a call about their job list. If Thursday isn't written
+**Example:** Company A calls on Monday about a job tracker. You search, find nothing and add them as a
+Prospect. The next touch is Thursday, a call to see how they track jobs today. If Thursday isn't written
 down, you aren't following up. You're hoping.
 
 **Do this:** tell Claude "add them to the CRM" and give it the name, the company, the contact and
@@ -329,7 +328,7 @@ Agents build one list from:
 - emails with the client's team
 - designs made by the client and by your tools
 - requests from calls, including the ones in your CRM
-- the signed scope, in-app feedback and chat
+- the agreed scope, in-app feedback and chat
 
 Connecting a mailbox needs its own yes. It's read-only, and the CRM keeps only email from people
 already in it.

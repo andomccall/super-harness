@@ -67,11 +67,11 @@ standalone. If it touches something that run is changing, say so in one line bef
 ## Questions
 
 This covers the batch in front of you, never a quick idea, a set aside question or a weekly row. Each deciding question's default, or the option you recommended, is now the answer, then its dependents on that branch only. The other branch closes as "not needed". Log each with the date. Still open, so ask again by number: a price, pay or task rule (rule 14: a default never settles one,
-here or at a STOP), a question with no default (rule 47), one marked `LO`, and any gate. Then go on with the work they belong to, by its own case.
+here or at a STOP), a question with no default (rule 47; who the work is for and whose yes counts), one marked `LO`, and any gate. Then go on with the work they belong to, by its own case.
 
 ## A standalone change
 
-1. **Size it before any code.** On your own app, the request is the yes. On someone else's, find their yes to
+1. **Size it before any code.** Nothing on record (`business.md`, `AGENTS.md`) or in their words says whose app it is: ask, never assume it's yours. On your own app, the request is the yes. On someone else's, find their yes to
    this change on record (who, the date, their words); none: ask, and write no code. On any app, it isn't small if it needs a migration, a new permission, an
    integration, an automation, money, a new surface, or many screens. Then stop, say which one, and
    suggest `/sh1`. The same goes if one turns up halfway.

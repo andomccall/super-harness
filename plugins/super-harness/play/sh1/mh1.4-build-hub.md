@@ -5,7 +5,7 @@ a deck that shows the frozen design to the people it's for.
 Runs in: every mode with SH1, once, beside mh3: it holds nothing up. Entry: the mh1.3 and mh2.4 STOPs
 closed ([the go](../glossary.md)).
 Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
-Skills: `build-hub` · `deck` (when a deck is wanted)
+Skills: `build-hub` · `deck` (nobody to show one to: log `n/a: no deck`)
 STOP: none (sharing the Hub or a deck is the builder's send)
 
 ## Input

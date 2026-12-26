@@ -5,7 +5,7 @@ outside client where nobody forgets them (rule 33).
 Runs in: every run, every mode, after UH0.0 or [UH0.8](uh0.8-resume.md) (and after [Setup Code](setup-code.md) for anyone not on Claude
 Code). Entry: a name and one way to reach them, and `profile.md` from [UH0.0](uh0.0-profile.md) (or [UH0.8](uh0.8-resume.md) marked UH0.0 past).
 Agent: writer: the main session (needs Write for run.md and access to the CRM) · checker `critic`
-Skills: `crm-setup` (when the work is for an outside client)
+Skills: `crm-setup` (own business, no outside client: log `n/a: own business`)
 STOP: none
 
 ## The phase bar
@@ -20,7 +20,8 @@ install tracker. One is current; the ones before it show done with their date.
 | In delivery | the first step after the go starts | SH1 mh3.1, SH2 mh2.3 or SH3 mh1.0d |
 | Live | the first thing is in use | SH1 mh3.4 or SH2 mh2.3 |
 
-Lost and left are exits from any phase, with a reason. No phase waits on a paper or a payment. A CRM with its own phases keeps
+The lead of the run moves the phase with `crm-setup` the same day it logs the step in the last column, with a dated line in `run.md`; no
+other step carries it. Lost and left are exits from any phase, with a reason. No phase waits on a paper or a payment. A CRM with its own phases keeps
 them; map these four onto it.
 
 ## Input
@@ -46,7 +47,7 @@ them; map these four onto it.
   and the UH0.1h owners to the client's session, which writes them into that `run.md` as the client.
 
 ## Output
-- `business.md` and `run.md` in the run folder (resumed: none), `docs/sh/<slug>.md`, and for an outside client the CRM record on its phase
+- in the run folder, `business.md`, and `run.md` (resumed: UH0.8 wrote it), `docs/sh/<slug>.md`, and for an outside client the CRM record on its phase
 
 ## Exit
 - `business.md` names who the work is for; an outside client has one record for the company, phase set, owner set, next touch dated (resumed: per UH0.1i)

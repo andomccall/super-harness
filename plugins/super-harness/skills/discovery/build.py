@@ -4,7 +4,7 @@ Build discovery deliverables from an engagement JSON.
 
 Usage:
   python3 build.py <engagement.json>          # builds the verdict report
-  python3 build.py --pitch <out.html>         # builds the generic protocol pitch
+  python3 build.py --explainer <out.html>     # builds the page that explains discovery
 
 Engagement JSON shape:
 {
@@ -121,7 +121,7 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     if not args:
         raise SystemExit(__doc__)
-    if args[0] == "--pitch":
+    if args[0] in ("--explainer", "--pitch"):  # --pitch is the old name
         build_pitch(args[1] if len(args) > 1 else "protocol-pitch.html")
     else:
         build_report(args[0])

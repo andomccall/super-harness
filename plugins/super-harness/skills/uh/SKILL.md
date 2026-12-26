@@ -1,6 +1,6 @@
 ---
 name: uh
-description: Route and run the Super Harness (the ultra harness, UH), the play for winning, building, running and keeping a client. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "uhgo", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 mh2.2, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a pitch or proposal, a contract, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
+description: Route and run the Super Harness (the ultra harness, UH), the play for building, selling, staffing and checking a business, your own or a client's. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "uhgo", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 mh2.2, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a sales deck, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
 ---
 
 # Run the UH
@@ -89,6 +89,8 @@ id from `play/lessons.md` (a repeat reuses its id; a fail for work or a handoff 
 their yes; a wait for an answer mid-step gets its own row, its Step starting "waiting:" (rule 38e).
 Then run `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run folder>/run.md`. Ship the step only on "ok". The `time:` line under it is the run so far: wall clock, agent
 busy time and waits on a person (`--json` for analytics). Write the next step into `run.md`.
+Work for an outside client, and the step is one that moves the CRM phase (`play/uh/uh0.1-crm.md` § The phase bar):
+move it now with `crm-setup`, and add its dated line to `run.md`.
 
 ## When the play itself changes
 

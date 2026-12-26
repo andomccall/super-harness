@@ -4,7 +4,7 @@ Serves: both lines of `objective.md`. Short term: the 90 day line is sized to wh
 can actually run, so it isn't missed for lack of people. Long term: the company runs the ring
 itself by month 12 at the depth it bought.
 Runs in: every mode with SH3. Entry: the headcount in `intake.md` § People
-([UH0.5i](../uh/uh0.5-intake.md)); picked at SH3 mh1.0b1, or for the SH1 mh1.3 packet.
+([UH0.5i](../uh/uh0.5-intake.md)); picked at SH3 mh1.0b1, or at SH3 mh1.0a6 with SH1 in the mix.
 Agent: writer `operator` · checkers `ledger` (the count against the cutoffs), `critic` (who runs it)
 Skills: none
 STOP: none here; the owner agrees the size with the scope (SH1 mh1.3 or SH3 mh1.0b3)
@@ -18,7 +18,7 @@ The same ring at three depths. The cutoffs, one copy, by employees and contracto
 ## Do
 - SH3 sz1 Read the headcount from UH0.5i and pick the size by the cutoffs above.
 - SH3 sz2 Name who runs it by person, and who holds the STOPs.
-- SH3 sz3 Write the size and its depth into the scope, with any option taken.
+- SH3 sz3 Write the size and its depth into the scope (with SH1 in the mix, `<run>/sh3/intake.md`), with any option taken.
 
 | Size | Who runs it | Depth |
 |---|---|---|

@@ -3,10 +3,11 @@
 ## 2.35.0
 
 - No step waits on a contract, a signature, a price or a payment. Building starts on a yes to the scope, then a yes to the design; marketing on a yes to the campaign; bank and payroll records on a yes to how they're handled. The firm's own proposal, contract, deposit and size tier steps are out of the public play.
-- `UH0.1` opens with one light step, who the work is for and what they've agreed (`play/uh/business-terms.md`). It holds nothing.
-- SH1 mh1.3 is the scope and running costs. SH1 mh1.4 is the Build Hub and decks, beside mh3. SH2 d1 to d4 and SH3 mh1.0b4, b5 and c2 are out; § Old labels in each harness's README says where each went.
+- `UH0.1` opens with one light step, who the work is for and what they've agreed (`play/uh/business-terms.md`). Who it's for and whose yes counts have no default, so a client's app never passes as your own; the rest holds nothing.
+- SH1 mh1.3 is the scope and running costs. SH1 mh1.4 is the Build Hub and decks, beside mh3. SH2 d1 to d4 and SH3 mh1.0b4, b5 and c2 are out; § Old labels in each harness's README says where each went. The run folder moves on the go: SH1 mh2.4c4, SH2 mh2.2g or SH3 mh1.0c4. With SH1 in the mix, `operator` picks SH3's size at SH3 mh1.0a6.
+- SH2's buyer is the business's customer everywhere: the referral and ask ledger pages work the client's own referrals, in the client's CRM.
 - A run already going keeps every passed step. An old row for a removed step is history to `check-run.mjs`, `uh-scan.mjs` and `agent-scores.mjs`.
-- `play-registry.mjs` fails when a contract, price or payment gate comes back.
+- `play-registry.mjs` fails on a line that makes building, launching or merging wait on a paper or a payment.
 
 ## 2.34.1
 

@@ -20,7 +20,7 @@ STOP: none
 - mh1.2c Run the paper test: a table of each variant against each audience row, three columns (do they understand it, do they care, do they know what to do next). Pick two finalists.
 - mh1.2d Write the real test plan only (who, how many, when). The test itself runs at SH2 mh2.3a, after the campaign yes (mh2.2).
 - mh1.2e Label everything the client hasn't approved as draft.
-- mh1.2f When anyone but the owner sells, or will: open [rep comp and the rep agreement](rep-comp.md) (writer `operator`), rc1 to rc10, from this step's price. Its choices are set at the mh1.4 STOP.
+- mh1.2f When anyone but the owner sells, or will: open [rep comp and the rep agreement](rep-comp.md) (writer `operator`), rc1 to rc10, with the offer. A draft price is enough to start; pay figures stay draft until the price is picked. The owner sets its choices at the mh1.4 STOP.
 
 ## Output
 - `pricing.md` and `customer-terms.md` in the run folder (mh1.2a0)

@@ -42,7 +42,7 @@ it as watching, not testing.
 ## Phase 4: recommendations
 
 Outside the scoped build, add what clearly improves the experience (role based views,
-building the workaround in, findable reports): the soft upsell. `engagement.json` shape
+building the workaround in, findable reports), marked as outside the scope. `engagement.json` shape
 is at the top of `build.py`.
 
 ## Phase 4b: hidden costs to hunt
@@ -54,10 +54,12 @@ is at the top of `build.py`.
 - **Per service minimums:** managed databases often floor at $50 to $100/month.
 - **Metered APIs:** name the meter and a monthly cap.
 
-## Phase 5: the pitch page
+## Phase 5: the page that explains discovery
+
+One page for the owner and the team: how discovery runs and what it asks of them.
 
 ```bash
-python3 <plugin>/skills/discovery/build.py --pitch <run-folder>/discovery/pitch.html
+python3 <plugin>/skills/discovery/build.py --explainer <run-folder>/discovery/how-it-works.html
 ```
 
 ## Phase 6: the scope and what it costs to run

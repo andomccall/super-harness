@@ -64,5 +64,5 @@ STOP: none. Connecting a mailbox, a recording integration or a webhook is a gate
 - the notes, the pulled-out items and the Unsorted rule (with a reason) are each written in `comms.md`
 - the push list holds only low-risk items; the pause list covers scope, price, dates, deliverables, customer promises and anything outbound, apart from work approved on the operator's own call (CM.4b1)
 - every held item is on a concept epic with the operator's words and the date they gave, and none of them held up the rest
-- approved promises have a named path into the SH2 handoff and the project's items
+- approved promises are in `scope.md` § Epics or `requests.md` (CM.4d)
 - `comms.md` names the machine that watches for this client's calls, or the gap with its owner
