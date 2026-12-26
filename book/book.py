@@ -215,7 +215,7 @@ def page(l, d):
     T = {S[i][1]: (S[i][1] if d[i] == '=' else d[i]) for i in S}
     pre = l + '-'; ans = LANGS[l]['answer']
     # a table's skill name stays English even when a diagram label with the same word is translated
-    tr = lambda t, k: t if k in ('attr', 'text') and keep(t, k) else T.get(t, t)
+    tr = lambda t, k: t if k in ('attr', 'text') and t in NAMES else T.get(t, t)
     fn = tr
     if l in ('zh', 'ja', 'ko', 'hi'):  # these fonts aren't exactly 1 or 2 cells wide: pin each column
         fn = lambda t, k=None: cols.pin(T.get(t, t), 4 if l == 'hi' else 2) if k == 'block' else tr(t, k)
