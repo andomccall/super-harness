@@ -17,7 +17,7 @@ CLI, never a write. Status changes go to the intake ledger on the operator's yes
    - Writes: `audit_log` grouped by table and actor role.
    - Saved views, feedback filed against the page, rows created in the feature's tables.
 3. **Classify:** used weekly / used under 5 times / never. A "never" that's in the
-   signed scope is not a cut: it's a training or adoption gap, say so. Out of scope and
+   agreed scope is not a cut: it's a training or adoption gap, say so. Out of scope and
    never used: recommend the cut. Each line: feature, views, writes, scope line, call.
 
 ## B. Client asks not reconciled

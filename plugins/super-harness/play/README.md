@@ -9,12 +9,12 @@ Index: [uh/README.md](uh/README.md).
 
 | Loop | What it does | Its micro loops |
 |---|---|---|
-| **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below (UH0.8 for a signed client with no run file) |
+| **UH0 Front door** | the client, the objective, discovery and the picked look, once per client | UH0.0 to UH0.7, below (UH0.8 for work that's live, in use or already agreed, with no run file) |
 | **UH1 Win and build** | win the client and build the software | [SH1 Build](sh1/README.md), [SH2 Sales and marketing](sh2/README.md) |
 | **UH2 Scale** | run the organization, and check the work: delivered, safe, tidy, done by our own process | [SH3 Team and scale](sh3/README.md), [SH4 Assurance](sh4/README.md) |
 
 The play isn't legal, tax or financial advice: each business makes those calls with its own advisers. The next build starts back at UH0. SH1, SH2 and SH3 run alone or in any
-combination, declared at UH0.3; SH4 runs once something is live or being delivered. "Ultra harness" names the run, never a price.
+combination, declared at UH0.3; SH4 runs once something is live or being delivered. "Ultra harness" names the run.
 
 ## UH0 Front door
 
@@ -28,7 +28,7 @@ combination, declared at UH0.3; SH4 runs once something is live or being deliver
 | UH0.3 | The run mode: which super harnesses, in what order | [uh/uh0.3-run-mode.md](uh/uh0.3-run-mode.md) |
 | UH0.4 to UH0.6 | Discovery: the starting point, intake, the interview, then each harness's add-on | [uh/uh0-discovery.md](uh/uh0-discovery.md) |
 | UH0.7 | Design: the boards, and the client picks the look | [uh/uh0.7-design.md](uh/uh0.7-design.md) |
-| UH0.8 | Resume: a signed client with no run file, marked met, past or owed from evidence | [uh/uh0.8-resume.md](uh/uh0.8-resume.md) |
+| UH0.8 | Resume: work that's live, in use or already agreed, with no run file, marked met, past or owed from evidence | [uh/uh0.8-resume.md](uh/uh0.8-resume.md) |
 
 ## Shared, written once
 
@@ -38,13 +38,12 @@ combination, declared at UH0.3; SH4 runs once something is live or being deliver
 | [gates.md](gates.md) | every STOP and gate, and whose yes |
 | [questions.md](questions.md) | how questions are asked, kept and brought back: talk or instruction, the batch, § Open questions and § Decisions, the weekly review, the side chat |
 | [lanes.md](lanes.md) | Pilot push and Full ring |
-| [templates/contract.md](templates/contract.md) | the one contract for any mix |
-| [templates/customer-terms.md](templates/customer-terms.md) | the contract the client's buyers sign, by price model |
+| [templates/customer-terms.md](templates/customer-terms.md) | the contract the business's own customers sign, by price model |
 | [efficiency.md](efficiency.md) | fewer PRs, builds and tokens: batch features onto one PR, build a Preview only when someone will look at it, and when not to batch |
 | [step-registry.md](step-registry.md) | every step in one table: writer, checkers, skills, tools, templates, design, STOP, output; generated, read it first |
 | [step-template.md](step-template.md) | the shape of every step file |
 | [design-rules.md](design-rules.md) | the look, readability, single line rows |
-| [price/README.md](price/README.md) | the client's own price and terms: market, model, three rungs, terms, the contract their buyers sign |
+| [price/README.md](price/README.md) | the business's own price and terms, for its own customers: market, model, three rungs, terms, the contract its buyers sign. It gates nothing |
 | [glossary.md](glossary.md) | labels, shorthand, terms |
 | [uh/overrides.md](uh/overrides.md) | how a STOP gets skipped on purpose |
 | [uh/stop-recap.md](uh/stop-recap.md) | the 60 second audio recap at every STOP |

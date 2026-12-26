@@ -25,7 +25,7 @@ STOP: none (the client approves the scripts with the deck at the mh1.4 STOP, and
 - mh1.3g Write the compliance defaults the scripts run under, as links to [outbound-compliance.md](outbound-compliance.md) sections, never copies.
 - mh1.3h Have `compliance` pass every script and sequence on paper, for the jurisdictions in `intake.md` ([../uh/uh0.5-intake.md](../uh/uh0.5-intake.md)) or on the lead list.
 - mh1.3i Give the scripts a version and a date (v1, then v2 at each rework): the version mh3.3 certifies against and mh2.3e loads.
-- mh1.3j Mark every script draft until the mh1.4 STOP; nothing is loaded, sent or dialed before the signature.
+- mh1.3j Mark every script draft until the mh1.4 STOP; nothing is loaded, sent or dialed before the campaign yes (mh2.2).
 
 ## The five stages
 

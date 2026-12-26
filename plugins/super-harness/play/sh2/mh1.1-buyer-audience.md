@@ -1,6 +1,6 @@
 # SH2 mh1.1 Buyer and audience
 
-Serves: `objective.md`, both lines. Names who signs and who the campaign reaches, so every
+Serves: `objective.md`, both lines. Names who decides and pays, and who the campaign reaches, so every
 later rate in the funnel belongs to a real group that can move the short term number and grow
 into the long term one.
 Runs in: any mode with SH2, solo or combo. Entry: `sh2/discovery-addon.md` (mh1.0).
@@ -25,7 +25,7 @@ STOP: none
 - `docs/clients/<slug>/sh2/buyer.md` (buyer, audience rows, real threes, held list)
 
 ## Exit
-- The buyer and the audience are separate rows; the buyer is never an audience row.
+- The buyer (who decides and pays this business) and the audience (who the campaign reaches) are both named; when they're the same people, the file says so.
 - Every buyer and audience row has a real three; rows without one sit on the held list.
 - No age range or demographic without a source.
 - Every line in mh1.1c cites a source and date or is tagged (inferred).

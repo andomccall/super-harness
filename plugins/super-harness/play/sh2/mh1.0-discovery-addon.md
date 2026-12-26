@@ -18,7 +18,7 @@ STOP: none
 
 ## Do
 - mh1.0a Read `intake.md` and `interview.md` first. Write nothing here the core already holds; link it.
-- mh1.0b Write the buyer inputs from the call notes: who signs, who pays, who else has a say, the trigger that makes them buy now.
+- mh1.0b Write the buyer inputs from the call notes: who decides, who pays, who else has a say, the trigger that makes them buy now.
 - mh1.0c Write the audience inputs: who the client sells to today, in the client's own words, with the source of each line.
 - mh1.0d Write the past deals: every real sales conversation the client can show, one row each, with who, the first contact date, each stage reached (replied, called, proposal delivered, decided) with its date, and the outcome (won, lost with reason, open).
 - mh1.0e Write the channels and reach: each channel the client owns or can use (list, followers, attendance, referral partners, ad budget), its real size, its source and date.

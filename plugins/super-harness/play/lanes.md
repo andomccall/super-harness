@@ -16,8 +16,8 @@ the item in the CRM (default: `crm.md` in the run folder).
   short path, whatever screen it's on.
 - **Full ring as support:** a bug on delivered work, or a fix from the
   [quarter pass](sh4/README.md), that needs a migration, a permission or an integration runs Full
-  ring with SH1 mh1.3 and mh1.4 replaced by one line on its `requests.md` row
-  ([FB8](uh/feedback-loop.md)) or its row in the quarter's file, "support, no price, no contract" (SH1 mh1.3b6). It counts as a build for
+  ring with SH1 mh1.3 replaced by one line on its `requests.md` row
+  ([FB8](uh/feedback-loop.md)) or its row in the quarter's file, "support": that line is its scope yes, and its design still gets the mh2.4 yes before code. SH1 mh1.4 doesn't run. It counts as a build for
   [rule 28](rules.md): its own mh4.4 closes before the client's next build starts. An urgent fix inside that window
   takes an `overrides.md` line ([sh1/mh4.4-upskill.md](sh1/mh4.4-upskill.md)).
 

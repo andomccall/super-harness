@@ -6,9 +6,8 @@ The index. SH2 runs **Sell, Market, Train, Learn**: the client's own sales words
 campaign that amplifies them, then the training that lets anyone besides the owner work a live
 lead, then the edits to its own templates. Every step file follows `../step-template.md`; labels
 and the `[CLIENT: ...]` and `[FIRM: ...]` marks are defined once in [../glossary.md](../glossary.md).
-Two parties in every run: **the buyer** signs and pays the firm, **the audience** is who the
-client sells to. The mini harnesses are the client's sales and marketing; the firm selling the
-engagement to the buyer is the deal (d1 to d4), never a mini harness.
+Two people in every run: **the buyer** decides and pays the business the campaign is for; **the audience** is who the
+campaign reaches. Often they're the same people: then `buyer.md` says so.
 
 ## Before SH2: the shared steps, once per client
 
@@ -21,20 +20,16 @@ engagement to the buyer is the deal (d1 to d4), never a mini harness.
 
 ## Run modes
 
-- **Any mode with SH2**, solo or combo: the UH0 Front door (UH0.0 to UH0.7, or UH0.8 Resume for a signed client with no run file) runs once for the client; mh1.0
+- **Any mode with SH2**, solo or combo: the UH0 Front door (UH0.0 to UH0.7, or UH0.8 Resume for work that's live, in use or already agreed, with no run file) runs once for the client; mh1.0
   runs whenever SH2 is in the mix. A client who adds SH2 later runs only mh1.0.
 - **The order.** mh1 Sell runs before mh2 Market, because a campaign amplifies words that
   already closed; the campaign carries the scripts' proof, never words nobody has sold with.
   mh3 Train runs before anyone but the owner takes a live lead ([rule 32](../rules.md),
-  [mh3.3](mh3.3-certification.md)): it starts once the deal is signed and the mh1.4 STOP is
+  [mh3.3](mh3.3-certification.md)): it starts once the campaign yes (mh2.2) is in and the mh1.4 STOP is
   cleared, and runs beside mh2.4's 90 days. mh4 Learn reads all three.
-- **One proposal, one contract.** SH2 alone: d2 and d3 write `sh2/proposal.md` and
-  `sh2/contract.md`. With SH1 in the mix: SH1 mh1.3 and mh1.4 write the run's one
-  `proposal.md` and `contract.md`, d2 and d3 don't run, and SH2 adds its lines under § Campaign.
-  Every later SH2 step reads "the proposal" and "the contract" as whichever of these the run has.
-- **Price:** one copy only, [../sh1/mh1.3-proposal.md](../sh1/mh1.3-proposal.md) mh1.3b, a flat
-  monthly rate by company size. No SH2 file states a firm figure. The client's own price
-  for its offer lives in `pricing.md` ([../price/README.md](../price/README.md)) and its terms in `customer-terms.md`.
+- **The campaign yes.** mh2.2 approves the plan and its running costs, and it's [the go](../glossary.md) for
+  SH2: nothing is loaded, sent or launched before it. With SH1 in the mix, SH1 mh1.3 lists SH2's assets under § Campaign.
+- **Price:** the business's own price for its offer lives in `pricing.md` ([../price/README.md](../price/README.md)) and its terms in `customer-terms.md`. Nothing waits on either.
 - **One look:** SH2 never runs its own design pick; every asset uses the UH0.7 pick, made at the mh1.4 STOP.
 - **Words first:** `marketer` writes every piece's words for one avatar before `design` lays it out ([../rules.md](../rules.md) rule 46, [../design-rules.md](../design-rules.md) § Words first).
 - **Legal read:** `compliance` reads the words before design or sending; what it can't settle goes to the owner, never onto the piece ([../rules.md](../rules.md) rule 47).
@@ -67,18 +62,6 @@ engagement to the buyer is the deal (d1 to d4), never a mini harness.
 | mh4.3 | [Root cause](mh4.3-root-cause.md) | |
 | mh4.4 | [Template edits](mh4.4-template-edits.md) | the firm owner approves the diffs |
 
-## The deal: the firm sells the engagement (d1 to d4)
-
-Runs after the mh2.2 STOP (the whole plan approved) and before mh2.3 Launch: plan, then deal,
-then deliver. Labels `SH2 d1` to `SH2 d4`. In a combo with SH1, SH1 mh1.3 and mh1.4 are the one
-proposal and contract, d2 and d3 don't run, and SH1 mh1.4c reuses d1's words and proof.
-
-| Label | Step | STOP |
-|---|---|---|
-| d1 | [Pitch](deal-d1-pitch.md) | |
-| d2 | [Proposal](deal-d2-proposal.md) (SH2 alone) | the firm owner sets price and terms |
-| d3 | [Contract](deal-d3-contract.md) (SH2 alone) | client signs |
-| d4 | [Payment and hand-off](deal-d4-payment.md) | |
 
 ## The devices (one file each, linked from the steps that use them)
 
@@ -101,11 +84,19 @@ mh2.4e and mh3.4 read its stage rates, mh4.1d learns from it.
 Writer `marketer` unless a step says otherwise; checkers `critic`, `ledger` (numbers),
 `compliance` (outbound, and the words of every outward piece); code to `review` plus `/code-review`. Outputs: `docs/clients/<slug>/sh2/`.
 
-## Old labels (before 2.22.0)
+## Old labels
 
-Labels are addresses ([rule 30](../rules.md)), so a run log written before 2.22.0 reads through
-this table. Sub-step letters move with their step (old `mh1.3d` is `mh2.1d`, old `mh3.1e` is
-`mh2.3e`, old `mh3.2g` is `mh2.4g`).
+Labels are addresses ([rule 30](../rules.md)), so an old run log still reads through these tables. Taken out in 2.35.0,
+never reused, and history wherever they're logged:
+
+| Old label | Where it went |
+|---|---|
+| SH2 d1 Pitch | out; the business's own deck and objection sheet are [mh1.4](mh1.4-sales-deck.md) |
+| SH2 d2 Proposal, SH2 d3 Contract | out; the yes to the campaign is [mh2.2](mh2.2-timeline-metrics.md), and whatever a builder and a client agree is a line in `business.md` |
+| SH2 d4 Payment and hand-off | out; promises go to `scope.md` or `requests.md` ([CM.4d](../uh/comms-loop.md)) |
+
+Before 2.22.0, sub-step letters moved with their step (old `mh1.3d` is `mh2.1d`, old `mh3.1e` is
+`mh2.3e`, old `mh3.2g` is `mh2.4g`):
 
 | Old label | New label | File now |
 |---|---|---|
@@ -116,10 +107,10 @@ this table. Sub-step letters move with their step (old `mh1.3d` is `mh2.1d`, old
 | SH2 mh2.1d, the objection sheet | SH2 mh1.4c, in mh1.4 Sales deck and objections | [mh1.4-sales-deck.md](mh1.4-sales-deck.md) |
 | SH2 mh1.3 Campaign | SH2 mh2.1 Campaign | [mh2.1-campaign.md](mh2.1-campaign.md) |
 | SH2 mh1.4 Timeline and metrics (`stop-mh1.4.md`) | SH2 mh2.2 Timeline and metrics (`stop-mh2.2.md`) | [mh2.2-timeline-metrics.md](mh2.2-timeline-metrics.md) |
-| SH2 mh2.1 Pitch | SH2 d1 Pitch | [deal-d1-pitch.md](deal-d1-pitch.md) |
-| SH2 mh2.2 Proposal (`stop-mh2.2.md`) | SH2 d2 Proposal (`stop-d2.md`) | [deal-d2-proposal.md](deal-d2-proposal.md) |
-| SH2 mh2.3 Contract (`stop-mh2.3.md`) | SH2 d3 Contract (`stop-d3.md`) | [deal-d3-contract.md](deal-d3-contract.md) |
-| SH2 mh2.4 Payment and hand-off | SH2 d4 Payment and hand-off | [deal-d4-payment.md](deal-d4-payment.md) |
+| SH2 mh2.1 Pitch | SH2 d1 Pitch | none, out in 2.35.0 |
+| SH2 mh2.2 Proposal (`stop-mh2.2.md`) | SH2 d2 Proposal (`stop-d2.md`) | none, out in 2.35.0 |
+| SH2 mh2.3 Contract (`stop-mh2.3.md`) | SH2 d3 Contract (`stop-d3.md`) | none, out in 2.35.0 |
+| SH2 mh2.4 Payment and hand-off | SH2 d4 Payment and hand-off | none, out in 2.35.0 |
 | SH2 mh3.1 Deliver | SH2 mh2.3 Launch | [mh2.3-launch.md](mh2.3-launch.md) |
 | SH2 mh3.2 Follow up | SH2 mh2.4 Follow up | [mh2.4-follow-up.md](mh2.4-follow-up.md) |
 | SH2 mh3.3 Testimonial and reviews (`stop-mh3.3.md`), mh3.3a to mh3.3e | a device opened at SH2 mh2.4h (`stop-mh2.4h.md`), tr1 to tr5 | [proof-testimonial-reviews.md](proof-testimonial-reviews.md) |

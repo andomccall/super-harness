@@ -10,8 +10,7 @@ Agent: writer `operator` · checkers `ledger` (every figure), `critic` (the flow
 Skills: `small-business:invoice-chase`, `small-business:cash-flow-snapshot` (each unverified until SH3 mh1.0f)
 STOP: none; gates: anything sent to a customer, any refund, any change to a payment setting
 
-The client's own money coming in, from its buyers. SH1 mh1.3 is the firm's price to the client;
-this is the client's cash from its customers.
+The business's own money coming in, from its own customers.
 
 ## Input
 - `money-map.md`, `pricing.md` § Terms, the billing tool and the books, by export path

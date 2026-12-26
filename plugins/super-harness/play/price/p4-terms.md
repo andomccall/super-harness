@@ -5,7 +5,7 @@ month, and how much a refund or a cancel costs the client.
 Runs in: see [README.md](README.md). Entry: P3.
 Agent: writer `marketer` in SH2, `scout` in SH1 · checker `critic`, `ledger`, `compliance`
 Skills: none
-STOP: none (the client picks at the module's STOP)
+STOP: none (the client picks when they're ready: [README](README.md) § Who decides)
 
 ## Input
 - `pricing.md` § Model and § Ladder, `interview.md`, [terms-compliance.md](terms-compliance.md)

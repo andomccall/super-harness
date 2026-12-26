@@ -1,7 +1,7 @@
 # Customer terms template
 
-Used at [../price/p5-contract.md](../price/p5-contract.md). This is the contract **the client's
-buyers** sign, never the firm's (that's [contract.md](contract.md)). Keep the modules that match
+Used at [../price/p5-contract.md](../price/p5-contract.md). This is the contract the business's own
+**customers** sign. Keep the modules that match
 the picked model (P2) and terms (P4), delete the rest, fill every bracket from `pricing.md`.
 `compliance` checks it for each state the client sells to. The client sets the final wording.
 

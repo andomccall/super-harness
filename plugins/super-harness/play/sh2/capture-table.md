@@ -19,7 +19,7 @@ STOP: none (the client approves each first reply at mh2.3d)
 - C3 Name the owner, one person.
 - C4 Set the response time in business minutes, and state the business day (its hours and time zone).
 - C5 State the after hours rule: the auto reply, and when the clock starts the next business day.
-- C6 Before the signature, stop at C5. At mh2.3d, draft the first reply in the client's voice.
+- C6 Before the campaign yes (mh2.2), stop at C5. At mh2.3d, draft the first reply in the client's voice.
 - C7 At mh2.3d, write the nurture: only on a consent yes, the cadence, the length, and the exit (a reason code, back to the list). A lead that won't buy now goes to nurture, never deleted.
 - C8 Write whether the system covers the row today (yes, partly, no) and what's missing.
 - C9 Name the consent field each row writes (who said yes, to what, how, when).

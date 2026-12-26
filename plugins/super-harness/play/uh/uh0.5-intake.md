@@ -22,7 +22,7 @@ STOP: none (the access asks are your sends; see UH0.5q)
 - UH0.5f Run the sweeps in parallel, read only. Send nothing, reply to nothing.
 - UH0.5g Find builds by listing folders, never from an index.
 - UH0.5h Write a dated timeline: every version and decision, each with its source.
-- UH0.5i List the people: name, role, what they decide, how they're reached. Then the headcount: employees and contractors, not AI agents, as one number with its source (payroll, the org chart, the owner's count). SH1 mh1.3b2 and SH3 sizes.md read it here.
+- UH0.5i List the people: name, role, what they decide, how they're reached. Then the headcount: employees and contractors, not AI agents, as one number with its source (payroll, the org chart, the owner's count). SH3 sizes.md reads it here.
 - UH0.5j Count the data found per source: records, files, GB, users.
 - UH0.5k Reconcile three ways: what's asked now, what was promised (proposals, emails, calls), what exists (code, live systems).
 - UH0.5l Write the gap table, one row per gap, both sides sourced, one of: asked and built, asked not built, built never asked, promised but not in scope, two answers for one thing, a doc that disagrees with the live system.

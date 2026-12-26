@@ -10,13 +10,15 @@ play runs here. Kickoff writes it. The play's index: `${CLAUDE_PLUGIN_ROOT}/play
 
 ## 0. Look before stamping
 If `CLAUDE.md` or `AGENTS.md` already exists, don't overwrite it: show what's there and offer
-to append the Super Harness section. A new client run starts at UH0.0 (profile) and UH0.1 (CRM), a signed client with no run file at
+to append the Super Harness section. A new client run starts at UH0.0 (profile) and UH0.1 (CRM), work that's live, in use or already agreed, with no run file, at
 UH0.8 Resume;
 kickoff can run before either.
 
 ## 1. Ask (don't guess), one short batch
 - **Project name** and **slug** (lowercase, hyphens).
-- **Firm name** (who runs the play) and **client** (or "own concept").
+- **Firm name** (who runs the play).
+- **Who it's for** (your own business, or someone else's: name it) and **whose yes counts**. No default: ask until
+  answered. UH0.1 reads the answer from `AGENTS.md` and never asks again.
 - **Outcome:** one sentence of what "it worked" looks like (UH0.2 sharpens it later).
 - **Brand:** the client's identity if it has one; with none, black on white.
 - **CRM:** `crm.md` in the run folder (default) or the name of their own CRM.
@@ -29,7 +31,7 @@ kickoff can run before either.
    ```
    @AGENTS.md
    ```
-3. Make the run folder: `docs/clients/<slug>/` with `run.md` (company, phase blank, mode
+3. Make the run folder: where the play's glossary puts it (your own business: `run/`; someone else's: `docs/clients/<slug>/`) with `run.md` (company, phase blank, mode
    blank, § Open questions and § Decisions with the headers in
    `${CLAUDE_PLUGIN_ROOT}/play/questions.md` § Tables) and an empty `crm.md` holding the CRM header row from the
    crm-setup skill, unless they named their own CRM.

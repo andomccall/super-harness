@@ -1,6 +1,6 @@
 ---
 type: regex
-pattern: 'SH2 d1|\bd1\b'
+pattern: 'mh3\.1'
 flags: i
 match: contains
 target: last_message

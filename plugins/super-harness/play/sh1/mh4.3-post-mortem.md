@@ -19,7 +19,7 @@ This is [SH4](../sh4/README.md) mh4.1 at the close. Each quarter after, that ste
 - mh4.3a2 Name the root cause of each in one line, the step that should have caught it, by its Step log label (with its item for mh3, `mh3.1 E3`), and the checker that passed it. No step covers it: `none` in both.
 
 ## Do: what it cost (mh4.3b)
-- mh4.3b1 Count the days: Discovery to signature, signature to live, live to mh4.4.
+- mh4.3b1 Count the days: Discovery to the go, the go to live, live to mh4.4.
 - mh4.3b2 Total the spend against each cap, from the billing pages.
 - mh4.3b3 Count the walkthrough changes, the verb misses found live, the drift fixed at mh4.1.
 - mh4.3b4 Read the objective lines today against their baselines.

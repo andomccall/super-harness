@@ -1,7 +1,7 @@
 # UH0.6 The interview
 
 Serves: both lines in `objective.md`. Closes every gap intake left in one sitting, so scope,
-price and dates rest on the owner's answers and the short term line isn't held up by a question
+costs and dates rest on the owner's answers and the short term line isn't held up by a question
 asked late.
 Runs in: every run, every mode, once per client. Entry: UH0.5 done, `intake.md` has its
 Interview gaps.
@@ -20,7 +20,7 @@ STOP: none (the owner answers; nothing is decided here that a later STOP owns)
   - the data counts: records, files, users, per system
   - the money: what they expect to pay, running costs, who pays
   - who owns what: code, accounts, brand
-  - the team and stakeholders: who does the work, decides, signs, uses
+  - the team and stakeholders: who does the work, decides, uses
   - the dates that matter: launch, funding, contract end, swap day
   - what's out
   - the brand: logo, palette, type, or none (feeds [UH0.7](uh0.7-design.md))
@@ -32,7 +32,7 @@ STOP: none (the owner answers; nothing is decided here that a later STOP owns)
 - UH0.6g For each surface in scope, write who uses it, the flow they walk, the views they see.
 - UH0.6h For each surface out of scope, write one line why.
 - UH0.6i Give each unanswered question a default, or `none:` with its reason, and add it to `run.md` § Open questions; it's sorted by [rule 14](../rules.md).
-- UH0.6j Close every scope question by the contract. Anything still open then is decided by its default, except a price, pay or task rule: that epic waits for the owner's own sheet and the next epic goes first.
+- UH0.6j Close every scope question by the go. Anything still open then is decided by its default, except a price, pay or task rule: a price stays blank for the owner and holds nothing; a pay or task rule's epic waits for the owner's own sheet and the next epic goes first.
 - UH0.6k Fill each "not measured" in `objective.md` that intake or the interview now counts, with its source. A line whose number changes goes back to the owner for a dated yes before UH0.7.
 
 ## Output

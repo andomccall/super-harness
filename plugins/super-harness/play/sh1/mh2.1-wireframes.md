@@ -4,7 +4,7 @@ Serves: the short term line in `objective.md`. Draws every screen the 90 day lin
 build is checked against a target and no verb reaches mh3 without a control.
 Runs in: every mode with SH1, every Full ring build, and every Pilot push on a live app (a00 to
 a0d, then b1 to b3). Entry: Full ring or new build: mh1.3 STOP closed (or an override line), `directions.md`
-holds a recorded pick. Pilot push: the item approved. Runs before the contract.
+holds a recorded pick. Pilot push: the item approved.
 Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions` (the picked board as the starting style)
 STOP: none. Pilot push: none unless `run.md` records a client ask to see it.

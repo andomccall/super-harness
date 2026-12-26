@@ -6,10 +6,10 @@ invited, given a role, or trust the terms; this scopes all of it into the first 
 Runs in: every mode with SH1, inside UH0 discovery as SH1's add-on, for any build with users. Entry: UH0.6 done.
 Agent: writer `scout` · checker `critic`, plus `compliance` when UH0.4e marked regulated data
 Skills: `discovery`
-STOP: none (the owner approves the fine print with the contract at mh1.4)
+STOP: none (the owner approves the fine print in the mh2.4 packet)
 
 ## Input
-- `interview.md` (surfaces, people), `intake.md` (data counts, stack map), `starting-point.md`
+- `interview.md` (surfaces, people), `intake.md` (data counts, stack map), `starting-point.md`, `business.md` (what users agree to and how they pay, UH0.1a0)
 
 ## Do
 - mh1.1e1 Write the team verbs: add, invite, change role, deactivate on the way out.
@@ -17,7 +17,7 @@ STOP: none (the owner approves the fine print with the contract at mh1.4)
 - mh1.1e3 Mark each sensitive field masked on screen, encrypted, and every view or change logged.
 - mh1.1e4 Write onboarding: what a new user sees from the invite to their first real action.
 - mh1.1e4a Write sign-in per [rule 42](../rules.md): Sign in with Google, plus an email and password account with a reset that works; on an iOS app that offers Google, also Sign in with Apple (App Store guideline 4.8). A one-time email link or code is a fallback, never the only way in. Name how long a session stays signed in on the same device.
-- mh1.1e5 Write how it's paid: free, card, invoice, per seat or a plan; and whether there's a trial.
+- mh1.1e5 Read `business.md` first and copy how it's paid from there. Ask only what it doesn't say: free, card, invoice, per seat or a plan; and whether there's a trial.
 - mh1.1e6 List the roles and what each can do, one row per role.
 - mh1.1e7 Write who sees whose data: other people's entries, only their team's, or their own only.
 - mh1.1e8 Start the role by route matrix: one row per role, one column per surface, each cell see, edit or none. mh4.2 checks the live app against it.

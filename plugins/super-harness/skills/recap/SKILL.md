@@ -1,6 +1,6 @@
 ---
 name: recap
-description: Write and render the 60 second audio recap that every Super Harness STOP ships (rule 19), plus the STOP packet it summarizes. Use at any STOP (SH1 mh1.3, mh1.4, mh2.4, mh4.4, SH2 STOPs (mh1.4, mh2.2, d2, d3, mh2.4h, mh3.3, mh4.4), SH3 STOPs, UH0.2), or when the operator asks for "the recap", "an audio recap", or "the STOP packet".
+description: Write and render the 60 second audio recap that every Super Harness STOP ships (rule 19), plus the STOP packet it summarizes. Use at any STOP (SH1 mh1.3, mh2.4, mh4.4, SH2 STOPs (mh1.4, mh2.2, mh2.4h, mh3.3, mh4.4), SH3 STOPs, UH0.2), or when the operator asks for "the recap", "an audio recap", or "the STOP packet".
 ---
 
 # The STOP recap

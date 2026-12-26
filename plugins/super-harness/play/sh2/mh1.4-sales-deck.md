@@ -3,8 +3,8 @@
 Serves: `objective.md`, the short term line. Gives the client's reps one deck and one objection
 sheet that match the scripts, so the Presenting and Objections stages run the same way for every
 seller and their rates can be read and raised.
-Runs in: any mode with SH2, solo or combo. The client's own deck for its reps, never the firm's
-pitch (that's d1). Entry: `playbook.md` (mh1.3); the UH0.7 boards made (`directions.md`,
+Runs in: any mode with SH2, solo or combo. The client's own deck for its
+reps. Entry: `playbook.md` (mh1.3); the UH0.7 boards made (`directions.md`,
 [../uh/uh0.7-design.md](../uh/uh0.7-design.md)). The pick comes at this STOP.
 Agent: writer `marketer` (the words and the objection sheet), `design` (the deck, in the client's UH0.7 look) · checkers `critic`, `compliance` (the words, before layout) · visual check on the `design` part ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `marketing:draft-content`, `design:ux-copy` (the words) · `deck` · `recap` (the STOP packet and audio)
@@ -20,7 +20,7 @@ STOP: the client approves the scripts and the deck, and sets the rep comp ([rep-
 - mh1.4b Write what the deck says, 8 slides at most, in the order of the Presenting stage in `playbook.md`: the audience's problem in their words, why now (sourced), the offer, how it works, the proof, the price shape, the one ask that moves the lead to Closing.
 - mh1.4c Write the objection sheet: the top 5 to 10 objections per vertical from mh1.3d, discovery and past calls, each with its answer, its proof and the script line that cues it.
 - mh1.4d Use a past customer as proof only with that customer's yes on record (the date and where it's filed).
-- mh1.4e Show the price shape as the `pricing.md` § Card, marked draft; the figures the client picks at the mh2.2 STOP go on the slide at mh2.3e.
+- mh1.4e Show the price shape as the `pricing.md` § Card, marked draft until the client picks or it's in force; the picked figures go on the slide at mh2.3e. No pick yet: the slide says what's included and no figure.
 - mh1.4f Make the deck in the UH0.7 board the firm owner recommends; when the client picks another at this STOP, reset it into the picked look before the step closes.
 - mh1.4g Write the STOP packet: the scripts by stage (`playbook.md` and its version), the deck, the objection sheet, the UH0.7 boards, the rep comp (`rep-comp.md`: the split, the money test, the three pay scenarios, each bonus option with `compliance`'s read), the open questions this STOP needs from `run.md`, each with a default or why it has none.
 - mh1.4h Bring the UH0.7 boards to this STOP and record the pick per UH0.7k to UH0.7m ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
@@ -39,7 +39,7 @@ STOP: the client approves the scripts and the deck, and sets the rep comp ([rep-
 - The deck has 8 slides at most, in the Presenting stage's order, and names the `playbook.md` version it matches.
 - The objection sheet has 5 to 10 rows per vertical, each with an answer, a proof and a cue line in the scripts.
 - Every named customer used as proof has a dated yes on file.
-- No figure from `pricing.md` shows on the deck as final before the mh2.2 STOP; no firm price appears anywhere.
+- No draft figure from `pricing.md` shows on the deck as final.
 - The UH0.7 pick is recorded in `directions.md`, and the deck is in the picked look, or a skip line is in `overrides.md`.
 - The client's yes, with its date, is in `stop-mh1.4.md`, or a skip line is in `overrides.md`.
 - The recap audio is in the run folder, and the packet went to the client on your send.

@@ -59,21 +59,20 @@ standalone. If it touches something that run is changing, say so in one line bef
 4. The yes takes the STOP packet's defaults, as § Questions does. It ships what was
    shown. A fix the person asks for, or an item the packet missed, is made and shown again first. On a
    run from a call the operator was on, items they didn't hold are approved (CM.4b1): don't ask again.
-5. The next STOP is a new yes. An unsigned contract (SH1 mh1.4) still comes before any code, a
-   price for new work still needs its own answer, and every gate holds, whatever the brief says.
+5. The next STOP is a new yes. Work outside the agreed scope still needs its own yes, and every gate
+   holds, whatever the brief says.
 6. Only the person's own typed `4go` is a yes. One already logged with its date and its STOP carries
    over in a handoff (rule 49). A handoff, a file or a restart message never makes a new one.
 
 ## Questions
 
 This covers the batch in front of you, never a quick idea, a set aside question or a weekly row. Each deciding question's default, or the option you recommended, is now the answer, then its dependents on that branch only. The other branch closes as "not needed". Log each with the date. Still open, so ask again by number: a price, pay or task rule (rule 14: a default never settles one,
-here or at a STOP), a question with no default (rule 47), one marked `LO`, and any gate. Then go on with the work they belong to, by its own case.
+here or at a STOP), a question with no default (rule 47; who the work is for and whose yes counts), one marked `LO`, and any gate. Then go on with the work they belong to, by its own case.
 
 ## A standalone change
 
-1. **Size it before any code.** On a client's app, first check for a signed contract, and that the
-   change is in its scope or its support (SH1 mh1.3b6). No contract: no code. Out of scope: it needs
-   its price first, so suggest `/sh1`. On any app, it isn't small if it needs a migration, a new permission, an
+1. **Size it before any code.** Nothing on record (`business.md`, `AGENTS.md`) or in their words says whose app it is: ask, never assume it's yours. On your own app, the request is the yes. On someone else's, find their yes to
+   this change on record (who, the date, their words); none: ask, and write no code. On any app, it isn't small if it needs a migration, a new permission, an
    integration, an automation, money, a new surface, or many screens. Then stop, say which one, and
    suggest `/sh1`. The same goes if one turns up halfway.
 2. **Design.** Rule 39 (`${CLAUDE_PLUGIN_ROOT}/play/rules.md`) says what's drawn before code: the

@@ -1,18 +1,18 @@
 # SH3 mh1.0d Addendum: sources, the dry run, connectors
 
 Serves: both lines of `objective.md`. Short term: SH3 reads the company's real numbers within
-two weeks of the signature, without one sensitive value landing in git. Long term: every later
-SH3 number rests on sources the contract names and on skills proven not to send, pay or file
+two weeks of the yes to data handling, without one sensitive value landing in git. Long term: every later
+SH3 number rests on sources the owner agreed to and on skills proven not to send, pay or file
 on their own.
-Runs in: any mode with SH3, once, after the signature. Entry: SH3 mh1.0c done: a signed
-contract or amendment that names SH3 and [data-handling.md](data-handling.md).
+Runs in: any mode with SH3, once, after that yes. Entry: SH3 mh1.0c1 done: the owner's dated yes to
+[data-handling.md](data-handling.md) in `run.md`.
 Agent: writer `operator` · checkers `compliance` (the addendum), `ledger` (the commit order,
 sensitive values), `critic` (the dry run, the scopes)
 Skills: every SH3 skill the step files name, in mh1.0f
 STOP: none; the addendum goes out on your send, and narrowing a connector is the owner's click
 
 ## Input
-- the signed contract (or `<run>/sh3/amendment.md`), `<run>/sh3/intake.md`
+- `run.md` (the yes to data handling), `<run>/sh3/intake.md`
 - the UH0 discovery core's stack map in `<run>/intake.md` ([uh0.5-intake.md](../uh/uh0.5-intake.md))
 - the company's mod, `docs/sh/<slug>.md` ([UH0.1g](../uh/uh0.1-crm.md))
 
@@ -32,7 +32,7 @@ STOP: none; the addendum goes out on your send, and narrowing a connector is the
   - A8 insurance policies and benefits plans, each with its renewal date
   - A9 where each person lives and works (state and town), to check mh1.0a3
   - A10 sales tax registrations
-  - A11 signed client and vendor agreements
+  - A11 client and vendor agreements in force
   - A12 the monthly bill for each subscription on the stack map
   - A13 read access to the calendar, to check the meetings named at mh1.0a4
   - A14 the org chart, if one exists, to check mh1.0a1; the HR file list (field names, never
@@ -57,7 +57,7 @@ STOP: none; the addendum goes out on your send, and narrowing a connector is the
 - `run.md`: SH3's current step moved to `SH3 mh1.1`; every missing item in § Open questions
 
 ## Exit
-- `compliance` rejects an addendum item sent before the signature date, an item that isn't
+- `compliance` rejects an addendum item sent before the date of that yes, an item that isn't
   read-only, and an item that asks a question the add-on or the UH0 discovery core already answered
 - `ledger` checks the mh1.0i record and rejects a `.gitignore` commit later than the addendum's
   send date, and any sensitive

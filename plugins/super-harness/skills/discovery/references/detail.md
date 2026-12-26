@@ -42,7 +42,7 @@ it as watching, not testing.
 ## Phase 4: recommendations
 
 Outside the scoped build, add what clearly improves the experience (role based views,
-building the workaround in, findable reports): the soft upsell. `engagement.json` shape
+building the workaround in, findable reports), marked as outside the scope. `engagement.json` shape
 is at the top of `build.py`.
 
 ## Phase 4b: hidden costs to hunt
@@ -54,20 +54,18 @@ is at the top of `build.py`.
 - **Per service minimums:** managed databases often floor at $50 to $100/month.
 - **Metered APIs:** name the meter and a monthly cap.
 
-## Phase 5: the pitch page
+## Phase 5: the page that explains discovery
+
+One page for the owner and the team: how discovery runs and what it asks of them.
 
 ```bash
-python3 <plugin>/skills/discovery/build.py --pitch <run-folder>/discovery/pitch.html
+python3 <plugin>/skills/discovery/build.py --explainer <run-folder>/discovery/how-it-works.html
 ```
 
-## Phase 6: pricing notes
+## Phase 6: the scope and what it costs to run
 
-The client facing proposal ships without pricing; it says pricing follows once specs and
-scope are locked together. Work the price out internally in `BUILD_PLAN.md` from the
-start. Size it to the client's cash, say when it's a friendship rate, and always name who
-owns the code. Reference points: `references/pricing-examples.md`, and the operator's own
-`~/.claude/pricing-examples.local.md` when that machine keeps one (real past prices, never in the plugin). Draft the cover email
-with an approach `.md` for the client's own agent.
+The scope ships with its running costs, each on the client's own account with a cap (SH1 mh1.3). Say who
+owns the code. Draft the cover email with an approach `.md` for the client's own agent.
 
 ## Then build for that number, not for the demo
 

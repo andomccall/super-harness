@@ -26,7 +26,7 @@ Run its Do lines in order. Where this skill and the step differ, the step wins.
 5. Under each board, one line: who it suits and what it trades.
 6. Write `directions.md` in the run folder: the canvas link, each board's three names, a blank
    Picked line. Record the pick by name and date; a blend is a pick, written exactly.
-7. The client sees the boards when the step says (by default with the proposal) and only on
+7. The client sees the boards when the step says (by default with the scope packet) and only on
    the operator's send.
 
 ## A skip

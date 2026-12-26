@@ -1,7 +1,7 @@
 ---
 name: hygiene
 description: >-
-  The hygiene harness (HH): one on-command audit of everything a consultant stops
+  The hygiene harness (HH): one on-command audit of everything a busy owner stops
   updating when slammed. Nine modules: space, runs (auto runs and leftovers), files,
   memory, agents, skills, crm (unused features, client asks not reconciled with the
   CRM), prompts (sessions with no clear goal, token burn, prompt and skill fixes), and

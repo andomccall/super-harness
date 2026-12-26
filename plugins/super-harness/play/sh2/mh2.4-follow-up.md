@@ -1,7 +1,7 @@
 # SH2 mh2.4 Follow up
 
 Serves: `objective.md`, both lines. Reads the funnel at 30, 60 and 90 days so the short term
-number is steered while there's time, and drafts the phase 2 offer that carries the long term one.
+number is steered while there's time, and drafts the next step that carries the long term one.
 Runs in: any mode with SH2, solo or combo. Entry: launch day (mh2.3 shipped).
 Agent: writer `marketer` · checkers `critic`, `ledger` (every rate and number), `compliance` (every message, rule 47)
 Skills: `schedule` or the scheduled tasks connector's `create_scheduled_task`, for the routine
@@ -15,7 +15,7 @@ STOP: none (the firm owner sends each follow up; setting the routine is a standi
 - mh2.4a On launch day, write the three follow up dates into `followups.md`. On the firm owner's yes, set one routine that drafts each follow up into the run folder on its date. Until the mechanism is proven in a dry run, also put the three dates on the firm owner's calendar as the fallback.
 - mh2.4b At days 30, 60 and 90, write each metric and each funnel rate: target, actual, source, what moved, what didn't, one next action.
 - mh2.4c Write the median lead response time from the CRM's own timestamps against its target.
-- mh2.4d At day 60, draft the phase 2 offer from the results, priced at its next proposal STOP from SH1 mh1.3b ([../sh1/mh1.3-proposal.md](../sh1/mh1.3-proposal.md)). The offer reaches the client only on the owner's yes and through a new run at UH0.0, priced inside the tier by amendment (SH1 mh1.3b7). A new site or full reskin not asked for at intake is sold here ([SH1 mh1.2a3](../sh1/mh1.2-concept.md)).
+- mh2.4d At day 60, draft the next step from the results: what to do next and which objective line it moves. It reaches the client only on the owner's yes and opens a new run at UH0.0. A new site or full reskin not asked for at intake is raised here ([SH1 mh1.2a3](../sh1/mh1.2-concept.md)).
 - mh2.4e Write each playbook stage's real rate against its target, each seller's rates from mh3.4 once they work leads. Name the weakest stage and rework its script first: a new `playbook.md` version (mh1.3i), and its lessons marked stale for a retrain (mh3.2h).
 - mh2.4f Read the ask ledger's review count, average rating and median reply time at each follow up.
 
@@ -34,6 +34,6 @@ STOP: none (the firm owner sends each follow up; setting the routine is a standi
 - The three dates are in the run folder and the routine (or the fallback) is named.
 - Every number has a source and a counting method; no follow up skips a funnel rate.
 - Response time comes from CRM timestamps, or says it was counted by hand and why.
-- The phase 2 offer is drafted by day 60, with no price before its proposal STOP.
+- The next step is drafted by day 60 and names the line it moves.
 - The weakest playbook stage is named with its rework and the new script version.
 - mh2 doesn't close with zero asks in `asks.md` ([rule 25](../rules.md)); the testimonial and referral devices pass their own Exit lines.

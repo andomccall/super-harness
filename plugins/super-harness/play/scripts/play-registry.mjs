@@ -12,6 +12,8 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, statSync } from "
 import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
+import { blocks, gatesIn, paperIn } from "./gates-lint.mjs";
+import { WAYS_OUT } from "./check-run.mjs";
 
 // The play sits at ../docs/sh in the firm's own repo, or one level up in the plugin (play/scripts).
 const here = dirname(fileURLToPath(import.meta.url));
@@ -37,8 +39,6 @@ const SESSION_WRITERS = {
   "uh/client-mini.md": "rule 38: runs over ssh on the client's machine; check.sh is the checker",
   "uh/stop-recap.md": "the step's own writer writes its recap",
 };
-// A STOP decided at another step's STOP: no packet or recap here.
-const STOP_ELSEWHERE = { "price/p5-contract.md": "decided at SH2 mh2.2, or SH1 mh2.4 alone" };
 
 const ticks = (s) => [...(s || "").matchAll(/`([^`]+)`/g)].map((x) => x[1]);
 const isName = (s) => /^\/?[a-z][a-z0-9:-]*$/.test(s) && !/\.(md|mjs|js)$/.test(s);
@@ -97,9 +97,9 @@ const header = (text, k) => ((text.match(new RegExp(`^${k}:([^\\n]*(?:\\n(?![A-Z
 // A header line holding two fields ("Tools: x · Templates: y") splits at the second.
 const field = (text, k) => {
   const own = header(text, k);
-  if (own) return own.split(/ · (?=[A-Z][a-z]+:)/)[0];
+  if (own) return own.split(/ · (?=[A-Z][A-Za-z]+:)/)[0];
   const m = text.match(new RegExp(`· ${k}:([^\\n]*)`));
-  return m ? m[1].split(/ · (?=[A-Z][a-z]+:)/)[0].trim() : "";
+  return m ? m[1].split(/ · (?=[A-Z][A-Za-z]+:)/)[0].trim() : "";
 };
 const plain = (s) => (s || "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\|/g, "/").trim();
 const base = (p) => p.replace(/^.*\//, "");
@@ -114,7 +114,7 @@ for (const dir of DIRS) {
     const text = readFileSync(join(SH, path), "utf8");
     if (!/^Agent:/m.test(text)) { err(path, "no Agent: line, so it isn't in the registry (a non-step goes on NOT_STEPS with why)"); continue; }
     const h1 = (text.match(/^# (.*)$/m) || [])[1] || f;
-    const lab = h1.match(/^((?:SH[1-4]\s+)?(?:UH\d+(?:\.\d+)?[a-z]?|mh\d\.\d+[a-z]?|P\d|d\d))\b\s*(.*)$/);
+    const lab = h1.match(/^((?:SH[1-4]\s+)?(?:UH\d+(?:\.\d+)?[a-z]?|mh\d\.\d+[a-z]?|P\d))\b\s*(.*)$/);
     const harness = dir === "uh" ? "UH" : dir === "price" ? "P" : dir.toUpperCase();
     const agent = header(text, "Agent");
     const cut = agent.search(/·\s*checkers?\b|\bcheckers?:?\s+`/i);
@@ -151,9 +151,7 @@ for (const dir of DIRS) {
 for (const s of steps) s.design = [[...s.writer, ...s.subAgents].includes("design") && "rule 40 (visual check)", ...ticks(field(s.text, "Design"))].filter(Boolean);
 
 // Order: UH, price, SH1 to SH4; inside each, by label (mh1.2 before mh1.2c before mh1.3), devices last.
-// SH2's deal (d1 to d4, the firm selling the engagement) sorts after mh2.2 and before mh2.3.
-const DEAL_AFTER = "mh2.2";
-const labelKey = (l) => (/^d\d/i.test(l || "") ? labelKey(DEAL_AFTER) + "~" + l.toLowerCase() : (l || "~").toLowerCase().replace(/\d+/g, (d) => d.padStart(3, "0")));
+const labelKey = (l) => (l || "~").toLowerCase().replace(/\d+/g, (d) => d.padStart(3, "0"));
 const ord = (s) => `${HARNESS_ORDER[s.harness]}!${labelKey(s.label)}!${s.path}`;
 steps.sort((a, b) => (ord(a) < ord(b) ? -1 : 1));
 
@@ -185,7 +183,7 @@ for (const s of steps) {
   }
   if ([...s.writer, ...s.subAgents].includes("design") && !["design:accessibility-review", "design:design-critique"].every((k) => s.checkers.includes(k)))
     err(path, "`design` writes here, so the checkers need `design:accessibility-review` and `design:design-critique` (rule 40)");
-  const copySteps = ["sh2/mh1.2-offer-message.md", "sh2/deal-d2-proposal.md", "sh2/mh2.4-follow-up.md", "sh2/referral.md", "sh1/mh1.3-proposal.md", "sh3/mh1.0-entry.md", "sh3/mh3.2-people.md", "sh3/mh3.4-client-pipeline.md", "sh3/talent-funnel.md", "sh3/buyer-support.md", "sh4/mh1.5-check-in.md"];
+  const copySteps = ["sh2/mh1.2-offer-message.md", "sh2/mh2.4-follow-up.md", "sh2/referral.md", "sh1/mh1.3-scope.md", "sh3/mh1.0-entry.md", "sh3/mh3.2-people.md", "sh3/mh3.4-client-pipeline.md", "sh3/talent-funnel.md", "sh3/buyer-support.md", "sh4/mh1.5-check-in.md"];
   if ((copySteps.includes(path) || (path.startsWith("sh2/") && [...s.writer, ...s.subAgents].includes("design"))) && !s.checkers.includes("compliance"))
     err(path, "writes copy people outside the firm see, so the checkers need `compliance` (rule 47)");
   if (path.startsWith("sh2/") && [...s.writer, ...s.subAgents].includes("design")) {
@@ -193,7 +191,7 @@ for (const s of steps) {
     if (!["marketing:draft-content", "design:ux-copy"].every((k) => ticks(field(text, "Skills")).includes(k))) err(path, "`design` writes here, so Skills needs `marketing:draft-content` and `design:ux-copy` (rule 46)");
   }
   const outNoLinks = s.outputText.replace(/\[[^\]]*\]\([^)]*\)/g, "");
-  if (!/^(none(\s+here)?\s*($|[.;,(])|the gates\b)/i.test(s.stop) && !STOP_ELSEWHERE[path]) {
+  if (!/^(none(\s+here)?\s*($|[.;,(])|the gates\b)/i.test(s.stop)) {
     if (!/stop-(?!recap\.md)[^`]*\.md|STOP packet/.test(outNoLinks)) err(path, "has a STOP but its Output names no STOP packet (`stop-<step>.md`, step-template.md)");
     if (!/recap/i.test(outNoLinks)) err(path, "has a STOP but its Output names no recap (rule 19)");
   }
@@ -204,7 +202,7 @@ for (const s of steps) {
     defined.add(s.label.toLowerCase());
   }
   // Sub-step labels: each defined once in its harness, in order inside the file.
-  const defs = [...work(text).matchAll(/^\s*- (?:\*\*)?(?:SH[1-4] )?((?:UH\d+\.\d+|mh\d\.\d+|d\d)[a-z][a-z0-9]*|[a-z]{2,4}\d+[a-z]?)\b/gm)].map((x) => x[1]);
+  const defs = [...work(text).matchAll(/^\s*- (?:\*\*)?(?:SH[1-4] )?((?:UH\d+\.\d+|mh\d\.\d+)[a-z][a-z0-9]*|[a-z]{2,4}\d+[a-z]?)\b/gm)].map((x) => x[1]);
   const inFile = new Set();
   let prev = null;
   for (const d of defs) {
@@ -254,13 +252,41 @@ for (const p of allFiles) {
     if (/^https?:/.test(href) || href.includes("<")) continue;
     if (!existsSync(resolve(join(SH, dirname(p)), href))) err(p, `link ${href} does not resolve`);
   }
-  if (isRecord(p) || p === "glossary.md") continue; // the glossary maps old labels to new ones
-  for (const [, r] of text.matchAll(/\b(?:SH[1-4] )?((?:UH\d+\.\d+|mh\d\.\d+)[a-z][a-z0-9]*)\b/g)) {
+  if (isRecord(p) || p === "glossary.md" || p.startsWith("scripts/fixtures/")) continue; // the glossary maps old labels to new ones
+  for (const [, r] of text.split(/^## Old labels/m)[0].matchAll(/\b(?:SH[1-4] )?((?:UH\d+\.\d+|mh\d\.\d+)[a-z][a-z0-9]*)\b/g)) {
     const low = r.toLowerCase();
     if (!defined.has(low) && ![...defined].some((d) => d.startsWith(low))) (refMiss.get(r) || refMiss.set(r, new Set()).get(r)).add(p);
   }
 }
 for (const [r, ps] of refMiss) warn([...ps].join(", "), `cites ${r}, which no step defines`);
+
+// ---- Lint: nothing waits on a contract, a price or a payment (2.35.0) ------------------------------
+// Every line of every play, agent and skill file, read by gates-lint.mjs; an Entry and a STOP can't name a paper at all. The
+// exceptions are exact sentences, each with why, so a new gate in the same file still fails.
+const OK_LINES = new Map([
+  ["glossary.md", "Papers a client signed before this count as their scope yes (SH1 mh1.3), and as the yes to data handling (SH3 mh1.0c1) when they name it: nothing is asked again.", "reads a paper from before 2.35.0 as a yes already given"],
+  ["rules.md", "A build with users isn't scoped until its people, onboarding, payment, access and fine print are ([sh1/mh1.1e-people-access.md]).", "how the app's own users pay, a part of the scope"],
+  ["sh3/legal-risk.md", "Short term: no lapsed entity filing, expired contract or unowned trademark stops the work the 90 day line needs.", "the business's own papers kept current, the reason SH3 has this step"],
+  ["templates/customer-terms.md", "- Deposit: [%] before work starts, not refundable once work starts unless 7 says so.", "a business's own terms with its customer"],
+].map(([f, line, why]) => [`${f}: ${line}`, why]));
+const RULE = "nothing waits on a contract, a price or a payment";
+const noOldLabels = (t) => t.replace(/^## (?:Old labels|A record from before)[\s\S]*?(?=^## |(?![\s\S]))/gm, (m) => m.replace(/[^\n]/g, ""));
+const noTable = (t) => t.replace(/^\| .*\b(?:payroll|payments?|offers|filing)\b.*$/gim, ""); // SH3's gates table: a business's own money and people
+for (const s of steps) for (const [k, v] of [["Entry", s.entry], ["STOP", /^none\b/i.test(s.stop) ? "" : s.stop]]) {
+  const hit = paperIn(v); if (hit) err(s.path, `${k} names "${hit}": ${RULE}`);
+}
+for (const p of ["gates.md", "sh1/README.md", "sh2/README.md", "sh3/README.md"]) {
+  const t = readFileSync(join(SH, p), "utf8").split(/^## STOPs\b.*$/m)[1], own = (t || "").split(/^## /m)[0];
+  for (const l of (p === "sh3/README.md" ? noTable(own) : own).split("\n")) if (l.startsWith("|") && paperIn(l)) err(p, `§ STOPs names "${paperIn(l)}": ${RULE}`);
+}
+const readers = allFiles.filter((p) => !isRecord(p) && !p.startsWith("scripts/")).map((p) => [p, join(SH, p)]);
+for (const d of ["agents", "skills"]) { const dig = (rel) => { for (const f of listDir(join(ROOT, rel))) { const r = `${rel}/${f}`; isDir(join(ROOT, r)) ? dig(r) : f.endsWith(".md") && readers.push([r, join(ROOT, r)]); } }; if (!inRepo) dig(d); }
+for (const [p, file] of readers) for (const { line, text } of blocks(noOldLabels(readFileSync(file, "utf8")))) for (const c of gatesIn(text))
+  if (!OK_LINES.has(`${p}: ${c}`)) err(`${p}:${line}`, `"${c.length > 160 ? `${c.slice(0, 160)}...` : c}" reads as a gate: ${RULE}`);
+
+// A way out the step file offers has to be one check-run.mjs accepts, or the run that uses it fails.
+for (const s of steps) for (const [, why] of readFileSync(join(SH, s.path), "utf8").matchAll(/`n\/a: ([^`]+)`/g))
+  if (!WAYS_OUT.includes(why)) err(s.path, `offers "n/a: ${why}", which check-run.mjs doesn't accept: add it to WAYS_OUT there`);
 
 // ---- Registry ----------------------------------------------------------------------------------
 const names = (a) => (a.length ? a.map((x) => `\`${x}\``).join(", ") : "none");

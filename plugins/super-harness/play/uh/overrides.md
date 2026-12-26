@@ -9,7 +9,7 @@ In the run folder's `overrides.md`, one row per skip:
 
 | Date | STOP skipped | By | What runs anyway | What stays locked |
 |---|---|---|---|---|
-| 2026-11-27 | SH1 mh1.4 (client signs) | the firm owner | SH1 mh2 design, files only | nothing public, nothing sent, no code |
+| 2026-11-27 | SH1 mh2.4 (design frozen) | the firm owner | SH1 mh3.1 on a side branch, one epic | nothing public, nothing sent, no merge |
 
 ## Rules
 
@@ -19,6 +19,6 @@ In the run folder's `overrides.md`, one row per skip:
 - Two lines skip nothing, so the bullet above doesn't lock the build after the yes. One says whose yes a STOP takes: "SH1 mh2.4: the
   operator's `4go` is the yes". One joins two STOPs: "SH1 mh1.3 is asked at mh2.4". The STOP still
   runs, the packet is still shown, and until its yes everything above stays locked. After it, the
-  contract, a price for new work and every gate, a production migration included, still wait for their own yes.
+  scope yes for new work and every gate, a production migration included, still wait for their own yes.
 - The skipped STOP still runs later. The run's status shows it as owed until it closes.
 - The checker rejects any step whose entry STOP is open with no override line.

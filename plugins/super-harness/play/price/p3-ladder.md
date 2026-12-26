@@ -5,7 +5,7 @@ asking for a quote.
 Runs in: see [README.md](README.md). Entry: P2.
 Agent: writer `marketer` in SH2, `scout` in SH1 · checker `critic`, `ledger`
 Skills: none
-STOP: none (the client picks at the module's STOP)
+STOP: none (the client picks when they're ready: [README](README.md) § Who decides)
 
 ## Input
 - `pricing.md` § Market and § Model, `interview.md`

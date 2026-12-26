@@ -9,7 +9,7 @@ Skills: `small-business:review-reputation` · `recap`
 STOP: the client approves anything public, word for word, with their name or not: the testimonial and every review reply before it posts.
 
 ## Input
-- `docs/clients/<slug>/sh2/followups.md`, `asks.md`, the signed contract (the consent for proof)
+- `docs/clients/<slug>/sh2/followups.md`, `asks.md`, the customer's yes to being asked, when there's one on record
 - the review platforms from the stack map; [outbound-compliance.md](outbound-compliance.md), Testimonials and reviews
 
 ## Do
