@@ -7,9 +7,9 @@ Agent: writer `build` (`db` for policies) · checker `review`, plus `compliance`
 Skills: `/security-review`
 STOP: none (a key rotation, a live integration flip, removing someone's access or changing a security setting found here is a gate: [gates](../gates.md))
 
-**CIS numbers** are safeguards in the CIS Controls v8.1 (the [CIS navigator](https://www.cisecurity.org/controls/cis-controls-navigator),
+**CIS numbers** are safeguards in the CIS Controls® v8.1 (the [CIS navigator](https://www.cisecurity.org/controls/cis-controls-navigator),
 read 2026-12-25). G1 to G3 is the first group that asks for it; G1 is the small business baseline. "Near" means a partial match and
-covers every number after it; "none" means CIS has no match. A number means the line checks that safeguard on the day of the sweep, not on CIS's own schedule. Say "mapped to the CIS Controls", never "certified" or "compliant". Numbers and our own words only: CIS's text is licensed.
+covers every number after it; "none" means CIS has no match. A number means the line checks that safeguard on the day of the sweep, not on CIS's own schedule. Say "mapped to the CIS Controls", never "certified" or "compliant". Numbers and our own words only: CIS's text is licensed. CIS Controls® is a registered trademark of the Center for Internet Security, Inc. This project is independent and not authorized, sponsored or approved by CIS.
 
 **Blocks** marks a line that must pass, or not apply for a reason the checker agrees with, before this step closes. Any other finding gets an owner and a date.
 
