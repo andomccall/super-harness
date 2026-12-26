@@ -13,7 +13,7 @@ accounts. Names and phone numbers go in the client's copy, never in the public p
 
 Keep a printed copy, or one outside these accounts: the plan has to open when they don't.
 
-Also call: the insurer (policy number), the bank, and support for hosting, database, code, domain, email and AI, each with its link.
+Also call: the police, the insurer (policy number), the bank, and support for hosting, database, code, domain, email and AI, each with its link.
 
 ## Anyone who spots something
 - Call the person who runs the response the same hour, by phone, not by an email that may be compromised.

@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.31.1
+
+- The Build Hub's security line says the checks don't cover the whole CIS standard. CIS Controls® carries its mark and an independence note in SH1 mh4.2, the README and the Book.
+- The incident plan's call list adds the police.
+
 ## 2.31.0
 
 - The security sweep (SH1 mh4.2) carries CIS Controls v8.1 numbers: each line names the safeguard it matches, the first group that asks for it, "near" for a partial match or "none". Numbers and a link only, since CIS licenses its text. Say "mapped to the CIS Controls", never "certified" or "compliant".
