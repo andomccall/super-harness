@@ -29,7 +29,7 @@ service. Software is SH1's; this is the client's own delivery.
 
 ## Exit
 - each service has both numbers, or `[baseline needed]` with the date counting starts
-- every service the client sells has a checklist that starts from the handoff and ends at done
+- every service the client sells has a checklist that starts from the agreed scope and every promise on record, and ends at done
 - every step has an owner, a tool and a time; every customer touchpoint says what the customer hears
 - every checklist has at least one quality check by someone other than the doer
 - each checklist is a template in the client's tool, not only in this file

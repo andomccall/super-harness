@@ -35,6 +35,6 @@ STOP: the client agrees the scope, the cut list and the running costs with their
 - `ledger` checks every running cost against its mh1.3a3 record (URL, figure, date), and the total foots
 - every running cost has a cap or "cap unverified" with its billing URL, and names who pays it
 - a starter CRM from mh1.1m appears as its own build
-- with SH3 in the mix, § Team names its size, its cut list and data handling, and the yes covers all three
+- with SH3 in the mix, § Team names its size, its cut list, its running costs and data handling, and the yes covers all four
 - the yes is dated in `stop-mh1.3.md`, or a skip line is in `overrides.md`
 - the STOP recap exists

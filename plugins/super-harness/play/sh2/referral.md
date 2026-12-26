@@ -14,7 +14,7 @@ STOP: none (every ask is drafted, never sent: the client sends the ask, the buye
 
 ## Do
 - rf1 Draft the audience's referral ask inside the campaign, on the client's terms `[CLIENT: referral terms]`. A reward is disclosed where it's offered, and `compliance` passes it.
-- rf2 Draft the ask the client sends a happy buyer: other buyers like this one, named organizations only, each with the one line intro the buyer would actually say. Asked only after a win, on the client's terms as in rf1.
+- rf2 Draft the ask the client sends a happy buyer: other buyers like this one, named organizations only, each with the one line intro the buyer would actually say (or, for households, an ask that names nobody). Asked only after a win, on the client's terms as in rf1.
 - rf3 Add each referred buyer to the client's CRM as a new lead the day the intro lands, source the referrer, with the owner and first reply the [capture table](capture-table.md) gives an intro. The client loads it, or you on their yes.
 - rf4 Log every ask in the [ask ledger](ask-ledger.md).
 

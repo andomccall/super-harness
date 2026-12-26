@@ -22,7 +22,7 @@ The second half, after the yes to data handling (sources, the addendum, the dry 
 - the UH0 discovery core's files: `<run>/starting-point.md`, `intake.md` (the stack map), `interview.md`
   ([uh0-discovery.md](../uh/uh0-discovery.md))
 - the company's mod, `docs/sh/<slug>.md`, made at [UH0.1g](../uh/uh0.1-crm.md)
-- with SH1 in the mix: `stop-mh1.3.md` (its § Team)
+- with SH1 in the mix, from mh1.0c on: `stop-mh1.3.md` (its § Team); mh1.0a runs before it exists
 
 ## Do
 Ask nothing the UH0 discovery core answers; cite it by path. Ask for nothing sensitive before the yes to data handling (mh1.0c1):
@@ -55,7 +55,8 @@ Every mode:
   [mh1.0d-addendum.md](mh1.0d-addendum.md) goes out until it's in.
 - SH3 mh1.0c3 Write SH3's size and current step (`SH3 mh1.0d`) into `run.md`.
 - SH3 mh1.0c4 Move the run folder where the [glossary](../glossary.md)'s Run folder line puts it
-  (`sh3/` only when [data handling](data-handling.md) dh2 allows), and note the move in `run.md`.
+  (`sh3/` only when [data handling](data-handling.md) dh2 allows), and note the move in `run.md`. Already there:
+  say so and move nothing.
 
 ## Output
 - `<run>/sh3/intake.md`: the add-on's answers, each beside the UH0 discovery core file it builds on;

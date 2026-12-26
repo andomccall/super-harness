@@ -6,7 +6,7 @@ Runs in: every run, once, opened first inside [UH0.1](uh0.1-crm.md); [UH0.8](uh0
 Entry: `profile.md` (UH0.0), or UH0.8 marked UH0.0 past.
 Agent: writer `scout` · checker `critic`
 Skills: none
-STOP: none (it records; only whose yes counts is needed, before the first STOP)
+STOP: none (it records; only who it's for and whose yes counts are needed, before the first STOP)
 
 ## Input
 - `profile.md`; the business's site: its price page, terms, privacy page and checkout, when it has them
