@@ -42,6 +42,11 @@ On a STOP packet, or a hand-off that asks something, also read its questions aga
 the deciding one, is Today true, does Changed list everything the answer touched, and was anything set aside
 that could change scope, price or a promised date.
 
+Two more misses, each a fail. A play edit that brings back a contract, price or payment hold: nothing in the play
+has one. The lint in `play-registry.mjs` catches only the common wordings, so read for the rest (a business's own
+terms with its customers, staff and vendors are fine). And a row that logs `n/a: own business` when the run's
+`business.md`, or the row itself, names an outside client.
+
 Ethos matches the observer's: a mirror, not a report card. Name what is strong as loudly as what leaks. Be direct, honest, and useful. No em dashes or en dashes.
 
 Your final message IS the review. You change nothing: your tools are read-only by design, so you cannot edit the work you grade, which is the point.
