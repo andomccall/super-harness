@@ -5,8 +5,7 @@ evidence, so the run's time goes to the steps that move a line, not to redoing i
 already gave.
 Runs in: every mode, once per client, in place of the steps the table below marks met or past,
 when `uh-scan.mjs` finds no `run.md` for the client (in its repo or the firm's
-`docs/clients/<slug>/`) and a signed contract is on file, or, for SH4 only, the owner's dated line on
-rate and term for a client from before the play. Entry: `uh-scan.mjs` run on this
+`docs/clients/<slug>/`) and a signed contract is on file. Entry: `uh-scan.mjs` run on this
 machine, no FAIL row in its play and repo sections.
 Agent: writer `scout` · checker `critic`
 Skills: `uh`
@@ -15,7 +14,7 @@ STOP: none (each owed STOP runs as its own step, UH0.2 most often first)
 ## Input
 - the `uh-scan.mjs` output, pasted whole (`scripts/uh-scan.mjs` in the firm's repo,
   `play/scripts/uh-scan.mjs` in the plugin)
-- the signed contract (or the owner's dated line on rate and term), and the client's repo at origin/main: status and plan docs, call notes,
+- the signed contract, and the client's repo at origin/main: status and plan docs, call notes,
   git log, merged PRs, the live URL
 - the company mod (`docs/sh/<slug>.md` in the firm's repo, or the copy the builder sent)
 - the firm's portfolio line for the client, as a hint only: stale until the repo confirms it
@@ -26,7 +25,7 @@ A closed list. A step not named here is met only by its own Output file at a com
 
 | Step | Met by | Past (not owed) when | Otherwise |
 |---|---|---|---|
-| UH0.0 The profile | `profile.md` | the contract is signed, or the owner's dated line stands in | owed |
+| UH0.0 The profile | `profile.md` | the contract is signed | owed |
 | UH0.1 The CRM record | the record's URL in the firm's CRM | never | owed, on the builder's machine |
 | UH0.2 The objective | the client's own dated words agreeing that objective | never | owed (a STOP) |
 | UH0.3 The run mode | the signed contract naming the harnesses | never | provisional from the contract until UH0.2 is met |
@@ -34,7 +33,7 @@ A closed list. A step not named here is met only by its own Output file at a com
 | UH0.7 Design | the client's own words picking the look | never (moot on a live app: UH0.8f) | owed |
 | SH1 mh1.3 STOP | the signed contract carrying the tier, term and payment terms, quoted | never | owed |
 | SH1 mh1.1 to mh2.3, except the mh1.3 STOP | each step's own file | SH1 mh3.4 is met; the three docs for what's live stay owed, at SH1 mh2.1 on the as-built version ([rule 39](../rules.md)) | owed |
-| SH1 mh1.4, SH2 d3, SH3 mh1.0b contract | the signed contract; the owner's dated line on rate and term doesn't meet it, it only lets SH4 run | never | owed, before any build |
+| SH1 mh1.4, SH2 d3, SH3 mh1.0b contract | the signed contract | never | owed |
 | SH1 mh3.1 to mh3.4 | a merged PR and the live URL answering | never | owed |
 | any other STOP | the decider's own words answering that STOP's question | never | owed, or moot (UH0.8f) |
 
@@ -42,12 +41,11 @@ A closed list. A step not named here is met only by its own Output file at a com
 - UH0.8a Make the run folder where the glossary puts it, with `run.md` in the shape of
   [step-template.md](../step-template.md) § The run folder and the company mod as `mod.md`.
 - UH0.8b Name the mode first, from the harnesses the signed contract covers, and write `run.md`
-  § Mode as UH0.3c asks; mark it provisional while UH0.2 is owed. With no signed contract, § Mode reads
-  "SH4 only" and carries the owner's line as they gave it, starting `Rate and term: YYYY-MM-DD`. That
-  line stands in for the contract for SH4 and nothing else: a build still needs SH1 mh1.3 and mh1.4.
+  § Mode as UH0.3c asks; mark it provisional while UH0.2 is owed.
 - UH0.8c Write `resume.md` § Steps: one row per step of each harness in the mode, from UH0.0 to the
   furthest step the evidence reaches, in [registry](../step-registry.md) order: label, met, past
   or owed by the table above, the evidence's source and date, and for a past row the table line.
+  When software is live, SH1 mh3.3 and SH1 mh3.4 always get their rows, one each, whatever the mode.
 - UH0.8d Paste each met row's evidence into `resume.md` § Evidence under its label: the quoted
   words, a `git show <sha>:<path>` excerpt, the `gh pr view <n> --json title,mergedAt,author`
   output, the `curl -sI <url>` status line. The checker reads these, not the source.
@@ -60,10 +58,16 @@ A closed list. A step not named here is met only by its own Output file at a com
   whether to override it ([overrides.md](overrides.md)). It stays owed until they do.
 - UH0.8g Copy the objective into `objective.md` only when UH0.2's row is met.
 - UH0.8h Write `resume.md` § Due: each recurring step its own Runs in line makes due today, with
-  its last date and that line. Where its Entry isn't met, write its Entry step as owed instead.
-  SH4's rows: the check-in, the true-up once a PR has merged, and the quarter pass
-  ([its README](../sh4/README.md) § When each runs). SH1 mh4.1 and mh4.2 are owed once SH1
+  its last date and that line. Where its Entry isn't met, write its Entry step as owed instead
+  (the monthly true-up with no merged PR: the merge comes first). SH4's rows: the check-in, the true-up
+  and the quarter pass ([its README](../sh4/README.md) § When each runs). SH1 mh4.1 and mh4.2 are owed once SH1
   mh3.4 is met and no sweep is on file; mh4.2 is owed again when its last one is from before 2.31.0.
+  - Live software with SH1 not in the mode owes SH1 mh4.1, SH1 mh4.2 and then the true-up now. SH1
+    mh4.3 and mh4.4 aren't owed: no build ran here to look back on.
+  - A file only a build writes (`live-vs-design.md`, `design.md`, `people-access.md`) doesn't hold
+    those sweeps back. A line that compares against one reads "doesn't apply, no such file", the
+    speed budget is [the play's](../design-rules.md), and the role by route matrix read from the live
+    app goes to the owner to confirm.
 - UH0.8i Write each harness's current step in `run.md` § Mode: its first owed step. A due step
   whose Entry is met runs beside the owed UH0 steps, not behind them. A step marked met or past
   isn't rerun ([rule 30](../rules.md)).
@@ -84,6 +88,7 @@ A closed list. A step not named here is met only by its own Output file at a com
 - every moot client STOP is in § Open questions with a default
 - `objective.md` exists only when UH0.2 is met; otherwise UH0.2 is a current step
 - every harness in the mode has its current step, with its prefix
+- live software has an SH1 mh3.3 and an SH1 mh3.4 row in § Steps, whatever the mode
 - § Due names each step's last date, the Runs in line it's due under, and its Entry met or owed
 - `mod.md` is the company mod as the firm last wrote it, with that date, or "none yet: UH0.1g owes it"
 - the run folder is committed where UH0.8k puts it, as that repo's owner

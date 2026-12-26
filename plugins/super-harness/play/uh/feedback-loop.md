@@ -5,7 +5,7 @@ so in one tap from the screen they're on, so nothing in the first 90 days waits 
 Long term: every request lands where the builder works, on the client's record, and becomes the
 next fix or the next build.
 Runs in: every mode with SH1, designed at SH1 mh1.1e9a and checked live at mh3.4a7; and the daily
-read (FB8, FB9) for every signed client, app or not, each business day. Entry: a signed contract for the daily read; for the app, SH1 mh1.1e1 to mh1.1e9 written (roles, who sees whose data, regulated data).
+read (FB8, FB9) for everyone the work is for, app or not, each business day. Entry: something live or being delivered, for the daily read; for the app, SH1 mh1.1e1 to mh1.1e9 written (roles, who sees whose data, regulated data).
 Agent: writer `scout` (the design, the request rows and drafted replies), `build` (in SH1 mh3) · checker `critic`, then `compliance`
 on the screenshot rules when regulated data is marked (UH0.4e)
 Skills: none
@@ -27,8 +27,8 @@ STOP: none; gates: the client app's key to the builder's CRM is a live integrati
 - FB8 Read every request each business day. The person FB9 names reads the app's requests, the inbox and the CRM's call items, and checks the uptime alerts and the liveness signals the company mod names.
   - FB8a Give each request a row in `<run>/requests.md` that day: who, their words quoted short, type (bug, change, question, or a missed signal), lane ([../lanes.md](../lanes.md)), first reply, closed. The main session hands `scout` what it read, since `scout` has no mail connector.
   - FB8b `scout` drafts the first reply: what it is, its lane, when they hear next. The owner sends it.
-  - FB8c A bug on delivered work goes to the work queue as its lane says. A new ask waits for the owner's yes, which opens the next run at [UH0.0](uh0.0-profile.md). With no app this is where a new ask is raised.
-- FB9 Name, for every client, app or not, who reads requests and the reply time from the contract's § 4b (one business day when there's no § 4b), at the top of `requests.md`. A fix reported again within 30 days reopens its row, marked a repeat.
+  - FB8c A bug on delivered work, or a Pilot push change, goes to the work queue as its lane says. A Full ring change is a new ask: it waits for the owner's yes, which opens the next run at [UH0.0](uh0.0-profile.md). With no app, every new ask is raised here.
+- FB9 Name, for every client, app or not, who reads requests and the reply time the business set at UH0 (one business day when it set none), at the top of `requests.md`. A fix reported again within 30 days reopens its row, marked a repeat.
 - FB10 Delete each screenshot 90 days after its request is Done, the thread's link with it.
 
 ## Output

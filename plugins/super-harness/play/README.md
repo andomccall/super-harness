@@ -14,7 +14,7 @@ Index: [uh/README.md](uh/README.md).
 | **UH2 Scale** | run the organization, and prove the work is safe, clean, by the book and complete | [SH3 Team and scale](sh3/README.md), [SH4 Assurance](sh4/README.md) |
 
 The play isn't legal, tax or financial advice: each business makes those calls with its own advisers. The next build starts back at UH0. SH1, SH2 and SH3 run alone or in any
-combination, declared at UH0.3; SH4 runs for every signed client. "Ultra harness" names the run, never a price.
+combination, declared at UH0.3; SH4 runs once something is live or being delivered. "Ultra harness" names the run, never a price.
 
 ## UH0 Front door
 

@@ -68,7 +68,7 @@ SH1 mh1.1 keeps e, f, i and l; the gaps stay gaps (labels are addresses).
   contract, payment and hand-off. Runs after the SH2 mh2.2 STOP and before mh2.3 Launch.
 - **LMS:** learning management system, where a client's sellers take lessons, the quiz and the
   certification (SH2 mh3.1).
-- **SH4 Assurance:** proof that what was built, and how, is secure, clean, by the book and complete, for every signed client ([sh4/README.md](sh4/README.md)).
+- **SH4 Assurance:** proof that what was built, and how, is secure, clean, by the book and complete, once something is live or being delivered ([sh4/README.md](sh4/README.md)).
 - **Quarter pass:** SH4's checks run again each quarter, in their own dated folder; a closed build stays closed.
 - **Requests:** `<run>/requests.md`, one row per thing the client asks for, read every business day ([uh/feedback-loop.md](uh/feedback-loop.md) FB8).
 - **UH0 discovery (UH0.4 to UH0.6):** the core every client gets once, plus each harness's add-on ([uh/uh0-discovery.md](uh/uh0-discovery.md)).

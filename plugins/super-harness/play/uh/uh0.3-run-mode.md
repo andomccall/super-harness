@@ -22,7 +22,7 @@ with no run file enters at [UH0.8 Resume](uh0.8-resume.md), which marks the part
 | SH3 alone | the organization, no software, no campaign | SH3 mh1.0 (mh1.0a, before the proposal: it sizes SH3) | SH3 mh1.0b (mh1.0a already ran in UH0 discovery); after signing, mh1.0d and mh1 |
 | Any combination (the ultra harness) | more than one | each harness's add-on | the order below |
 
-SH4 Assurance isn't picked here: it runs for every signed client, at no extra charge ([../sh4/README.md](../sh4/README.md) § Who gets it).
+SH4 Assurance isn't picked here: it runs once something is live or being delivered ([../sh4/README.md](../sh4/README.md) § Who gets it).
 
 "Ultra harness" names the mode, never a price: the price is the size tier (SH1 mh1.3b).
 
@@ -46,7 +46,7 @@ SH4 Assurance isn't picked here: it runs for every signed client, at no extra ch
    waits until the first release's users are signed in and working; when those users
    only come from the launch, it waits for the system to be live instead (SH1 mh1.1l4).
 7. Each closes its own mh4.
-8. SH4 for every signed client, beside all of this on its own dates: the check-in monthly from signing, the rest per [its README](../sh4/README.md) § When each runs. A new ask, on the owner's yes, opens the next run at UH0.0.
+8. SH4 beside all of this, on its own dates: the check-in monthly from the day delivery starts, the rest per [its README](../sh4/README.md) § When each runs. A new ask, on the owner's yes, opens the next run at UH0.0.
 
 ## Do
 - UH0.3a Pick the mode from the objective: name which line (short, long or both) each chosen harness moves. A harness that builds a tool doesn't move a line that's ongoing delivery: name who delivers it after mh4.
