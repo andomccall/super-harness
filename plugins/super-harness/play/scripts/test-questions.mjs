@@ -31,6 +31,7 @@ const MISSES = [
   "question 15: Default is none with no reason (questions.md § Tables)",
   "question 15: its number is used twice",
   "question 16: Question is blank (questions.md § Tables)",
+  'question 17: 10 cells under 9 columns; a "|" inside a cell is written "\\|"',
   'decision D1: topic "Bikes" isn\'t on the business map, "this build" or "other: <name>" (rule 14)',
   'decision D2: Replaces "D9" points at no decision',
   "decision D3: Decided is blank (questions.md § Tables)",
@@ -55,6 +56,9 @@ same("a State column alone", table("Open questions", ["#", "Question", "State"],
 same("a Today column alone", table("Open questions", ["#", "Question", "Today (source)"], ["1", "x", "y"]).lines.length, 7);
 same("a Decided column alone", table("Decisions", ["#", "Decided"], ["D1", "x"]), { status: 1, lines: [...missing("Decisions", "Date", "Topic", "From", "Changed", "Replaces"), "questions: late: 0, set aside: 0, weekly: 0"] });
 same("a Replaces column alone", table("Decisions", ["#", "Replaces"], ["D1", "none"]).lines.length, 6);
+same("a table of places", table("Open questions", ["State", "Rule"], ["Ohio", "x"]), { status: 0, lines: ["ok", "questions: old list"] });
+same("State beside #", table("Open questions", ["#", "State"], ["1", "open"]).status, 1);
+same("State beside Question", table("Open questions", ["Question", "State"], ["x", "open"]).status, 1);
 same("an old row that starts with State", table("Open questions", ["#", "Question"], ["State", "Today"]), { status: 0, lines: ["ok", "questions: old list"] });
 rmSync(tmp, { recursive: true });
 console.log(bad.length ? bad.join("\n") : "ok");

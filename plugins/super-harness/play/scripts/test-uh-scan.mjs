@@ -58,7 +58,7 @@ const cases = {
   "access closing that failed": ["", [...closed, [90, "SH4 mh2.4 Closing access", "`critic` · r1 fail (work: a key left)"]], ["DUE never", "DUE never", "DUE never"]],
   "work again after access closed": ["", [...closed, [150, "SH4 mh2.4 Closing access"], [100, "SH1 mh3.1 Branch E5", "`review` · r1 fail (work: x)"]], ["DUE never", "DUE never", "DUE never"]],
   "an open re-check is no full true-up": ["", [...build, [40, "TU The true-up, month 2027-05"], [5, "TU open, month 2027-06"], [4, "TU, open"], [3, "TU The true-up, open"], [2, "Fix round 2: TU (open)"]], ["DUE never", "DUE last", "INFO waits on"]],
-  "a true-up of some lanes": ["", [...build, [6, "TU only mail, calls, month 2027-06"], [5, "TU The true-up, only design"], [4, "/trueup mail: TU"]], ["DUE never", "DUE never run", "INFO waits on"]],
+  "a true-up of some lanes": ["", [...build, [6, "TU only mail, calls, month 2027-06"], [5, "TU The true-up, only design"], [4, "TU, /trueup mail calls"]], ["DUE never", "DUE never run", "INFO waits on"]],
   "a whole range, open only": ["", [...build, [5, "TU0 to TU9 open"], [4, "TU0 to TU9 only mail"]], ["DUE never", "DUE never run", "INFO waits on"]],
   "a whole range, in full": ["", [...build, [5, "TU0 to TU9 The true-up"]], ["DUE never", "INFO last", "INFO waits on"]],
   "only open re-checks": ["", [...build, [5, "TU open"]], ["DUE never", "DUE never run", "INFO waits on"]],

@@ -183,7 +183,8 @@ export const lastVerdicts = (checker) => {
   if (!out.size && words(t).length) set("", t);
   return out;
 };
-// A question table's columns, and the ones that mark a table as one of these and not an old list.
+// A question table's columns, and the ones that mark a table as one of these and not an old list. State marks one only
+// beside # or Question: a table of places has a State column too.
 const COLS = { "Open questions": ["#", "raised", "who", "topic", "if", "question", "today", "default", "state"], Decisions: ["#", "date", "topic", "decided", "from", "changed", "replaces"] };
 const MARKS = { "Open questions": ["raised", "topic", "today", "state"], Decisions: ["decided", "replaces"] };
 // The rows under a heading, by column name, or null when the section has no such table. A header is a line with
@@ -198,7 +199,7 @@ const tableIn = (text, name, misses) => {
     const cells = cellsOf(line);
     if (isRule(lines[n + 1])) {
       head = cells.map((c) => c.toLowerCase().replace(/\(.*\)|[`*]/g, "").trim());
-      if (!MARKS[name].some((c) => head.includes(c))) { head = null; return; }
+      if (!MARKS[name].some((c) => head.includes(c) && (c !== "state" || head.includes("#") || head.includes("question")))) { head = null; return; }
       rows ||= [];
       for (const c of COLS[name]) if (!head.includes(c)) misses.push(`§ ${name}: no ${c[0].toUpperCase() + c.slice(1)} column (questions.md § Tables)`);
     } else if (head && cells.some(Boolean)) rows.push({ ...Object.fromEntries(head.map((h, i) => [h, cells[i] || ""])), ...(cells.length !== head.length && { cells: `${cells.length} cells under ${head.length} columns` }) });

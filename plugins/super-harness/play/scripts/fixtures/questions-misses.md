@@ -24,6 +24,7 @@ Checked by `node scripts/test-questions.mjs`, with what's expected written there
 | 15 | 2027-01-04 | owner | Delivery | | A blank line above, and no reason | none | none: | set aside |
 | 15 | 2027-01-04 | owner | Delivery | | A number used twice | none | yes | open |
 | 16 | 2027-01-04 | owner | Delivery | | | none | yes | open |
+| 17 | 2027-01-04 | owner | Delivery | | A cell too many | none | yes | weekly | x |
 
 ## Decisions
 
