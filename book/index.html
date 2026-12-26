@@ -420,7 +420,7 @@ Where the ring closes.
   mh4.1b Drift: every screen against the frozen design.
   mh4.1c Tech debt.
   mh4.1d The speed sweep: on the live app, profile the slowest pages and the slowest queries, then fix the usual causes: images not sized or not in a modern format, unused code and packages, heavy parts loaded before they're needed, nothing cached, a slow query with no index, a query run once per row. Re-measure on the live domain and record before and after.
-mh4.2 Security sweep, what it checks (a serious problem is fixed before the step closes; any other gets an owner and a date):
+mh4.2 Security sweep, what it checks (some checks must pass before the step closes; a problem on any other gets an owner and a date):
   mh4.2a Keys: names only in docs, none exposed.
   mh4.2b Permissions.
   mh4.2c Row level access and files: enforced in the database, private files closed.
@@ -432,7 +432,7 @@ mh4.2 Security sweep, what it checks (a serious problem is fixed before the step
   mh4.2i The code: add-ons checked, every merge reviewed, automations locked down.
   mh4.2j AI: hidden instructions ignored, nothing overshared, wrong answers logged.
   mh4.2k Ready to respond: alerts reach a person, the domain is locked, and the incident plan is written.
-  Each check is mapped to the CIS Controls v8.1, a public security standard you can look up, or marked as having no match.
+  Each check is mapped to the CIS Controls® v8.1, a public security standard you can look up, or marked as having no match. They don't cover the whole standard. CIS Controls® is a registered trademark of the Center for Internet Security, Inc. This Book is independent and not authorized, sponsored or approved by CIS.
 mh4.3 Post mortem:
   mh4.3a What broke.
   mh4.3b What it cost.
@@ -1402,7 +1402,7 @@ The trade: a bigger PR takes longer to review, and one bad feature holds the res
 Ship alone: production down, wrong data, a security hole, a blocked client.
 
 THE COMMS LOOP (rule 41)
-CM.1 Capture: every channel people talk on (video calls, phone, in person, email, texts and DMs, forms, shared files) gets one capture route or is named as a gap with an owner. Recording consent comes first: everyone asked at the start, AI notetakers included. A working sample: the Zoom recording webhook with an hourly backfill; phone and in-person recordings shared to one shortcut; Gmail and Outlook connected read-only; a calendar bot for Meet and Teams; a business phone line that records every call; a watched drop folder for anything recorded on a computer.
+CM.1 Capture: every channel people talk on (video calls, phone, in person, email, texts and DMs, forms, shared files) gets one capture route or is named as a gap with an owner. Recording notice comes first: check your state's recording law, then notify everyone or have an audible notification that the call is being recorded. A missing spoken yes never keeps a call out. A working sample: the Zoom recording webhook with an hourly backfill; phone and in-person recordings shared to one shortcut; Gmail and Outlook connected read-only; a calendar bot for Meet and Teams; a business phone line that records every call; a watched drop folder for anything recorded on a computer.
 CM.2 Ingest: one inbox in the CRM, each item stored once, email only from known contacts, unmatched calls to Unsorted, transcripts kept and video never, a named monthly spend cap for the model that parses.
 CM.3 Parse: notes in the client's words; decisions, deliverables, promises, dates, prices and new contacts pulled out; matched to a client, prospect or project, or Unsorted with the reason.
 CM.4 Push or pause: notes and the timeline file themselves. Scope, price, dates, deliverables, customer promises and anything outbound wait in a review queue for a person's yes. Work asked for on a call you were on is already approved, unless you said to hold it: that goes on a concept epic for later, and the rest keeps moving. Approved promises go to the sales to ops handoff, so a promise said on a call is a promise kept. Connecting a mailbox, recording integration or webhook is a gate.
@@ -1735,8 +1735,8 @@ Merging to main is normal work. It still waits for the checker to pass.
 <pre class="w">More: <a href="#chE">efficiency</a>, <a href="#rules">rules 44 and 45</a>.
 </pre>
 <pre class="w" style="margin-top:28px"><span id="tr8"></span>8. FROM A ZOOM CALL TO LIVE
-  1. <b>Get the yes to record</b> from everyone at the start of every recorded call, AI notetakers included, and keep it in the recording. No yes, no recording: write notes by hand.
-  2. <b>The call lands in your CRM,</b> however it arrives. Emailed one? Find the yes in it, or have the sender confirm in writing that everyone agreed. No yes, don't file it: write the request down.
+  1. <b>Give notice:</b> everyone hears that the call is being recorded, from the app's own announcement (Zoom's "Recording in progress") or from you at the start. Check your state's recording law. If someone objects, stop recording and write notes by hand.
+  2. <b>The call lands in your CRM,</b> however it arrives, and its notes and items are written. Nobody has to say yes out loud for that. Emailed one with no sign that people were told? File it, mark it "notice not confirmed", and ask the sender. If someone wasn't told, check the recording rule before you use it.
   3. <b>The CRM breaks it into items.</b> The client's Mac mini opens a session for mh1 and mh2.
   4. <b>It STOPs after mh2.</b> Your phone buzzes: a prototype link and numbered questions. If the firm owner hasn't written a line in overrides.md to join them, the price STOP comes first, on its own.
   5. <b>Look, fix, then type 4go</b> in that session. It ships what you saw. Fixes get shown again first.
@@ -1797,7 +1797,7 @@ You're ready when you've done these for real, not when you've read them:
   [ ] You've run one /sh1 to the design STOP, got the design yes from whoever owns it (on a client build, with the contract signed) and carried it through mh3.
   [ ] You've shipped one batch: one branch, one commit per feature, one PR.
   [ ] You've run /hygiene and answered its list by number.
-  [ ] One call is in your CRM, with everyone's yes to record in the recording or in writing, and you've followed one of its items to live.
+  [ ] One call is in your CRM, with notice of recording given, and you've followed one of its items to live.
   [ ] You've run /trueup and can say why one request was missed, or show that none were.
   [ ] You've closed one mh4 within two weeks of going live.
 </pre>

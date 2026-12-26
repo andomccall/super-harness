@@ -55,6 +55,11 @@ Write, Edit, NotebookEdit and Bash call for the files it writes; it stores only 
 command, and a count of agents and refusals, with the conversation. `/harness-off` lifts it,
 `/harness-status` shows it.
 
+## CIS Controls
+
+The security steps cite safeguard numbers from the [CIS Controls® v8.1](https://www.cisecurity.org/controls/cis-controls-list).
+CIS Controls® is a registered trademark of the Center for Internet Security, Inc. This project is independent and not authorized, sponsored or approved by CIS.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

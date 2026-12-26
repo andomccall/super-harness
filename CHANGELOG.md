@@ -7,6 +7,16 @@
 - Checker misses: SH1 mh4.3 § What broke is now a table naming the step and the checker that passed each break. The script counts those, and what a true-up's recheck found.
 - Rule 38(f): from 2027-01-01 a verdict carries its round, a fail its reason (work, logging, handoff), and the Lesson cell is never blank. `check-run.mjs` flags a new row without them, and reads only numbered verdicts where a cell has them. Older rows aren't held to it.
 
+## 2.31.2
+
+- Recording: notice given out loud is the default, from the app's announcement or a person, after checking the state's law. A missing spoken yes no longer keeps a call, its notes or its items out of the CRM.
+- SH1 mh4.2 h3, j1 and j2 now block.
+
+## 2.31.1
+
+- The Build Hub's security line says the checks don't cover the whole CIS standard. CIS Controls® carries its mark and an independence note in SH1 mh4.2, the README and the Book.
+- The incident plan's call list adds the police.
+
 ## 2.31.0
 
 - The security sweep (SH1 mh4.2) carries CIS Controls v8.1 numbers: each line names the safeguard it matches, the first group that asks for it, "near" for a partial match or "none". Numbers and a link only, since CIS licenses its text. Say "mapped to the CIS Controls", never "certified" or "compliant".

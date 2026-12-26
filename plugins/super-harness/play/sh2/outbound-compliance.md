@@ -38,7 +38,12 @@ STOP: none (each item still needs its owner's yes before it goes)
 - An opt out that works for at least 30 days after sending, honored within 10 business days, never sold or shared, asking for no more than an email address.
 - Hiring a vendor to send it doesn't move the liability.
 
-**Recording consent.** Federal law is one party, but where any party is in an all-party state (commonly listed: California, Delaware, Florida, Illinois, Maryland, Massachusetts, Montana, Nevada, New Hampshire, Pennsylvania, Washington; Connecticut, Michigan and Oregon in part), everyone consents. Default: ask everyone at the start of every recorded call, AI notetakers included, and keep the yes in the recording. No yes, no recording.
+**Recording consent.** Federal law is one party, but where any party is in an all-party state (commonly listed: California, Delaware, Florida, Illinois, Maryland, Massachusetts, Montana, Nevada, New Hampshire, Pennsylvania, Washington; Connecticut, Michigan and Oregon in part), everyone has to know and agree. Check the law of each state people are calling from.
+- **The default is notice, given out loud:** everyone hears that the call is recorded, from the app's own announcement (Zoom's "Recording in progress", with its voice prompt set to all participants) or from a person saying so at the start. Staying on after that is treated as the agreement. Nobody has to be asked for a spoken yes, unless a state's row below says so. Where a row says the notice must be in the recording, a person also says "this call is being recorded" once it's running.
+- **A standing agreement** with a client that calls are recorded goes on their record once and covers their calls. The announcement still plays.
+- **No announcement built in** (phone, in person, some AI notetakers): say it at the start, and again when someone joins late.
+- **Someone objects:** stop recording and take notes by hand.
+- **A missing spoken yes never stops the process.** The call is filed, the notes are written and its items go on ([comms loop](../uh/comms-loop.md) CM.2 to CM.5). No sign that notice was given: file it, mark it "notice not confirmed", and ask whoever recorded it. Only if the answer is that someone wasn't told, no standing agreement covers them, and anyone was in an all-party state: stop using and sharing that recording, its transcript and its notes. Someone who was on the call writes the items again from memory, and those go on.
 
 **Testimonials and reviews.**
 - 16 CFR 255 (Endorsement Guides): a testimonial reflects the person's honest experience as a real user; a results claim is one the client can back up, or the generally expected result is stated; any material connection (pay, free product, discount, staff, family) is disclosed clearly; the 2023 Guides treat procuring or suppressing reviews in a way that distorts what customers think as deceptive, so no gating.
@@ -54,6 +59,10 @@ A state's own rule (a state calling or texting law, its do not call list, its re
 
 | State | Rule | What it adds to the federal rules above | Primary source | Read |
 |---|---|---|---|---|
+| Maryland | recording consent | all parties give prior consent; notice comes before anything of substance; using or sharing an unlawful recording is its own offense. A client's standing agreement in writing is the strongest record | https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&section=10-402 | 2026-12-26 |
+| Florida | recording consent | all parties give prior consent; notice comes before anything of substance; using or sharing an unlawful recording is its own offense. A client's standing agreement in writing is the strongest record | https://m.flsenate.gov/statutes/934.03 | 2026-12-26 |
+| Washington | recording consent | an announcement to everyone counts as consent, and the announcement has to be in the recording | https://app.leg.wa.gov/RCW/default.aspx?cite=9.73.030 | 2026-12-26 |
+| Connecticut | recording phone calls | one of: consent of all parties, in writing or at the start of the recording; a spoken notice at the start that's in the recording; or a repeating tone | https://www.cga.ct.gov/current/pub/chap_925.htm (Sec. 52-570d) | 2026-12-26 |
 
 ## Output
 - the pass or fail, dated, next to the item in the run folder (`playbook.md`, `capture.md`, `reviews.md`)
