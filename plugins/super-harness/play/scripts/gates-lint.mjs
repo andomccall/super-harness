@@ -6,16 +6,16 @@
 const SIGN = "(?:counter)?sign(?:s|ed|ing)?\\b(?!\\s*(?:in|off|out|up)\\b|-)";
 // "The invoice page", "the payment form": a thing the build makes, not a paper it waits for.
 const THING = "(?!s?\\s+(?:pages?|screens?|forms?|tables?|flows?|buttons?|links?|emails?|reminders?|fields?|settings?|providers?|processors?|templates?|slides?|shape)\\b)";
-const PAPER = `(?:(?<!test )(?:payments?)|contracts?\\b(?! manufactur| work)|(?:${SIGN})|signatures?|agreements?\\b|SOWs?\\b|deposits?|retainers?|invoices?|paid\\b(?! (?:service|plan|account|tool))|pays?\\b(?! (?:period|plan|run|date))|prices?\\b|pricing\\b|(?<!change |each )proposals?|(?:size )?tiers?\\b|un(?:signed|paid)\\b)${THING}`;
-const WORK = "(?:(?<!promo |coupon |discount |zip )cod(?:e|es|ing)|build(?:s|ing)?|branch(?:es|ing)?|launch(?:es|ed|ing)?|ship(?:s|ped|ping)?|start(?:s|ed|ing)?|begins?|epics?|merg(?:e|es|ed|ing)|(?:go|goes|going) live|deploy(?:s|ed|ing)?|design(?:s|ing)?|develop(?:s|ment)?|repo|kick(?:s)?[- ]?off|(?:SH[1-4] )?mh\\d(?:\\.\\d\\w*)?|entry|work)";
+const PAPER = `(?:(?<!test )(?:payments?)|contracts?\\b(?! manufactur| work)|(?:${SIGN})|signatures?|agreements?\\b|SOWs?\\b|deposits?|retainers?|invoices?|paid\\b(?! (?:service|plan|account|tool))|pays?\\b(?! (?:period|plan|run|date))|prices?\\b|pricing\\b|(?<!change |each )proposals?|quotes?\\b|money\\b|(?:size )?tiers?\\b|un(?:signed|paid)\\b)${THING}`;
+const WORK = "(?:(?<!promo |coupon |discount |zip )cod(?:e|es|ing)|build(?:s|ing)?|branch(?:es|ing)?|launch(?:es|ed|ing)?|ship(?:s|ped|ping)?|start(?:s|ed|ing)?|begins?|epics?|merg(?:e|es|ed|ing)|(?:go|goes|going) live|deploy(?:s|ed|ing)?|design(?:s|ing)?|develop(?:s|ment)?|repo|pull requests?|PRs?|move on|continue|deliver|kick(?:s)?[- ]?off|(?:SH[1-4] )?mh\\d(?:\\.\\d\\w*)?|entry|work)";
 const GAP = "[^|]{0,60}?";
 const re = (s) => new RegExp(s, "i");
 const RULES = [
   // the work, then the wait, then the paper: "no code until the client has paid", "the build needs a signed contract"
-  re(`\\b${WORK}\\b${GAP}\\b(?:until|till|unless|before|after|once|when|without|while|pending|upon|on (?=receipt|payment|signature|signing)|closed to|off limits|contingent|conditional|subject to|for (?=an? un(?:signed|paid)\\b)|if (?:no|nothing|there's no)|(?:held|blocked) (?:for|by|on)|needs?|requires?|waits? (?:for|on)|depends? on|follows?|only (?:with|if))\\b${GAP}\\b${PAPER}`),
+  re(`\\b${WORK}\\b${GAP}\\b(?:until|till|unless|before|after|once|as soon as|when|without|while|pending|upon|on (?=receipt|payment|signature|signing)|closed to|off limits|contingent|conditional|subject to|for (?=an? un(?:signed|paid)\\b)|if (?:no|nothing|there's no)|(?:held|blocked) (?:for|by|on)|needs?|requires?|waits? (?:for|on)|depends? on|follows?|only (?:with|if))\\b${GAP}\\b${PAPER}`),
   // the paper, then the wait, then the work: "get the signature, then start", "the SOW before any design"
-  re(`\\b${PAPER}${GAP}\\b(?:before|then|first|unlocks?|opens?|must)\\b[^|]{0,60}?\\b(?:${WORK}|stop)\\b`),
-  re(`\\b(?:once|when|after|until|unless|if|with(?! no))\\b${GAP}\\b${PAPER}[^|]{0,40}?,\\s*(?:[\\w']+\\s+){0,3}${WORK}\\b`),
+  re(`\\b${PAPER}${GAP}\\b(?:before|then|first|if not|unlocks?|opens?|must)\\b[^|]{0,60}?\\b(?:${WORK}|stop)\\b`),
+  re(`\\b(?:once|as soon as|when|after|until|unless|if|with(?! no))\\b${GAP}\\b${PAPER}[^|]{0,40}?,\\s*(?:[\\w']+\\s+){0,3}${WORK}\\b`),
   // the paper holds the work: "an unpaid invoice pauses the build", "a signed SOW is required to start"
   re(`\\b${PAPER}${GAP}\\b(?:gates|pauses?|holds?|blocks?|stops?|unlocks?|triggers?|(?:is|are) (?:required|needed|due))\\b${GAP}\\b${WORK}\\b`),
   // the wait opens the line: "before you branch, confirm the client signed", "without a signed proposal, the build can't begin"
@@ -43,5 +43,6 @@ export const blocks = (text) => { const out = []; let open = false;
   return out; };
 const clauses = (text) => text.replace(/\]\([^)]*\)/g, "]").replace(/`[^`]*\.(?:md|mjs)`/g, "a file").split(/(?<=[.!?])\s+(?=[A-Z`*[|])|;\s+(?!(?:if|then)\b)|\n/);
 export const gatesIn = (text) => clauses(text).map((c) => c.trim().replace(/^(?:[-*]\s+)?(?:\*\*)?(?:SH[1-4] )?(?:mh\d\.\d\w*|UH\d\.\d\w*|P\d\w*)\s+/, "")).filter((c) => !FREE.test(c) && RULES.some((r) => r.test(c)));
-const HEAD = re(`\\b(?:${PAPER}|terms (?:set|agreed)|agreed terms)`);
+// An Entry or a STOP may say whose money or which map it is, so "money" counts in a sentence only.
+const HEAD = re(`\\b(?:${PAPER.replace("money\\b|", "")}|terms (?:set|agreed)|agreed terms)`);
 export const paperIn = (header) => (FREE.test(header) ? "" : (header.replace(/\]\([^)]*\)/g, "]").replace(/`[^`]*`/g, "").match(HEAD) || [""])[0]);

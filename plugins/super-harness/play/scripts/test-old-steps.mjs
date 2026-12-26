@@ -34,6 +34,10 @@ try {
     ["2027-02-01", "SH1 mh1.3b1 The tier"], ["2027-02-01", "SH2 d3a Contract"], ["2027-02-01", "SH3 mh1.0b5 Signature"], ["2027-02-01", "SH3 mh1.0c2 The phase"]]) {
     r = rowRun([date, step, "`nobody`", "none", "`critic` · fail"]); ok(`history: ${date} ${step}`, r.code === 0, r.out);
   }
+  // The last skill on a step's Skills line is checked: the STOP line under it, with its "when", isn't part of it.
+  for (const [step, skill] of [["SH1 mh1.3 Scope", "recap"], ["SH1 mh2.4 Freeze", "speed-test"], ["SH2 mh1.4 Sales deck", "recap"], ["SH2 mh3.2 Lessons", "marketing:draft-content"], ["SH3 mh2.1 Governance", "omi-score"]]) {
+    r = rowRun(["2026-12-28", step, "`nobody`", "none", "`critic` · r1 pass"]); ok(`the last skill: ${step}`, r.out.includes(`skill \`${skill}\` not called`), r.out);
+  }
   // Before the change, a hub row's old writer and skills are let off; after it, they aren't.
   for (const [date, code] of [["2026-12-26", 0], ["2026-12-27", 1]]) { r = rowRun([date, "SH1 mh1.4b Build Hub", "`scout`", "none", `\`critic\` · pass, ${VIS}`]); ok(`the old hub writer on ${date}`, r.code === code, r.out); }
   r = rowRun(["2026-12-26", "SH1 mh1.4b Build Hub", "`scout`", "none", "`ledger` · pass"]);
@@ -88,6 +92,8 @@ try {
     // ours
     "The epic can't open while the invoice is unpaid.", "We don't write a line of code for an unsigned client.", "Code is blocked by the missing signature.", "Payment first, then the build.", "Merge only with a signed SOW on file.", "Go live is held for the deposit.", "Make sure the retainer is in before mh3.", "The client signs; then code starts.",
     "Branch once the tier is picked.", "No contract, no code.", "With the deposit paid, the build starts.", "No code before the\n  contract is signed.", "The campaign is sent after the contract.", "Send nothing to an unsigned client.",
+    "Don't open a pull request until we have a signed SOW.", "No work happens until money is in the bank.", "We only begin once the quote is approved.", "Ask whether the contract is signed; if not, don't continue.", "The team can start as soon as the down payment arrives.", "Do not move on until the client has paid.",
+    "Don't deliver anything until the invoice is paid.", "The work begins as soon as the contract is signed.",
     // written after the rules, to see what they miss
     "Coding begins upon receipt of the deposit.","Don't touch the repo until they've signed.","A signed SOW is required to start the build.","The agreement gates every epic.","We hold the merge while the invoice is outstanding.","If the client hasn't paid, don't deploy.","Payment is due before launch.","Stop here if there is no signed agreement.","Block the go live until the retainer is received.","An unpaid invoice pauses the build.","The first epic opens on payment.","Get paid before you build.","Development is contingent on a countersigned contract.","Launch day needs the price locked.","Work on mh3 follows contract signature.","Builds stay parked till the proposal is accepted.",
     "Nobody codes until money has changed hands and the invoice is paid.","Leave the branch closed until payment clears.","The proposal needs a yes before any epic opens.","Deploys are on hold pending payment.","Before you branch, confirm the client signed.","Start the epic only when the agreement is back.","The deposit unlocks mh3.","Without a signed proposal, the build can't begin.","Agree the price, then build.","Ship once they've paid in full.","mh3 is closed to a client who hasn't signed.","Wait for the deposit.","The launch follows the final payment.","A contract comes before code.","Epics are blocked for unpaid clients.","The builder may start after the retainer arrives."];
