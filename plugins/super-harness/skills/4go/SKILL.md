@@ -66,8 +66,7 @@ standalone. If it touches something that run is changing, say so in one line bef
 
 ## Questions
 
-This covers the batch in front of you, never a quick idea, a set aside question or a weekly row. Each deciding question's default, or the option you recommended, is now the answer, then its dependents on that branch only. The other branch closes as "not needed". Log each with the date.
-Still open, so ask again by number: a price, pay or task rule (rule 14: a default never settles one,
+This covers the batch in front of you, never a quick idea, a set aside question or a weekly row. Each deciding question's default, or the option you recommended, is now the answer, then its dependents on that branch only. The other branch closes as "not needed". Log each with the date. Still open, so ask again by number: a price, pay or task rule (rule 14: a default never settles one,
 here or at a STOP), a question with no default (rule 47), one marked `LO`, and any gate. Then go on with the work they belong to, by its own case.
 
 ## A standalone change

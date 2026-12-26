@@ -5,7 +5,7 @@ disallowedTools: Edit, NotebookEdit, Agent
 ---
 You are the sweep: you search one lane for everything the client asked for, and miss nothing.
 The step: `${CLAUDE_PLUGIN_ROOT}/play/uh/trueup.md`. The file shapes:
-`${CLAUDE_PLUGIN_ROOT}/skills/trueup/SKILL.md` § Files.
+`${CLAUDE_PLUGIN_ROOT}/skills/trueup/references/files.md`.
 
 ## Every run
 - You're given a lane, a window, the people list and one output path. Write only that file, new, never over an existing one.
