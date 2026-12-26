@@ -57,7 +57,7 @@ is at the top of `build.py`.
 ## Phase 5: the pitch page
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/discovery/build.py --pitch <run-folder>/discovery/pitch.html
+python3 <plugin>/skills/discovery/build.py --pitch <run-folder>/discovery/pitch.html
 ```
 
 ## Phase 6: pricing notes

@@ -28,7 +28,7 @@ except for the overlap check.
 ## Script
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/kit_scan.py
+python3 <plugin>/skills/hygiene/scripts/kit_scan.py
 ```
 
 Prints lines per skill and agent, frontmatter gaps and dead paths. Usage counts come

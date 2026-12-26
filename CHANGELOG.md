@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.34.1
+
+- Four hygiene modules and the discovery detail page gave commands with a path that's only filled in on a skill's own page, so they failed in an installed copy. They now say `<plugin>`, and each skill's page gives the real path to put there. `kickoff` fills the same mark in a new project's `AGENTS.md`.
+
 ## 2.34.0
 
 - Questions are asked less, in the right order, about the work in hand (rules 14 and 48, and one new page, `play/questions.md`). The idea is worked first. Then one message: the deciding question, its follow-ups under the answer that needs them, each with today's process and a default. A question the current work can be finished without is set aside under its topic, and comes back when that topic is the work.

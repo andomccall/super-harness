@@ -16,7 +16,7 @@ builds with no goal.
 ## 1. Measure (read only)
 
 ```bash
-python3 ${CLAUDE_PLUGIN_ROOT}/skills/hygiene/scripts/focus_scan.py --operator <first name> --alias <repo>=<alias> ...
+python3 <plugin>/skills/hygiene/scripts/focus_scan.py --operator <first name> --alias <repo>=<alias> ...
 ```
 
 Then with the session tools: open sessions and idle days (`list_sessions`), and
