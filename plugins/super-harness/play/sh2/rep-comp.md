@@ -5,7 +5,8 @@ offer's margin can carry, so every win toward the 90 day number makes money. Lon
 is what recruiting, job posts and pay samples are built from, so the sales team can grow without
 changing the deal under anyone.
 Runs in: any mode with SH2 where anyone but the owner sells, or will (a rep, a setter, a closer,
-a partner on referral). Opened at SH2 mh1.2f once the offer has a price; set at the mh1.4 STOP;
+a partner on referral). Opened with the offer (SH2 mh1.2f), set by the owner at the mh1.4 STOP; a draft price is
+enough to start, and pay figures stay draft until the price is picked;
 read by mh1.3 (who sells), mh3.3 (certification), SH3 mh2.3 (the one copy of sales seats' pay)
 and SH3's talent funnel (job posts, pay samples). Entry: `offer.md` (mh1.2), `pricing.md`.
 Agent: writer `operator` · checkers `ledger` (every rate, margin and scenario ties to its source),
@@ -17,7 +18,7 @@ The play isn't legal, tax or financial advice. Each business sets its own pay wi
 advisers; this device lays out the numbers and the questions so that decision is quick.
 
 ## Input
-- `offer.md`, `pricing.md` (price, term, what's billed when), `customer-terms.md` (when a buyer can stop)
+- `offer.md`, `pricing.md` (price, picked or draft, term, what's billed when), `customer-terms.md` (when a buyer can stop)
 - the money: `unit-economics.md` and `money-map.md` (SH3) when they exist, else the gross margin
   per deal from the owner, dated
 - `funnel-sheet.md` rates when they exist (close rate, cycle length), else `[baseline needed]`

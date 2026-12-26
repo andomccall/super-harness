@@ -1,7 +1,7 @@
 # SH2 device: The ask ledger
 
 Serves: `objective.md`, both lines. Counts every testimonial, review and referral ask, so proof and the
-next client are worked on from the first win, feeding the short term rates and the long term
+next customer are worked on from the first win, feeding the short term rates and the long term
 pipeline.
 Runs in: any mode with SH2, solo or combo. Opened at tr1 (SH2 mh2.4h), used at mh2.4h and mh2.4i, read at each
 mh2.4 follow up, counted at mh4.1. Entry: the first metric over target, or launch day if it lands well.
@@ -11,7 +11,7 @@ STOP: none (anything public waits for the mh2.4h STOP)
 
 ## Input
 - `docs/clients/<slug>/sh2/followups.md` (the first win and its date)
-- `testimonial.md`, `reviews.md`, `referrals.md`; the CRM record
+- `testimonial.md`, `reviews.md`, `referrals.md`; the client's CRM
 
 ## Do
 - K1 Open the ledger at the first win: one row for the testimonial ask, one for the review ask.
@@ -23,8 +23,8 @@ STOP: none (anything public waits for the mh2.4h STOP)
 
 ## The ledger
 
-| Ask | For (client or firm) | Who | Intro by | Terms or reason | Asked | Followed up | Result |
-|---|---|---|---|---|---|---|---|
+| Ask | Who | Intro by | Terms or reason | Asked | Followed up | Result |
+|---|---|---|---|---|---|---|
 
 ## Output
 - `docs/clients/<slug>/sh2/asks.md`

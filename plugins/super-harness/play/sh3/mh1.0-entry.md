@@ -8,7 +8,7 @@ never rerun. Entry: the UH0 discovery core done ([uh0-discovery.md](../uh/uh0-di
 `run.md` names SH3 in its mode (UH0.3).
 Agent: writer `operator` · checkers `critic` (the add-on, the scope), `ledger` (running costs,
 the size), `compliance` (data handling, the packet's words)
-Skills: `discovery` (Phase 1, 1b) · `recap` (when mh1.0b runs)
+Skills: `discovery` (Phase 1, 1b) · `recap` (an SH1 mh1.3 yes covers SH3: log `n/a: SH1 mh1.3 covers SH3`)
 STOP: mh1.0b3, only when no SH1 mh1.3 yes covers SH3: the client owner agrees the scope, the size, the running costs and data handling, in one packet
 
 The UH0 discovery core already holds the code, docs, calls, live systems, the stack map (books, payroll
@@ -37,13 +37,16 @@ no pay values, no statements, no IDs.
 - SH3 mh1.0a4 The meetings that run today: each one's rhythm, length, owner and attendees, or
   "none".
 - SH3 mh1.0a5 Write every open answer to `run.md` § Open questions, each with a default.
+- SH3 mh1.0a6 With SH1 in the mix, `operator` picks the size here, before the SH1 mh1.3 packet: run [sizes](sizes.md) sz1 to sz3, then
+  write the size, the cut list and what SH3 costs to run into `<run>/sh3/intake.md`. SH1 mh1.3c1 copies them into § Team.
 
 When no SH1 mh1.3 yes covers SH3 (alone, with SH2, or added later); otherwise SH1 mh1.3 carries all of it: skip to mh1.0c.
 - SH3 mh1.0b1 Pick the size from the headcount in `intake.md` § People ([UH0.5i](../uh/uh0.5-intake.md), [sizes.md](sizes.md)).
 - SH3 mh1.0b2 Write `<run>/sh3/scope.md`: the size, the cut list, the running costs on the owner's own accounts with their caps
   and who pays.
 - SH3 mh1.0b3 Write the one STOP packet and recap ([stop recap](../uh/stop-recap.md)): the scope, the size, the running costs, and in
-  plain words how their records are kept ([data-handling.md](data-handling.md)) and what always needs their yes ([SH3's gates](README.md#sh3s-gates)). The owner agrees
+  plain words how their records are kept ([data-handling.md](data-handling.md)) and what always needs their yes ([SH3's gates](README.md#sh3s-gates)). With them,
+  every open question this yes needs and every `set aside` row that could change the scope or a promised date ([rule 14](../rules.md)). The owner agrees
   them. It reaches an outside client only on your send.
 
 Every mode:
@@ -55,7 +58,8 @@ Every mode:
   (`sh3/` only when [data handling](data-handling.md) dh2 allows), and note the move in `run.md`.
 
 ## Output
-- `<run>/sh3/intake.md`: the add-on's answers, each beside the UH0 discovery core file it builds on
+- `<run>/sh3/intake.md`: the add-on's answers, each beside the UH0 discovery core file it builds on;
+  with SH1 in the mix, the size, the cut list and the running costs too (mh1.0a6)
 - with mh1.0b: `<run>/sh3/scope.md`, `stop-mh1.0b3.md` and its recap (`stop-mh1.0b3-recap.m4a`)
 - `run.md`: SH3's size, the yes to data handling, § Open questions, the current step
 

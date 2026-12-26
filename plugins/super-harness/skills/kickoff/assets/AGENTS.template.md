@@ -2,7 +2,7 @@
 
 {{OUTCOME}}
 
-Firm: {{FIRM}} · Client: {{CLIENT}} · Started: {{DATE}}
+Firm: {{FIRM}} · Work is for: {{OWN BUSINESS OR CLIENT NAME}} · Whose yes counts: {{NAME}} · Started: {{DATE}}
 This project runs the Super Harness play. Step files: `<plugin>/play/`
 (index `play/README.md`). Read the step file before starting a step; its Exit is done.
 

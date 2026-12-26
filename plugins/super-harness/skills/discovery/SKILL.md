@@ -1,6 +1,6 @@
 ---
 name: discovery
-description: Run the client discovery phase before scoping a software build. Use whenever the operator says "/discovery", "new client build", "discovery for [client]", "scope a build", "owner intake", "watch how they work", "feature verdict", "watch before you build", or is about to quote a build for a business that already has a CRM or a way of doing things. Walks the owner brief, the data count, the audit-log and shadow-session asks, then parses real usage into a keep / cut-clutter / kill verdict and a branded client report.
+description: Run the client discovery phase before scoping a software build. Use whenever the operator says "/discovery", "new client build", "discovery for [client]", "scope a build", "owner intake", "watch how they work", "feature verdict", "watch before you build", or is about to scope a build for a business that already has a CRM or a way of doing things. Walks the owner brief, the data count, the audit-log and shadow-session asks, then parses real usage into a keep / cut-clutter / kill verdict and a branded client report.
 ---
 
 # /discovery: watch before you build
