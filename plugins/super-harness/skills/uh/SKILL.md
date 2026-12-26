@@ -76,7 +76,7 @@ From the step's registry row:
 - The named writer agent writes the Output, line by line through the Do section. A session
   writes only where the step's Agent line names one, or, once the person types `/harness-off`, under the rule 38 flex (a Pilot push, or
   the firm's own run with no client and no build price), and its row says so. A session that writes a step writes the Exit check block too.
-- The named checkers get the writer's Exit check block and check every Exit line. Ask each for a reason with any fail: work, logging, or handoff from the agent whose output didn't fit (rule 38f). A fail goes back to the writer, then a
+- The named checkers get the writer's Exit check block and check every Exit line. Ask each for a reason with any fail: work, logging, or handoff from the agent whose output didn't fit, written exactly as `play/step-template.md` § The run folder gives it (rule 38f). A fail goes back to the writer, then a
   re-check. A fix with no re-check is not a pass. Where `design` writes, a session that isn't the writer
   runs the visual check and measures again itself (rule 40).
 - At a STOP, write the STOP packet and the recap (`recap` skill) and hand it to the person who
@@ -90,7 +90,7 @@ From the step's registry row:
 
 Add a row to `run.md` § Step log: date, Start and End (local clock time; Start when the writer
 is spawned, End when the last checker passes), step, writer, skills, checker with verdict, lesson
-id from `play/lessons.md` (a repeat reuses its id; a fail for work or a handoff always has one, else none), output. Each verdict carries its round and each fail its reason (rule 38f). A STOP's row runs from the packet reaching the person to
+id from `play/lessons.md` (a repeat reuses its id; a fail for work or a handoff always has one, and so does a pass that changed a template; else none), output. Each verdict carries its round and each fail its reason (rule 38f). A STOP's row runs from the packet reaching the person to
 their yes; a wait for an answer mid-step gets its own row, its Step starting "waiting:" (rule 38e).
 Then run `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/check-run.mjs <run folder>/run.md`. Ship the step only on "ok". The `time:` line under it is the run so far: wall clock, agent
 busy time and waits on a person (`--json` for analytics). Write the next step into `run.md`.

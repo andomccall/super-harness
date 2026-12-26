@@ -22,7 +22,7 @@ ids hit. Give the same in chat, highest value change first. Read only otherwise.
 
 ## Score the agents (`/observe agents`)
 1. `git fetch`, then get every `run.md` with a Step log, branches included, into one scratch folder
-   with their run folders intact. Read `origin/main`, never an old checkout.
+   with their run folders intact, each with its `sh1-post.md` and `trueup/` folder where it has them. Read `origin/main`, never an old checkout.
 2. Run `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/agent-scores.mjs <folder> --since <the last report's date>`.
    No last report: leave `--since` out. Add `--lessons` for each other copy of the lessons table.
 3. Save it as `docs/sh/scores/agents-<YYYY-MM-DD>.md` in the firm's private repo. It names clients.

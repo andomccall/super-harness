@@ -69,24 +69,95 @@ export const stepIds = (text, harness, date, noNumber = false) => {
 };
 export const harnessOf = (path) => (/\/sh([234])\//.test(path) ? `sh${RegExp.$1}` : "sh1");
 export const stepLog = (text) => (text.split(/^## Step log.*$/m)[1] || "").split(/^## /m)[0];
-export const cellsOf = (line) => line.split("|").slice(1, -1).map((c) => c.trim());
+export const cellsOf = (line) => line.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim().replace(/\\\|/g, "|")); // "\|" is a pipe inside a cell
 // A time is HH:MM on the row's Date (the day of Start), or "YYYY-MM-DD HH:MM" for an End on a later day.
 export const stamp = (date, v, tz = "") => { const m = (v || "").match(/^~?(?:(\d{4}-\d{2}-\d{2})\s+)?(\d{1,2}):(\d{2})$/);
   return m && +m[2] < 24 && +m[3] < 60 ? { dated: !!m[1], t: new Date(`${m[1] || date}T${m[2].padStart(2, "0")}:${m[3]}:00${tz}`).getTime() } : null; };
 export const isWait = (step, writer) => /^waiting:/i.test(step) || (/\bSTOP\b/i.test(step) && /\b(yes|no)\b/i.test(step + " " + writer));
 const RULE_38F = "2027-01-01"; // rows dated before it need no round numbers, fail reasons or Lesson
-const CHECKED_BY = /`(?:critic|review|ledger|compliance|design:accessibility-review|design:design-critique)`/;
 export const bare = (s) => { let p; do { p = s; s = s.replace(/\([^()]*\)/g, ""); } while (p !== s); return s; };
 // The verdicts in a piece of a Checker cell: only the numbered ones (r1 fail) once it has any.
 const words = (s) => { const r = [...bare(s).matchAll(/\br\d+ (pass|fail)\b/gi)];
   return (r.length ? r : [...s.matchAll(/\b(pass|fail)\b/gi)]).map((m) => m[1].toLowerCase()); };
-const formOf = (checker, lesson, at) => {
+// Every id from a to b when only the last number or letter differs (mh2.1 to mh2.3, L-x1a to L-x1d), else just the two.
+export const range = (a, b) => {
+  const [x, y] = [a, b].map((s) => s.match(/^(.*?)(\d+|[a-z])$/i));
+  if (!x || !y || x[1] !== y[1] || /\d/.test(x[2]) !== /\d/.test(y[2])) return [a, b];
+  const num = /\d/.test(x[2]), from = num ? +x[2] : x[2].charCodeAt(0), to = num ? +y[2] : y[2].charCodeAt(0);
+  if (to < from || to - from > 60) return [a, b];
+  return Array.from({ length: to - from + 1 }, (_, i) => x[1] + (num ? String(from + i).padStart(x[2].length, "0") : String.fromCharCode(from + i)));
+};
+// A list of ids in a text, each range filled in.
+export const fill = (text, ids) => ids.flatMap(({ value, index, raw }, i) => {
+  const prev = ids[i - 1];
+  return prev && /^`?\s+to\s+`?$/i.test(text.slice(prev.index + prev.raw.length, index)) ? range(prev.value, value).slice(1) : [value];
+});
+export const flat = (s) => s.replace(/\s+/g, " ").trim().toLowerCase();
+export const labelsOf = (step, date, harness) => {
+  const { text, withIds } = ownStep(step);
+  const at = (t) => stepIds(t, harness, date, true).map((x) => ({ value: x.key, index: x.index, raw: x.whole }));
+  const ids = [...new Set([...fill(text, at(text)), ...fill(withIds, at(withIds))])];
+  if (!ids.length) return { labels: [flat(bare(step))], has: false };
+  const items = itemsOf(text);
+  return { has: true, labels: ids.flatMap((id) => (!/^sh1 mh3\b/.test(id) ? [id] : items.length ? items.map((it) => `${id} ${it}`) : [`${id} ${flat(bare(step))}`])) };
+};
+// A build row's items: "E1", or "Epic 1 batch B B5" in full.
+const itemsOf = (text) => {
+  const epic = (text.match(/\bEpic \d+(?: batch [A-Z]\b)?/i) || [""])[0];
+  const list = (text.match(/\b[A-Z]\d+\b(?:(?:\s*,\s*|\s+)(?:(?:and|to)\s+)?[A-Z]\d+\b)*/) || [""])[0];
+  const ids = fill(list, [...list.matchAll(/[A-Z]\d+/g)].map((m) => ({ value: m[0], index: m.index, raw: m[0] })));
+  return (ids.length ? ids.map((x) => `${epic} ${x}`) : [epic]).map(flat).filter(Boolean);
+};
+// The end of the parenthesis that opens at i, or -1.
+export const closing = (s, i) => { let d = 0; for (let j = i; j < s.length; j++) { if (s[j] === "(") d++; else if (s[j] === ")" && !--d) return j; } return -1; };
+// A checker's name. The visual check is either design skill, "rule 40" or "visual check".
+export const NAME = /(?<![\w:/-])`?(critic|review|ledger|compliance)\b`?(?![-\w])|`?design:(accessibility-review|design-critique)`?|\brule 40(?: visual check)?\b|\bvisual check\b/gi;
+// The reasons a fail opens with, read from the text right after the verdict: "(work, handoff from design: ...)".
+export const reasonsAfter = (text) => {
+  const open = text.match(/^\s*/)[0].length, end = text[open] === "(" ? closing(text, open) : -1;
+  return end < 0 ? [] : text.slice(open + 1, end).split(":")[0].split(",").map((r) => r.replace(/`/g, "").trim().toLowerCase().replace(/^handoff from the main session$/, "handoff from main session")).filter((r) => /^(?:work|logging|handoff from (?:main session|[a-z][a-z-]*))$/.test(r));
+};
+// Every numbered verdict in a raw Checker cell, outside parentheses, with its reasons.
+export const numberedIn = (raw) => {
+  const inside = (i) => { for (let j = 0; j < i; j++) if (raw[j] === "(") { const end = closing(raw, j); if (end > i) return true; if (end > 0) j = end; } return false; };
+  return [...raw.matchAll(/\br(\d+) (pass|fail)\b/gi)].filter((m) => !inside(m.index)).map((m) => {
+    const end = m.index + m[0].length, verdict = m[2].toLowerCase();
+    return { index: m.index, end, text: m[0], round: +m[1], verdict, reasons: verdict === "fail" ? reasonsAfter(raw.slice(end)) : [] };
+  });
+};
+// The words that mark a row as more work on an earlier step. One list, for both scripts.
+export const FIX_WORDS = "(?:fix round\\b|fix pass\\b|last fixes\\b|continued\\b|re-check\\b|same,)";
+// A Step cell without them, at either end only: "Tidy the re-check list" is its own step.
+const AGAIN = `(?:${FIX_WORDS}|re-?run\\b)`;
+const FIX_FIRST = new RegExp(`^\\s*${AGAIN}\\s*\\d*(?:\\s*[:,;]\\s*|\\s+(?:of|on|to|for)\\s+|(?<=,)\\s*)(?=\\S)`, "i");
+const FIX_LAST = new RegExp(`(?<=\\S)(?:\\s*[,;:(]\\s*${AGAIN}.*|\\s+${AGAIN}\\s*\\d*\\s*)$`, "i");
+const withoutFix = (step) => step.replace(FIX_FIRST, "").replace(FIX_LAST, "");
+const isPending = (checker) => /\bpending\b/i.test(bare(checker));
+// What each checker a cell names says for itself: { name, text }. A bare name counts only when a verdict
+// follows it; names in a list share what follows. The text runs to the next name or to "main session".
+const partsOf = (checker) => {
+  const t = bare(checker), names = [...t.matchAll(NAME)].map((m) => ({ name: (m[1] || (m[2] ? `design:${m[2]}` : "visual check")).toLowerCase(), ticked: m[0].startsWith("`"), start: m.index, end: m.index + m[0].length }))
+    .filter((n) => !/^['’]s\b/.test(t.slice(n.end)));
   const out = [];
-  for (const seg of bare(checker).split(";").filter((s) => CHECKED_BY.test(s)))
-    if (!/\br\d+ (?:pass|fail)\b/i.test(seg) || /(?<!\br\d+ )\b(?:pass|fail)\b/i.test(seg)) out.push(`${at}: a verdict with no round number: "${seg.trim()}" (rule 38f)`);
-  for (const [v] of checker.matchAll(/\br\d+ fail\b(?! \((?:work|logging|handoff from [a-z]+)\b)/gi)) out.push(`${at}: ${v} has no reason: work, logging or handoff from <agent> (rule 38f)`);
+  for (let i = names.length - 1; i >= 0; i--) {
+    const n = names[i], next = names[i + 1], own = t.slice(n.end, next?.start), listed = next && /^\s*(?:,|,?\s*and|with|[^;]*:)\s*$/i.test(own) && !/\b(?:pass|fail)\b/i.test(own);
+    if (!n.ticked && !listed && !/^\s*(?:[·:]|(?:r\d+ )?(?:pass|fail)\b)/i.test(own) && !(n.name === "visual check" && /[·:]/.test(own))) { names.splice(i, 1); continue; }
+    if (n.name === "visual check" && listed) { names.splice(i, 1); continue; } // "rule 40: `design:...`": the skills speak for it
+    n.text = listed ? next.text : own.split(/(?:^|[;.,·]\s*)(?:the )?main session\b/i)[0];
+    n.said = listed ? `${t.slice(n.start, next.start)}${next.said}` : t.slice(n.start, n.end) + n.text.split(";")[0];
+    out.unshift(n);
+  }
+  return out;
+};
+const formOf = (checker, lesson, at) => {
+  const out = [], parts = partsOf(checker), told = new Set(), numbers = numberedIn(checker);
+  for (const p of parts) {
+    const own = p.text.split(";")[0], none = !parts.some((x) => x.name === p.name && /\br\d+ (?:pass|fail)\b/i.test(x.text));
+    if ((none || /(?<!\br\d+ )\b(?:pass|fail)(?:ed|es|s)?\b/i.test(own)) && !told.has(p.text)) { told.add(p.text); out.push(`${at}: a verdict with no round number: "${p.said.trim().replace(/[\s,]+$/, "")}" (rule 38f)`); }
+  }
+  for (const v of numbers) if (v.verdict === "fail" && !v.reasons.length) out.push(`${at}: ${v.text} has no reason: work, logging or handoff from <agent> (rule 38f)`);
   if (!lesson) out.push(`${at}: Lesson cell is blank, write an id or "none" (rule 38f)`);
-  else if (/\br\d+ fail \([^:)]*\b(?:work|handoff)\b/i.test(checker) && !/\bL-[\w.-]*\w/.test(lesson)) out.push(`${at}: a fail for work or a handoff has no lesson id (rule 38f)`);
+  else if (numbers.some((v) => v.reasons.some((r) => r !== "logging")) && !/\bL-[\w.-]*\w/.test(lesson)) out.push(`${at}: a fail for work or a handoff has no lesson id (rule 38f)`);
   return out;
 };
 
@@ -138,6 +209,8 @@ const harness = harnessOf(runPath);
 const latest = new Map(); // step key -> misses on its latest row
 const timeMiss = [];
 const formMiss = [];
+const openFails = new Map(); // step label and checker -> its last numbered verdict (rule 38f)
+const latestRow = new Map(); // step key -> the row its misses come from
 const timed = [];
 let openRows = 0;
 const RULE_38E = "2026-12-07"; // rows dated before the rule aren't held to it
@@ -149,7 +222,7 @@ dataRows.forEach((r, n) => {
   if (C.start < 0 || C.end < 0) return;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) { timeMiss.push(`${at}: Date isn't YYYY-MM-DD (rule 38e)`); return; }
   const needed = date >= RULE_38E;
-  const open = !cell("end") && (n === dataRows.length - 1 || /\bpending\b/i.test(cell("checker")));
+  const open = !cell("end") && (n === dataRows.length - 1 || (/\br\d+ (?:pass|fail)\b/i.test(bare(cell("checker"))) ? isPending(cell("checker")) : /\bpending\b/i.test(cell("checker"))));
   const s = stamp(date, cell("start"), tz), e = stamp(date, cell("end"), tz);
   if (!s && needed) timeMiss.push(`${at}: no Start time (rule 38e)`);
   if (!e && needed && !open) timeMiss.push(`${at}: no End time; a step still running says "pending" in its Checker cell (rule 38e)`);
@@ -167,7 +240,8 @@ if ((C.start < 0 || C.end < 0) && dataRows.some((r) => (C.date >= 0 ? r[C.date] 
 for (const r of dataRows) {
   const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
   if ((/\byes\b/i.test(cell("step") + " " + cell("writer")) || isWait(cell("step"), cell("writer"))) && !/\bre-?run\b/i.test(cell("step"))) continue; // records a STOP's answer or a wait
-  if (cell("date") >= RULE_38F && !/\bpending\b/i.test(cell("checker"))) formMiss.push(...formOf(cell("checker"), cell("lesson"), `${r[0]} ${cell("step")}`));
+  const isNew = cell("date") >= RULE_38F && !isPending(cell("checker"));
+  if (isNew) formMiss.push(...formOf(cell("checker"), cell("lesson"), `${r[0]} ${cell("step")}`));
   const called = new Set(ticks(cell("skills").replace(/`[^`]+`\s+not called/gi, ""))); // "`x` not called" isn't a call
   const checkedBy = new Set(ticks(cell("checker")));
   const numbered = /\br\d+ (?:pass|fail)\b/i.test(bare(cell("checker")));
@@ -181,7 +255,15 @@ for (const r of dataRows) {
   };
   // An old id in "(with ...)" with no step file is skipped rather than flagged.
   const { text, withIds } = ownStep(cell("step"));
+  // A checker's last numbered verdict on each step, so a fail with no pass after it shows on a row with
+  // no step number too. "A step, fix round 2" and "Fix round 2: A step" carry on "A step".
+  const { labels } = labelsOf(withoutFix(cell("step")), cell("date"), harness);
+  if (isNew) for (const p of partsOf(cell("checker"))) {
+    const last = [...p.text.matchAll(/\br\d+ (pass|fail)\b/gi)].at(-1)?.[1].toLowerCase();
+    if (last) for (const l of labels) openFails.set(`${l}|${p.name}`, { last, name: p.name, row: r, at: `${r[0]} ${cell("step")}` });
+  }
   for (const { raw, id, key } of stepIds(text + " " + withIds, harness, cell("date"))) {
+    latestRow.set(key, r);
     const s = find(key);
     const at = `${r[0]} ${raw}`;
     const miss = [];
@@ -202,6 +284,8 @@ for (const r of dataRows) {
       miss.push(`${at}: visual check missing (rule 40: accessibility-review and design-critique)`);
   }
 }
+const flagged = (o) => [...latest].some(([key, list]) => latestRow.get(key) === o.row && list.some((m) => m.endsWith(`\`${o.name}\` verdict is fail`)));
+formMiss.push(...new Set([...openFails.values()].filter((o) => o.last === "fail" && !flagged(o)).map((o) => `${o.at}: \`${o.name}\` ends on a fail with no pass after it (rule 38f)`)));
 const miss = [...latest.values()].flat().concat(timeMiss, formMiss);
 const hm = (m) => `${Math.floor(m / 60)} h ${m % 60} m`;
 const span = (t) => [t.startMs, t.startMs + t.minutes * 60000];
