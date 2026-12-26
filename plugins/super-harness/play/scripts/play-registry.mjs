@@ -290,7 +290,7 @@ for (const s of steps) for (const [, why] of readFileSync(join(SH, s.path), "utf
 
 // ---- Registry ----------------------------------------------------------------------------------
 const names = (a) => (a.length ? a.map((x) => `\`${x}\``).join(", ") : "none");
-const TITLES = { UH: "UH: the front door and the loops under every run", P: "Price and terms (P1 to P5)", SH1: "SH1 Build", SH2: "SH2 Sales and marketing", SH3: "SH3 Team and scale", SH4: "SH4 Assurance" };
+const TITLES = { UH: "UH: the front door and the loops under every run", P: "The business's own price (P1 to P5)", SH1: "SH1 Build", SH2: "SH2 Sales and marketing", SH3: "SH3 Team and scale", SH4: "SH4 Assurance" };
 const out = [];
 for (const h of Object.keys(HARNESS_ORDER)) {
   const rows = steps.filter((s) => s.harness === h);
