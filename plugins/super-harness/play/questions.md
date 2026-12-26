@@ -78,9 +78,9 @@ A run from before these tables: its still-open rows move in at its next batch, e
 
 ## Weekly
 
-- Quick ideas follow rule 48. The main session logs the row as `weekly` when it raises the idea, writes `Last quick idea: <date>` under the weekly review line in `STATUS.md`, and raises none if that's today. Another agent's idea goes in its hand-off, and the main session logs it.
+- A quick idea is one line at the end of a message, one a day at most, never beside a batch or a STOP. The main session logs the row as `weekly` when it raises the idea, writes `Last quick idea: <date>` under the weekly review line in `STATUS.md`, and raises none if that's today. Another agent's idea goes in its hand-off, and the main session logs it.
 - The main session runs the review when the owner types `weekly review`. It reads every `run.md` in this repo and its `STATUS.md`, and shows one list for the repo, by topic: `weekly` rows, then `set aside` rows. The list has its own numbers, and each maps back to its row.
-- Each row gets an answer, another week, or `DQ`. A yes to an idea is a yes to a side chat on it, and its row stays `weekly` until the chat's closing line. A typed instruction that names it moves the row to § Decisions and starts the work. An answer to a set aside question is a decision, logged as one, and starts no work.
+- Each row gets an answer, another week, or `DQ`. A yes to an idea is a yes to a side chat on it, and its row stays `weekly` until the chat's closing line. A typed instruction that names it moves the row to § Decisions and starts the work. An answer to a set aside question is a decision, logged as one, and starts no work. So is an answer to a quick question.
 - It logs `Last weekly review: <date>` as the first line under the title of the repo's `STATUS.md`.
 - If that date is over 7 days old and rows wait, the first session that day to open the run or `STATUS.md` says so in one line, and adds `reminded: <date>` to it. With no review yet, count from the oldest Raised date.
 - `/4go` never answers any row on this list.
