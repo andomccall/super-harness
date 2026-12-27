@@ -50,10 +50,29 @@ It sends nothing off the machine, runs no commands and changes no files. The fil
 written by the hygiene skill's `progress.py` during a run.
 
 It also holds the harness lock (`hooks/lock.ts`, rule 51): once you type a harness command, only the
-play's own agents can write files in that session. It reads your prompt for the command, and each
-Write, Edit, NotebookEdit and Bash call for the files it writes; it stores only whether it's on, the
-command, and a count of agents and refusals, with the conversation. `/harness-off` lifts it,
-`/harness-status` shows it.
+play's own agents, and any you add, can write files in that session. It reads your prompt for the
+command, each Write, Edit, NotebookEdit and Bash call for the files it writes, and your project's
+`.claude/super-harness.json`; it stores only whether it's on, the command, your added agents, and a
+count of agents and refusals, with the conversation. `/harness-off` lifts it, `/harness-status` shows it.
+
+To let your own agents write while the lock is on, put `.claude/super-harness.json` in the folder you
+open in Claude Code, and commit it:
+
+```json
+{ "extraWriters": ["my-agent", "other-plugin:writer"] }
+```
+
+Save it, then type `/harness-status`: it lists your agents and anything it ignored.
+
+- Use each agent's name exactly as Claude Code lists it. A play agent's name, a checker's name from
+  any plugin, or one of Claude's own agents like `general-purpose` is ignored with a message. Your own
+  `.claude/agents/build.md`, or any other play agent's name, already counts and needs no entry.
+- An added agent can write files. It never counts as a checker or as a step's named writer. After it
+  runs, or after you add a new one, a checker has to start again before a merge.
+- Only you edit that file. While the lock is on, Claude is refused it, by its file tools or by shell.
+  The lock reads a command's text, so it's no sandbox. That's why your list is only re-read when the
+  lock turns on or you type a harness command or `/harness-status`. With the lock off, nothing guards it.
+- No file, or a broken one, means no added agents.
 
 ## CIS Controls
 

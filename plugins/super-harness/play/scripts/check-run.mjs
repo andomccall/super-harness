@@ -321,6 +321,8 @@ const find = (key) => {
   }
 };
 
+// The whole name, plain or as the plugin's own: a project's extra writer `my-build` or `other:build` isn't `build` (rule 51).
+const namesWriter = (text, writer) => new RegExp(`(?<![\\w:-])(?:super-harness:)?${writer}(?![\\w-]|:\\w)`).test(text);
 const log = stepLog(run);
 if (!log.trim()) { console.log(`${runPath}: no § Step log (rule 38)`); process.exit(1); }
 const rows = log.split("\n").filter((l) => l.startsWith("|")).map(cellsOf);
@@ -402,7 +404,7 @@ for (const r of dataRows) {
     const writer = s.subWriters[id] || s.writer;
     // "not `scout`" doesn't name the writer, and a logged miss is a miss whoever else the cell names.
     const early = /^sh1 mh1\.4/.test(step) && cell("date") < MH14_BEFORE;
-    if (!early && writer && (!cell("writer").replace(/\bnot\s+`[^`]+`/gi, "").includes(writer) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
+    if (!early && writer && (!namesWriter(cell("writer").replace(/\bnot\s+`[^`]+`/gi, ""), writer) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
       miss.push(`${at}: writer should be \`${writer}\` (${s.file}), row says "${cell("writer")}"`);
     for (const g of s.skills) if (!early && !g.optional && !letOff(g, "skills") && !g.any.some((k) => called.has(k)))
       miss.push(`${at}: skill \`${g.any.join("` or `")}\` not called`);
