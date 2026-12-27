@@ -18,6 +18,9 @@ In Claude Code, paste these two lines one at a time:
 From a terminal: `claude plugin marketplace add andomccall/super-harness`, then
 `claude plugin install super-harness@super-harness`.
 
+Turn on updates, since Claude Code leaves them off for marketplaces like this one: run `/plugin`, go to the
+**Marketplaces** tab, select `super-harness` and turn on auto-update.
+
 Then open an empty
 project folder and run `/kickoff`: it writes `CLAUDE.md` (which loads `AGENTS.md`) with the
 agents, skills, step order, STOPs, gates and run folder layout.
