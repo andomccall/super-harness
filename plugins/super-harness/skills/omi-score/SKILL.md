@@ -1,6 +1,6 @@
 ---
 name: omi-score
-description: "Score a company's OMI (org management index): each introduced GCCO letter 0 to 100 against its checklist, the OMI as their average, and whether the next letter may come in. Use at SH3 mh1.4 (baseline), each SH3 mh4.1 quarterly re-score, or when the operator asks \"what's the OMI\", \"score GCCO\", or \"can we add the next letter\"."
+description: "Score a company's OMI (org management index): each introduced GCCO letter 0 to 100, their average, and whether the next letter may come in. Use for \"what's the OMI\", \"score GCCO\" or \"can we add the next letter\"."
 ---
 
 # OMI score
@@ -23,3 +23,6 @@ Rule (the only copy): `${CLAUDE_PLUGIN_ROOT}/play/sh3/omi.md`. Checklists: the S
 - every item has evidence or "none found"
 - the arithmetic ties (`ledger`)
 - the next-letter verdict is stated: go or wait, with the reason
+
+## Where it runs
+SH3 mh1.4 (baseline) and each SH3 mh4.1 quarterly re-score.

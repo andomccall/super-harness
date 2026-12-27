@@ -1,6 +1,6 @@
 ---
 name: crm-setup
-description: Put an outside client or prospect into the CRM on the phase bar, with consent and a nurture date, and make the run folder. Use at UH0.1, right after the UH0.0 profile when the work is for someone else, when someone says "add them to the CRM", "set up [client]", "new prospect", or when a phase changes (scope agreed, in delivery, live).
+description: "Put an outside client or prospect into the CRM on the phase bar, with consent and a nurture date, and make the run folder. Use for \"add them to the CRM\", \"set up [client]\", \"new prospect\", or when a phase changes (scope agreed, in delivery, live)."
 ---
 
 # CRM setup
@@ -35,3 +35,6 @@ there (§ The phase bar). Don't restate them.
 
 Never send anything to the prospect from here. Outreach follows
 `${CLAUDE_PLUGIN_ROOT}/play/sh2/outbound-compliance.md`.
+
+## Where it runs
+UH0.1, right after the UH0.0 profile when the work is for someone else, and when a phase changes.

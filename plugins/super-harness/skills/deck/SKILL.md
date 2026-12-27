@@ -1,6 +1,6 @@
 ---
 name: deck
-description: "Make a deck for a Super Harness run: the client's own sales deck for its reps (SH2 mh1.4, in the client's picked look), or the client's own product deck (and investor deck for a go to market build) in the client's picked look (SH1 mh1.4c). 8 slides at most. Use when the operator asks for \"the deck\", \"sales deck\", \"product deck\" or \"investor deck\"."
+description: "Make the client's own sales deck for its reps, product deck or investor deck, in the client's picked look. 8 slides at most. Use for \"the deck\", \"sales deck\", \"product deck\" or \"investor deck\"."
 ---
 
 # Decks
@@ -31,3 +31,6 @@ the step differ, the step wins.
 7. Private until the operator shares it; a deck reaches the client only on their send.
 
 No em or en dashes.
+
+## Where it runs
+SH2 mh1.4 (the sales deck) and SH1 mh1.4c (the product deck, and an investor deck for a go to market build).

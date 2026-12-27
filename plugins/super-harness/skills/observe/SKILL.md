@@ -1,6 +1,6 @@
 ---
 name: observe
-description: The observer pass for a Super Harness run, a two-sided mirror on how the run was built, not what it built. Reads the run's residue (its Step log, git history, the checker verdicts, lessons.md) and writes a dated Patterns and Gaps note. Use at SH1 mh4.3 and mh4.4, SH2 mh4.2, SH3 mh4.3, the SH4 quarter pass, the play's own mh4, or when someone says "/observe", "/observe agents" or "where did this run leak".
+description: "The observer pass for a Super Harness run: a two-sided mirror on how the run was built, not what it built, written as a dated Patterns and Gaps note. Use for \"/observe\", \"/observe agents\" (agent scores) or \"where did this run leak\"."
 ---
 
 # Observe: the mirror on how the run was built
@@ -29,3 +29,6 @@ ids hit. In an SH4 quarter, read only that quarter's rows and write `process.md`
    No last report: leave `--since` out. Add `--lessons` for each other copy of the lessons table.
 3. Save it as `docs/sh/scores/agents-<YYYY-MM-DD>.md` in the firm's private repo. It names clients.
 4. In chat: the pick in the report's own words, its count, the lessons. Change no number and no agent file.
+
+## Where it runs
+SH1 mh4.3 and mh4.4, SH2 mh4.2, SH3 mh4.3, the SH4 quarter pass, and the play's own mh4. It reads the run's Step log, git history, the checker verdicts and lessons.md.

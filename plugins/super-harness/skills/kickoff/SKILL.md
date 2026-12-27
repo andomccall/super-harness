@@ -1,6 +1,6 @@
 ---
 name: kickoff
-description: Kick off a Super Harness project in a folder. Writes the project's main file (CLAUDE.md, which loads AGENTS.md) listing the agents and skills, the step order from UH0.0 to SH1 mh4, the STOPs and gates, and the run folder layout, then stops at a plan before building. Use when someone says "/kickoff", "kick off a project", "new project", "start a new build", "set up the harness here", or opens an empty folder for a new client or concept.
+description: "Kick off a Super Harness project in a folder: writes CLAUDE.md and AGENTS.md with the agents, skills, step order, STOPs and gates, then stops at a plan before building. Use for \"/kickoff\", \"kick off a project\", \"new project\", \"start a new build\", \"set up the harness here\", or an empty folder for a new client or concept."
 ---
 
 # Kickoff
@@ -43,3 +43,6 @@ No em or en dashes in anything written.
 ## 3. Stop at the plan
 Don't build. Show the main file, name the next step (UH0.0 Profile), and wait for the person.
 Anything on the gates list waits on their yes.
+
+## Where it runs
+The step order it writes runs from UH0.0 to SH1 mh4, with the run folder layout.

@@ -1,12 +1,6 @@
 ---
 name: sh-propose
-description: >-
-  On a node (any machine running the play that isn't the hub), file one proposed change to
-  the Super Harness play: a step file, an agent or a skill in this plugin. Writes
-  `~/.sh-inbox/YYYY-MM-DD-<slug>.md`; the hub picks it up at its next `sh-sync`. No push, no
-  credentials. Use when the hygiene skill finds a play-level fix, when a session learns a
-  lesson that belongs in the play, or when someone says "/sh-propose", "propose this to
-  the playbook", "send this to the hub".
+description: "On a machine running the play that isn't the hub, file one proposed change to a Super Harness step file, agent or skill, for the hub's next sh-sync. No push, no credentials. Use when a session or the hygiene skill finds a fix that belongs in the play, or for \"/sh-propose\", \"propose this to the playbook\" or \"send this to the hub\"."
 ---
 
 # Propose a change to the play (node side)
@@ -44,3 +38,6 @@ or the exact lines to add and where (kind: text).
 - The proposal is a suggestion. The hub's `sh-sync` applies it, a `critic` checks it, and it
   ships in the next plugin version; then `claude plugin update` brings it back here.
 - Say in the session: the file written and that it waits for the hub's next sync.
+
+## Where it runs
+It writes `~/.sh-inbox/YYYY-MM-DD-<slug>.md`.

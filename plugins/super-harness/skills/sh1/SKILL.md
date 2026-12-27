@@ -1,6 +1,6 @@
 ---
 name: sh1
-description: Run SH1 Build for the current client run, whole or up to a stop point. Use when someone types "/sh1", "/sh1 mh2", "/sh1 mh1-mh2", "/sh1 mh1.3", "sh1.mh2", or says "run SH1", "push SH1 to mh2", "take SH1 through design".
+description: "Run SH1 Build for the current client run, whole or up to a stop point. Use for \"/sh1\", \"/sh1 mh2\", \"/sh1 mh1-mh2\", \"sh1.mh2\", \"run SH1\", \"push SH1 to mh2\" or \"take SH1 through design\"."
 ---
 
 # /sh1: run SH1 Build

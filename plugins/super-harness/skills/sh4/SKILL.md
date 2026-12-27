@@ -1,6 +1,6 @@
 ---
 name: sh4
-description: Run SH4 Assurance for the current run or our own machines, everything due today, or one mini harness or step. Use when someone types "/sh4", "/sh4 mh2", "/sh4 mh1.5", "/sh4 quarter", "sh4.mh2", or says "run SH4", "send the monthly check-in", "run the quarter pass", "close our access".
+description: "Run SH4 Assurance for the current run or our own machines: everything due today, or one mini harness or step. Use for \"/sh4\", \"/sh4 mh2\", \"/sh4 quarter\", \"run SH4\", \"send the monthly check-in\", \"run the quarter pass\" or \"close our access\"."
 ---
 
 # /sh4: run SH4 Assurance

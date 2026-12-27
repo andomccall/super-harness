@@ -1,13 +1,6 @@
 ---
 name: trueup
-description: >-
-  The true-up: search every place a client asks for things (email, call logs, design
-  artifacts, feedback, the agreed scope), check each ask against the live app, and give one
-  master table of done, outstanding and missed, with a fix for each and the agent or skill
-  change that stops a repeat. Lists every open PR and unmerged branch too, and flags the orphaned ones. Runs by itself after SH1 mh4.2, and any time on command. Use when
-  someone types "/trueup", "/trueup mail calls", "/trueup open", or says "true up", "true-up",
-  "what did we miss", "what's outstanding", "orphaned PRs", "did we build everything they asked for", "audit
-  the client's requests", "master list of asks". Not a bookkeeping or payroll true-up.
+description: "The true-up: search every place a client asks for things (email, calls, design, feedback, the agreed scope), check each ask against the live app, and give one table of done, outstanding and missed, with a fix for each. Lists open PRs and unmerged branches too. Use for \"/trueup\", \"/trueup mail calls\", \"/trueup open\", \"true up\", \"what did we miss\", \"what's outstanding\", \"orphaned PRs\", \"did we build everything they asked for\" or \"master list of asks\". Not a bookkeeping or payroll true-up."
 ---
 
 # /trueup: everything asked for, against what's live
@@ -52,3 +45,6 @@ Check it: `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/trueup.mjs <run folder>/trueu
 In chat: the outstanding table, the orphaned PRs and branches with what to do about each, one line of counts from the script, the numbered questions, what
 couldn't be read (a lane never read goes first), and the leak changes. Then one question: which
 fixes to build. The client can read these files: nothing in them the builder wouldn't show them.
+
+## Where it runs
+It runs by itself after SH1 mh4.2, and any time on command. Each miss also gets the agent or skill change that stops a repeat.

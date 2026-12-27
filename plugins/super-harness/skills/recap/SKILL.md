@@ -1,6 +1,6 @@
 ---
 name: recap
-description: Write and render the 60 second audio recap that every Super Harness STOP ships (rule 19), plus the STOP packet it summarizes. Use at any STOP (SH1 mh1.3, mh2.4, mh4.4, SH2 STOPs (mh1.4, mh2.2, mh2.4h, mh3.3, mh4.4), SH3 STOPs, UH0.2), or when the operator asks for "the recap", "an audio recap", or "the STOP packet".
+description: "Write and render the 60 second audio recap that every Super Harness STOP ships, plus the STOP packet it summarizes. Use at any STOP, or for \"the recap\", \"an audio recap\" or \"the STOP packet\"."
 ---
 
 # The STOP recap
@@ -29,3 +29,6 @@ The packet and audio reach a client only on the operator's send.
 - the packet names the one decision; every question this STOP needs has a default or why it has none, and those set aside are counted
 - the audio exists, under 65 seconds, and matches the script
 - numbers in the script match the packet (`ledger` checks when there are numbers)
+
+## Where it runs
+Any STOP (rule 19): SH1 mh1.3, mh2.4, mh4.4, SH2 STOPs (mh1.4, mh2.2, mh2.4h, mh3.3, mh4.4), SH3 STOPs, UH0.2.
