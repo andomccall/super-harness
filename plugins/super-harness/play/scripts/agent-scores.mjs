@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AS_ROLE, FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, inPeriod, isName, isWait, labelsOf, numberedIn, periodOf, stamp, stepIds, stepLog, swapsFor, ticks, withoutDenied } from "./check-run.mjs";
+import { AS_ROLE, FIX_WORDS, LOOSE, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, inPeriod, isName, isWait, labelsOf, numberedIn, periodOf, stamp, stepIds, stepLog, swapsFor, ticks, withoutDenied } from "./check-run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const UNKNOWN = "[unknown]", MAIN = "main session", VISUAL = "visual check";
@@ -53,8 +53,9 @@ const AGENTS = new Set(agentDirs.flatMap((d) => readdirSync(d)).filter((f) => f.
 // "`her-agent` as `design`" is the project's own agent in that role: its work, never the play's `design`.
 // A project's own `design.md` in that role is "design (this project's)", so its results stay out of the play's.
 const chargedTo = (written, swaps) => {
-  const whole = withoutDenied(written), mine = (n) => (AGENTS.has(n) ? `${n} (this project's)` : n);
-  const swapped = [...whole.matchAll(AS_ROLE)].map((m) => mine(m[1])), cell = whole.replace(AS_ROLE, "");
+  const whole = bare(withoutDenied(written).replace(/\((\s*as\b[^()]*)\)/gi, " $1 ")); // "(as `design`)" is the claim, any other parenthesis an aside
+  const mine = (n, role) => (swaps[role] === n && AGENTS.has(n) ? `${n} (this project's)` : n.replace(/^super-harness:/, ""));
+  const swapped = [...whole.matchAll(AS_ROLE)].map((m) => mine(m[1], m[2].toLowerCase())), cell = whole.replace(AS_ROLE, "").replace(LOOSE, "");
   const text = bare(cell).replace(/\bnot\s+`[^`]+`|`[^`]+`['’]s\b|\bthen (?:the )?main session\b[^;]*/gi, "").trim();
   const main = /^(?:the )?main session\b/i.test(text);
   const named = ticks(text).map((n) => n.replace(/^super-harness:/, "")).filter((n) => AGENTS.has(n) || (!main && isName(n) && !/[:/]/.test(n)));

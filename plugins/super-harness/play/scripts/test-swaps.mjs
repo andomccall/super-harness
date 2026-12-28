@@ -35,13 +35,15 @@ passes("swapped for another role", false, { agents: { build: "her-design" } }, a
 passes("only an extra writer", false, { extraWriters: ["her-design"] }, asDesign);
 passes("a name that only holds hers", false, hers, "`not-her-design`");
 passes("a broken file", false, "{", asDesign);
-for (const cell of ["`sneaky` as `super-harness:design`", "`sneaky` As `design`", "`sneaky` as the `design`", "`sneaky` (as `design`)", "`sneaky`(as design)", "`other:ui:maker` as `design`"]) {
+for (const cell of ["`sneaky` as `super-harness:design`", "`sneaky` As `design`", "`sneaky` as the `design`", "`sneaky` (as `design`)", "`sneaky`(as design)", "**`sneaky`** as `design`", "`sneaky` as **`design`**", "`sneaky`, as `design`", "`sneaky` as a `design`", "`sneaky` as role `design`", "`sneaky` [as `design`]", "`sneaky` for `design`", "`other:ui:maker` as `design`"]) {
   passes(`nobody swapped it: ${cell}`, false, null, cell);
   passes(`another took it: ${cell}`, false, hers, cell);
 }
 passes("hers, in other words", true, hers, "`her-design` As the `super-harness:design`");
 passes("hers denied", false, hers, `main session, not ${asDesign}`);
-passes("the play's agent denied", false, hers, "main session, not `design`");
+for (const no of ["not `design`", "never `design`", "not the `design`", "not design"]) passes(`the play's agent denied: ${no}`, false, hers, `main session, ${no}`);
+for (const cell of ["`design` as `design`", "`super-harness:design` as `design`", "`design` as design lead", "`design`, then fixes for `build`"]) passes(`the play's own, said so: ${cell}`, true, null, cell);
+passes("§ Decisions can't give it to the main session", false, null, "main session as `design`", { decisions: `## Decisions\n\n| # | Date | Decided |\n|---|---|---|\n| D1 | 2026-12-08 | Swap: main session as \`design\` |\n` });
 passes("from a plugin's folder", true, { agents: { design: "other:ui:maker" } }, "`other:ui:maker` as `design`");
 const row = (date, said = `Swap: ${asDesign}`) => `## Decisions\n\n| # | Date | Topic | Decided | From | Changed | Replaces |\n|---|---|---|---|---|---|---|\n| D1 | ${date} | this build | ${said} | settings | nothing | none |\n`;
 passes("taken out later, logged as a decision", true, null, asDesign, { decisions: row("2026-12-08") });
@@ -53,7 +55,7 @@ passes("main session wrote it, swap or not", false, hers, `${asDesign}, main ses
 
 for (const [settings, cell, want] of [[hers, asDesign, "her-design"], [hers, "`her-design` as `super-harness:design`", "her-design"], [hers, "`her-design` (as the `design`)", "her-design"],
   [hers, "`her-design`", "her-design"], [{ agents: { design: "other:maker" } }, "`other:maker`", "other:maker"], [{ agents: { design: "Her_Design" } }, "`Her_Design`", "Her_Design"],
-  [{ agents: { design: "design" } }, "`design` as `design`", "design (this project's)"], [hers, `main session, not ${asDesign}`, "main session"], [null, "`design`", "design"]]) {
+  [{ agents: { design: "design" } }, "`design` as `design`", "design (this project's)"], [hers, `main session, not ${asDesign}`, "main session"], [null, "`design`", "design"], [null, "`design` as `design`", "design"], [hers, "**`her-design`** as `design`", "her-design"], [hers, `${asDesign} (fixes by \`other\` as \`build\`)`, "her-design"]]) {
   const scored = JSON.parse(node(join(here, "agent-scores.mjs"), file(settings, cell, { date: "2027-01-05" }), "--json")), who = scored.steps.map((s) => s.writers.join(" + ")).join();
   if (who !== want) fails.push(`agent-scores charged ${who || "nobody"} for ${cell}, not ${want}`);
 }

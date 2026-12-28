@@ -163,7 +163,7 @@ const SETTINGS_REFUSED =
 
 const NOT_CHECKED =
   "Super Harness lock: nothing merges before one of the plugin's own checkers has run on it (rule 22), and none has run since the " +
-  "last build, db, swapped or extra writer agent, or since the project's own agents changed. Spawn super-harness:review on the PR first."
+  "last build, db or agent of the project's own, or since the list of those changed. Spawn super-harness:review on the PR first."
 
 const FAILED = 'Super Harness lock: its check failed, so this was refused. Try once more.'
 

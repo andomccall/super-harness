@@ -312,16 +312,18 @@ export const swapsFor = (runPath) => {
   }
 };
 // "`her-agent` as `design`": the project's agent, and the role it took. Any case, "as the", "(as" and `super-harness:design`
-// read the same, so no other wording leaves a bare `design` behind to pass as the writer.
+// read the same. Any other "as" or "for" before a role is LOOSE: dropped, so it can't leave a bare `design` to pass as the writer.
 export const AS_ROLE = new RegExp(`(?<![\\w:.-])\`?(${AGENT})\`?(?:\\s+\\(?|\\s*\\()as\\s+(?:the\\s+)?\`?(?:super-harness:)?(${SWAPPABLE.join("|")})\\b(?![\\w:-])\`?`, "gi");
+export const LOOSE = new RegExp(`\\b(?:as|for)[\\s,:(\\[]+(?:(?:an?|the|our|your|its|this|role)\\s+)*\`?(?:super-harness:)?(?:${SWAPPABLE.join("|")})\\b(?![\\w:-])\`?`, "gi");
 const NOT_AS = new RegExp(`\\b(?:not|never)\\s+(?:the\\s+)?${AS_ROLE.source}`, "gi");
+const NOT_PLAIN = new RegExp(`\\b(?:not|never)\\s+(?:(?:by|the)\\s+)*(?:\`[^\`]+\`|(?:super-harness:)?(?:${SWAPPABLE.join("|")})\\b(?![\\w:-]))`, "gi");
 // A Writer cell without the agents it says did not write: "not `scout`", "not `her-agent` as `design`".
-export const withoutDenied = (cell) => cell.replace(NOT_AS, "").replace(/\bnot\s+`[^`]+`/gi, "");
-// The swaps a § Decisions row logs. Its cell opens with "Swap:" (rule 51), and the names pass the same test as the settings file's.
+export const withoutDenied = (cell) => cell.replace(/\*/g, "").replace(NOT_AS, "").replace(NOT_PLAIN, "");
+// The swaps a § Decisions row logs. Its cell opens with "Swap:" (rule 51), each agent in backticks, and the names pass the same test as the settings file's.
 const swapsLogged = (line) => {
   const cell = cellsOf(line).find((c) => /^swap:/i.test(c)), date = (line.match(/\d{4}-\d{2}-\d{2}/) || [])[0];
   if (!cell || !date) return [];
-  return [...withoutDenied(cell).matchAll(AS_ROLE)].map((m) => ({ who: m[1], role: m[2].toLowerCase(), from: date })).filter((d) => mayTake(d.role, d.who));
+  return [...withoutDenied(cell).matchAll(AS_ROLE)].filter((m) => m[0].startsWith("`")).map((m) => ({ who: m[1], role: m[2].toLowerCase(), from: date })).filter((d) => mayTake(d.role, d.who));
 };
 
 function main() { // the check itself, down to the end of the file
@@ -381,7 +383,16 @@ const tookRole = (who, role, date) => {
   return logged;
 };
 // The Writer cell with each swapped agent read as the role it took. One nobody swapped in is dropped, never read as the role.
-const asRoles = (cell, date) => cell.replace(AS_ROLE, (_, who, role) => (tookRole(who, role.toLowerCase(), date) ? `\`${role.toLowerCase()}\`` : ""));
+// "`design` as `design`" is that role's own agent, the project's or the play's.
+const asRoles = (cell, date) => {
+  const taken = [];
+  const rest = cell.replace(AS_ROLE, (_, who, said) => {
+    const role = said.toLowerCase();
+    if (who.replace(/^super-harness:/, "") === role || tookRole(who, role, date)) taken.push(`\`${role}\``);
+    return "";
+  });
+  return [...taken, rest.replace(LOOSE, "")].join(" ");
+};
 const isWriter = (whole, writer, date, cell = withoutDenied(whole)) => namesWriter(asRoles(cell, date), writer) || (!!swaps[writer] && ticks(cell.replace(AS_ROLE, "")).includes(swaps[writer]));
 const log = stepLog(run);
 if (!log.trim()) { console.log(`${runPath}: no § Step log (rule 38)`); process.exit(1); }
