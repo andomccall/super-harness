@@ -622,8 +622,8 @@ test('the mode in the settings file, and who the work is for', async () => {
     'own business (Acme)', 'own business · client Acme', 'own business · Client: Acme',
   ]) expect(workIsFor(`Work is for: ${t}`) === 'own' ? t : '').toBe('')
   for (const t of ['| Work is for: | Acme |', '| **Work is for:** | Acme |', 'Work is for Acme Corp']) expect(workIsFor(`${OWN}\n${t}`)).toMatch(/^Acme/)
-  for (const t of ['Firm: Us · Client: Acme · Work is for: own business', `${OWN}\n- **Client:** Acme`]) expect(workIsFor(t)).toMatch(/Acme/)
-  for (const t of ['· Whose yes counts: Sam (client lead)', '\nClient: none', '\nWork is for the same reader as before']) expect(workIsFor(`Work is for: own business ${t}`)).toBe('own')
+  for (const t of ['Firm: Us · Client: Acme · Work is for: own business']) expect(workIsFor(t)).toMatch(/Acme/)
+  for (const t of ['· Whose yes counts: Sam (client lead)', '\n- **Client:** React + Vite', '\nWork is for the same reader as before']) expect(workIsFor(`Work is for: own business ${t}`)).toBe('own')
   for (const t of ['Lock: open from 2027-01-04', '- **Lock:** open', 'x\nlock: OPEN', 'Lock: **open**', '`Lock: open`']) expect(markedOpen(t)).toBe(true)
   for (const t of ['Lock: locked', 'The lock: open it', 'Lock: opened', '', '## Step log\nLock: open']) expect(markedOpen(t)).toBe(false)
   expect(within('/repo', '/repo/a/b.ts')).toBe(true)
@@ -840,6 +840,7 @@ test('the open mark: no shell write, move or later run.md gets round it', async 
   const bash = (command: string, agentId?: string) => reason($.tool.call({ tool: 'Bash', command, agentId } as any))
   for (const c of [
     "sed -i '' '/Lock: open/d' ../run/run.md", 'echo "# Run" > /repo/run/run.md', 'mv /repo/run/run.md /repo/run/old.md', 'mv /repo/run /repo/old',
+    'git restore /repo/run', 'git restore --source=HEAD~3 ../run', 'git checkout HEAD -- ../run/', 'cp /tmp/run.md /repo/run', 'rsync -a /tmp/run/ /repo/run/',
     "python3 -c \"open('/repo/run/run.md','w').write('x')\"", "python3 - run.md <<'E'\nimport sys\nopen(sys.argv[1],'w').write('x')\nE",
   ]) for (const agentId of [undefined, 'design1']) expect((await bash(c, agentId)) ? '' : c).toBe('')
   for (const c of ['rm ../run/run.md', 'git rm /repo/run/run.md', 'rm -rf /repo/run', 'cd .. && rm run/*', 'git mv ../run ../old', 'rm /repo/r*n/run.md']) {

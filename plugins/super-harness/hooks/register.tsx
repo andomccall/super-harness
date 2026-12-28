@@ -362,6 +362,9 @@ async function recordRefusal(
     // A script that doesn't name its file could mean any of the logs.
     if (isLoose(p)) files.push(...(await runLogs($)))
     else files.push(full)
+    // A folder restored or copied over takes the log in it along.
+    const log = `${full.replace(/\/+$/, '')}/run.md`
+    if (!next && !isLoose(p) && markedOpen(await $.fs.read(log).catch(() => ''))) files.push(log)
   }
   if (gone.length > 0) {
     const out: string[] = []

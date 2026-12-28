@@ -310,8 +310,6 @@ export const workIsFor = (text) => {
   let own;
   for (const raw of text.split("\n")) {
     const line = raw.replace(/[*_`]/g, "");
-    const named = line.match(/^[\s|>#-]*client\s*:[\s|]*([^·|]+)/i)?.[1].trim() ?? "";
-    if (named && !named.includes("{{") && !/^(?:none|no one|nobody|n\/a|own business)\b/i.test(named)) return named;
     const m = line.match(/\bwork is for\s*[:|][\s:|]*([^·|]*)(.*)/i) || line.match(/^[\s|>#-]*work is for\s+([^·|]*)(.*)/i), who = m ? m[1].trim() : "";
     if (!who || who.includes("{{")) continue;
     if (!/\bwork is for\s*[:|]/i.test(line) && !/^(?:[A-Z0-9]|(?:my |our |your )?own business)/.test(who)) continue; // prose: a name opens with a capital

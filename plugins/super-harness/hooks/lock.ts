@@ -78,8 +78,6 @@ export function workIsFor(text: string): string | undefined {
   let own: string | undefined
   for (const raw of text.split('\n')) {
     const line = raw.replace(/[*_`]/g, '')
-    const named = line.match(/^[\s|>#-]*client\s*:[\s|]*([^·|]+)/i)?.[1]!.trim() ?? ''
-    if (named !== '' && !named.includes('{{') && !/^(?:none|no one|nobody|n\/a|own business)\b/i.test(named)) return named
     // With a ":" or "|" after it anywhere in a line; with neither, only where it opens the line.
     const m = line.match(/\bwork is for\s*[:|][\s:|]*([^·|]*)(.*)/i) ?? line.match(/^[\s|>#-]*work is for\s+([^·|]*)(.*)/i)
     const who = m?.[1]!.trim() ?? ''
