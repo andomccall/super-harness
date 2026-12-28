@@ -4,8 +4,8 @@ import type { EngineInterface, Register } from 'claude-code'
 import type { HarnessLock, HygieneProgress } from '../types'
 import type { OwnAgents } from './lock'
 import {
-  commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, isShippingMerge, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
-  savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, within, workIsFor,
+  commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
+  placesIn, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, usesSsh, within, workIsFor,
 } from './lock'
 
 // The Hygiene panel: `/hygiene-panel` opens a pane fed by the progress.json a hygiene run
@@ -91,32 +91,68 @@ function startedBy(e: Prompt): string | undefined {
 const there = async ($: EngineInterface, path: string): Promise<boolean> =>
   (await $.fs.exists(path).catch(() => false)) || (await $.fs.stat(path).then(() => true, () => false))
 
-/** Why open mode can't apply here, or undefined when the project is on record as the person's own business. */
-async function whyLocked($: EngineInterface): Promise<string | undefined> {
+/** The session's folder and every one above it, as far up as the repo's top. Outside a repo, just its own. */
+async function foldersUp($: EngineInterface): Promise<string[]> {
   const root = await $.session.root()
   const folders = [root]
-  // The session may have been opened in a folder inside the repo: look as far up as the repo's top.
   for (let at = root; !(await there($, `${at}/.git`)); ) {
     at = at.slice(0, at.lastIndexOf('/'))
-    if (at === '') {
-      folders.length = 1
-      break
-    }
+    if (at === '') return [root]
     folders.push(at)
   }
-  let own = false
-  for (const folder of folders) {
-    if (await there($, `${folder}/docs/clients`)) return 'this project holds client runs (docs/clients/), and client work is always locked.'
-    for (const name of ['AGENTS.md', 'business.md', 'run/business.md']) {
-      if (!(await there($, `${folder}/${name}`))) continue
-      // One that is there and can't be read throws, and the caller stays locked.
-      const who = workIsFor(await $.fs.read(`${folder}/${name}`))
-      if (who !== undefined && who !== 'own') return `${name} says the work is for ${who}, and client work is always locked.`
-      own ||= who === 'own'
-    }
+
+  return folders
+}
+
+/** What a folder says about who the work is for: 'own', why it's a client's, or undefined. Throws on a file it can't read. */
+async function folderSays($: EngineInterface, folder: string): Promise<string | undefined> {
+  if (await there($, `${folder}/docs/clients`)) return 'this project holds client runs (docs/clients/), and client work is always locked.'
+  let own: string | undefined
+  for (const name of ['AGENTS.md', 'business.md', 'run/business.md']) {
+    if (!(await there($, `${folder}/${name}`))) continue
+    const who = workIsFor(await $.fs.read(`${folder}/${name}`))
+    if (who !== undefined && who !== 'own') return `${name} says the work is for "${who}", and client work is always locked.`
+    own ??= who
   }
 
-  return own ? undefined : 'nothing says who the work is for. If it\'s your own business, put "Work is for: own business" in AGENTS.md.'
+  return own
+}
+
+/** Why open mode can't apply here, or undefined when the project is on record as the person's own business. */
+async function whyLocked($: EngineInterface): Promise<string | undefined> {
+  const says = []
+  for (const folder of await foldersUp($)) says.push(await folderSays($, folder))
+  const client = says.find(x => x !== undefined && x !== 'own')
+  if (client) return client
+
+  return says.includes('own') ? undefined : 'nothing says who the work is for. If it\'s your own business, put "Work is for: own business" in AGENTS.md.'
+}
+
+/** Where a full path really lands: each link followed, each ".." taken from there. */
+async function realOf($: EngineInterface, path: string): Promise<string> {
+  let at = ''
+  for (const x of path.split('/')) {
+    if (x === '' || x === '.') continue
+    if (x === '..') at = at.slice(0, Math.max(0, at.lastIndexOf('/')))
+    else at = (await $.fs.stat(`${at}/${x}`, { resolve: true }).catch(() => undefined))?.realPath ?? `${at}/${x}`
+  }
+
+  return at
+}
+
+/** Whether a full path is in this project: not through a link out of it, nor in another repo or a client's folder inside it. */
+async function inProject($: EngineInterface, path: string): Promise<boolean> {
+  const root = await realOf($, await $.session.root())
+  const real = await realOf($, path)
+  if (isUnknown(path) || !within(root, real)) return false
+  for (let at = real; at.length > root.length; at = at.slice(0, at.lastIndexOf('/'))) {
+    // An agent's own checkout of this repo is still this project.
+    if (!/\/\.claude\/worktrees\/[^/]+$/.test(at) && (await there($, `${at}/.git`))) return false
+    const says = await folderSays($, at).catch(() => 'unreadable')
+    if (says !== undefined && says !== 'own') return false
+  }
+
+  return true
 }
 
 const cantOpen = (why: string): string => `Open mode doesn't apply: ${why}`
@@ -207,22 +243,33 @@ const REFUSED = (what: string, who: string, root: string, swaps: Readonly<Record
 
 const OUTSIDE = (what: string, who: string): string =>
   `Super Harness lock: ${who} can't write ${what}. Open mode covers this project's own folder and nothing outside it. ` +
-  "Do not write it another way. Work in another project runs in a session opened there. Only the person can lift the lock, by typing /harness-off."
+  "Do not write it another way. Another repo or a client's folder inside it counts as outside, and so does a path the command doesn't spell out (a variable, a link, another machine): if it is in this project, write its path in full. Work in another project runs in a session opened there. Only the person can lift the lock, by typing /harness-off."
 
 const UNMARKED =
-  'Super Harness lock: this run is in open mode, and run/run.md does not say so yet. First add this line near its top with the Edit tool: ' +
+  'Super Harness lock: this run is in open mode, and its run.md does not say so yet. First add this line above § Step log with the Edit tool: ' +
   '`Lock: open from <today, YYYY-MM-DD>`. Then write the file again. The line stays for good, whatever the mode is later.'
 
 const MARK_STAYS =
-  'Super Harness lock: the "Lock: open" line in run.md stays for good, so a run with open steps never reads as a locked one. Keep the line in your edit.'
+  'Super Harness lock: files were written in open mode, so run.md keeps the line `Lock: open from <date>` above § Step log for good. ' +
+  'Keep the line in your edit, or add it.'
+
+const MARK_BY_EDIT =
+  'Super Harness lock: this run has an open mark in run.md that stays for good, so run.md is changed with the Edit tool only, not by shell.'
+
+const CLIENT_STAYS =
+  'Super Harness lock: the project is on record as client work, and its settings ask for open mode. Only the person changes who the work is for ' +
+  '(the "Work is for" line, or docs/clients/). Tell them what to change; they edit it themselves.'
+
+const ENDED = 'Open mode has just ended: a file now names a client, or nothing says this is the person\'s own business. '
 
 const SETTINGS_REFUSED =
   `Super Harness lock: nobody but the person edits ${SETTINGS} while the lock is on, in either mode, by tool or by shell. ` +
-  "To read it, use cat or the Read tool. It says the mode, and which of the project's own agents take a role or may write. Tell the person what to change; they edit it themselves."
+  "To read it, use cat or the Read tool. It says the mode, and which of the project's own agents take a role or may write. Tell the person what to change; they edit it themselves. " +
+  "A command that covers the whole .claude folder or the whole checkout counts too: name the files you need instead."
 
 const NOT_CHECKED =
   "Super Harness lock: nothing merges before one of the plugin's own checkers has run on it (rule 22), and none has run since the " +
-  "last build, db or agent of the project's own, since the list of those changed, or in open mode since a project file was last written. Spawn super-harness:review on the PR first."
+  "last build, db or agent of the project's own, since the list of those changed, or in open mode since a project file was last written, this command's own writes included. Spawn super-harness:review on the PR first."
 
 const FAILED = 'Super Harness lock: its check failed, so this was refused. Try once more.'
 
@@ -282,14 +329,54 @@ async function fileTouchesSettings($: EngineInterface, path: string, content: st
   return savedScriptTouchesSettings(path, content) && !(await inHarnessRepo($, path.slice(0, path.lastIndexOf('/'))))
 }
 
-/** Refuses an edit that takes the open mark out of a run.md. `next` is the file's text after the edit, given its text now. */
-async function markRefusal($: EngineInterface, path: string, next: (now: string) => string): Promise<string | undefined> {
-  if (!/(^|\/)run\.md$/.test(path)) return undefined
-  const now = await $.fs.read(path).catch(() => '')
-  if (!markedOpen(now) || markedOpen(next(now))) return undefined
-  await save($, l => ({ ...l, blocked: l.blocked + 1 }))
+/** A path as a call gives it, in full. */
+async function fullPath($: EngineInterface, p: string): Promise<string> {
+  const at = p.replace(/^(~|\$HOME|\$\{HOME\})(?=\/|$)/, (await $.env.get('HOME')) ?? '~')
 
-  return MARK_STAYS
+  return at.startsWith('/') ? at : `${await $.session.cwd()}/${at}`
+}
+
+/** The run logs of this project that are there now. */
+async function runLogs($: EngineInterface): Promise<string[]> {
+  const all = (await foldersUp($)).flatMap(x => [`${x}/run/run.md`, `${x}/run.md`])
+  const found = await Promise.all(all.map(x => there($, x)))
+
+  return all.filter((_, i) => found[i])
+}
+
+/**
+ * Two things on record that no agent takes back: a run's open mark, and, where the settings ask for open mode, a client's
+ * name on the "Work is for" line. `next` is the file's text after an edit; a shell command has none, so it's refused outright.
+ */
+async function recordRefusal($: EngineInterface, paths: readonly string[], next?: (now: string) => string): Promise<string | undefined> {
+  const refuse = async (why: string): Promise<string> => {
+    await save($, l => ({ ...l, blocked: l.blocked + 1 }))
+
+    return why
+  }
+  const files: string[] = []
+  const inside = new Set<string>() // the log in a folder that's moved or replaced: only one that is marked now counts
+  for (const p of paths) {
+    const full = await fullPath($, p)
+    inside.add(`${full}/run.md`)
+    // A script that doesn't name its file could mean any of the logs.
+    if (isLoose(p)) files.push(...(await runLogs($)))
+    else files.push(full, ...(next ? [] : [`${full}/run.md`]))
+  }
+  for (const file of files) {
+    const now = await $.fs.read(file).catch(() => '')
+    if (/(^|\/)run\.md$/i.test(file)) {
+      const must = markedOpen(now) || ((await current($)).wasOpen === true && !inside.has(file) && (await inProject($, file)))
+      if (must && !(next && markedOpen(next(now)))) return refuse(next ? MARK_STAYS : MARK_BY_EDIT)
+    }
+    const names = /(^|\/)docs\/clients\/?$/.test(file) && !next
+    const who = /(^|\/)(AGENTS|business)\.md$/i.test(file) ? workIsFor(now) : undefined
+    if (!names && (who === undefined || who === 'own' || (next && workIsFor(next(now)) === who))) continue
+    const asks = await $.fs.read(`${await $.session.root()}/${SETTINGS}`).then(t => ownAgents(t).open, () => undefined)
+    if (asks) return refuse(CLIENT_STAYS)
+  }
+
+  return undefined
 }
 
 /** Open mode ends the moment a sign of a client shows up. True while it still holds. */
@@ -302,9 +389,33 @@ async function stillOpen($: EngineInterface): Promise<boolean> {
   return false
 }
 
+/** Which of these paths land in this project. `text` is the command or script that writes them, when there is one. */
+async function landing($: EngineInterface, paths: readonly string[], text: string | undefined, ssh: boolean): Promise<string[]> {
+  if (ssh) return [] // on another machine
+  const out: string[] = []
+  let loose: boolean | undefined
+  for (const p of paths) {
+    if (!isLoose(p)) {
+      if (await inProject($, await fullPath($, p))) out.push(p)
+      continue
+    }
+    // The files aren't named: every place the command names has to be in this project.
+    if (loose === undefined) {
+      loose = true
+      for (const place of ['.', ...placesIn(text ?? '')]) {
+        const full = await fullPath($, place)
+        if (!(await inProject($, full)) && !leadMayWrite(full)) loose = false
+      }
+    }
+    if (loose) out.push(p)
+  }
+
+  return out
+}
+
 /** Why this call may not write these files, or undefined when it may. Asked only with the lock on. */
 async function refusal(
-  $: EngineInterface, agentId: string | undefined, paths: readonly string[],
+  $: EngineInterface, agentId: string | undefined, paths: readonly string[], text?: string, ssh = false,
 ): Promise<string | undefined> {
   if (paths.length === 0) return undefined
   const l = await current($)
@@ -313,35 +424,33 @@ async function refusal(
   // What one of the project's own agents writes after a check needs a new one, however it was started.
   if (isOwn(type, partOf(type, l.extra, l.swaps)) && l.checked && paths.some(p => !leadMayWrite(p))) await save($, x => ({ ...x, checked: false }))
   if (!who && !l.open) return undefined
-  const cwd = await $.session.cwd()
-  const home = (await $.env.get('HOME')) ?? '~'
-  const fullOf = (p: string): string => {
-    const at = p.replace(/^(~|\$HOME|\$\{HOME\})(?=\/|$)/, home)
-
-    return at.startsWith('/') ? at : `${cwd}/${at}`
-  }
-  const root = await $.session.root()
-  const inside = l.open ? paths.filter(p => !leadMayWrite(fullOf(p)) && within(root, fullOf(p))) : []
-  const open = inside.length > 0 && (await stillOpen($))
+  const landed = l.open ? await landing($, paths, text, ssh) : []
+  const stepFiles: string[] = []
+  for (const p of landed) if (!leadMayWrite(await fullPath($, p))) stepFiles.push(p)
+  const open = landed.length > 0 && (await stillOpen($))
   const held: string[] = []
   for (const p of who ? paths : []) {
-    if (open && inside.includes(p)) continue
-    const full = fullOf(p)
+    if (open && landed.includes(p)) continue
+    const full = await fullPath($, p)
     if (!leadMayWrite(full) && !(await inHarnessRepo($, full.slice(0, full.lastIndexOf('/'))))) held.push(p)
   }
-  const run = `${root}/run/run.md`
-  const unmarked = held.length === 0 && open && (await there($, run)) && !markedOpen(await $.fs.read(run))
+  let unmarked = false
+  if (held.length === 0 && open && stepFiles.length > 0) for (const run of await runLogs($)) unmarked ||= !markedOpen(await $.fs.read(run))
   if (held.length === 0 && !unmarked) {
     // In open mode anyone may have written it, so whatever lands after a check needs a new one.
-    if (open && l.checked) await save($, x => ({ ...x, checked: false }))
+    const fresh = open && landed.some(p => !isRecord(p))
+    if ((fresh && l.checked) || (open && stepFiles.length > 0 && !l.wasOpen)) {
+      await save($, x => ({ ...x, checked: x.checked && !fresh, ...(stepFiles.length > 0 ? { wasOpen: true } : {}) }))
+    }
 
     return undefined
   }
   await save($, l => ({ ...l, blocked: l.blocked + 1 }))
   if (unmarked) return UNMARKED
   const what = [...new Set(held)].join(', ')
+  if (l.open && (open || landed.length === 0)) return OUTSIDE(what, who!)
 
-  return l.open && (open || inside.length === 0) ? OUTSIDE(what, who!) : `${l.open ? 'Open mode has just ended: a file now names a client, or nothing says this is the person\'s own business. ' : ''}${REFUSED(what, who!, $.plugin.root, l.swaps ?? {})}`
+  return `${l.open ? ENDED : ''}${REFUSED(what, who!, $.plugin.root, l.swaps ?? {})}`
 }
 
 export const register: Register = on => {
@@ -390,8 +499,9 @@ export const register: Register = on => {
   on('tool.call', { tool: 'Write' }, async ($, e, next) => {
     if (!(await current($)).on) return next(e)
     const deny = (await settingsRefusal($, await fileTouchesSettings($, e.file_path, e.content))) ??
-      (await markRefusal($, e.file_path, () => e.content)) ??
-      (await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.content)]))
+      (await recordRefusal($, [e.file_path], () => e.content)) ??
+      (await recordRefusal($, savedScriptWrites(e.file_path, e.content).filter(p => !isLoose(p)))) ??
+      (await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.content)], e.content))
 
     return deny ? { deny } : next(e)
   }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
@@ -399,8 +509,9 @@ export const register: Register = on => {
   on('tool.call', { tool: 'Edit' }, async ($, e, next) => {
     if (!(await current($)).on) return next(e)
     const deny = (await settingsRefusal($, await fileTouchesSettings($, e.file_path, e.new_string))) ??
-      (await markRefusal($, e.file_path, now => (e.replace_all ? now.replaceAll(e.old_string, () => e.new_string) : now.replace(e.old_string, () => e.new_string)))) ??
-      (await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.new_string)]))
+      (await recordRefusal($, [e.file_path], now => (e.replace_all ? now.replaceAll(e.old_string, () => e.new_string) : now.replace(e.old_string, () => e.new_string)))) ??
+      (await recordRefusal($, savedScriptWrites(e.file_path, e.new_string).filter(p => !isLoose(p)))) ??
+      (await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.new_string)], e.new_string))
 
     return deny ? { deny } : next(e)
   }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
@@ -415,10 +526,16 @@ export const register: Register = on => {
   on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
     const l = await current($)
     if (!l.on) return next(e)
-    const deny = (await settingsRefusal($, shellTouchesSettings(e.command))) ?? (await refusal($, e.agentId, shellWrites(e.command)))
+    const writes = shellWrites(e.command)
+    const deny = (await settingsRefusal($, shellTouchesSettings(e.command))) ??
+      (await recordRefusal($, writes.filter(p => !isLoose(p) || /run\.md/i.test(e.command)))) ??
+      (await refusal($, e.agentId, writes, e.command, usesSsh(e.command)))
     if (deny) return { deny }
-    if (!l.checked && isShippingMerge(e.command) && !(await inHarnessRepo($, await $.session.cwd()))) {
-      await save($, x => ({ ...x, blocked: x.blocked + 1 }))
+    if (l.open && l.checked && changesFiles(e.command)) await save($, x => ({ ...x, checked: false }))
+    // Read again: a write in this same command has just undone the check.
+    if (!(await current($)).checked && isShippingMerge(e.command) && !(await inHarnessRepo($, await $.session.cwd()))) {
+      // Nothing in it ran, so a check from before still stands for what's there.
+      await save($, x => ({ ...x, blocked: x.blocked + 1, checked: l.checked }))
 
       return { deny: NOT_CHECKED }
     }

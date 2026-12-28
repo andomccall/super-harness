@@ -6,7 +6,8 @@
 - Client work is always locked. Open mode needs `Work is for: own business` in `AGENTS.md` or the run's `business.md`, and any sign of a client keeps it locked or ends it, with the reason. Nothing on record means locked.
 - Only the person switches it: every agent is refused the file in both modes, and an edit counts once they type a harness command or `/harness-status`.
 - In open mode a merge needs a checker after the last project file written, whoever wrote it.
-- An open run can't pass as a locked one. The lock wants a `Lock: open from <date>` line in `run/run.md` before the first write and refuses an edit that removes it, each open step's Writer cell ends with `(open)`, and `check-run.mjs` prints `ok, open run`. It fails an open row in a client's run, or one a checker wrote.
+- An open run can't pass as a locked one. The lock wants a `Lock: open from <date>` line in `run/run.md` before the first write and refuses an edit that removes it, or a shell write to that file, each open step's Writer cell ends with `(open)`, and `check-run.mjs` prints `ok, open run`. It fails an open row in a client's run, or one a checker wrote.
+- A merge in the same command as a write that undoes the check is refused, in locked mode too. So is a command that replaces the whole `.claude` folder or checkout, which carried the settings file with it.
 - `business.md` now says who it's for as `Work is for: ...`, so the lock can read it.
 
 ## 2.37.0

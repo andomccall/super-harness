@@ -75,7 +75,7 @@ From the step's registry row:
 - A swapped agent hasn't read the play. Give it the step file's path, the Input files and the Output path, and ask for
   the "Exit check:" block at the end. Log its Writer cell as `` `her-agent` as `design` ``. The first time a run uses it, add a dated
   § Decisions row, Decided: `` Swap: `her-agent` as `design` `` (topic `this build`, from `settings`).
-- In open mode, your own business only, any agent may write a step. Put `Lock: open from YYYY-MM-DD` near the top of `run/run.md` before the first write,
+- In open mode, your own business only, any agent may write a step. Put `Lock: open from YYYY-MM-DD` in `run.md` above § Step log before the first write,
   and end each such row's Writer cell with `(open)`. STOPs, gates, skills and checkers don't change.
 - The named checkers get the writer's Exit check block and check every Exit line. Ask each for a reason with any fail: work, logging, or handoff from the agent whose output didn't fit, written exactly as `play/step-template.md` § The run folder gives it (rule 38f). A fail goes back to the writer, then a
   re-check. A fix with no re-check is not a pass. Where `design` writes, a session that isn't the writer

@@ -7,7 +7,7 @@ description: "Run SH3 Team and scale for the current client run, whole or up to 
 
 The play's runner is the `uh` skill. This command only sets where SH3 starts and where it stops,
 then runs every step in between the way `uh` runs one step (rule 38: the registry row, its writer,
-its checkers, its skills, the Step log, `check-run.mjs` "ok").
+its checkers, its skills, the Step log, `check-run.mjs` "ok" or "ok, open run").
 
 ## Read the argument
 

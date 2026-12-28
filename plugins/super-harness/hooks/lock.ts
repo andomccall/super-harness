@@ -70,32 +70,31 @@ export function ownAgents(text: string | undefined): OwnAgents {
 }
 
 /**
- * Who a project file says the work is for, from its "Work is for:" lines: 'own', the name it gives, or undefined when it
- * doesn't say. Any name but "own business" is a client. check-run.mjs reads it the same way.
+ * Who a project file says the work is for, from its "Work is for" lines: 'own', what it says instead, or undefined when it
+ * doesn't say. Only the exact words "own business", on a line that names no client, count as own; anything else is a
+ * client. check-run.mjs reads it the same way.
  */
 export function workIsFor(text: string): string | undefined {
   let own: string | undefined
-  for (const m of text.matchAll(/\bwork is for\b[*_`]*\s*[:|]([^·|\n]*)/gi)) {
-    const who = m[1]!.replace(/[*_`]/g, '').trim()
-    if (who === '' || who.includes('{{')) continue
-    if (!/^(?:(?:my|our|your) )?own business\b/i.test(who)) return who
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/[*_`]/g, '')
+    // With a ":" or "|" after it anywhere in a line; with neither, only where it opens the line.
+    const m = line.match(/\bwork is for\s*[:|][\s:|]*([^·|]*)(.*)/i) ?? line.match(/^[\s|>#-]*work is for\s+([^·|]*)(.*)/i)
+    const who = m?.[1]!.trim() ?? ''
+    if (!m || who === '' || who.includes('{{')) continue
+    if (!/^(?:(?:my|our|your) )?own business[.!]?$/i.test(who)) return who
+    if (/\bclients?\b/i.test(m[2]!)) return `${who} ${m[2]}`.trim()
     own = 'own'
   }
   return own
 }
 
-/** The mark an open run carries in its run.md for good, on a line of its own: "Lock: open from 2027-01-04". */
-export const markedOpen = (text: string): boolean => /^\s*(?:[-*]\s+)?[*_]*lock:[*_]*\s*open\b/im.test(text)
+/** The mark an open run carries in its run.md for good, on a line of its own above § Step log: "Lock: open from 2027-01-04". */
+export const markedOpen = (text: string): boolean =>
+  /^\s*(?:[-*]\s+)?lock:\s*open\b/im.test(text.split(/^## Step log/m)[0]!.replace(/[*_`]/g, ''))
 
-/** Whether a full path sits in a folder, with any ".." worked out. */
-export function within(folder: string, path: string): boolean {
-  const parts: string[] = []
-  for (const x of path.split('/')) {
-    if (x === '..') parts.pop()
-    else if (x !== '' && x !== '.') parts.push(x)
-  }
-  return `/${parts.join('/')}/`.startsWith(`${folder.replace(/\/+$/, '')}/`)
-}
+/** Whether a full path is a folder or sits in it. */
+export const within = (folder: string, path: string): boolean => `${path}/`.startsWith(`${folder.replace(/\/+$/, '')}/`)
 
 /** The "agents" part: a role to the project's own agent for it. */
 function readSwaps(agents: unknown, notes: string[]): Record<string, string> {
@@ -241,7 +240,15 @@ export function leadMayWrite(path: string): boolean {
   )
 }
 
+/** The run's own log and packets: writing one after a check needs no new check. Any other project file does, in open mode. */
+export const isRecord = (path: string): boolean =>
+  /(^|\/)(node_modules|supabase\/\.temp)\//.test(path) || /^(?:(?:run|STATUS|crm|overrides)\.md|(?:stop-|handoff).*|.*\.log)$/.test(path.slice(path.lastIndexOf('/') + 1))
+
 const UNNAMED = 'a file the script names itself'
+const FORMATTED = 'files, through a formatter'
+const PATCHED = 'files, from a patch'
+const FOUND = 'the files it finds'
+const GIVEN = 'the files it is given'
 const INLINE_WRITE =
   /\bopen\([^)\n]*(?:,\s*|mode\s*=\s*)['"][wax]b?\+?['"]|\.write_(?:text|bytes)\(|\bshutil\.(?:copy\w*|move)\(|\b(?:write|append|copy)File(?:Sync)?\(/
 const RUNNER = /(?:^|[\s;&|(])(?:\S*\/)?(?:python3?|node|bun|deno|tsx|ts-node|ruby|uv)\b/
@@ -352,15 +359,15 @@ export function shellWrites(command: string): string[] {
       const named = args.filter((x, n) => x !== '' && !x.startsWith('-') && !/^-\w*e$/.test(args[n - 1] ?? ''))
       named.slice(scripted || named.length < 2 ? 0 : 1).forEach(put)
     }
-    if (name === 'find' && /-exec\s+(?:\S*\/)?(?:sed\s+(?:-\w*i|--in-place)|tee|cp|mv)\b/.test(raw)) out.push('the files it finds')
+    if (name === 'find' && /-exec\s+(?:\S*\/)?(?:sed\s+(?:-\w*i|--in-place)|tee|cp|mv)\b/.test(raw)) out.push(FOUND)
     if (name === 'curl' && args.some(x => /^-[a-zA-Z]*o$|^--output$/.test(x))) put(after(/^-[a-zA-Z]*o$|^--output$/) ?? '')
     if (name === 'wget' && args.some(x => /^-O$/.test(x))) put(after(/^-O$/) ?? '')
-    if (args.some(x => x === '--write' || x === '-w' || x === '--fix') && /\b(prettier|eslint|biome|ruff|stylelint)\b/.test(raw)) out.push('files, through a formatter')
-    if (name === 'xargs' && /\bsed\s+(?:-\w*i|--in-place)|\btee\b/.test(raw)) out.push('the files it is given')
-    if (name === 'patch' && !args.includes('--dry-run')) out.push('files, from a patch')
+    if (args.some(x => x === '--write' || x === '-w' || x === '--fix') && /\b(prettier|eslint|biome|ruff|stylelint)\b/.test(raw)) out.push(FORMATTED)
+    if (name === 'xargs' && /\bsed\s+(?:-\w*i|--in-place)|\btee\b/.test(raw)) out.push(GIVEN)
+    if (name === 'patch' && !args.includes('--dry-run')) out.push(PATCHED)
     if (name === 'git') {
       const g = gitArgs(words)
-      if (g[0] === 'apply' && !g.some(x => /^--(check|stat|numstat|summary)$/.test(x))) out.push('files, from a patch')
+      if (g[0] === 'apply' && !g.some(x => /^--(check|stat|numstat|summary)$/.test(x))) out.push(PATCHED)
       if (g[0] === 'restore' && !g.includes('--staged')) g.slice(1).filter((x, n) => !x.startsWith('-') && !/^(-s|--source)$/.test(g[n] ?? '')).forEach(put)
       if (g[0] === 'checkout' && g.includes('--') && g.indexOf('--') > 1) g.slice(g.indexOf('--') + 1).forEach(put)
     }
@@ -380,6 +387,27 @@ export function shellWrites(command: string): string[] {
   }
   return out
 }
+
+/** A write whose files the command's text doesn't name. */
+export const isLoose = (path: string): boolean => [UNNAMED, FORMATTED, PATCHED, FOUND, GIVEN].some(x => path.endsWith(x))
+/** A path with a variable or a command left in it: it could be anywhere. */
+export const isUnknown = (path: string): boolean => /\$[\w({]|`/.test(path)
+export const usesSsh = (command: string): boolean => steps(command).some(({ words }) => /(?:^|\/)ssh$/.test(words[0]!))
+
+/** Every folder or outside path a command names: where a loose write could land. The system's own programs don't count. */
+export function placesIn(command: string): string[] {
+  const out = steps(command).flatMap(({ words, base }) => [base, ...words.filter((_, i) => words[i - 1] === '-C').map(x => (base && !/^[/~$]/.test(x) ? `${base}/${x}` : x))])
+  for (const m of command.matchAll(/(?:^|[\s"'=(:])((?:~|\$\{?\w+\}?|\.\.)?\/[^\s"'`;|&)<>,]*|\.\.(?=[\s"';|&)]|$))/g)) out.push(m[1]!)
+  return [...new Set(out)].filter(x => x !== '' && !/^\/(?:usr|bin|sbin|opt|dev|Applications)(?:\/|$)/.test(x))
+}
+
+/** Whether a command removes, moves or brings in files without writing one by name: rm, git rm, revert, cherry-pick, am. */
+export const changesFiles = (command: string): boolean =>
+  steps(command).some(({ words }) => {
+    const args = words.slice(1).filter(x => !x.startsWith('-'))
+    if (/(?:^|\/)rm$/.test(words[0]!)) return args.some(x => !leadMayWrite(x))
+    return words[0] === 'git' && ['rm', 'mv', 'revert', 'cherry-pick', 'am'].includes(gitArgs(words)[0] ?? '')
+  })
 
 /** What an ssh call runs on the other machine: the words after its host. */
 function sshCommand(args: readonly string[]): string {
@@ -423,8 +451,23 @@ function nested(raw: string): string[] {
   return [...live.matchAll(/\$\(([\s\S]*)\)|(?<!\\)`([^`]*)`/g)].map(m => m[1] ?? m[2] ?? '')
 }
 
+const CLAUDE_FOLDER = /(?:^|\/)\.claude\/?$/
+/** A command that replaces the folder the settings file is in, or the whole checkout with it. */
+const coversSettings = (command: string): boolean =>
+  shellWrites(command).some(p => CLAUDE_FOLDER.test(p)) ||
+  steps(command).some(({ words }) => {
+    const name = words[0]!.slice(words[0]!.lastIndexOf('/') + 1)
+    const files = words.slice(1).filter(x => !x.startsWith('-'))
+    if (['cp', 'rsync', 'ditto', 'ln'].includes(name)) return files.slice(0, -1).some(x => CLAUDE_FOLDER.test(x)) && !leadMayWrite(`${files.at(-1)}/x`)
+    if (name !== 'git') return false
+    const g = gitArgs(words)
+
+    return (g[0] === 'checkout' || (g[0] === 'restore' && !g.includes('--staged'))) && g.slice(1).some(x => /^(?:\.\/?|:\/|\*)$/.test(x))
+  })
+
 /** A command that names the settings file and does more than read, stage or commit it. */
 export function shellTouchesSettings(command: string): boolean {
+  if (coversSettings(command)) return true
   if (!command.includes('$') && !names(command.replace(/["'\\]/g, ''))) return false
   if (shellWrites(command).some(isSettings)) return true
   const all = steps(command)
