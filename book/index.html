@@ -20,6 +20,8 @@ a{color:inherit}
 .tabs a:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .btns .copy{margin:0}
+.note{margin:0;max-width:80ch;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace}
+.textonly{margin-bottom:18px}
 .msg{margin:8px 0 14px;font:13px ui-monospace,Menlo,Consolas,monospace;min-height:1.35em}
 svg{display:block;max-width:100%;height:auto;margin-block:12px;font:11px ui-monospace,Menlo,Consolas,monospace}
 svg text{fill:var(--fg)}
@@ -63,11 +65,11 @@ UH1 Win and build: SH1 Build and SH2 Sales and marketing.
 UH2 Scale: SH3 Team and scale and SH4 Assurance. SH4 closes the loop back to UH0 for the next build.
 Under all of it, the comms loop: every call, meeting, email and share captured, parsed and filed in the CRM, with anything that changes the work paused for a person's yes.
 
-Below is the ultra harness: the whole play in one run. Its buttons copy all of it, every super harness and the rules. Setup Code (blue) is for anyone not on Claude Code yet, and its <a href="#team">Team setup</a> part brings in the owner first, then each person, on the same commands. Agents (red) is every step in one table, as an agent reads it. Remote Access (orange) sets up an always-on Mac mini you reach from your phone or laptop. Hygiene (purple) copies a prompt that audits the machine you paste it on: space, auto runs, files, memory, agents, skills, the CRM, token use and focus.
-Paste a copy into your agent in your project folder.
-APPLY: sets up the harness on your build and runs it.
+Below is the ultra harness: the whole play in one run. Its Apply all button runs all of it. Setup Code (blue) is for anyone not on Claude Code yet, and its <a href="#team">Team setup</a> part brings in the owner first, then each person, on the same commands. Agents (red) is every step in one table, as an agent reads it. Remote Access (orange) sets up an always-on Mac mini you reach from your phone or laptop. Hygiene (purple) copies a prompt that audits the machine you paste it on: space, auto runs, files, memory, agents, skills, the CRM, token use and focus.
+Paste a copy into Claude Code in your project folder.
+APPLY: checks for the Super Harness plugin, installs it if it's missing, then runs the play through it.
 AUDIT: changes nothing. Lists the gaps and fail points you'll hit soon on client work.
-RE-RUN: already applied it once? Updates your harness.md to this version and runs only what's new against your builds.
+RE-RUN: already applied it once? Updates the plugin and runs only what's new against your builds.
 </pre>
 <div class="btns"><button class="copy" id="install-plugin" type="button" style="border:3px solid #15803d;box-shadow:0 0 0 3px #dcfce7">Install with Claude</button><a class="copy" href="#setup" style="border:3px solid #2563eb;box-shadow:0 0 0 3px #dbeafe;text-decoration:none;display:inline-block">Setup Code</a><a class="copy" href="#training" style="border:3px solid #000;box-shadow:0 0 0 3px #e5e5e5;text-decoration:none;display:inline-block">Training</a><a class="copy" href="#agents" style="border:3px solid #b91c1c;box-shadow:0 0 0 3px #fee2e2;text-decoration:none;display:inline-block">Agents</a><a class="copy" href="#remote" style="border:3px solid #c2410c;box-shadow:0 0 0 3px #ffedd5;text-decoration:none;display:inline-block">Remote Access</a><button class="copy" id="hygiene-run" type="button" style="border:3px solid #6b21a8;box-shadow:0 0 0 3px #f3e8ff">Hygiene</button></div>
 <p id="msg-install" role="status">One click copies a prompt. Paste it into Claude Code and it installs the plugin for you.</p>
@@ -125,6 +127,8 @@ The build ring: Prelim, Design, Dev, Post.</pre>
 <button class="copy" id="rerun-sh1" type="button">Re-run</button>
 </div>
 <p class="msg" id="msg-sh1" role="status"></p>
+<p class="note">Can't install the plugin? You can copy the whole play as text. It's looser. There's no lock, so your agent can skip the named writer and do a step itself. There are no agent files, so nothing makes a second agent check the work. There's no checker script, so nothing catches a step that was skipped.</p>
+<div class="btns textonly"><button class="copy" id="text-sh1" type="button">Copy text only</button></div>
 <pre class="w">CONTENTS
 <a href="#ch0">The idea</a>
 <a href="#ch1">mh1 Prelim</a>
@@ -544,6 +548,8 @@ Sell, then market, then train: the client's own sales words first, the campaign 
 <button class="copy" id="rerun-sh2" type="button">Re-run</button>
 </div>
 <p class="msg" id="msg-sh2" role="status"></p>
+<p class="note">Can't install the plugin? You can copy the whole play as text. It's looser. There's no lock, so your agent can skip the named writer and do a step itself. There are no agent files, so nothing makes a second agent check the work. There's no checker script, so nothing catches a step that was skipped.</p>
+<div class="btns textonly"><button class="copy" id="text-sh2" type="button">Copy text only</button></div>
 <pre class="w">CONTENTS
 <a href="#s2m1">SH2 mh1 Sell</a>
 <a href="#s2m2">SH2 mh2 Market</a>
@@ -822,6 +828,8 @@ Biz dev, finance, compliance, taxes, and GCCO.</pre>
 <button class="copy" id="rerun-sh3" type="button">Re-run</button>
 </div>
 <p class="msg" id="msg-sh3" role="status"></p>
+<p class="note">Can't install the plugin? You can copy the whole play as text. It's looser. There's no lock, so your agent can skip the named writer and do a step itself. There are no agent files, so nothing makes a second agent check the work. There's no checker script, so nothing catches a step that was skipped.</p>
+<div class="btns textonly"><button class="copy" id="text-sh3" type="button">Copy text only</button></div>
 <pre class="w">CONTENTS
 <a href="#s3m1">SH3 mh1 Baseline</a>
 <a href="#s3m2">SH3 mh2 GCCO</a>
@@ -1090,6 +1098,8 @@ Three loops, each made of micro loops, in one complete run.</pre>
 <button class="copy" id="rerun-uh" type="button">Re-run</button>
 </div>
 <p class="msg" id="msg-uh" role="status"></p>
+<p class="note">Can't install the plugin? You can copy the whole play as text. It's looser. There's no lock, so your agent can skip the named writer and do a step itself. There are no agent files, so nothing makes a second agent check the work. There's no checker script, so nothing catches a step that was skipped.</p>
+<div class="btns textonly"><button class="copy" id="text-uh" type="button">Copy text only</button></div>
 <pre class="w">CONTENTS
 <a href="#chU">The ultra harness</a>
 <a href="#uh0">UH0 Front door</a>
@@ -1429,9 +1439,9 @@ FB10 Screenshots are deleted 90 days after Done.
 The app's key to the CRM, and the CRM's write access to the app's chat, are gates. SH1 mh3.4a7 sends one test request from the live app before a build counts as live.
 
 <span id="chH"></span>HARNESS.MD
-One file at the project root holds the whole play, so any session or any teammate's agent can pick up cold. Three parts:
+For a text only copy: one file at the project root holds the whole play, so any session or any teammate's agent can pick up cold. The plugin keeps its own copy of the play and logs each run in run.md. Three parts:
 
-1 The play: the super harness, all four mini harnesses with their steps and STOPs, the agent rules, the Build Hub layout. Copied in by Apply. Patched in place by the new model pass, never edited ad hoc.
+1 The play: the super harness, all four mini harnesses with their steps and STOPs, the agent rules, the Build Hub layout. Copied in by Copy text only. Patched in place by the new model pass, never edited ad hoc.
 2 Status: one line per build: build, step, waits on, open questions, last updated.
 3 Model log: one line per new model pass: model, date, what changed.
 
@@ -2453,6 +2463,9 @@ A command never runs past a STOP without the person's yes, and never past a gate
 <script>
 const APPLY=`APPLY THE SUPER HARNESS
 
+TEXT ONLY. If you can run the Super Harness plugin, stop and tell me to use Apply instead: this copy has no lock, no agent files and no checker script.
+If a harness.md is already here from an earlier copy, keep its status and model log, replace its play part with the play below, and run only what's new.
+
 Read the play below in full, then apply it to the project in this folder.
 0. The UH0 Front door first: the profile (UH0.0), the CRM record
    (UH0.1), the objective (UH0.2), the run mode (UH0.3). Then the
@@ -2511,32 +2524,33 @@ settings, no accounts, no installs. Read only.
 Output a report only. I decide what to apply.
 
 `;
-const RERUN=`RE-RUN THE SUPER HARNESS
+const RERUN=`UPDATE THE PLUGIN, THEN RUN WHAT'S NEW
 
-I applied an earlier version of this play to the project in this folder.
-Update it to the version below and run only what's new.
-
-1. Read harness.md at the project root. Keep Part 2 (status) and Part 3
-   (model log) exactly as they are.
-2. Compare its Part 1 (the play) with the play below. List what's new or
-   changed: new steps, new rules, new outputs, new columns. Use the
-   play version date at the top of each to name the jump.
-3. Replace Part 1 with the play below. Add a model log line: today's
-   date, the version, and the list from step 2. Add any new status
-   column the play names (like open questions) to every status line.
-4. For every build, check the new and changed items against the
-   evidence (the repo, the docs, the live app): intake.md, the verb
-   sweep, the replacement inventory, people and access, the one page
-   plan and its system diagram, the look. Mark each one done, owed or
-   not needed, and move the build's step if it now owes an earlier one.
-5. Run the owed items in ring order, the same way Apply does. Don't
-   redo finished work. Every gap becomes an open question with a
-   default, sorted by rule 14 and asked in one batch, the rule 48 way.
-6. Report each build as its step, then a table: build, what's new for
-   it, done or owed, what it waits on.
+Work in this project folder.
+1. Look for the plugin. If super-harness:uh is in your list of skills, update it with these two, one at a time:
+   claude plugin marketplace update super-harness
+   claude plugin update super-harness@super-harness
+   If that brought in a new version, tell me to open a new session in this folder and paste this same prompt there, then stop. If it was already the newest, go to step 4.
+2. It isn't there: install it. Run claude --version first. If that command is missing, or you aren't Claude Code, stop and tell me to open the Setup Code tab of the Super Harness Book.
+   Run these one at a time. If one fails, show me the error, try once more, then stop.
+   claude plugin marketplace add andomccall/super-harness
+   claude plugin install super-harness@super-harness
+   claude plugin list
+3. Once super-harness is on that list, stop and tell me three things:
+   To get updates, type /plugin, open Marketplaces, pick super-harness and turn on auto-update.
+   The plugin's agents only load in a new session, so open one in this folder.
+   Paste this same prompt there.
+4. The plugin is here: run it. Call each skill with the Skill tool.
+   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
+   Then call super-harness:uh. Have it scan this project and run only what's due. Don't redo finished steps.
+5. The plugin's step files are the play. Don't run it from memory, from the Book's page or from a harness.md. If the plugin won't load, stop and say so.
 
 `;
 const APPLY_SH2=`APPLY SH2, SALES AND MARKETING
+
+TEXT ONLY. If you can run the Super Harness plugin, stop and tell me to use Apply instead: this copy has no lock, no agent files and no checker script.
+If a harness.md is already here from an earlier copy, keep its status and model log, replace its play part with the play below, and run only what's new.
 
 Read SH2 and the rules below in full, then run SH2 on the project in this folder.
 0. Check for the UH0 Front door (profile.md, the CRM record, objective.md,
@@ -2560,6 +2574,9 @@ Read SH2 and the rules below in full, then run SH2 on the project in this folder
 `;
 const APPLY_SH3=`APPLY SH3, TEAM AND SCALE
 
+TEXT ONLY. If you can run the Super Harness plugin, stop and tell me to use Apply instead: this copy has no lock, no agent files and no checker script.
+If a harness.md is already here from an earlier copy, keep its status and model log, replace its play part with the play below, and run only what's new.
+
 Read SH3 and the rules below in full, then run SH3 on the company this folder is for.
 0. Check for the UH0 Front door and its discovery (intake.md with the
    stack map and the people). Missing: run it first. Then ask for my yes,
@@ -2578,6 +2595,9 @@ Read SH3 and the rules below in full, then run SH3 on the company this folder is
 
 `;
 const APPLY_UH=`APPLY THE ULTRA HARNESS
+
+TEXT ONLY. If you can run the Super Harness plugin, stop and tell me to use Apply instead: this copy has no lock, no agent files and no checker script.
+If a harness.md is already here from an earlier copy, keep its status and model log, replace its play part with the play below, and run only what's new.
 
 Read every super harness and the rules below in full, then run the complete
 run on the project in this folder, in the order THE COMPLETE RUN gives:
@@ -2608,44 +2628,109 @@ accounts, no installs, nothing sent. Read only.
 Output a report only. I decide what to apply.
 
 `;
-const RERUN_ANY=`RE-RUN
+const PLUG_SH1=`START SH1 BUILD WITH THE PLUGIN
 
-I applied an earlier version of this play to the project in this folder.
-Update it to the version below and run only what's new.
-1. Read harness.md. Keep the status and the model log exactly as they are.
-2. Compare the play part with the play below, label by label. List what's
-   new or changed.
-3. Replace the play part with the play below. Add a model log line: today's
-   date, the version, and the list from step 2.
-4. Check every new or changed labeled step against the evidence. Mark each
-   done, owed or not needed, and move a run's step if it now owes an
-   earlier one.
-5. Run the owed items in order. Don't redo finished work. Gaps become open
-   questions with a default, sorted by rule 14 and asked in one batch, the
-   rule 48 way.
-6. Report each run as its step, then a table: run, what's new for it, done
-   or owed, what it waits on.
+Work in this project folder.
+1. Look for the plugin. If super-harness:uh is in your list of skills, go to step 4.
+2. It isn't there: install it. Run claude --version first. If that command is missing, or you aren't Claude Code, stop and tell me to open the Setup Code tab of the Super Harness Book.
+   Run these one at a time. If one fails, show me the error, try once more, then stop.
+   claude plugin marketplace add andomccall/super-harness
+   claude plugin install super-harness@super-harness
+   claude plugin list
+3. Once super-harness is on that list, stop and tell me three things:
+   To get updates, type /plugin, open Marketplaces, pick super-harness and turn on auto-update.
+   The plugin's agents only load in a new session, so open one in this folder.
+   Paste this same prompt there.
+4. The plugin is here: run it. Call each skill with the Skill tool.
+   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
+   If there's no run.md yet, call super-harness:uh and tell it I want SH1 Build. It runs the front door first.
+   If there's a run.md, call super-harness:sh1.
+5. The plugin's step files are the play. Don't run it from memory, from the Book's page or from a harness.md. If the plugin won't load, stop and say so.
+
+`;
+const PLUG_SH2=`START SH2 SALES AND MARKETING WITH THE PLUGIN
+
+Work in this project folder.
+1. Look for the plugin. If super-harness:uh is in your list of skills, go to step 4.
+2. It isn't there: install it. Run claude --version first. If that command is missing, or you aren't Claude Code, stop and tell me to open the Setup Code tab of the Super Harness Book.
+   Run these one at a time. If one fails, show me the error, try once more, then stop.
+   claude plugin marketplace add andomccall/super-harness
+   claude plugin install super-harness@super-harness
+   claude plugin list
+3. Once super-harness is on that list, stop and tell me three things:
+   To get updates, type /plugin, open Marketplaces, pick super-harness and turn on auto-update.
+   The plugin's agents only load in a new session, so open one in this folder.
+   Paste this same prompt there.
+4. The plugin is here: run it. Call each skill with the Skill tool.
+   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
+   If there's no run.md yet, call super-harness:uh and tell it I want SH2 Sales and marketing. It runs the front door first.
+   If there's a run.md, call super-harness:sh2.
+5. The plugin's step files are the play. Don't run it from memory, from the Book's page or from a harness.md. If the plugin won't load, stop and say so.
+
+`;
+const PLUG_SH3=`START SH3 TEAM AND SCALE WITH THE PLUGIN
+
+Work in this project folder.
+1. Look for the plugin. If super-harness:uh is in your list of skills, go to step 4.
+2. It isn't there: install it. Run claude --version first. If that command is missing, or you aren't Claude Code, stop and tell me to open the Setup Code tab of the Super Harness Book.
+   Run these one at a time. If one fails, show me the error, try once more, then stop.
+   claude plugin marketplace add andomccall/super-harness
+   claude plugin install super-harness@super-harness
+   claude plugin list
+3. Once super-harness is on that list, stop and tell me three things:
+   To get updates, type /plugin, open Marketplaces, pick super-harness and turn on auto-update.
+   The plugin's agents only load in a new session, so open one in this folder.
+   Paste this same prompt there.
+4. The plugin is here: run it. Call each skill with the Skill tool.
+   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
+   If there's no run.md yet, call super-harness:uh and tell it I want SH3 Team and scale. It runs the front door first.
+   If there's a run.md, call super-harness:sh3.
+5. The plugin's step files are the play. Don't run it from memory, from the Book's page or from a harness.md. If the plugin won't load, stop and say so.
+
+`;
+const PLUG_UH=`START THE COMPLETE RUN WITH THE PLUGIN
+
+Work in this project folder.
+1. Look for the plugin. If super-harness:uh is in your list of skills, go to step 4.
+2. It isn't there: install it. Run claude --version first. If that command is missing, or you aren't Claude Code, stop and tell me to open the Setup Code tab of the Super Harness Book.
+   Run these one at a time. If one fails, show me the error, try once more, then stop.
+   claude plugin marketplace add andomccall/super-harness
+   claude plugin install super-harness@super-harness
+   claude plugin list
+3. Once super-harness is on that list, stop and tell me three things:
+   To get updates, type /plugin, open Marketplaces, pick super-harness and turn on auto-update.
+   The plugin's agents only load in a new session, so open one in this folder.
+   Paste this same prompt there.
+4. The plugin is here: run it. Call each skill with the Skill tool.
+   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
+   Then call super-harness:uh for the complete run.
+5. The plugin's step files are the play. Don't run it from memory, from the Book's page or from a harness.md. If the plugin won't load, stop and say so.
 
 `;
 
 const T0={
- en:{n:["Apply","Audit","Re-run"],ok:" copied. Paste it into your agent.",fail:"Copy failed. Select the text below and copy it.",setup:"Setup prompt copied. Paste it into Claude Code.",sel:"Selected. Press Cmd+C to copy.",selw:"Selected. Press Ctrl+C to copy."},
- hu:{n:["Alkalmazás","Audit","Újrafuttatás"],ok:" kimásolva. Illeszd be az ügynöködbe.",fail:"A másolás nem sikerült. Jelöld ki és másold ki az alábbi szöveget.",setup:"A beállító prompt kimásolva. Illeszd be a Claude Code-ba.",sel:"Kijelölve. Nyomd meg a Cmd+C-t a másoláshoz.",selw:"Kijelölve. Nyomd meg a Ctrl+C-t a másoláshoz."},
- es:{n:["Aplicar","Auditar","Volver a ejecutar"],ok:" copiado. Pégalo en tu agente.",fail:"No se pudo copiar. Selecciona el texto de abajo y cópialo.",setup:"Prompt de configuración copiado. Pégalo en Claude Code.",sel:"Seleccionado. Presiona Cmd+C para copiar.",selw:"Seleccionado. Presiona Ctrl+C para copiar."},
- ko:{n:["적용","감사","다시 실행"],ok:" 프롬프트가 복사됐어요. 에이전트에 붙여넣으세요.",fail:"복사하지 못했어요. 아래 텍스트를 선택해서 복사하세요.",setup:"설정 프롬프트가 복사됐어요. Claude Code에 붙여넣으세요.",sel:"선택됐어요. Cmd+C를 눌러 복사하세요.",selw:"선택됐어요. Ctrl+C를 눌러 복사하세요."},
- vi:{n:["Lệnh Áp dụng","Lệnh Kiểm tra","Lệnh Chạy lại"],ok:" đã được sao chép. Hãy dán vào agent của bạn.",fail:"Không sao chép được. Hãy chọn đoạn văn bên dưới và sao chép.",setup:"Đã sao chép prompt thiết lập. Hãy dán vào Claude Code.",sel:"Đã chọn. Nhấn Cmd+C để sao chép.",selw:"Đã chọn. Nhấn Ctrl+C để sao chép."},
- pt:{n:["Aplicar","Auditar","Executar de novo"],ok:" copiado. Cole no seu agente.",fail:"Não deu para copiar. Selecione o texto abaixo e copie.",setup:"Prompt de configuração copiado. Cole no Claude Code.",sel:"Selecionado. Aperte Cmd+C para copiar.",selw:"Selecionado. Aperte Ctrl+C para copiar."},
- zh:{n:["应用","审计","重新运行"],ok:"提示词已复制。粘贴到你的智能体里。",fail:"复制失败。请选中下面的文字并复制。",setup:"设置提示词已复制。粘贴到 Claude Code 里。",sel:"已选中。按 Cmd+C 复制。",selw:"已选中。按 Ctrl+C 复制。"},
- ja:{n:["適用","監査","再実行"],ok:"のプロンプトをコピーしました。エージェントに貼り付けてください。",fail:"コピーできませんでした。下のテキストを選択してコピーしてください。",setup:"セットアップ用プロンプトをコピーしました。Claude Code に貼り付けてください。",sel:"選択しました。Cmd+C でコピーしてください。",selw:"選択しました。Ctrl+C でコピーしてください。"},
- de:{n:["Anwenden","Prüfen","Erneut ausführen"],ok:": Prompt kopiert. Füge ihn in deinen Agenten ein.",fail:"Kopieren fehlgeschlagen. Markiere den Text unten und kopiere ihn.",setup:"Setup-Prompt kopiert. Füge ihn in Claude Code ein.",sel:"Markiert. Drücke Cmd+C zum Kopieren.",selw:"Markiert. Drücke Strg+C zum Kopieren."},
- hi:{n:["लागू करें","ऑडिट","फिर से चलाएं"],ok:": प्रॉम्प्ट कॉपी हो गया। इसे अपने एजेंट में पेस्ट करें।",fail:"कॉपी नहीं हो पाया। नीचे का टेक्स्ट चुनकर कॉपी करें।",setup:"सेटअप प्रॉम्प्ट कॉपी हो गया। इसे Claude Code में पेस्ट करें।",sel:"चुना गया। कॉपी करने के लिए Cmd+C दबाएं।",selw:"चुना गया। कॉपी करने के लिए Ctrl+C दबाएं।"},
- ru:{n:["Применить","Аудит","Перезапуск"],ok:": промпт скопирован. Вставь его в своего агента.",fail:"Не удалось скопировать. Выдели текст ниже и скопируй.",setup:"Промпт настройки скопирован. Вставь его в Claude Code.",sel:"Выделено. Нажми Cmd+C, чтобы скопировать.",selw:"Выделено. Нажми Ctrl+C, чтобы скопировать."},
- af:{n:["Pas toe","Oudit","Hardloop weer"],ok:": prompt gekopieer. Plak dit in jou agent.",fail:"Kopieer het nie gewerk nie. Kies die teks hieronder en kopieer dit.",setup:"Opstelprompt gekopieer. Plak dit in Claude Code.",sel:"Gekies. Druk Cmd+C om te kopieer.",selw:"Gekies. Druk Ctrl+C om te kopieer."}};
+ en:{n:["Apply","Audit","Re-run","Text only"],ok:" copied. Paste it into your agent.",fail:"Copy failed. Select the text below and copy it.",setup:"Setup prompt copied. Paste it into Claude Code.",sel:"Selected. Press Cmd+C to copy.",selw:"Selected. Press Ctrl+C to copy."},
+ hu:{n:["Alkalmazás","Audit","Újrafuttatás","Csak szöveg"],ok:" kimásolva. Illeszd be az ügynöködbe.",fail:"A másolás nem sikerült. Jelöld ki és másold ki az alábbi szöveget.",setup:"A beállító prompt kimásolva. Illeszd be a Claude Code-ba.",sel:"Kijelölve. Nyomd meg a Cmd+C-t a másoláshoz.",selw:"Kijelölve. Nyomd meg a Ctrl+C-t a másoláshoz."},
+ es:{n:["Aplicar","Auditar","Volver a ejecutar","Solo texto"],ok:" copiado. Pégalo en tu agente.",fail:"No se pudo copiar. Selecciona el texto de abajo y cópialo.",setup:"Prompt de configuración copiado. Pégalo en Claude Code.",sel:"Seleccionado. Presiona Cmd+C para copiar.",selw:"Seleccionado. Presiona Ctrl+C para copiar."},
+ ko:{n:["적용","감사","다시 실행","텍스트만"],ok:" 프롬프트가 복사됐어요. 에이전트에 붙여넣으세요.",fail:"복사하지 못했어요. 아래 텍스트를 선택해서 복사하세요.",setup:"설정 프롬프트가 복사됐어요. Claude Code에 붙여넣으세요.",sel:"선택됐어요. Cmd+C를 눌러 복사하세요.",selw:"선택됐어요. Ctrl+C를 눌러 복사하세요."},
+ vi:{n:["Lệnh Áp dụng","Lệnh Kiểm tra","Lệnh Chạy lại","Bản chỉ có văn bản"],ok:" đã được sao chép. Hãy dán vào agent của bạn.",fail:"Không sao chép được. Hãy chọn đoạn văn bên dưới và sao chép.",setup:"Đã sao chép prompt thiết lập. Hãy dán vào Claude Code.",sel:"Đã chọn. Nhấn Cmd+C để sao chép.",selw:"Đã chọn. Nhấn Ctrl+C để sao chép."},
+ pt:{n:["Aplicar","Auditar","Executar de novo","Só texto"],ok:" copiado. Cole no seu agente.",fail:"Não deu para copiar. Selecione o texto abaixo e copie.",setup:"Prompt de configuração copiado. Cole no Claude Code.",sel:"Selecionado. Aperte Cmd+C para copiar.",selw:"Selecionado. Aperte Ctrl+C para copiar."},
+ zh:{n:["应用","审计","重新运行","纯文本"],ok:"提示词已复制。粘贴到你的智能体里。",fail:"复制失败。请选中下面的文字并复制。",setup:"设置提示词已复制。粘贴到 Claude Code 里。",sel:"已选中。按 Cmd+C 复制。",selw:"已选中。按 Ctrl+C 复制。"},
+ ja:{n:["適用","監査","再実行","テキストのみ"],ok:"のプロンプトをコピーしました。エージェントに貼り付けてください。",fail:"コピーできませんでした。下のテキストを選択してコピーしてください。",setup:"セットアップ用プロンプトをコピーしました。Claude Code に貼り付けてください。",sel:"選択しました。Cmd+C でコピーしてください。",selw:"選択しました。Ctrl+C でコピーしてください。"},
+ de:{n:["Anwenden","Prüfen","Erneut ausführen","Nur Text"],ok:": Prompt kopiert. Füge ihn in deinen Agenten ein.",fail:"Kopieren fehlgeschlagen. Markiere den Text unten und kopiere ihn.",setup:"Setup-Prompt kopiert. Füge ihn in Claude Code ein.",sel:"Markiert. Drücke Cmd+C zum Kopieren.",selw:"Markiert. Drücke Strg+C zum Kopieren."},
+ hi:{n:["लागू करें","ऑडिट","फिर से चलाएं","सिर्फ़ टेक्स्ट"],ok:": प्रॉम्प्ट कॉपी हो गया। इसे अपने एजेंट में पेस्ट करें।",fail:"कॉपी नहीं हो पाया। नीचे का टेक्स्ट चुनकर कॉपी करें।",setup:"सेटअप प्रॉम्प्ट कॉपी हो गया। इसे Claude Code में पेस्ट करें।",sel:"चुना गया। कॉपी करने के लिए Cmd+C दबाएं।",selw:"चुना गया। कॉपी करने के लिए Ctrl+C दबाएं।"},
+ ru:{n:["Применить","Аудит","Перезапуск","Только текст"],ok:": промпт скопирован. Вставь его в своего агента.",fail:"Не удалось скопировать. Выдели текст ниже и скопируй.",setup:"Промпт настройки скопирован. Вставь его в Claude Code.",sel:"Выделено. Нажми Cmd+C, чтобы скопировать.",selw:"Выделено. Нажми Ctrl+C, чтобы скопировать."},
+ af:{n:["Pas toe","Oudit","Hardloop weer","Net teks"],ok:": prompt gekopieer. Plak dit in jou agent.",fail:"Kopieer het nie gewerk nie. Kies die teks hieronder en kopieer dit.",setup:"Opstelprompt gekopieer. Plak dit in Claude Code.",sel:"Gekies. Druk Cmd+C om te kopieer.",selw:"Gekies. Druk Ctrl+C om te kopieer."}};
 // English is in this page. Every other language is its own file, lang/<code>.html, made from the English
 // block (same tags, ids prefixed "<code>-") and loaded the first time it's picked. Its prompts and status
 // messages sit in a JSON script at the end of that file.
-const EN={APPLY,AUDIT,RERUN,APPLY_SH2,APPLY_SH3,APPLY_UH,AUDIT_ANY,RERUN_ANY};
-const ENV={sh1:{p:["APPLY","AUDIT","RERUN"],v:["sh1"]},sh2:{p:["APPLY_SH2","AUDIT_ANY","RERUN_ANY"],v:["sh2"]},sh3:{p:["APPLY_SH3","AUDIT_ANY","RERUN_ANY"],v:["sh3"]},uh:{p:["APPLY_UH","AUDIT_ANY","RERUN_ANY"],v:["uh","sh1","sh2","sh3"]}};
+const EN={APPLY,AUDIT,RERUN,APPLY_SH2,APPLY_SH3,APPLY_UH,AUDIT_ANY,PLUG_SH1,PLUG_SH2,PLUG_SH3,PLUG_UH};
+// p is each button's prompt, in the order apply, audit, re-run, text. Audit and text carry the play itself after it.
+const ENV={sh1:{p:["PLUG_SH1","AUDIT","RERUN","APPLY"],v:["sh1"]},sh2:{p:["PLUG_SH2","AUDIT_ANY","RERUN","APPLY_SH2"],v:["sh2"]},sh3:{p:["PLUG_SH3","AUDIT_ANY","RERUN","APPLY_SH3"],v:["sh3"]},uh:{p:["PLUG_UH","AUDIT_ANY","RERUN","APPLY_UH"],v:["uh","sh1","sh2","sh3"]}};
 const $=function(id){return document.getElementById(id)};
 function vtxt(l,v){return [...document.querySelectorAll('[data-lang="'+l+'"] [data-v="'+v+'"] pre')].map(function(p){return p.innerText}).join("\n")}
 function copyBtn(id,msg,get,ok,fail){
@@ -2660,8 +2745,8 @@ function copyBtn(id,msg,get,ok,fail){
 }
 function wirePage(l,S){
   var px=l==="en"?"":l+"-",t=T0[l];
-  Object.keys(ENV).forEach(function(k){["apply","audit","rerun"].forEach(function(id,i){
-    copyBtn(px+id+"-"+k,$(px+"msg-"+k),function(){return S[ENV[k].p[i]]+ENV[k].v.map(function(v){return vtxt(l,v)}).join("\n")+"\n"+vtxt(l,"rules")},t.n[i]+t.ok,t.fail);
+  Object.keys(ENV).forEach(function(k){["apply","audit","rerun","text"].forEach(function(id,i){
+    copyBtn(px+id+"-"+k,$(px+"msg-"+k),function(){return S[ENV[k].p[i]]+(i%2?ENV[k].v.map(function(v){return vtxt(l,v)}).join("\n")+"\n"+vtxt(l,"rules"):"")},t.n[i]+t.ok,t.fail);
   })});
   var m=$(px+"setupmsg"),p=$(px+"setupprompt"),pw=$(px+"setupwinprompt");
   function wire(b,pre,other,selmsg){

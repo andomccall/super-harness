@@ -42,13 +42,18 @@ try {
   const spy = () => ev(`window.__c=[];navigator.clipboard.writeText=async t=>{__c.push(t)};1`);
   const view = `document.querySelector('[data-lang]:not([hidden]) [data-v]:not([hidden])').dataset.v`;
   const copies = l => ev(`(async()=>{const o={};for(const x of document.querySelectorAll('[data-lang="${l}"] button.copy')){__c.length=0;x.click();await new Promise(r=>setTimeout(r,30));o[x.id.replace(/^${l}-/,'')]=(__c[0]||'').length}return o})()`);
+  const pluginFirst = l => ev(`(async()=>{const has=async id=>{__c.length=0;document.getElementById('${l === 'en' ? '' : l + '-'}'+id).click();await new Promise(r=>setTimeout(r,30));return __c[0]||''};
+    for(const k of ['sh1','sh2','sh3','uh']){for(const b of ['apply','rerun']){const t=await has(b+'-'+k);if(!t.includes('claude plugin install super-harness@super-harness')||t.length>4000)return false}
+      const t=await has('text-'+k);if(t.includes('claude plugin install super-harness@super-harness')&&k!=='uh'||t.length<10000)return false}return true})()`);
   await size(1280, 1000); await open('#uh', 'en'); await spy();
   const en = await copies('en'), names = Object.keys(en).sort().join();
   ok('en copy buttons ' + Object.keys(en).length, Object.values(en).every(x => x > 0), en);
+  ok('en plugin first', await pluginFirst('en'));
   for (const l of langs) {
     await size(1280, 1000); await open('#uh', 'en'); await spy(); await pick(l);
     const c = await copies(l);
     ok(l + ' copy buttons', Object.keys(c).sort().join() === names && Object.values(c).every(x => x > 0), c);
+    ok(l + ' plugin first', await pluginFirst(l), 'Apply and Re-run install the plugin and stay short; Copy text only carries the play');
     const r = await ev(`(()=>{const b=document.querySelector('[data-lang="${l}"]');
       const dead=[...b.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(h=>!document.getElementById(h)&&!b.querySelector('[data-v="'+h.replace(/^${l}-/,'')+'"]'));
       const ids=[...document.querySelectorAll('[id]')].map(e=>e.id),dup=ids.filter((x,i)=>ids.indexOf(x)!==i);
