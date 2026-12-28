@@ -2,10 +2,10 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { HarnessLock, HygieneProgress } from '../types'
-import type { Extras } from './lock'
+import type { OwnAgents } from './lock'
 import {
-  commandIn, extraWriters, handoffCommand, isChecker, isCoder, isSettings, isShippingMerge, leadMayWrite,
-  rosterName, runSkill, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites,
+  commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, isShippingMerge, leadMayWrite, ownAgents, partOf, runSkill,
+  savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites,
 } from './lock'
 
 // The Hygiene panel: `/hygiene-panel` opens a pane fed by the progress.json a hygiene run
@@ -88,14 +88,14 @@ function startedBy(e: Prompt): string | undefined {
   return e.origin.kind === 'task-notification' ? undefined : handoffCommand(e.text)
 }
 
-/** The project's extra writers as its settings file says now. */
-async function readExtras($: EngineInterface): Promise<Extras> {
+/** The project's own agents as its settings file says now. */
+async function readOwn($: EngineInterface): Promise<OwnAgents> {
   try {
     const at = `${await $.session.root()}/${SETTINGS}`
 
-    return extraWriters((await $.fs.exists(at)) ? await $.fs.read(at) : undefined)
+    return ownAgents((await $.fs.exists(at)) ? await $.fs.read(at) : undefined)
   } catch {
-    return { names: [], notes: [`${SETTINGS} couldn't be read, so there are no extra writers.`] }
+    return { names: [], swaps: {}, notes: [`${SETTINGS} couldn't be read, so there are no extra writers or swapped agents.`] }
   }
 }
 
@@ -103,27 +103,35 @@ async function readExtras($: EngineInterface): Promise<Extras> {
  * Takes the list into the lock. It's read only when the lock turns on or the person asks, so an
  * edit an agent slipped past the lock names nobody. A new name needs a new check before a merge.
  */
-const withExtras = (l: HarnessLock, { names, notes }: Extras): HarnessLock => ({
-  ...l, extra: names, extraNotes: notes, checked: l.checked && names.every(x => l.extra?.includes(x)),
+const withOwn = (l: HarnessLock, { names, swaps, notes }: OwnAgents): HarnessLock => ({
+  ...l, extra: names, swaps, extraNotes: notes,
+  checked: l.checked && names.every(x => l.extra?.includes(x)) && Object.entries(swaps).every(([role, x]) => l.swaps?.[role] === x),
 })
 
-async function turnOn($: EngineInterface, by: string, typed: boolean): Promise<Extras> {
+/** "design is `her-agent`", for the person and the lead. */
+const swapList = (swaps: Readonly<Record<string, string>>): string =>
+  Object.entries(swaps).map(([role, name]) => `${role} is ${name}`).join(', ')
+
+async function turnOn($: EngineInterface, by: string, typed: boolean): Promise<OwnAgents> {
   const was = await current($)
   // Once on, only the person's own command takes in an edited list: a handoff keeps the one it has.
   if (was.on && !typed) {
     await save($, l => ({ ...l, by }))
 
-    return { names: was.extra ?? [], notes: [] }
+    return { names: was.extra ?? [], swaps: was.swaps ?? {}, notes: [] }
   }
-  const extras = await readExtras($)
-  await save($, l => withExtras(l.on ? { ...l, by } : { ...OFF, on: true, by }, extras))
-  const named = extras.names.length > 0 ? [`extra writers: ${extras.names.join(', ')}.`] : []
-  if (named.length + extras.notes.length > 0) $.ui.toast(`Super Harness ${[...named, ...extras.notes].join(' ')}`)
+  const own = await readOwn($)
+  await save($, l => withOwn(l.on ? { ...l, by } : { ...OFF, on: true, by }, own))
+  const swapped = swapList(own.swaps)
+  const said = [
+    ...(swapped ? [`swapped agents: ${swapped}.`] : []), ...(own.names.length > 0 ? [`extra writers: ${own.names.join(', ')}.`] : []), ...own.notes,
+  ]
+  if (said.length > 0) $.ui.toast(`Super Harness ${said.join(' ')}`)
 
-  return extras
+  return own
 }
 
-const BRIEF = (by: string, root: string, extra: readonly string[]): string =>
+const BRIEF = (by: string, root: string, extra: readonly string[], swaps: Readonly<Record<string, string>>): string =>
   `The harness lock is on for this session (${by}, rule 51). You are the lead: you route and log, ` +
   "you don't do the step. For each step, read its row in " +
   `${root}/play/step-registry.md, spawn ` +
@@ -131,25 +139,31 @@ const BRIEF = (by: string, root: string, extra: readonly string[]): string =>
   'skills with the Skill tool. Reading the step files is not running them. Your own file writes are ' +
   'refused, except the run\'s records (run.md, STATUS.md, crm.md, overrides.md, stop-* and handoff*), memory, ' +
   'scratch, and the files of a step whose Agent line names the main session (rule 51 lists them). ' +
-  "Don't work around a refusal: spawn the named agent. If a step can't run, say which and why." +
+  "Don't work around a refusal: spawn the named agent. If a step can't run, say which and why. The checkers are always the " +
+  "plugin's own: super-harness:critic, review, ledger and compliance." +
+  (Object.keys(swaps).length === 0 ? '' : ` This project swapped agents: ${swapList(swaps)}. Where a step names one of those roles, ` +
+    "spawn the project's agent, never the play's. It hasn't read the play: give it the step file's path and ask for the Exit check " +
+    'block at the end. Its Writer cell reads `<agent>` as `<role>`. If it is not in your agent list, stop and say so.') +
   (extra.length === 0 ? '' : ` This project's own agents ${extra.join(', ')} may write files too. They never stand in for a ` +
     "step's named writer or a checker.")
 
-const REFUSED = (what: string, who: string, root: string): string =>
+const REFUSED = (what: string, who: string, root: string, swaps: Readonly<Record<string, string>>): string =>
   `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Read the step's row in ` +
   `${root}/play/step-registry.md and spawn that agent (super-harness:scout, design, marketer, operator, goals, ` +
-  'build or db) with what you have as input. Do not write it another way, in the shell or in scratch ' +
+  'build or db) with what you have as input. ' +
+  (Object.keys(swaps).length === 0 ? '' : `This project swapped agents: ${swapList(swaps)}. Spawn those instead. `) +
+  'Do not write it another way, in the shell or in scratch ' +
   'to copy over. For your own log (run.md, STATUS.md) use the Edit tool; put probe scripts in scratch. ' +
-  `To let one of the project's own agents write, the person adds its name to "extraWriters" in ${SETTINGS} and types ` +
+  `To let one of the project's own agents write, the person adds it to "agents" (it takes a role) or "extraWriters" (it helps) in ${SETTINGS} and types ` +
   '/harness-status. Only the person can lift the lock, by typing /harness-off.'
 
 const SETTINGS_REFUSED =
   `Super Harness lock: nobody but the person edits ${SETTINGS} while the lock is on, by tool or by shell. ` +
-  "To read it, use cat or the Read tool. It says which of the project's own agents may write. Tell the person what to change; they edit it themselves."
+  "To read it, use cat or the Read tool. It says which of the project's own agents take a role or may write. Tell the person what to change; they edit it themselves."
 
 const NOT_CHECKED =
-  "Super Harness lock: nothing merges before a checker agent has run on it (rule 22), and none has run since the last " +
-  'build, db or extra writer agent, or since a new extra writer was listed. Spawn super-harness:review on the PR first.'
+  "Super Harness lock: nothing merges before one of the plugin's own checkers has run on it (rule 22), and none has run since the " +
+  "last build, db or agent of the project's own, or since the list of those changed. Spawn super-harness:review on the PR first."
 
 const FAILED = 'Super Harness lock: its check failed, so this was refused. Try once more.'
 
@@ -177,11 +191,13 @@ async function current($: EngineInterface): Promise<HarnessLock> {
   return l
 }
 
-/** Undefined for the play's own agents and the project's extra writers, else what to call the writer. */
-function outsider(agentId: string | undefined, type: string | undefined, isExtra: boolean): string | undefined {
+/** Undefined for an agent that may write here, else what to call the writer. */
+function outsider(agentId: string | undefined, type: string | undefined, l: HarnessLock): string | undefined {
   if (agentId === undefined) return 'the main session'
+  const part = partOf(type, l.extra, l.swaps)
+  if (part?.kind === 'replaced') return `the play's ${part.name} agent (this project's ${part.name} is ${l.swaps?.[part.name]})`
 
-  return rosterName(type) || isExtra ? undefined : `a ${type ?? 'helper'} agent`
+  return part ? undefined : `a ${type ?? 'helper'} agent`
 }
 
 /** Refuses any call that would change the settings file, whoever makes it. */
@@ -214,10 +230,9 @@ async function refusal(
   if (paths.length === 0) return undefined
   const l = await current($)
   const type = agentId === undefined ? undefined : (await $.agent.list()).find(a => a.id === agentId)?.type
-  const isExtra = type !== undefined && (l.extra ?? []).includes(type)
-  const who = outsider(agentId, type, isExtra)
-  // What an extra writer writes after a check needs a new one, however it was started.
-  if (isExtra && l.checked && paths.some(p => !leadMayWrite(p))) await save($, x => ({ ...x, checked: false }))
+  const who = outsider(agentId, type, l)
+  // What one of the project's own agents writes after a check needs a new one, however it was started.
+  if (isOwn(type, partOf(type, l.extra, l.swaps)) && l.checked && paths.some(p => !leadMayWrite(p))) await save($, x => ({ ...x, checked: false }))
   if (!who) return undefined
   const cwd = await $.session.cwd()
   const home = (await $.env.get('HOME')) ?? '~'
@@ -230,16 +245,16 @@ async function refusal(
   if (held.length === 0) return undefined
   await save($, l => ({ ...l, blocked: l.blocked + 1 }))
 
-  return REFUSED([...new Set(held)].join(', '), who, $.plugin.root)
+  return REFUSED([...new Set(held)].join(', '), who, $.plugin.root, l.swaps ?? {})
 }
 
 export const register: Register = on => {
   on('prompt.submit', async ($, e, next) => {
     const by = startedBy(e)
     if (!by) return next(e)
-    const { names } = await turnOn($, by, PERSON.includes(e.origin.kind))
+    const { names, swaps } = await turnOn($, by, PERSON.includes(e.origin.kind))
 
-    return next({ ...e, context: [...(e.context ?? []), BRIEF(by, $.plugin.root, names)] })
+    return next({ ...e, context: [...(e.context ?? []), BRIEF(by, $.plugin.root, names, swaps)] })
   }).catch(($, e, next) =>
     next.called || !startedBy(e)
       ? next(e)
@@ -259,16 +274,17 @@ export const register: Register = on => {
 
   on('agent.spawn', async ($, e, next) => {
     const started = await next(e)
-    const play = rosterName(e.subagentType)
     const l = await current($)
-    const name = play ?? l.extra?.find(x => x === e.subagentType)
-    if (name && started.deny === undefined && l.on) {
+    const part = partOf(e.subagentType, l.extra, l.swaps)
+    if (part && started.deny === undefined && l.on) {
+      const { kind, name } = part
+      const ours = kind === 'play' || kind === 'replaced'
       await save($, l => ({
         ...l,
         agents: { ...l.agents, [name]: (l.agents[name] ?? 0) + 1 },
         // New code needs a new check: a checker opens a merge only for what came before it.
-        // An extra writer counts as new code, and never as a checker.
-        checked: play !== undefined && (isChecker(play) || (l.checked && !isCoder(play))),
+        // The project's own agents, swapped in or extra, count as new code and never as a checker.
+        checked: ours && (isChecker(name) || (l.checked && !isCoder(name))),
       }))
     }
 
@@ -333,17 +349,18 @@ export const register: Register = on => {
 
   on('command.run', { command: 'harness-status' }, async ($, e) => {
     const before = await read($, lock)
-    const now = await readExtras($)
-    const how = `To let one of your own agents write, add its name to "extraWriters" in ${SETTINGS}.`
-    const list = (names: readonly string[], notes: readonly string[]): string =>
-      [`Extra writers: ${names.join(', ') || 'none'}.`, ...notes, how].join(' ')
-    if (!before.on) return { text: `Harness lock: off. ${list(now.names, now.notes)}` }
+    const now = await readOwn($)
+    const how = `To use your own agent for a role, add it to "agents" in ${SETTINGS}. To let one only help, add its name to "extraWriters".`
+    const list = ({ names, swaps, notes }: OwnAgents): string =>
+      [`Swapped agents: ${swapList(swaps) || 'none'}.`, `Extra writers: ${names.join(', ') || 'none'}.`, ...notes, how].join(' ')
+    if (!before.on) return { text: `Harness lock: off. ${list(now)}` }
     // Only the person's own look takes in an edited list.
     const mine = PERSON.includes(e.origin.kind)
-    if (mine) await save($, l => withExtras(l, now))
+    if (mine) await save($, l => withOwn(l, now))
     const l = await read($, lock)
-    const had = before.extra ?? []
-    const has = l.extra ?? []
+    const all = (x: HarnessLock): string[] => [...(x.extra ?? []), ...Object.entries(x.swaps ?? {}).map(([role, name]) => `${name} as ${role}`)]
+    const had = all(before)
+    const has = all(l)
     const changed = [
       ...has.filter(x => !had.includes(x)).map(x => `added ${x}`), ...had.filter(x => !has.includes(x)).map(x => `removed ${x}`),
     ]
@@ -351,7 +368,7 @@ export const register: Register = on => {
 
     return {
       text: `Harness lock: on (${l.by}). Agents run: ${ran || 'none yet'}. Writes refused: ${l.blocked}. ` +
-        `${list(has, l.extraNotes ?? [])}${changed.length > 0 ? ` Changed just now: ${changed.join(', ')}.` : ''} /harness-off lifts the lock.`,
+        `${list({ names: l.extra ?? [], swaps: l.swaps ?? {}, notes: l.extraNotes ?? [] })}${changed.length > 0 ? ` Changed just now: ${changed.join(', ')}.` : ''} /harness-off lifts the lock.`,
     }
   })
 
@@ -366,7 +383,7 @@ export const register: Register = on => {
     })
     await $.command.register({
       name: 'harness-status',
-      description: 'Is the harness lock on, which agents have run, and which of your own agents may write',
+      description: 'Is the harness lock on, which agents have run, and which of your own agents take a role or may write',
     })
     if ((await refresh($)) === 'running') watch($)
 

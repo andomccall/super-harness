@@ -15,7 +15,7 @@ STOP: the builder approves the new rules
 ## Do: rules (mh4.4a)
 - mh4.4a1 Write each lesson from `sh1-post.md` as a diff to the company's mod: the line removed, the line added, the step it lands in.
 - mh4.4a2 Write a lesson that holds for every company as a proposed diff to the play ([rules](../rules.md) or the step file), never applied here.
-- mh4.4a3 Write skill and agent changes as diffs to their files, each naming the file that loads for this repo: project `.claude/agents/` first, then `~/.claude/agents/`, then the plugin.
+- mh4.4a3 Write skill and agent changes as diffs to their files, each naming the file that loads for this repo: project `.claude/agents/` first, then `~/.claude/agents/`, then the plugin. The four checkers load only from the plugin (rule 38), so a change to one goes there.
 - mh4.4a3b Carry each change in `trueup.md` § Leaks into the packet; none is written twice.
 - mh4.4a4 Grep every agent and skill file for the opposite instruction to each change ([rule 36](../rules.md)).
 - mh4.4a5 Never edit the "never merges to main" lines in `.claude/agents/*.md`.

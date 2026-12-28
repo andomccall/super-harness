@@ -22,7 +22,7 @@
 // rows late, set aside and weekly. --questions runs only this part, on a STATUS.md too. A run without the tables prints "old list" and passes.
 // agent-scores.mjs imports the functions marked export, so a Step log is read one way; the check runs only as a command.
 import { readFileSync, readdirSync, existsSync, realpathSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 // The play sits at ../docs/sh in the firm's own repo, or one level up in the plugin (play/scripts).
@@ -279,6 +279,53 @@ const formOf = (checker, lesson, at) => {
   return out;
 };
 
+// ---- The project's own agents (rule 51)
+// The roles a project may give away, and names that can't take one. hooks/lock.ts keeps the same rules; test-swaps.mjs compares them.
+export const SWAPPABLE = ["scout", "design", "marketer", "operator", "goals", "build", "db", "observer", "sweep"];
+const AGENT = "[\\w.-]+(?::[\\w.-]+)*"; // a plugin's agent may sit in a folder: `other:ui:maker`
+const CHECKER_NAMES = ["review", "critic", "ledger", "compliance"];
+const BUILT_IN = ["claude", "claude-code-guide", "explore", "fork", "general-purpose", "output-style-setup", "plan", "statusline-setup", "teammate", "web-fetch", "worker"];
+// Whether this agent may take this role: no checker's name, no other play agent's, none of Claude's own.
+const mayTake = (role, name) => {
+  const parts = name.toLowerCase().split(":"), last = parts.at(-1), own = parts.length === 1 || parts[0] === "super-harness";
+  return SWAPPABLE.includes(role) && new RegExp(`^${AGENT}$`).test(name) && !CHECKER_NAMES.includes(last)
+    && !(own && SWAPPABLE.includes(last) && name !== role) && !BUILT_IN.includes(name.toLowerCase());
+};
+// Role to agent, from the text of .claude/super-harness.json. The lock says what's wrong with the file; here a bad entry is no swap.
+export const swapsIn = (text) => {
+  let agents;
+  try { agents = JSON.parse(text)?.agents; } catch { return {}; }
+  if (typeof agents !== "object" || !agents || Array.isArray(agents)) return {};
+  const swaps = {};
+  for (const [key, value] of Object.entries(agents)) {
+    const role = key.trim().toLowerCase(), name = typeof value === "string" ? value.trim() : "";
+    if (!swaps[role] && mayTake(role, name)) swaps[role] = name;
+  }
+  return swaps;
+};
+// The nearest settings file above a run, no higher than its repo.
+export const swapsFor = (runPath) => {
+  for (let dir = dirname(resolve(runPath)); ; dir = dirname(dir)) {
+    const at = join(dir, ".claude", "super-harness.json");
+    if (existsSync(at)) return swapsIn(readFileSync(at, "utf8"));
+    if (existsSync(join(dir, ".git")) || dirname(dir) === dir) return {};
+  }
+};
+// "`her-agent` as `design`": the project's agent, and the role it took. Any case, "as the", "(as" and `super-harness:design`
+// read the same. Any other "as" or "for" before a role is LOOSE: dropped, so it can't leave a bare `design` to pass as the writer.
+export const AS_ROLE = new RegExp(`(?<![\\w:.-])\`?(${AGENT})\`?(?:\\s+\\(?|\\s*\\()as\\s+(?:the\\s+)?\`?(?:super-harness:)?(${SWAPPABLE.join("|")})\\b(?![\\w:-])\`?`, "gi");
+export const LOOSE = new RegExp(`\\b(?:as|for)[\\s,:(\\[]+(?:(?:an?|the|our|your|its|this|role)\\s+)*\`?(?:super-harness:)?(?:${SWAPPABLE.join("|")})\\b(?![\\w:-])\`?`, "gi");
+const NOT_AS = new RegExp(`\\b(?:not|never)\\s+(?:the\\s+)?${AS_ROLE.source}`, "gi");
+const NOT_PLAIN = new RegExp(`\\b(?:not|never)\\s+(?:(?:by|the)\\s+)*(?:\`[^\`]+\`|(?:super-harness:)?(?:${SWAPPABLE.join("|")})\\b(?![\\w:-]))`, "gi");
+// A Writer cell without the agents it says did not write: "not `scout`", "not `her-agent` as `design`".
+export const withoutDenied = (cell) => cell.replace(/\*/g, "").replace(NOT_AS, "").replace(NOT_PLAIN, "");
+// The swaps a § Decisions row logs. Its cell opens with "Swap:" (rule 51), each agent in backticks, and the names pass the same test as the settings file's.
+const swapsLogged = (line) => {
+  const cell = cellsOf(line).find((c) => /^swap:/i.test(c)), date = (line.match(/\d{4}-\d{2}-\d{2}/) || [])[0];
+  if (!cell || !date) return [];
+  return [...withoutDenied(cell).matchAll(AS_ROLE)].filter((m) => m[0].startsWith("`")).map((m) => ({ who: m[1], role: m[2].toLowerCase(), from: date })).filter((d) => mayTake(d.role, d.who));
+};
+
 function main() { // the check itself, down to the end of the file
 const json = process.argv.includes("--json");
 const runPath = process.argv.filter((a) => !a.startsWith("--"))[2];
@@ -323,6 +370,30 @@ const find = (key) => {
 
 // The whole name, plain or as the plugin's own: a project's extra writer `my-build` or `other:build` isn't `build` (rule 51).
 const namesWriter = (text, writer) => new RegExp(`(?<![\\w:-])(?:super-harness:)?${writer}(?![\\w-]|:\\w)`).test(text);
+// A swap counts while the settings file has it, or from the date of the § Decisions row that logged it, so a swap
+// taken out later doesn't turn finished rows into misses.
+const swaps = swapsFor(runPath);
+const decidedSwaps = (run.split(/^## Decisions\b.*$/m)[1] || "").split(/^## /m)[0].split("\n").filter((l) => l.startsWith("|"))
+  .flatMap(swapsLogged);
+const onRecord = new Set(); // swaps a row passed on with only the run's own word for it, printed for the checker
+const tookRole = (who, role, date) => {
+  if (swaps[role] === who) return true;
+  const logged = decidedSwaps.some((d) => d.who === who && d.role === role && d.from <= date);
+  if (logged) onRecord.add(`\`${who}\` as \`${role}\``);
+  return logged;
+};
+// The Writer cell with each swapped agent read as the role it took. One nobody swapped in is dropped, never read as the role.
+// "`design` as `design`" is that role's own agent, the project's or the play's.
+const asRoles = (cell, date) => {
+  const taken = [];
+  const rest = cell.replace(AS_ROLE, (_, who, said) => {
+    const role = said.toLowerCase();
+    if (who.replace(/^super-harness:/, "") === role || tookRole(who, role, date)) taken.push(`\`${role}\``);
+    return "";
+  });
+  return [...taken, rest.replace(LOOSE, "")].join(" ");
+};
+const isWriter = (whole, writer, date, cell = withoutDenied(whole)) => namesWriter(asRoles(cell, date), writer) || (!!swaps[writer] && ticks(cell.replace(AS_ROLE, "")).includes(swaps[writer]));
 const log = stepLog(run);
 if (!log.trim()) { console.log(`${runPath}: no § Step log (rule 38)`); process.exit(1); }
 const rows = log.split("\n").filter((l) => l.startsWith("|")).map(cellsOf);
@@ -404,8 +475,8 @@ for (const r of dataRows) {
     const writer = s.subWriters[id] || s.writer;
     // "not `scout`" doesn't name the writer, and a logged miss is a miss whoever else the cell names.
     const early = /^sh1 mh1\.4/.test(step) && cell("date") < MH14_BEFORE;
-    if (!early && writer && (!namesWriter(cell("writer").replace(/\bnot\s+`[^`]+`/gi, ""), writer) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
-      miss.push(`${at}: writer should be \`${writer}\` (${s.file}), row says "${cell("writer")}"`);
+    if (!early && writer && (!isWriter(cell("writer"), writer, cell("date")) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
+      miss.push(`${at}: writer should be \`${writer}\`${swaps[writer] ? ` or \`${swaps[writer]}\` as \`${writer}\`` : ""} (${s.file}), row says "${cell("writer")}"`);
     for (const g of s.skills) if (!early && !g.optional && !letOff(g, "skills") && !g.any.some((k) => called.has(k)))
       miss.push(`${at}: skill \`${g.any.join("` or `")}\` not called`);
     for (const g of s.checkers) if (!g.optional && !letOff(g, "checker") && !g.any.some((k) => checkedBy.has(k)))
@@ -435,10 +506,11 @@ const est = timed.filter((t) => t.estimated).length;
 if (json) {
   console.log(JSON.stringify({ run: runPath, ok: !miss.length, misses: miss, offset, timedRows: timed.length, openRows, estimatedRows: est,
     wallMinutes: wall, busyMinutes: busy, agentMinutes: agentHours, waitingMinutes: wait, unloggedMinutes: gap, questions: asked.counts,
-    rows: timed.map(({ startMs, ...t }) => t) }, null, 2));
+    swapsOnRecordOnly: [...onRecord], rows: timed.map(({ startMs, ...t }) => t) }, null, 2));
 } else {
   console.log(miss.length ? miss.join("\n") : "ok");
   if (timed.length) console.log(`time: ${hm(wall)} wall clock; agents busy ${hm(busy)} and did ${hm(agentHours)} of work (parallel rows add up); ${hm(wait)} waiting on a person; ${hm(gap)} with no row; ${timed.length} timed rows${est ? `, ${est} estimated (~)` : ""}${openRows ? `, ${openRows} still open` : ""}`);
+  if (onRecord.size) console.log(`swaps: ${[...onRecord].join(", ")} not in .claude/super-harness.json now, only in § Decisions: ask the person if it was theirs`);
   console.log(`questions: ${tally}`);
 }
 process.exit(miss.length ? 1 : 0);

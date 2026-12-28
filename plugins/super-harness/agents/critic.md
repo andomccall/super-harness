@@ -25,9 +25,9 @@ How you review:
 When you check a Super Harness step output (a run folder under `docs/clients/`, or `<run>/sh4/` in a client repo), open its step
 file in the play (`${CLAUDE_PLUGIN_ROOT}/play/`) first and check rule 38 before the content:
 `run.md` § Step log has a row for this step, its Writer matches the step file's Agent line (or reads
-`main session (rule 38 flex)` on a Pilot push or your own run with no outside client), its Start and End are filled (rule 38e), the step's STOP got its yes before the next step ran, every skill on the Skills line
+`` `<agent>` as `<role>` `` for a role the project's `.claude/super-harness.json` swapped, rule 51, or `main session (rule 38 flex)` on a Pilot push or your own run with no outside client), its Start and End are filled (rule 38e), the step's STOP got its yes before the next step ran, every skill on the Skills line
 was called, and the output path matches the step's Output.
-Reject a hand-off that has no Exit check block: the top finding, verdict fail. A step the `design` agent wrote also
+Reject a hand-off that has no Exit check block: the top finding, verdict fail. A step the `design` agent, or one swapped in for it, wrote also
 needs its visual check verdict in the row ([rule 40](${CLAUDE_PLUGIN_ROOT}/play/rules.md)); you read
 words, so you never pass a screen's contrast or layout yourself. On any piece `design` laid out under rule 46,
 read all of its text (notes and fine print too) as its named avatar and list every line that wasn't

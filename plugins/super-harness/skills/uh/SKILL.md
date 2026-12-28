@@ -52,9 +52,10 @@ Scan this machine and the client's repo first, on any machine:
 From the step's registry row:
 1. Read the step file.
 2. Name the writer agent and every checker agent in the row, all of them. The writer is never
-   the checker. An agent resolves to the project's `.claude/agents/<name>.md`, then
-   `~/.claude/agents/`, then `super-harness:<name>`; with none of the three, stop and say so,
-   never an improvised writer.
+   the checker. Read the project's `.claude/super-harness.json` if it's there: a role under
+   `agents` is written by the agent it names, never the play's (rule 51). Any other writer resolves to
+   the project's `.claude/agents/<name>.md`, then `~/.claude/agents/`, then `super-harness:<name>`.
+   A checker is always `super-harness:<name>`. No such agent: stop and say so, never an improvised writer.
 3. Call each skill on its Skills line with the Skill tool; a skill marked "(when ...)" only when
    that holds.
 4. Open each template it names, and the design rules when the Design cell isn't "none"
@@ -71,6 +72,9 @@ From the step's registry row:
 - The named writer agent writes the Output, line by line through the Do section. A session
   writes only where the step's Agent line names one, or, once the person types `/harness-off`, under the rule 38 flex (a Pilot push, or
   your own run with no outside client), and its row says so. A session that writes a step writes the Exit check block too.
+- A swapped agent hasn't read the play. Give it the step file's path, the Input files and the Output path, and ask for
+  the "Exit check:" block at the end. Log its Writer cell as `` `her-agent` as `design` ``. The first time a run uses it, add a dated
+  § Decisions row, Decided: `` Swap: `her-agent` as `design` `` (topic `this build`, from `settings`).
 - The named checkers get the writer's Exit check block and check every Exit line. Ask each for a reason with any fail: work, logging, or handoff from the agent whose output didn't fit, written exactly as `play/step-template.md` § The run folder gives it (rule 38f). A fail goes back to the writer, then a
   re-check. A fix with no re-check is not a pass. Where `design` writes, a session that isn't the writer
   runs the visual check and measures again itself (rule 40).

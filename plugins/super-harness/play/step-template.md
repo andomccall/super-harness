@@ -113,5 +113,8 @@ or `handoff from design` (what that agent handed over didn't fit). Lesson is nev
 numbered verdict. A later row keeps the step's own words. A run started before then with no Lesson column adds it at its next row and
 leaves its old cells blank. `play/scripts/agent-scores.mjs` scores each agent's instructions from these cells.
 
+An agent the project swapped in for a role (rule 51) is logged as `` `her-agent` as `design` ``; that isn't a difference, and `agent-scores.mjs`
+charges it, never the play's `design`.
+
 A row whose Writer or Skills differ from the step file says why in the Output cell (a tool the
 agent lacks, a skill that doesn't exist yet). A step re-run adds a row; nothing is edited out.

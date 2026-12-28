@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import {
-  commandIn, extraWriters, handoffCommand, isSettings, isShippingMerge, leadMayWrite, rosterName, savedScriptTouchesSettings,
+  commandIn, handoffCommand, isSettings, isShippingMerge, leadMayWrite, ownAgents, partOf, rosterName, savedScriptTouchesSettings,
   savedScriptWrites, shellTouchesSettings, shellWrites,
 } from '../hooks/lock'
 
@@ -11,6 +11,10 @@ const AGENTS = [
   { id: 'gp1', type: 'general-purpose' },
   { id: 'mine1', type: 'copy-helper' },
   { id: 'mine2', type: 'other-plugin:writer' },
+  { id: 'hers1', type: 'her-design' },
+  { id: 'owndesign1', type: 'design' },
+  { id: 'design1', type: 'super-harness:design' },
+  { id: 'owncritic1', type: 'critic' },
 ]
 // What stands for the engine beneath the plugin. `ran` lists the tool calls that got through.
 const engine = (on: any, ran: string[], cwd = '/repo', files: Record<string, string> = {}) => {
@@ -328,15 +332,15 @@ const status = async ($: any, kind = 'composer') =>
   ((await $.command.run({ command: 'harness-status', args: '', origin: { kind } } as any)) as any).text as string
 
 test('the settings file: what it takes and what it ignores', async () => {
-  expect(extraWriters(undefined)).toEqual({ names: [], notes: [] })
-  expect(extraWriters(listed('copy-helper', ' other-plugin:writer ', 'copy-helper')).names).toEqual(['copy-helper', 'other-plugin:writer'])
+  expect(ownAgents(undefined)).toEqual({ names: [], swaps: {}, notes: [] })
+  expect(ownAgents(listed('copy-helper', ' other-plugin:writer ', 'copy-helper')).names).toEqual(['copy-helper', 'other-plugin:writer'])
   for (const name of ['critic', 'Review', 'other:review', 'super-harness:ledger', 'build', 'scout', 'general-purpose', 'fork', 'teammate']) {
-    const got = extraWriters(listed(name))
+    const got = ownAgents(listed(name))
     expect(got.names).toEqual([])
     expect(got.notes[0]).toMatch(/is ignored/)
   }
   for (const text of ['', '{', '[]', 'null', '{}', '{"extraWriters":"a"}', '{"extraWriters":[1]}']) {
-    const got = extraWriters(text)
+    const got = ownAgents(text)
     expect(got.names).toEqual([])
     expect(got.notes[0]).toMatch(/no extra writers/)
   }
@@ -481,4 +485,112 @@ test('an edited list counts only once the person asks, and a new name needs a ne
   await $.tool.call(write)
   await $.tool.call({ tool: 'Bash', command: 'gh pr merge 4 --merge' })
   expect(ran).toEqual(['Skill', 'Write'])
+})
+
+const swapped = (agents: unknown, more: object = {}) => JSON.stringify({ agents, ...more })
+
+test('the swaps in the settings file: what they take and what they ignore', async () => {
+  expect(ownAgents(swapped({ design: 'her-design', ' Build ': 'other:maker', db: 'other:maker' }))).toEqual(
+    { names: [], swaps: { design: 'her-design', build: 'other:maker', db: 'other:maker' }, notes: [] })
+  // A plugin's agent in a folder.
+  expect(ownAgents(swapped({ design: 'other:ui:maker' })).swaps).toEqual({ design: 'other:ui:maker' })
+  // The project's own design.md, in place of the plugin's.
+  expect(ownAgents(swapped({ design: 'design' })).swaps).toEqual({ design: 'design' })
+  for (const agents of [
+    { critic: 'her-critic' }, { review: 'x' }, { ledger: 'x' }, { compliance: 'x' }, { designer: 'x' }, { design: 'critic' }, { design: 'other:review' },
+    { design: 'super-harness:build' }, { design: 'build' }, { design: 'super-harness:design' }, { design: 'general-purpose' }, { design: '' },
+    { design: 3 }, { design: 'a b' }, { design: ['x'] }, [], 'x', null, { __proto__x: 'x' },
+  ]) {
+    const got = ownAgents(swapped(agents))
+    expect(got.swaps).toEqual({})
+    expect(got.notes.length).toBe(1)
+  }
+  // One bad part doesn't take the other down, and a swapped agent isn't listed twice.
+  expect(ownAgents(swapped({ design: 'a' }, { extraWriters: 'x' })).swaps).toEqual({ design: 'a' })
+  expect(ownAgents(swapped({ design: 'a' }, { extraWriters: ['a', 'b'] })).names).toEqual(['b'])
+  expect(partOf('super-harness:design', [], { design: 'design' })?.kind).toBe('replaced')
+  expect(partOf('design', [], { design: 'design' })?.kind).toBe('swap')
+})
+
+test('a swapped agent writes in the role, the play agent it replaced does not, and the lead is told', async ($, on) => {
+  const ran: string[] = []
+  let context: readonly string[] | undefined
+  engine(on, ran, '/repo', { [LIST]: swapped({ design: 'her-design' }) })
+  on('prompt.submit', (_: unknown, e: any) => {
+    context = e.context
+    return { text: e.text }
+  })
+  await $.prompt.submit(typed('/sh1'))
+  expect(context?.[0]).toMatch(/design is her-design/)
+  const write = { tool: 'Write', file_path: '/repo/src/a.ts', content: 'x' } as const
+  await $.tool.call({ ...write, agentId: 'hers1' })
+  await $.tool.call({ ...write, agentId: 'scout1' })
+  expect(ran).toEqual(['Write', 'Write'])
+  const no = (await $.tool.call({ ...write, agentId: 'design1' })) as any
+  await $.tool.call({ ...write, agentId: 'owndesign1' })
+  const lead = (await $.tool.call(write)) as any
+  expect(ran).toEqual(['Write', 'Write'])
+  expect(JSON.stringify(no)).toMatch(/this project's design is her-design/)
+  expect(JSON.stringify(lead)).toMatch(/swapped agents: design is her-design/)
+  expect(await status($)).toMatch(/Swapped agents: design is her-design\./)
+})
+
+test("a project's own design.md takes the role with no settings file, its own critic.md never does", async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran)
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  const write = { tool: 'Write', file_path: '/repo/src/a.ts', content: 'x' } as const
+  await $.tool.call({ ...write, agentId: 'owndesign1' })
+  expect(ran).toEqual(['Write'])
+  await $.tool.call({ ...write, agentId: 'owncritic1' })
+  expect(ran).toEqual(['Write'])
+  const merge = { tool: 'Bash', command: 'gh pr merge 4 --merge' } as const
+  await $.agent.spawn({ prompt: 'x', subagentType: 'critic' } as any)
+  await $.tool.call(merge)
+  expect(ran).toEqual(['Write'])
+  await $.agent.spawn({ prompt: 'x', subagentType: 'super-harness:critic' } as any)
+  await $.tool.call(merge)
+  expect(ran).toEqual(['Write', 'Bash'])
+})
+
+test("what a project's own design.md writes needs a fresh check, with no settings file", async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran)
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  await $.agent.spawn({ prompt: 'x', subagentType: 'super-harness:review' } as any)
+  await $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x', agentId: 'owndesign1' })
+  await $.tool.call({ tool: 'Bash', command: 'gh pr merge 4 --merge' })
+  expect(ran).toEqual(['Write'])
+})
+
+test('a swapped agent needs a fresh check before a merge: when it runs, writes, or is newly listed', async ($, on) => {
+  const ran: string[] = []
+  const files: Record<string, string> = { [LIST]: swapped({ design: 'her-design' }) }
+  engine(on, ran, '/repo', files)
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  const spawn = (subagentType: string) => $.agent.spawn({ prompt: 'x', subagentType } as any)
+  const merge = async () => {
+    const n = ran.length
+    await $.tool.call({ tool: 'Bash', command: 'gh pr merge 4 --merge' })
+    return ran.length > n
+  }
+  await spawn('super-harness:review')
+  expect(await merge()).toBe(true)
+  await spawn('her-design')
+  expect(await merge()).toBe(false)
+  await spawn('super-harness:review')
+  expect(await merge()).toBe(true)
+  await $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x', agentId: 'hers1' })
+  expect(await merge()).toBe(false)
+  await spawn('super-harness:review')
+  // An edited swap waits for the person, then needs a new check.
+  files[LIST] = swapped({ design: 'her-design', build: 'copy-helper' })
+  await $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x', agentId: 'mine1' })
+  await status($, 'peer')
+  expect(await merge()).toBe(true)
+  expect(await status($)).toMatch(/Changed just now: added copy-helper as build/)
+  expect(await merge()).toBe(false)
 })
