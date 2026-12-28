@@ -18,6 +18,9 @@ const prof = fs.mkdtempSync(path.join(os.tmpdir(), 'book-test-'));
 const chrome = spawn(process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   ['--headless=new', '--remote-debugging-port=0', '--user-data-dir=' + prof, '--no-first-run', 'about:blank'], {stdio: 'ignore'});
 chrome.on('error', e => { console.error('Chrome did not start: ' + e.message); process.exit(1); });
+// The plugin's own lock reads what people paste. A prompt that installs the plugin must not switch the lock on: /kickoff still has files to write.
+const lock = await import('../plugins/super-harness/hooks/lock.ts').catch(() => null);
+if (!lock) console.log("skip: this Node can't read lock.ts, so the prompts weren't tried on the lock");
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let fails = 0;
 const ok = (name, good, detail = '') => { if (!good) fails++; console.log((good ? 'ok   ' : 'FAIL ') + name + (good ? '' : ' ' + JSON.stringify(detail))); };
@@ -42,13 +45,19 @@ try {
   const spy = () => ev(`window.__c=[];navigator.clipboard.writeText=async t=>{__c.push(t)};1`);
   const view = `document.querySelector('[data-lang]:not([hidden]) [data-v]:not([hidden])').dataset.v`;
   const copies = l => ev(`(async()=>{const o={};for(const x of document.querySelectorAll('[data-lang="${l}"] button.copy')){__c.length=0;x.click();await new Promise(r=>setTimeout(r,30));o[x.id.replace(/^${l}-/,'')]=(__c[0]||'').length}return o})()`);
+  const pluginFirst = async l => { const r = await ev(`(async()=>{const out=[];const has=async id=>{__c.length=0;document.getElementById('${l === 'en' ? '' : l + '-'}'+id).click();await new Promise(r=>setTimeout(r,30));return __c[0]||''};
+    for(const k of ['sh1','sh2','sh3','uh']){for(const b of ['apply','rerun']){const t=await has(b+'-'+k);if(!t.includes('claude plugin install super-harness@super-harness')||t.length>4000)return false;out.push(t)}
+      const t=await has('text-'+k);if(t.includes('claude plugin install super-harness@super-harness')&&k!=='uh'||t.length<10000)return false}return out})()`);
+    return !!r && r.every(t => !lock?.commandIn(t)); };
   await size(1280, 1000); await open('#uh', 'en'); await spy();
   const en = await copies('en'), names = Object.keys(en).sort().join();
   ok('en copy buttons ' + Object.keys(en).length, Object.values(en).every(x => x > 0), en);
+  ok('en plugin first', await pluginFirst('en'));
   for (const l of langs) {
     await size(1280, 1000); await open('#uh', 'en'); await spy(); await pick(l);
     const c = await copies(l);
     ok(l + ' copy buttons', Object.keys(c).sort().join() === names && Object.values(c).every(x => x > 0), c);
+    ok(l + ' plugin first', await pluginFirst(l), 'Apply and Re-run install the plugin, stay short and leave the lock off; Copy text only carries the play');
     const r = await ev(`(()=>{const b=document.querySelector('[data-lang="${l}"]');
       const dead=[...b.querySelectorAll('a[href^="#"]')].map(a=>a.getAttribute('href').slice(1)).filter(h=>!document.getElementById(h)&&!b.querySelector('[data-v="'+h.replace(/^${l}-/,'')+'"]'));
       const ids=[...document.querySelectorAll('[id]')].map(e=>e.id),dup=ids.filter((x,i)=>ids.indexOf(x)!==i);

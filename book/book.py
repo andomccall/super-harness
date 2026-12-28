@@ -17,7 +17,7 @@ EN = PAGE[PAGE.index('<div data-lang="en"'):PAGE.rindex('<script>')]
 SCR = re.compile(r'<script>(.*?)</script>', re.S)
 PRE = re.compile(r'(<pre[^>]*>)(.*?)(</pre>)', re.S)
 TAG = re.compile(r'<[^>]+>')
-PROMPTS = 'APPLY AUDIT RERUN APPLY_SH2 APPLY_SH3 APPLY_UH AUDIT_ANY RERUN_ANY'.split()
+PROMPTS = 'APPLY AUDIT RERUN APPLY_SH2 APPLY_SH3 APPLY_UH AUDIT_ANY PLUG_SH1 PLUG_SH2 PLUG_SH3 PLUG_UH'.split()
 # Status messages in the English page's own inline scripts. The loader reads them by position.
 UI = ["Copied. Paste it into Claude Code on the machine to check.", "Copy failed. Copy this into Claude Code:",
       "Copied. Paste it into Claude Code.", "Copy this and paste it into Claude Code:",
