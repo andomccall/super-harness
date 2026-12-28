@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, inPeriod, isName, isWait, labelsOf, numberedIn, periodOf, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
+import { AS_ROLE, FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, inPeriod, isName, isWait, labelsOf, numberedIn, periodOf, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const UNKNOWN = "[unknown]", MAIN = "main session", VISUAL = "visual check";
@@ -50,10 +50,13 @@ const agentDirs = [join(SH, "..", "agents"), join(here, "..", ".claude", "agents
 const AGENTS = new Set(agentDirs.flatMap((d) => readdirSync(d)).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)));
 // The agents a Writer cell charges, [MAIN], or [] when it names none. "`critic`'s fixes" and what follows
 // "then main session" are the session's small edits, not another writer.
-const chargedTo = (cell) => {
+// "`her-agent` as `design`" is the project's own agent in that role: its work, never the play's `design`.
+const chargedTo = (whole) => {
+  const swapped = [...bare(whole).matchAll(AS_ROLE)].map((m) => m[1]), cell = whole.replace(AS_ROLE, "");
   const text = bare(cell).replace(/\bnot\s+`[^`]+`|`[^`]+`['’]s\b|\bthen (?:the )?main session\b[^;]*/gi, "").trim();
   const main = /^(?:the )?main session\b/i.test(text);
   const named = ticks(text).map((n) => n.replace(/^super-harness:/, "")).filter((n) => AGENTS.has(n) || (!main && isName(n) && !/[:/]/.test(n)));
+  named.push(...swapped);
   if (!named.length && AGENTS.has(text.match(/^[a-z][a-z-]*/)?.[0])) named.push(text.match(/^[a-z][a-z-]*/)[0]);
   return named.length ? [...new Set(named)].sort() : main ? [MAIN] : [];
 };

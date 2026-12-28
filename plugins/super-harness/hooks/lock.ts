@@ -1,7 +1,7 @@
 // The harness lock, the part with no engine in it: what turns it on, whose writes count, and
 // which files the lead may still write. register.tsx wires it to the session. Rule 51.
 
-/** The play's own agents. A project's `.claude/agents/<name>.md` of the same name counts (rule 38). */
+/** The play's own agents. A project's own writer of the same name counts; its own checker never does (rule 38). */
 export const ROSTER = [
   'scout', 'design', 'marketer', 'operator', 'goals', 'build', 'db', 'review', 'critic',
   'ledger', 'compliance', 'observer', 'sweep',
@@ -10,16 +10,20 @@ const CHECKERS = ['review', 'critic', 'ledger', 'compliance']
 const CODERS = ['build', 'db']
 const RUN_SKILLS = ['uh', 'sh1', 'sh2', 'sh3', 'sh4', 'trueup']
 
-/** The play agent a type names, or undefined for any other (general-purpose, a fork, ...). */
+/**
+ * The play agent a type names, or undefined for any other (general-purpose, a fork, ...). A checker is only ever the
+ * plugin's own: a project's `critic` would let the writer's side grade itself.
+ */
 export function rosterName(type: string | undefined): string | undefined {
   if (!type) return undefined
   const parts = type.split(':')
   const name = parts[parts.length - 1] ?? ''
   if (parts.length > 1 && parts[0] !== 'super-harness') return undefined
+  if (parts.length === 1 && CHECKERS.includes(name)) return undefined
   return ROSTER.includes(name) ? name : undefined
 }
 
-/** Where a project names its own writer agents. Only the person edits it (rule 51). */
+/** Where a project names its own agents: extra writers, and the ones that take a role. Only the person edits it (rule 51). */
 export const SETTINGS = '.claude/super-harness.json'
 const SETTINGS_NAME = 'super-harness.json'
 // Claude Code's own agents. One of these listed would let the lead hand every step to a helper.
@@ -28,33 +32,81 @@ const BUILT_IN = [
   'statusline-setup', 'teammate', 'web-fetch', 'worker',
 ]
 
-export type Extras = { names: string[]; notes: string[] }
+/** The roles a project may give to its own agent: every one that isn't a checker. check-run.mjs keeps the same list. */
+export const SWAPPABLE = ROSTER.filter(x => !CHECKERS.includes(x))
 
-/** The project's extra writers from the settings file's text; anything wrong with it is a note, never a throw. */
-export function extraWriters(text: string | undefined): Extras {
-  if (text === undefined) return { names: [], notes: [] }
-  const broken = (why: string): Extras => ({ names: [], notes: [`${SETTINGS} ${why}, so there are no extra writers.`] })
+/** `swaps` is role to agent: `{ design: 'her-agent' }`. */
+export type OwnAgents = { names: string[]; swaps: Record<string, string>; notes: string[] }
+
+/** The project's own agents from the settings file's text; anything wrong with it is a note, never a throw. */
+export function ownAgents(text: string | undefined): OwnAgents {
+  if (text === undefined) return { names: [], swaps: {}, notes: [] }
+  const broken = (why: string): OwnAgents =>
+    ({ names: [], swaps: {}, notes: [`${SETTINGS} ${why}, so there are no extra writers or swapped agents.`] })
   let data: unknown
   try {
     data = JSON.parse(text)
   } catch {
     return broken("isn't valid JSON")
   }
-  const list = typeof data === 'object' && data !== null ? (data as { extraWriters?: unknown }).extraWriters : undefined
-  if (!Array.isArray(list) || !list.every((x): x is string => typeof x === 'string')) {
-    return broken('has no "extraWriters" list of agent names')
-  }
+  const { extraWriters, agents } = (typeof data === 'object' && data !== null ? data : {}) as { extraWriters?: unknown; agents?: unknown }
+  if (extraWriters === undefined && agents === undefined) return broken('has no "agents" or "extraWriters" in it')
   const names: string[] = []
   const notes: string[] = []
+  const swaps = readSwaps(agents, notes)
+  let list: string[] = []
+  if (Array.isArray(extraWriters) && extraWriters.every((x): x is string => typeof x === 'string')) list = extraWriters
+  else if (extraWriters !== undefined) notes.push(`"extraWriters" in ${SETTINGS} isn't a list of agent names, so there are no extra writers.`)
   for (const name of new Set(list.map(x => x.trim()).filter(x => x !== ''))) {
     const parts = name.toLowerCase().split(':')
     const last = parts[parts.length - 1]!.trim()
     const own = parts.length === 1 || parts[0] === 'super-harness'
     if (CHECKERS.includes(last) || (own && ROSTER.includes(last))) notes.push(`"${name}" in ${SETTINGS} is ignored: it's a play agent's or a checker's name.`)
     else if (BUILT_IN.includes(name.toLowerCase())) notes.push(`"${name}" in ${SETTINGS} is ignored: Claude's own agents can't be extra writers.`)
-    else names.push(name)
+    else if (!Object.values(swaps).includes(name)) names.push(name)
   }
-  return { names, notes }
+  return { names, swaps, notes }
+}
+
+/** The "agents" part: a role to the project's own agent for it. */
+function readSwaps(agents: unknown, notes: string[]): Record<string, string> {
+  const swaps: Record<string, string> = {}
+  if (agents === undefined) return swaps
+  if (typeof agents !== 'object' || agents === null || Array.isArray(agents)) {
+    notes.push(`"agents" in ${SETTINGS} isn't a list of roles and agent names, so nothing is swapped.`)
+    return swaps
+  }
+  for (const [key, value] of Object.entries(agents)) {
+    const role = key.trim().toLowerCase()
+    const name = typeof value === 'string' ? value.trim() : ''
+    const ignored = (why: string): void => { notes.push(`"${key}" in ${SETTINGS} isn't swapped: ${why}`) }
+    const parts = name.toLowerCase().split(':')
+    const last = parts[parts.length - 1]!.trim()
+    const own = parts.length === 1 || parts[0] === 'super-harness'
+    if (CHECKERS.includes(role)) ignored("the play's checkers stay its own.")
+    else if (!SWAPPABLE.includes(role)) ignored(`it's no role. The roles are ${SWAPPABLE.join(', ')}.`)
+    else if (!/^[\w.-]+(?::[\w.-]+)?$/.test(name)) ignored('it needs one agent name, as Claude Code lists it.')
+    else if (CHECKERS.includes(last)) ignored(`"${name}" is a checker's name, and a writer never checks.`)
+    // `"design": "design"` is the project's own design.md, in place of the plugin's.
+    else if (own && ROSTER.includes(last) && name !== role) ignored(`"${name}" is a play agent's name.`)
+    else if (BUILT_IN.includes(name.toLowerCase())) ignored(`"${name}" is one of Claude's own agents.`)
+    else if (swaps[role] !== undefined && swaps[role] !== name) ignored('it is listed twice; the first one counts.')
+    else swaps[role] = name
+  }
+  return swaps
+}
+
+/**
+ * What an agent type is in this project: a play agent, one the project swapped in for a role, an extra writer, or a play
+ * agent whose role was swapped away. Undefined for any other. `name` is what the count of agents goes by.
+ */
+export type Part = { kind: 'play' | 'swap' | 'extra' | 'replaced'; name: string }
+export function partOf(type: string | undefined, extra: readonly string[] = [], swaps: Readonly<Record<string, string>> = {}): Part | undefined {
+  if (!type) return undefined
+  if (Object.values(swaps).includes(type)) return { kind: 'swap', name: type }
+  const play = rosterName(type)
+  if (play) return { kind: swaps[play] === undefined ? 'play' : 'replaced', name: play }
+  return extra.includes(type) ? { kind: 'extra', name: type } : undefined
 }
 
 /** The settings file, by any path: no other file has its name. */

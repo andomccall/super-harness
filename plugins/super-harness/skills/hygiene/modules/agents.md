@@ -48,7 +48,8 @@ Read each file's frontmatter (`name`, `description`, `tools`) and body for the r
 12. **Writes stay in its lane.** Every Output path the agent writes is inside the repo or
    run folder its step names, never `~/` or another repo.
 13. **Available where it runs.** Every agent a step names resolves on the machine that
-   runs the step (project, then `~/.claude/agents/`, then the plugin). Repo-only agents a
+   runs the step (a writer: the project's swap in `.claude/super-harness.json`, the project's own, `~/.claude/agents/`, then
+   the plugin; a checker: the plugin only). Repo-only agents a
    plugin step names, and two copies of one agent that differ (diff them), are findings.
 14. **No stale marks, and the right checker.** No "(NEW)" or "(unverified)" beside an
    agent or skill name (agents read it as leave to skip). A step whose output is visual

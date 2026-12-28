@@ -28,7 +28,9 @@ export type HarnessLock = {
   blocked: number
   /** The project's own writer agents, as listed when the person last typed a harness command. */
   extra?: string[]
-  /** What was wrong with that list, in plain words. */
+  /** Roles the project gave to its own agents, role to agent, taken in at the same moments. */
+  swaps?: Record<string, string>
+  /** What was wrong with either, in plain words. */
   extraNotes?: string[]
 }
 
