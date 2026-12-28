@@ -21,6 +21,8 @@ const progress = atom({ plugin: 'super-harness', key: 'progress' } as const, IDL
 const OFF: HarnessLock = { on: false, by: '', agents: {}, checked: false, blocked: 0 }
 const lock = atom({ plugin: 'super-harness', key: 'lock' } as const, OFF, { shape: 'harness-lock-1' })
 const PERSON = ['composer', 'bridge', 'sdk']
+/** The status is a command, so Claude doesn't answer it: say how to carry on. */
+const GO_ON = '\n\nTo carry on with the run, type continue.'
 const COLS = { module: 10, checks: 44, status: 9, found: 7, fixed: 9, open: 6 }
 
 type Timer = { cancel: () => void }
@@ -589,7 +591,7 @@ export const register: Register = on => {
     const how = `To use your own agent for a role, add it to "agents" in ${SETTINGS}. To let one only help, add its name to "extraWriters".`
     const list = ({ names, swaps, notes, open }: OwnAgents): string =>
       [open ? 'Mode: open, any agent may write in this project.' : 'Mode: locked.', `Swapped agents: ${swapList(swaps) || 'none'}.`, `Extra writers: ${names.join(', ') || 'none'}.`, ...notes, how].join(' ')
-    if (!before.on) return { text: `Harness lock: off. ${list(now)}` }
+    if (!before.on) return { text: `Harness lock: off. ${list(now)}${GO_ON}` }
     // Only the person's own look takes in an edited list.
     const mine = PERSON.includes(e.origin.kind)
     if (mine) await save($, l => withOwn(l, now))
@@ -605,7 +607,7 @@ export const register: Register = on => {
 
     return {
       text: `Harness lock: on${l.open ? ', open' : ''} (${l.by}). Agents run: ${ran || 'none yet'}. Writes refused: ${l.blocked}. ` +
-        `${list({ names: l.extra ?? [], swaps: l.swaps ?? {}, notes: l.extraNotes ?? [], ...(l.open ? { open: true as const } : {}) })}${changed.length > 0 ? ` Changed just now: ${changed.join(', ')}.` : ''} /harness-off lifts the lock.`,
+        `${list({ names: l.extra ?? [], swaps: l.swaps ?? {}, notes: l.extraNotes ?? [], ...(l.open ? { open: true as const } : {}) })}${changed.length > 0 ? ` Changed just now: ${changed.join(', ')}.` : ''} /harness-off lifts the lock.${GO_ON}`,
     }
   })
 

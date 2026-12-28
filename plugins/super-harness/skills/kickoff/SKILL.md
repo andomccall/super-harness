@@ -22,6 +22,8 @@ kickoff can run before either.
 - **Outcome:** one sentence of what "it worked" looks like (UH0.2 sharpens it later).
 - **Brand:** the client's identity if it has one; with none, black on white.
 - **CRM:** `crm.md` in the run folder (default) or the name of their own CRM.
+- **Your own agents:** any agent of theirs that should take a play role (scout, design, marketer, operator, goals, build,
+  db, observer, sweep) or only help write. Default: none, the play's own.
 
 ## 2. Write the main files
 1. Copy `assets/AGENTS.template.md` to `AGENTS.md` and fill every `{{BRACKET}}` from step 1,
@@ -37,11 +39,15 @@ kickoff can run before either.
    crm-setup skill, unless they named their own CRM.
 4. Write `STATUS.md`: one line naming the current step ("UH0.0, next UH0.1") and an empty
    "Open items" table (item, who, unblocks, date added).
+5. If they named their own agents, show the exact `.claude/super-harness.json` to save, for example
+   `{ "agents": { "design": "ui-designer" }, "extraWriters": ["my-helper"] }`, and say: save it yourself, then type
+   `/harness-status` to check it took. Don't write it: only the person edits that file (rule 51). With none named, say
+   in one line that they can swap one in later the same way (README, Use your own agent).
 
 No em or en dashes in anything written.
 
 ## 3. Stop at the plan
-Don't build. Show the main file, name the next step (UH0.0 Profile), and wait for the person.
+Don't build. Show the main file, any agent swap from step 2.5, name the next step (UH0.0 Profile), and wait for the person.
 Anything on the gates list waits on their yes.
 
 ## Where it runs

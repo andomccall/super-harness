@@ -652,6 +652,7 @@ test('open mode: any agent and the lead write in this project, and nowhere else'
   const { text } = await $.command.run({ command: 'harness-status', args: '', origin: { kind: 'composer' } } as any) as any
   expect(text).toMatch(/on, open \(/)
   expect(text).toMatch(/Mode: open/)
+  expect(text).toMatch(/type continue\.$/)
 })
 
 test('open mode never applies to client work, or when nothing says who it is for', async ($, on) => {

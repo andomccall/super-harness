@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.38.1
+
+- Kickoff asks whether you have your own agents for a role, and shows the `.claude/super-harness.json` to save. With none, it says you can swap one in later.
+- `/harness-status` ends with "To carry on with the run, type continue.", since the chat stops after it.
+
 ## 2.38.0
 
 - Two modes for the harness lock, set per project in `.claude/super-harness.json`: `{ "mode": "open" }` (rule 51). Locked is the default and works as before. In open mode any agent, and the main session, can write in that project without `/harness-off` in each chat. The steps, STOPs, gates and checkers don't change. README, Locked or open.
