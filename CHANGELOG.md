@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.36.0
+
+- Your own agents can write while the harness lock is on. Name them in `.claude/super-harness.json` in the project: `{ "extraWriters": ["my-agent"] }` (rule 51). They write files, and nothing more: they never count as a checker or a step's named writer, and after one runs, or a new one is listed, a checker has to start again before a merge. A play agent's name, any plugin's checker name, or one of Claude's own agents is ignored with a message.
+- Only the person edits that file. With the lock on, every agent and the main session is refused it, by its file tools or by shell; the lock reads a command's text, so it's no sandbox. The list is read when the lock turns on, and again when you type a harness command or `/harness-status`, which lists the extra writers and what changed. No file means the lock works as before.
+- `check-run.mjs` matches the Writer cell on the agent's whole name. `my-build` used to pass as `build`.
+- The README and Setup Code say how to turn on auto-update, which Claude Code leaves off for this marketplace.
+- Agent and skill descriptions are shorter: about 3,260 tokens in every session, down from about 4,690 (`claude plugin details super-harness`). The step labels they listed are in each file's body.
+- 14 evals for which agent gets picked. The leftover `pitch-deck` eval folder is gone.
+
 ## 2.35.0
 
 - No step waits on a contract, a signature, a price or a payment. Building starts on a yes to the scope, then a yes to the design; marketing on a yes to the campaign; bank and payroll records on a yes to how they're handled. The firm's own proposal, contract, deposit and size tier steps are out of the public play.

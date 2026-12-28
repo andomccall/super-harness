@@ -1,6 +1,6 @@
 ---
 name: build-hub
-description: Make or update a client's Build Hub, the shared page with the one page plan, every build's step, the designs and the platforms. Use at SH1 mh1.4 (made then, shared with the client's owner) and every time a build changes step, or when the operator says "build hub", "client hub", or "update the hub".
+description: "Make or update a client's Build Hub, the shared page with the one page plan, every build's step, the designs and the platforms. Use every time a build changes step, or for \"build hub\", \"client hub\" or \"update the hub\"."
 ---
 
 # Build Hub
@@ -21,3 +21,6 @@ Step file (owns the layout and order; the step wins): `${CLAUDE_PLUGIN_ROOT}/pla
 - the hub exists, links `objective.md`'s lines and the one page plan
 - every build shows its current step with prefix
 - no key value anywhere on the page
+
+## Where it runs
+SH1 mh1.4 (made then, shared with the client's owner), and every time a build changes step.

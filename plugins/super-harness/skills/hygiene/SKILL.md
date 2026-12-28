@@ -1,16 +1,6 @@
 ---
 name: hygiene
-description: >-
-  The hygiene harness (HH): one on-command audit of everything a busy owner stops
-  updating when slammed. Nine modules: space, runs (auto runs and leftovers), files,
-  memory, agents, skills, crm (unused features, client asks not reconciled with the
-  CRM), prompts (sessions with no clear goal, token burn, prompt and skill fixes), and
-  focus (no locked goal, asks built without a check, the operator's queue, WIP lists
-  nobody walks, session sprawl, auto runs that make work, aging PRs).
-  Use when someone types /hygiene (optionally module names, e.g. "/hygiene space runs"),
-  pastes the Book's Hygiene prompt, or says "hygiene", "clean up", "free up space", "audit my
-  agents/skills/memory", "crm hygiene", "token audit", "where are my tokens going",
-  "what's stale", "we're drifting", "focus audit", "audit my sessions".
+description: "The hygiene harness: one audit of everything a busy owner stops updating. Nine modules: space, runs, files, memory, agents, skills, crm, prompts and focus. Use when someone types \"/hygiene\" (optionally with module names), pastes the Book's Hygiene prompt, or says \"clean up\", \"free up space\", \"audit my agents/skills/memory/sessions\", \"crm hygiene\", \"token audit\", \"where are my tokens going\", \"what's stale\", \"we're drifting\" or \"focus audit\"."
 ---
 
 # Hygiene harness
@@ -80,3 +70,6 @@ line per decision.
 Safe list only, then write the decision list to `~/.hygiene/pending-YYYY-MM-DD.md`
 and raise it next session. Alert (texting rule) only when disk is under 30G free or a
 one-shot job that writes to production is still loaded.
+
+## Where it runs
+The hygiene harness (HH). Modules: space, runs (auto runs and leftovers), files, memory, agents, skills, crm (unused features, client asks not reconciled with the CRM), prompts (sessions with no clear goal, token burn, prompt and skill fixes), and focus (no locked goal, asks built without a check, the operator's queue, WIP lists nobody walks, session sprawl, auto runs that make work, aging PRs).

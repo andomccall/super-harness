@@ -26,6 +26,10 @@ export type HarnessLock = {
   checked: boolean
   /** Writes and merges refused since. */
   blocked: number
+  /** The project's own writer agents, as listed when the person last typed a harness command. */
+  extra?: string[]
+  /** What was wrong with that list, in plain words. */
+  extraNotes?: string[]
 }
 
 declare module 'claude-code' {

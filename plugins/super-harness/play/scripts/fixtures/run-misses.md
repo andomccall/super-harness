@@ -18,4 +18,6 @@ an SH4 label from before 2.33.0, whose step file is gone.
 | 2026-12-08 | 10:00 | 10:05 | SH1 mh4.3 the flex | main session (rule 38 flex), not `observer` | `observe` | `critic` · pass, `ledger` · pass | none | g |
 | 2026-12-08 | 10:05 | 10:10 | SH4 mh1.4 an old SH4 label | `operator` | none | `critic` · pass | none | g |
 | 2026-12-08 | 10:10 | 10:20 | TU the true-up | `sweep` · `scout` | `trueup` | `review` · pass, `critic` · pass | none | h |
+| 2026-12-08 | 10:30 | 10:40 | SH1 mh3.2 an extra writer in the writer's place | `my-build` | `work` | `review` · pass | none | j |
+| 2026-12-08 | 10:40 | 10:50 | SH1 mh3.1 the plugin's full name | `super-harness:build` | `work` | `review` · pass | none | k |
 | 2026-12-08 | 10:20 | 10:30 | TU4 the wrong writer, no review | `build` | `trueup` | `critic` · pass | none | i |

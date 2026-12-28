@@ -18,6 +18,52 @@ export function rosterName(type: string | undefined): string | undefined {
   if (parts.length > 1 && parts[0] !== 'super-harness') return undefined
   return ROSTER.includes(name) ? name : undefined
 }
+
+/** Where a project names its own writer agents. Only the person edits it (rule 51). */
+export const SETTINGS = '.claude/super-harness.json'
+const SETTINGS_NAME = 'super-harness.json'
+// Claude Code's own agents. One of these listed would let the lead hand every step to a helper.
+const BUILT_IN = [
+  'claude', 'claude-code-guide', 'explore', 'fork', 'general-purpose', 'output-style-setup', 'plan',
+  'statusline-setup', 'teammate', 'web-fetch', 'worker',
+]
+
+export type Extras = { names: string[]; notes: string[] }
+
+/** The project's extra writers from the settings file's text; anything wrong with it is a note, never a throw. */
+export function extraWriters(text: string | undefined): Extras {
+  if (text === undefined) return { names: [], notes: [] }
+  const broken = (why: string): Extras => ({ names: [], notes: [`${SETTINGS} ${why}, so there are no extra writers.`] })
+  let data: unknown
+  try {
+    data = JSON.parse(text)
+  } catch {
+    return broken("isn't valid JSON")
+  }
+  const list = typeof data === 'object' && data !== null ? (data as { extraWriters?: unknown }).extraWriters : undefined
+  if (!Array.isArray(list) || !list.every((x): x is string => typeof x === 'string')) {
+    return broken('has no "extraWriters" list of agent names')
+  }
+  const names: string[] = []
+  const notes: string[] = []
+  for (const name of new Set(list.map(x => x.trim()).filter(x => x !== ''))) {
+    const parts = name.toLowerCase().split(':')
+    const last = parts[parts.length - 1]!.trim()
+    const own = parts.length === 1 || parts[0] === 'super-harness'
+    if (CHECKERS.includes(last) || (own && ROSTER.includes(last))) notes.push(`"${name}" in ${SETTINGS} is ignored: it's a play agent's or a checker's name.`)
+    else if (BUILT_IN.includes(name.toLowerCase())) notes.push(`"${name}" in ${SETTINGS} is ignored: Claude's own agents can't be extra writers.`)
+    else names.push(name)
+  }
+  return { names, notes }
+}
+
+/** The settings file, by any path: no other file has its name. */
+export const isSettings = (path: string): boolean => {
+  const parts = path.replace(/^['"]|['"]$/g, '').split('/').filter(x => x !== '' && x !== '.')
+  return parts[parts.length - 1]?.toLowerCase() === SETTINGS_NAME
+}
+const names = (text: string): boolean => text.toLowerCase().includes(SETTINGS_NAME)
+
 export const isChecker = (name: string): boolean => CHECKERS.includes(name)
 export const isCoder = (name: string): boolean => CODERS.includes(name)
 
@@ -264,10 +310,69 @@ function gitArgs(words: readonly string[]): string[] {
   return words.slice(i)
 }
 
+const READERS = [
+  'cat', 'head', 'tail', 'less', 'ls', 'jq', 'grep', 'rg', 'wc', 'stat', 'file', 'diff', 'echo', 'printf', 'test', '[', 'gh',
+  'find', 'sort', 'shasum', 'md5', 'open', 'cd', 'done',
+]
+const GIT_READERS = [
+  'add', 'commit', 'diff', 'log', 'show', 'status', 'blame', 'ls-files', 'check-ignore', 'grep', 'rev-parse', 'cat-file', 'tag',
+]
+// The flags that make a reader write or run something.
+const WRITING = /^(?:-O|--output(?:=|$)|-exec|-ok|-delete|-fprint|-fls)/
+
+/** Whether one simple command only reads, stages or commits what it names. */
+function onlyReads(words: readonly string[]): boolean {
+  const own = words.slice(words.findIndex(x => !['if', 'elif', 'while', 'until', '!'].includes(x)))
+  const name = own[0]!.slice(own[0]!.lastIndexOf('/') + 1)
+  if (own.some(x => WRITING.test(x)) || (['sort', 'less'].includes(name) && own.some(x => /^-\w*o/.test(x)))) return false
+  if (name !== 'git') return READERS.includes(name)
+  const g = gitArgs(own)
+
+  return GIT_READERS.includes(g[0] ?? '') || (g[0] === 'restore' && g.includes('--staged') && !g.some(x => x === '--worktree' || /^-\w*W/.test(x)))
+}
+
+/** The commands inside $( ) and backticks, which a shell runs even in double quotes. */
+function nested(raw: string): string[] {
+  const live = (raw.match(/"(?:\\.|[^"\\])*"|'[^']*'|[^'"]+/g) ?? []).filter(x => !x.startsWith("'")).join(' ')
+
+  return [...live.matchAll(/\$\(([\s\S]*)\)|(?<!\\)`([^`]*)`/g)].map(m => m[1] ?? m[2] ?? '')
+}
+
+/** A command that names the settings file and does more than read, stage or commit it. */
+export function shellTouchesSettings(command: string): boolean {
+  if (!command.includes('$') && !names(command.replace(/["'\\]/g, ''))) return false
+  if (shellWrites(command).some(isSettings)) return true
+  const all = steps(command)
+  const named = all.filter(({ words, base }) => words.some(names) || names(base))
+  if (named.some(({ words }) => !onlyReads(words))) return true
+  if (all.some(({ raw }) => nested(raw).some(x => names(x) && shellTouchesSettings(x)))) return true
+  // Text piped into a shell is commands, and a name piped into xargs or a read loop is a file to act on.
+  if (named.length > 0 && /\|\s*(?:(?:sudo|env)\s+)?(?:(?:\S*\/)?(?:bash|sh|zsh|xargs)(?=\s|$)|while\s+(?:IFS=\S*\s+)?read\b)/.test(command)) return true
+  if (command.includes('<<')) for (const m of command.matchAll(/([^\n]*)<<-?\s*(['"]?)(\w+)\2([^\n]*)\n([\s\S]*?)\n[ \t]*\3(?=\n|\)|$)/g)) {
+    if (/(?:^|[\s/|;&(])(?:bash|sh|zsh|ssh)(?=\s|$)/.test(`${m[1]} ${m[4]}`) && shellTouchesSettings(m[5]!)) return true
+  }
+
+  return RUNNER.test(command) && scriptTouchesSettings(command)
+}
+
+/** A script that names the settings file and writes to it, or to a file whose path it builds itself. */
+function scriptTouchesSettings(script: string): boolean {
+  if (!names(script) || !INLINE_WRITE.test(script)) return false
+  const paths = scriptWrites(script)
+
+  return paths.length === 0 || paths.some(p => p === UNNAMED || isSettings(p))
+}
+
 /** A script saved to scratch still counts: what it would write when run. */
 export function savedScriptWrites(path: string, content: string): string[] {
   if (/\.(sh|bash|zsh)$/.test(path)) return shellWrites(content)
   return /\.(py|m?js|cjs|m?ts|rb)$/.test(path) ? scriptWrites(content) : []
+}
+
+/** A saved script that would write the settings file when run. */
+export function savedScriptTouchesSettings(path: string, content: string): boolean {
+  if (/\.(sh|bash|zsh)$/.test(path)) return shellTouchesSettings(content)
+  return /\.(py|m?js|cjs|m?ts|rb)$/.test(path) && scriptTouchesSettings(content)
 }
 
 const MAIN = /^(?:(?:origin|upstream)\/)?(?:main|master)$/

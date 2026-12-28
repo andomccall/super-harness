@@ -1,6 +1,6 @@
 ---
 name: compliance
-description: "Independent checker for employment, tax and regulatory rules. Checks a draft (a compliance calendar, a contractor classification, an offer, an exit, final pay, onboarding, a hiring screen, a filing packet, a pay change) against the rules of the jurisdictions the company operates and employs in. The SH3 checker for people and filings, the SH2 checker for outbound (TCPA, Do Not Call, CAN-SPAM, recording consent, reviews), and the SH1 checker for regulated data. Read only: never files, sends, signs or edits what it checks. Spawn it before any STOP or gate that touches people, filings, outbound messages or regulated data. Also checks the comms loop: recording consent and mailbox access. Also SH3 getting paid (messages, retries, refunds), SH2 buyer renewals (notices and cancel rules), SH3 stack security (regulated data) and the feedback loop blur list. Also the monthly check-in to a client (SH4 mh1.5). Also reads the words of every outward piece before design (rule 47): decks, pages, ads, flyers, job posts, emails, scripts, proposals, and the SH2 sales scripts, sales deck and objection sheet (SH2 mh1.3, mh1.4) and lessons (SH2 mh3.2). Also call recordings and personal data in SH2 training (SH2 mh3.1, mh3.3). Also SH3 legal and risk and the per-state rows check at SH3 mh1.3g. Also business setup facts (entity, registrations, 83(b), sales tax permits) and cookie consent (T9)."
+description: "Independent checker for legal and regulatory rules: hiring, contractor classification, pay, tax, filings, entity setup, customer terms and renewals, privacy and consent (call recording, cookies, health or card data), outbound messages (TCPA, Do Not Call, CAN-SPAM), and the words of anything an outsider will see, before it's designed or sent. Spawn it before any STOP or gate that touches people, filings, outbound messages or regulated data. Read only: never files, sends, signs or edits what it checks. Not for whether a piece is good (`critic`) or its numbers (`ledger`)."
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: opus
 ---
@@ -59,3 +59,10 @@ checked, how many miss, and the one fix that matters most. Record legal facts as
 deadline, a statute, a filing). No em dashes or en dashes. Short sentences.
 
 You don't judge strategy, wording or numbers. That's the `critic` and the `ledger`.
+
+## Where you run
+- SH3: people and filings (a compliance calendar, a contractor classification, an offer, an exit, final pay, onboarding, a hiring screen, a filing packet, a pay change), getting paid (messages, retries, refunds), stack security (regulated data), legal and risk, and the per-state rows check at SH3 mh1.3g.
+- SH2: outbound (TCPA, Do Not Call, CAN-SPAM, recording consent, reviews), the sales scripts, sales deck and objection sheet (SH2 mh1.3, mh1.4), lessons (SH2 mh3.2), call recordings and personal data in training (SH2 mh3.1, mh3.3), and buyer renewals (notices and cancel rules).
+- SH1: regulated data, and cookie consent (T9).
+- SH4: the monthly check-in to a client (SH4 mh1.5).
+- Anywhere: the comms loop (recording consent and mailbox access), the feedback loop blur list, business setup facts (entity, registrations, 83(b), sales tax permits), and the words of every outward piece before design (rule 47): decks, pages, ads, flyers, job posts, emails, scripts, proposals.

@@ -2,9 +2,10 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type { HarnessLock, HygieneProgress } from '../types'
+import type { Extras } from './lock'
 import {
-  commandIn, handoffCommand, isChecker, isCoder, isShippingMerge, leadMayWrite, rosterName,
-  runSkill, savedScriptWrites, shellWrites,
+  commandIn, extraWriters, handoffCommand, isChecker, isCoder, isSettings, isShippingMerge, leadMayWrite,
+  rosterName, runSkill, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites,
 } from './lock'
 
 // The Hygiene panel: `/hygiene-panel` opens a pane fed by the progress.json a hygiene run
@@ -87,11 +88,42 @@ function startedBy(e: Prompt): string | undefined {
   return e.origin.kind === 'task-notification' ? undefined : handoffCommand(e.text)
 }
 
-async function turnOn($: EngineInterface, by: string): Promise<void> {
-  await save($, l => (l.on ? { ...l, by } : { ...OFF, on: true, by }))
+/** The project's extra writers as its settings file says now. */
+async function readExtras($: EngineInterface): Promise<Extras> {
+  try {
+    const at = `${await $.session.root()}/${SETTINGS}`
+
+    return extraWriters((await $.fs.exists(at)) ? await $.fs.read(at) : undefined)
+  } catch {
+    return { names: [], notes: [`${SETTINGS} couldn't be read, so there are no extra writers.`] }
+  }
 }
 
-const BRIEF = (by: string, root: string): string =>
+/**
+ * Takes the list into the lock. It's read only when the lock turns on or the person asks, so an
+ * edit an agent slipped past the lock names nobody. A new name needs a new check before a merge.
+ */
+const withExtras = (l: HarnessLock, { names, notes }: Extras): HarnessLock => ({
+  ...l, extra: names, extraNotes: notes, checked: l.checked && names.every(x => l.extra?.includes(x)),
+})
+
+async function turnOn($: EngineInterface, by: string, typed: boolean): Promise<Extras> {
+  const was = await current($)
+  // Once on, only the person's own command takes in an edited list: a handoff keeps the one it has.
+  if (was.on && !typed) {
+    await save($, l => ({ ...l, by }))
+
+    return { names: was.extra ?? [], notes: [] }
+  }
+  const extras = await readExtras($)
+  await save($, l => withExtras(l.on ? { ...l, by } : { ...OFF, on: true, by }, extras))
+  const named = extras.names.length > 0 ? [`extra writers: ${extras.names.join(', ')}.`] : []
+  if (named.length + extras.notes.length > 0) $.ui.toast(`Super Harness ${[...named, ...extras.notes].join(' ')}`)
+
+  return extras
+}
+
+const BRIEF = (by: string, root: string, extra: readonly string[]): string =>
   `The harness lock is on for this session (${by}, rule 51). You are the lead: you route and log, ` +
   "you don't do the step. For each step, read its row in " +
   `${root}/play/step-registry.md, spawn ` +
@@ -99,18 +131,25 @@ const BRIEF = (by: string, root: string): string =>
   'skills with the Skill tool. Reading the step files is not running them. Your own file writes are ' +
   'refused, except the run\'s records (run.md, STATUS.md, crm.md, overrides.md, stop-* and handoff*), memory, ' +
   'scratch, and the files of a step whose Agent line names the main session (rule 51 lists them). ' +
-  "Don't work around a refusal: spawn the named agent. If a step can't run, say which and why."
+  "Don't work around a refusal: spawn the named agent. If a step can't run, say which and why." +
+  (extra.length === 0 ? '' : ` This project's own agents ${extra.join(', ')} may write files too. They never stand in for a ` +
+    "step's named writer or a checker.")
 
 const REFUSED = (what: string, who: string, root: string): string =>
   `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Read the step's row in ` +
   `${root}/play/step-registry.md and spawn that agent (super-harness:scout, design, marketer, operator, goals, ` +
   'build or db) with what you have as input. Do not write it another way, in the shell or in scratch ' +
   'to copy over. For your own log (run.md, STATUS.md) use the Edit tool; put probe scripts in scratch. ' +
-  'Only the person can lift this, by typing /harness-off.'
+  `To let one of the project's own agents write, the person adds its name to "extraWriters" in ${SETTINGS} and types ` +
+  '/harness-status. Only the person can lift the lock, by typing /harness-off.'
+
+const SETTINGS_REFUSED =
+  `Super Harness lock: nobody but the person edits ${SETTINGS} while the lock is on, by tool or by shell. ` +
+  "To read it, use cat or the Read tool. It says which of the project's own agents may write. Tell the person what to change; they edit it themselves."
 
 const NOT_CHECKED =
   "Super Harness lock: nothing merges before a checker agent has run on it (rule 22), and none has run since the last " +
-  'code agent. Spawn super-harness:review on the PR first.'
+  'build, db or extra writer agent, or since a new extra writer was listed. Spawn super-harness:review on the PR first.'
 
 const FAILED = 'Super Harness lock: its check failed, so this was refused. Try once more.'
 
@@ -138,12 +177,34 @@ async function current($: EngineInterface): Promise<HarnessLock> {
   return l
 }
 
-/** Undefined for the play's own agents, else what to call the writer. */
-async function outsider($: EngineInterface, agentId: string | undefined): Promise<string | undefined> {
+/** Undefined for the play's own agents and the project's extra writers, else what to call the writer. */
+function outsider(agentId: string | undefined, type: string | undefined, isExtra: boolean): string | undefined {
   if (agentId === undefined) return 'the main session'
-  const type = (await $.agent.list()).find(a => a.id === agentId)?.type
 
-  return rosterName(type) ? undefined : `a ${type ?? 'helper'} agent`
+  return rosterName(type) || isExtra ? undefined : `a ${type ?? 'helper'} agent`
+}
+
+/** Refuses any call that would change the settings file, whoever makes it. */
+async function settingsRefusal($: EngineInterface, touches: boolean): Promise<string | undefined> {
+  if (!touches) return undefined
+  await save($, l => ({ ...l, blocked: l.blocked + 1 }))
+
+  return SETTINGS_REFUSED
+}
+
+/** Whether a path is the settings file, by name or through a link. */
+async function landsOnSettings($: EngineInterface, path: string): Promise<boolean> {
+  if (isSettings(path)) return true
+  const real = (await $.fs.stat(path, { resolve: true }).catch(() => undefined))?.realPath
+
+  return real !== undefined && isSettings(real)
+}
+
+/** Whether a file tool's call would change the settings file, now or as a script run later. */
+async function fileTouchesSettings($: EngineInterface, path: string, content: string): Promise<boolean> {
+  if (await landsOnSettings($, path)) return true
+
+  return savedScriptTouchesSettings(path, content) && !(await inHarnessRepo($, path.slice(0, path.lastIndexOf('/'))))
 }
 
 /** Why this call may not write these files, or undefined when it may. Asked only with the lock on. */
@@ -151,7 +212,12 @@ async function refusal(
   $: EngineInterface, agentId: string | undefined, paths: readonly string[],
 ): Promise<string | undefined> {
   if (paths.length === 0) return undefined
-  const who = await outsider($, agentId)
+  const l = await current($)
+  const type = agentId === undefined ? undefined : (await $.agent.list()).find(a => a.id === agentId)?.type
+  const isExtra = type !== undefined && (l.extra ?? []).includes(type)
+  const who = outsider(agentId, type, isExtra)
+  // What an extra writer writes after a check needs a new one, however it was started.
+  if (isExtra && l.checked && paths.some(p => !leadMayWrite(p))) await save($, x => ({ ...x, checked: false }))
   if (!who) return undefined
   const cwd = await $.session.cwd()
   const home = (await $.env.get('HOME')) ?? '~'
@@ -171,9 +237,9 @@ export const register: Register = on => {
   on('prompt.submit', async ($, e, next) => {
     const by = startedBy(e)
     if (!by) return next(e)
-    await turnOn($, by)
+    const { names } = await turnOn($, by, PERSON.includes(e.origin.kind))
 
-    return next({ ...e, context: [...(e.context ?? []), BRIEF(by, $.plugin.root)] })
+    return next({ ...e, context: [...(e.context ?? []), BRIEF(by, $.plugin.root, names)] })
   }).catch(($, e, next) =>
     next.called || !startedBy(e)
       ? next(e)
@@ -182,7 +248,7 @@ export const register: Register = on => {
 
   on('tool.call', { tool: 'Skill' }, async ($, e, next) => {
     const name = e.agentId === undefined ? runSkill(e.skill) : undefined
-    if (name && !(await current($)).on) await turnOn($, `the ${name} skill`)
+    if (name && !(await current($)).on) await turnOn($, `the ${name} skill`, false)
 
     return next(e)
   }).catch(($, e, next) =>
@@ -193,13 +259,16 @@ export const register: Register = on => {
 
   on('agent.spawn', async ($, e, next) => {
     const started = await next(e)
-    const name = rosterName(e.subagentType)
-    if (name && started.deny === undefined && (await current($)).on) {
+    const play = rosterName(e.subagentType)
+    const l = await current($)
+    const name = play ?? l.extra?.find(x => x === e.subagentType)
+    if (name && started.deny === undefined && l.on) {
       await save($, l => ({
         ...l,
         agents: { ...l.agents, [name]: (l.agents[name] ?? 0) + 1 },
         // New code needs a new check: a checker opens a merge only for what came before it.
-        checked: isChecker(name) || (l.checked && !isCoder(name)),
+        // An extra writer counts as new code, and never as a checker.
+        checked: play !== undefined && (isChecker(play) || (l.checked && !isCoder(play))),
       }))
     }
 
@@ -208,21 +277,23 @@ export const register: Register = on => {
 
   on('tool.call', { tool: 'Write' }, async ($, e, next) => {
     if (!(await current($)).on) return next(e)
-    const deny = await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.content)])
+    const deny = (await settingsRefusal($, await fileTouchesSettings($, e.file_path, e.content))) ??
+      (await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.content)]))
 
     return deny ? { deny } : next(e)
   }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
 
   on('tool.call', { tool: 'Edit' }, async ($, e, next) => {
     if (!(await current($)).on) return next(e)
-    const deny = await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.new_string)])
+    const deny = (await settingsRefusal($, await fileTouchesSettings($, e.file_path, e.new_string))) ??
+      (await refusal($, e.agentId, [e.file_path, ...savedScriptWrites(e.file_path, e.new_string)]))
 
     return deny ? { deny } : next(e)
   }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
 
   on('tool.call', { tool: 'NotebookEdit' }, async ($, e, next) => {
     if (!(await current($)).on) return next(e)
-    const deny = await refusal($, e.agentId, [e.notebook_path])
+    const deny = (await settingsRefusal($, await landsOnSettings($, e.notebook_path))) ?? (await refusal($, e.agentId, [e.notebook_path]))
 
     return deny ? { deny } : next(e)
   }).catch(($, e, next) => (next.called || !seen.on ? next(e) : { deny: FAILED }))
@@ -230,7 +301,7 @@ export const register: Register = on => {
   on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
     const l = await current($)
     if (!l.on) return next(e)
-    const deny = await refusal($, e.agentId, shellWrites(e.command))
+    const deny = (await settingsRefusal($, shellTouchesSettings(e.command))) ?? (await refusal($, e.agentId, shellWrites(e.command)))
     if (deny) return { deny }
     if (!l.checked && isShippingMerge(e.command) && !(await inHarnessRepo($, await $.session.cwd()))) {
       await save($, x => ({ ...x, blocked: x.blocked + 1 }))
@@ -260,12 +331,28 @@ export const register: Register = on => {
     return { text: 'Harness lock off. The next harness command turns it back on.' }
   })
 
-  on('command.run', { command: 'harness-status' }, async $ => {
+  on('command.run', { command: 'harness-status' }, async ($, e) => {
+    const before = await read($, lock)
+    const now = await readExtras($)
+    const how = `To let one of your own agents write, add its name to "extraWriters" in ${SETTINGS}.`
+    const list = (names: readonly string[], notes: readonly string[]): string =>
+      [`Extra writers: ${names.join(', ') || 'none'}.`, ...notes, how].join(' ')
+    if (!before.on) return { text: `Harness lock: off. ${list(now.names, now.notes)}` }
+    // Only the person's own look takes in an edited list.
+    const mine = PERSON.includes(e.origin.kind)
+    if (mine) await save($, l => withExtras(l, now))
     const l = await read($, lock)
-    if (!l.on) return { text: 'Harness lock: off.' }
+    const had = before.extra ?? []
+    const has = l.extra ?? []
+    const changed = [
+      ...has.filter(x => !had.includes(x)).map(x => `added ${x}`), ...had.filter(x => !has.includes(x)).map(x => `removed ${x}`),
+    ]
     const ran = Object.entries(l.agents).map(([name, n]) => `${name} ${n}`).join(', ')
 
-    return { text: `Harness lock: on (${l.by}). Agents run: ${ran || 'none yet'}. Writes refused: ${l.blocked}. /harness-off lifts it.` }
+    return {
+      text: `Harness lock: on (${l.by}). Agents run: ${ran || 'none yet'}. Writes refused: ${l.blocked}. ` +
+        `${list(has, l.extraNotes ?? [])}${changed.length > 0 ? ` Changed just now: ${changed.join(', ')}.` : ''} /harness-off lifts the lock.`,
+    }
   })
 
   on('session.start', async ($, e, next) => {
@@ -279,7 +366,7 @@ export const register: Register = on => {
     })
     await $.command.register({
       name: 'harness-status',
-      description: 'Is the harness lock on, and which Super Harness agents have run',
+      description: 'Is the harness lock on, which agents have run, and which of your own agents may write',
     })
     if ((await refresh($)) === 'running') watch($)
 

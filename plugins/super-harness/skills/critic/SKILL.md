@@ -1,6 +1,6 @@
 ---
 name: critic
-description: Run the Critic on a document, plan, scope, or approach. Use whenever the operator says "/critic", "critique this", "review this doc", "tear this apart", "where is this weak", "poke holes in this approach", "check the scope", or wants a cold, independent read of a deliverable or a strategy before committing to it. Spawns the standing CRITIQUE-phase checker. Reviews words and plans, not code (use /code-review) and not the build process (use /observe).
+description: "Run the Critic on a document, plan, scope or approach. Use for \"/critic\", \"critique this\", \"review this doc\", \"tear this apart\", \"where is this weak\", \"poke holes in this\", \"check the scope\", or any cold read before committing. Words and plans, not code (/code-review) or the build process (/observe)."
 ---
 
 # Critic: the standing skeptic for docs and approach

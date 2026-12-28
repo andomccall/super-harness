@@ -1,6 +1,6 @@
 ---
 name: sh2
-description: Run SH2 Sales and marketing (Sell, Market, Train, Learn) for the current client run, whole or up to a stop point. Use when someone types "/sh2", "/sh2 mh2", "/sh2 mh1-mh2", "/sh2 mh1.3", "sh2.mh2", or says "run SH2", "push SH2 to mh2".
+description: "Run SH2 Sales and marketing (Sell, Market, Train, Learn) for the current client run, whole or up to a stop point. Use for \"/sh2\", \"/sh2 mh2\", \"/sh2 mh1-mh2\", \"sh2.mh2\" or \"run SH2\"."
 ---
 
 # /sh2: run SH2 Sales and marketing (Sell, Market, Train, Learn)

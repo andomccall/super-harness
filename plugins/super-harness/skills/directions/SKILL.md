@@ -1,6 +1,6 @@
 ---
 name: directions
-description: "Make the design directions a client picks from before anything is designed or built: three boards for each new website or landing page, three for a campaign look (landing hero, an ad, a social post), one for app screens. Use at UH0.7 Design, or whenever someone asks for a site, a landing page, a campaign look, \"a few looks\", \"options\" or \"versions\" of a page."
+description: "Make the design directions a client picks from before anything is designed or built: three for a new website, landing page or campaign look, one for app screens. Use whenever someone asks for a site, a landing page, a campaign look, \"a few looks\", \"options\" or \"versions\" of a page."
 ---
 
 # Directions
@@ -33,3 +33,6 @@ Run its Do lines in order. Where this skill and the step differ, the step wins.
 
 Only with an override line in the run's `overrides.md` (`${CLAUDE_PLUGIN_ROOT}/play/uh/overrides.md`). "Just make
 one" in chat isn't a skip.
+
+## Where it runs
+UH0.7 Design. A campaign look is a landing hero, an ad and a social post.

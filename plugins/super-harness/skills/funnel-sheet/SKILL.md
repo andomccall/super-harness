@@ -1,6 +1,6 @@
 ---
 name: funnel-sheet
-description: "Build an SH2 funnel sheet: work backward from one objective number through win rate, proposal rate, call rate and capture rate to the reach needed per channel, with 1.2x headroom, every rate traced to eligible rows. Use at SH2 mh2.1d (and its rates at SH2 mh2.4 and mh3.4), or when the operator asks \"does the funnel work\", \"how many leads do we need\", or \"funnel sheet\"."
+description: "Build a sales funnel sheet: work backward from one objective number through the win, proposal, call and capture rates to the reach needed per channel. Use for \"does the funnel work\", \"how many leads do we need\" or \"funnel sheet\"."
 ---
 
 # The funnel sheet
@@ -26,3 +26,6 @@ Step file: `${CLAUDE_PLUGIN_ROOT}/play/sh2/funnel-sheet.md` (the device and its 
 - reaches the objective on paper with 1.2x headroom, or says by how much it's short and what fixes it
 - every rate names eligible and excluded rows; no flagged rate in the math
 - `ledger` ties every figure
+
+## Where it runs
+SH2 mh2.1d, and its rates at SH2 mh2.4 and mh3.4.

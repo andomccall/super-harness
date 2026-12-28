@@ -1,6 +1,6 @@
 ---
 name: sh3
-description: Run SH3 Team and scale for the current client run, whole or up to a stop point. Use when someone types "/sh3", "/sh3 mh2", "/sh3 mh1-mh2", "/sh3 mh1.3", "sh3.mh2", or says "run SH3", "push SH3 to mh2".
+description: "Run SH3 Team and scale for the current client run, whole or up to a stop point. Use for \"/sh3\", \"/sh3 mh2\", \"/sh3 mh1-mh2\", \"sh3.mh2\" or \"run SH3\"."
 ---
 
 # /sh3: run SH3 Team and scale

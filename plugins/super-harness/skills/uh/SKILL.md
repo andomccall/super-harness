@@ -1,6 +1,6 @@
 ---
 name: uh
-description: Route and run the Super Harness (the ultra harness, UH), the play for building, selling, staffing and checking a business, your own or a client's. Answers "which step", "where does the play start", "who writes it", "who checks it", "what does this label mean" from the play's step registry, then runs one step at a time under rule 38 and logs it. Use whenever someone asks about the play, the Super Harness, the UH or a harness step; says "run the UH", "uhgo", "next step", "where are we in the run", "which agent runs X"; names a step label (UH0.4, SH1 mh1.3, SH2 mh2.2, SH3 mh2.2b, P4); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a sales deck, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal).
+description: "Route and run the Super Harness (the ultra harness, UH), the play for building, selling, staffing and checking a business. Answers which step, who writes it, who checks it and what a label means, then runs one step at a time and logs it. Use whenever someone asks about the play, the UH or a harness step; says \"run the UH\", \"uhgo\", \"next step\", \"where are we in the run\", \"which agent runs X\"; names a step label (UH0.4, SH1 mh1.3); or brings a client situation the play covers (a new prospect, no entity or bank yet, a cookie banner or tracking pixel, a price or terms, a sales deck, design, a launch, a speed or security sweep, in-app feedback, meetings, a hire, a renewal)."
 ---
 
 # Run the UH
@@ -97,3 +97,6 @@ move it now with `crm-setup`, and add its dated line to `run.md`.
 A lesson that changes a step file goes to that file as a diff, then rebuild the registry and
 lint the play with `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/play-registry.mjs`. Never edit
 `step-registry.md` by hand. On a node (not the hub), write it with `sh-propose` instead.
+
+## Where it runs
+Labels look like UH0.4, SH1 mh1.3, SH2 mh2.2, SH3 mh2.2b and P4; it runs under rule 38.

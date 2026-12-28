@@ -1,6 +1,6 @@
 ---
 name: verb-sweep
-description: List every action a user takes on every thing a build touches (documents, photos, jobs, people, checklist items) before scope locks, so nothing ships missing a verb. Use at SH1 mh1.2c, again at mh3.4 in the live app, or when the operator says "verb sweep", "what can they do with it", or a feature ships without delete, camera, HEIC or export.
+description: "List every action a user takes on every thing a build touches (documents, photos, jobs, people, checklist items) before scope locks, so nothing ships missing a verb. Use for \"verb sweep\", \"what can they do with it\", or when a feature ships without delete, camera, HEIC or export."
 ---
 
 # The verb sweep
@@ -25,3 +25,6 @@ Run its Do lines in order. Where this skill and the step differ, the step wins.
 grep -c "" verbs.md   # rows exist
 grep -iE "\| *(upload|camera|library|heic|delete) *\|" verbs.md | wc -l   # file verbs present
 ```
+
+## Where it runs
+SH1 mh1.2c, and again at mh3.4 in the live app.

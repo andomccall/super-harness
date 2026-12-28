@@ -17,7 +17,9 @@ STOP: none (the person types the two Terminal lines themselves)
   GitHub CLI, Node, Supabase CLI, Vercel CLI and terminal Claude; sets the Git identity to the
   GitHub email.
 - setup2b Install the Super Harness plugin (agents, skills, the play) in Claude Code:
-  `/plugin marketplace add <owner>/super-harness`, then `/plugin install super-harness@super-harness`
+  `/plugin marketplace add <owner>/super-harness`, then `/plugin install super-harness@super-harness`.
+  Then turn on updates, off by default for this marketplace: `/plugin`, the Marketplaces tab,
+  select `super-harness`, turn on auto-update
 - setup3 Walk the sign ups: GitHub (Free), Vercel (Hobby), Supabase (Free), then the terminal sign ins.
 - setup4 The person pastes two lines into Terminal themselves (the Homebrew install and the logins):
   an agent can't type a Mac password or answer a login prompt.

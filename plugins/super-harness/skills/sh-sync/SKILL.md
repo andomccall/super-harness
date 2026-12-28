@@ -1,12 +1,6 @@
 ---
 name: sh-sync
-description: >-
-  On the hub (the operator's own machine, the only one that pushes to the play's repo),
-  collect the change proposals every node filed with `sh-propose`, apply them on one branch,
-  have `critic` check them, open the PR for the play mh4 STOP, and after the yes update the
-  plugin on every node. Use when
-  someone says "/sh-sync", "sync the nodes", "pull the proposals", "update the playbook from
-  the minis".
+description: "On the hub (the one machine that pushes to the play's repo), collect the changes filed with sh-propose, apply them on one branch, have `critic` check them, open the PR, and after the yes update every node. Use for \"/sh-sync\", \"sync the nodes\", \"pull the proposals\" or \"update the playbook from the minis\"."
 ---
 
 # Sync the nodes into the play (hub side)
@@ -62,3 +56,6 @@ proposal to `~/.sh-inbox/applied.log`.
 
 Table: node, proposals found, applied, set aside (why), plugin version after. Name the stage
 reached (N/4) per node.
+
+## Where it runs
+The play's own mh4: its PR is that STOP.

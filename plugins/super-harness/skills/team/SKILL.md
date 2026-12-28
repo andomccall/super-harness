@@ -1,6 +1,6 @@
 ---
 name: team
-description: Set up a client's team on the Super Harness: the owner first, then each person who runs the agent, uses the build or sells, on the same standard commands. Use when someone types "/team", or says "set up the team", "add a rep", "onboard the ops lead", "new hire needs access", "someone's leaving".
+description: "Set up a client's team on the Super Harness: the owner first, then each person who runs the agent, uses the build or sells. Use for \"/team\", \"set up the team\", \"add a rep\", \"onboard the ops lead\", \"new hire needs access\" or \"someone's leaving\"."
 ---
 
 # /team: team setup

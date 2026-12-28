@@ -1,6 +1,6 @@
 ---
 name: speed-test
-description: Measure a web app's speed against its frozen speed budget, on the Vercel Preview before a merge (SH1 mh3.3) or on the live domain for the mh4.1 speed sweep, and record before and after numbers. Use when the operator says "speed test", "how fast is it", "Lighthouse", or before merging any PR that touches a page.
+description: "Measure a web app's speed against its speed budget, on the Vercel Preview or the live domain, with before and after numbers. Use for \"speed test\", \"how fast is it\", \"Lighthouse\", or before merging any PR that touches a page."
 ---
 
 # Speed test
@@ -27,3 +27,6 @@ In the PR body (mh3.3) or `sh1-post.md` § Speed (mh4.1): the table, with the da
 ## Exit
 - every touched page has a row; a fail blocks the merge unless the PR body says why and what's next
 - mh4.1: before and after numbers on the live domain
+
+## Where it runs
+The Vercel Preview before a merge (SH1 mh3.3), and the live domain for the mh4.1 speed sweep.
