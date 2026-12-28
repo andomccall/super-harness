@@ -1461,7 +1461,7 @@ The play is tuned to the model running it. When a new model ships, the rules can
 4 Test: rerun the Audit button on one live build with the new model. Compare against the last audit.
 5 STOP builder: approves the patch, same as mh4.4.
 
-The patch lands in the play part of harness.md, and the pass gets a line in its model log. The play always runs on the current model's rules, never last year's.
+The patch lands in the play part of harness.md (text only copy), and the pass gets a line in its model log. The play always runs on the current model's rules, never last year's.
 
 <span id="chP"></span>THE PLAY'S OWN MH4
 The play is a build too, so it gets its own post. Every quarter, and every time a super harness is added or rewritten:
@@ -2389,7 +2389,7 @@ First ask me three things, in one message: my full name, the email I want to use
    - Signed in to GitHub, Vercel, Supabase and Claude in the terminal
 
 8. Last, tell me to install the Super Harness plugin inside Claude Code by typing these lines one at a time: /plugin marketplace add andomccall/super-harness, then /plugin install super-harness@super-harness. Then tell me to open an empty project folder in ~/dev and type /kickoff.
-To get updates, type /plugin, open Marketplaces, pick super-harness and turn on auto-update.
+Tell me this too: turn on updates by typing /plugin, opening Marketplaces, picking super-harness and turning on auto-update.
 
 If anything fails twice the same way, stop and tell me to text the person who sent me this the step number and the error.</pre>
 <pre class="w" id="setupwinprompt" hidden>Set up this Windows PC so I can build software with Claude. I&#x27;m new to this. Explain each step in one short sentence, run the commands yourself in PowerShell, and stop and wait whenever I have to click something, sign in, or type a password. Never ask me for a password or a code, and never type one for me.
@@ -2421,7 +2421,7 @@ First ask me three things, in one message: my full name, the email I want to use
    Then tell me to quit the Claude app all the way (right-click the Claude icon by the clock, then Quit) and open it again, so Code finds the new tools next time.
 
 8. Last, tell me to install the Super Harness plugin inside Claude Code by typing these lines one at a time: /plugin marketplace add andomccall/super-harness, then /plugin install super-harness@super-harness. Then tell me to open an empty project folder in $HOME\dev and type /kickoff.
-To get updates, type /plugin, open Marketplaces, pick super-harness and turn on auto-update.
+Tell me this too: turn on updates by typing /plugin, opening Marketplaces, picking super-harness and turning on auto-update.
 
 If anything fails twice the same way, stop and tell me to text the person who sent me this the step number and the error.</pre>
 <pre class="w" style="margin-top:28px"><span id="team"></span>TEAM SETUP
@@ -2545,7 +2545,7 @@ Work in this project folder.
    The plugin's agents only load in a new session, so open one in this folder.
    Paste this same prompt there.
 4. The plugin is here: run it. Call each skill with the Skill tool.
-   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If this folder is empty, or holds only a README, call super-harness:kickoff first and wait for my go.
    If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
    Then call super-harness:uh. Have it scan this project and run only what's due. Don't redo finished steps.
 5. The plugin's step files are the play. Don't run it from memory, from the Book's page or from a harness.md. If the plugin won't load, stop and say so.
@@ -2646,7 +2646,7 @@ Work in this project folder.
    The plugin's agents only load in a new session, so open one in this folder.
    Paste this same prompt there.
 4. The plugin is here: run it. Call each skill with the Skill tool.
-   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If this folder is empty, or holds only a README, call super-harness:kickoff first and wait for my go.
    If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
    If there's no run.md yet, or its mode is still blank, call super-harness:uh and tell it I want SH1 Build. It runs the front door first.
    If run.md names a mode, call super-harness:sh1.
@@ -2667,7 +2667,7 @@ Work in this project folder.
    The plugin's agents only load in a new session, so open one in this folder.
    Paste this same prompt there.
 4. The plugin is here: run it. Call each skill with the Skill tool.
-   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If this folder is empty, or holds only a README, call super-harness:kickoff first and wait for my go.
    If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
    If there's no run.md yet, or its mode is still blank, call super-harness:uh and tell it I want SH2 Sales and marketing. It runs the front door first.
    If run.md names a mode, call super-harness:sh2.
@@ -2688,7 +2688,7 @@ Work in this project folder.
    The plugin's agents only load in a new session, so open one in this folder.
    Paste this same prompt there.
 4. The plugin is here: run it. Call each skill with the Skill tool.
-   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If this folder is empty, or holds only a README, call super-harness:kickoff first and wait for my go.
    If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
    If there's no run.md yet, or its mode is still blank, call super-harness:uh and tell it I want SH3 Team and scale. It runs the front door first.
    If run.md names a mode, call super-harness:sh3.
@@ -2709,7 +2709,7 @@ Work in this project folder.
    The plugin's agents only load in a new session, so open one in this folder.
    Paste this same prompt there.
 4. The plugin is here: run it. Call each skill with the Skill tool.
-   If this folder is empty, call super-harness:kickoff first and wait for my go.
+   If this folder is empty, or holds only a README, call super-harness:kickoff first and wait for my go.
    If there's a harness.md from an earlier text only copy, read it as evidence of what's done.
    Then call super-harness:uh for the complete run.
 5. The plugin's step files are the play. Don't run it from memory, from the Book's page or from a harness.md. If the plugin won't load, stop and say so.
