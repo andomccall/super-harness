@@ -53,10 +53,11 @@ It sends nothing off the machine, runs no commands and changes no files. The fil
 written by the hygiene skill's `progress.py` during a run.
 
 It also holds the harness lock (`hooks/lock.ts`, rule 51): once you type a harness command, only the
-play's own agents, and your own that you name, can write files in that session. It reads your prompt for the
+play's own agents, and your own that you name, can write files in that session (in [open mode](#locked-or-open), any agent). It reads your prompt for the
 command, each Write, Edit, NotebookEdit and Bash call for the files it writes, and your project's
-`.claude/super-harness.json`; it stores only whether it's on, the command, your own agents' names, and a
-count of agents and refusals, with the conversation. `/harness-off` lifts it, `/harness-status` shows it.
+`.claude/super-harness.json`. When that file asks for open mode, it also reads who the work is for in `AGENTS.md` and `business.md`,
+and looks for `docs/clients/` and `.git`. It reads `run.md` for its open mark. It stores only whether it's on, its mode, whether anything
+was written in open mode, the command, your own agents' names, any problem with the settings, and a count of agents and refusals, with the conversation. `/harness-off` lifts it, `/harness-status` shows it.
 
 ## Use your own agent
 
@@ -101,6 +102,37 @@ For both:
   The lock reads a command's text, so it's no sandbox. That's why your list is only re-read when the
   lock turns on or you type a harness command or `/harness-status`. With the lock off, nothing guards it.
 - No file, or a broken one, means no swaps and no extra writers.
+
+## Locked or open
+
+The lock has two modes, set per project in the same `.claude/super-harness.json`:
+
+```json
+{ "mode": "open" }
+```
+
+| | Locked (the default) | Open |
+|---|---|---|
+| Who writes files | the play's agents, and the ones you name | any agent, and Claude itself, in this project's folder only |
+| Steps, STOPs, gates, checkers | all hold | all hold |
+| A merge | needs a checker first | needs a checker after the last file written |
+| Works on | any project | your own business only |
+| The run's record | `ok` | `ok, open run` |
+
+**Use locked** for a client, for anything other people rely on, or when you want proof of who did each step.
+**Use open** on your own business when typing `/harness-off` in every chat is slowing you down.
+
+To turn it on, put `Work is for: own business` in the project's `AGENTS.md` (`/kickoff` writes that line when you say it's yours),
+save the setting, then type `/harness-status`. It says which mode you're in, and why if open didn't take.
+
+- Client work is always locked. Anything but the exact words `own business` on that line, or a `docs/clients/` folder, keeps the project
+  locked. Another repo or a client's folder inside your project counts as outside it.
+- Give paths in full. A write by shell to a path with a variable in it, or over ssh, is refused in open mode, because the lock can't tell where it lands.
+- Only you switch it. Claude is refused that file in both modes, and an edit counts once you type a harness command or `/harness-status`.
+- One open step marks the run open for good: a `Lock: open` line in its `run.md`, and `(open)` on each step's row.
+- A missing or broken file means locked.
+- The lock reads a command's text, so it's no sandbox in either mode. A formatter run on a whole folder reaches a client's repo kept
+  inside it, so keep client repos out of your own projects.
 
 ## CIS Controls
 

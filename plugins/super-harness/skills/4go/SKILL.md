@@ -75,7 +75,7 @@ here or at a STOP), a question with no default (rule 47; who the work is for and
    One look-only change on one screen, on data that already exists, goes straight to code: tell the
    writer and `review` so, and after it's live run the as-built pass (SH1 mh3.4c) when the app has a canvas.
 3. **Branch (1/4).** A side branch, never main, with the right git identity. The writer is
-   `super-harness:build`. You may write it yourself only with the harness lock off and no client run.
+   `super-harness:build`. You may write it yourself only with the harness lock off or in open mode (rule 51), and no client run.
 4. **Check.** `super-harness:review` reads the diff, never the agent that wrote it. Fix every finding, then
    use the change in the running app at desktop and phone widths.
 5. **Push (2/4).** One PR to main, saying what changed and what was seen. A PR that touches a page

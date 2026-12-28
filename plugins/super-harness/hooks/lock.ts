@@ -35,24 +35,25 @@ const BUILT_IN = [
 /** The roles a project may give to its own agent: every one that isn't a checker. check-run.mjs keeps the same list. */
 export const SWAPPABLE = ROSTER.filter(x => !CHECKERS.includes(x))
 
-/** `swaps` is role to agent: `{ design: 'her-agent' }`. */
-export type OwnAgents = { names: string[]; swaps: Record<string, string>; notes: string[] }
+/** `swaps` is role to agent: `{ design: 'her-agent' }`. `open` is there only when the file asks for open mode. */
+export type OwnAgents = { names: string[]; swaps: Record<string, string>; notes: string[]; open?: true }
 
 /** The project's own agents from the settings file's text; anything wrong with it is a note, never a throw. */
 export function ownAgents(text: string | undefined): OwnAgents {
   if (text === undefined) return { names: [], swaps: {}, notes: [] }
   const broken = (why: string): OwnAgents =>
-    ({ names: [], swaps: {}, notes: [`${SETTINGS} ${why}, so there are no extra writers or swapped agents.`] })
+    ({ names: [], swaps: {}, notes: [`${SETTINGS} ${why}, so there are no extra writers or swapped agents, and the mode is locked.`] })
   let data: unknown
   try {
     data = JSON.parse(text)
   } catch {
     return broken("isn't valid JSON")
   }
-  const { extraWriters, agents } = (typeof data === 'object' && data !== null ? data : {}) as { extraWriters?: unknown; agents?: unknown }
-  if (extraWriters === undefined && agents === undefined) return broken('has no "agents" or "extraWriters" in it')
+  const { extraWriters, agents, mode } = (typeof data === 'object' && data !== null ? data : {}) as { extraWriters?: unknown; agents?: unknown; mode?: unknown }
+  if (extraWriters === undefined && agents === undefined && mode === undefined) return broken('has no "mode", "agents" or "extraWriters" in it')
   const names: string[] = []
   const notes: string[] = []
+  if (mode !== undefined && mode !== 'open' && mode !== 'locked') notes.push(`"mode" in ${SETTINGS} is neither "locked" nor "open", so the mode is locked.`)
   const swaps = readSwaps(agents, notes)
   let list: string[] = []
   if (Array.isArray(extraWriters) && extraWriters.every((x): x is string => typeof x === 'string')) list = extraWriters
@@ -65,8 +66,37 @@ export function ownAgents(text: string | undefined): OwnAgents {
     else if (BUILT_IN.includes(name.toLowerCase())) notes.push(`"${name}" in ${SETTINGS} is ignored: Claude's own agents can't be extra writers.`)
     else if (!Object.values(swaps).includes(name)) names.push(name)
   }
-  return { names, swaps, notes }
+  return { names, swaps, notes, ...(mode === 'open' ? { open: true as const } : {}) }
 }
+
+/**
+ * Who a project file says the work is for, from its "Work is for" lines: 'own', what it says instead, or undefined when it
+ * doesn't say. Only the exact words "own business", on a line that names no client, count as own; anything else is a
+ * client. check-run.mjs reads it the same way.
+ */
+export function workIsFor(text: string): string | undefined {
+  let own: string | undefined
+  for (const raw of text.split('\n')) {
+    const line = raw.replace(/[*_`]/g, '')
+    // With a ":" or "|" after it anywhere in a line; with neither, only where it opens the line.
+    const m = line.match(/\bwork is for\s*[:|][\s:|]*([^·|]*)(.*)/i) ?? line.match(/^[\s|>#-]*work is for\s+([^·|]*)(.*)/i)
+    const who = m?.[1]!.trim() ?? ''
+    if (!m || who === '' || who.includes('{{')) continue
+    // Prose with no colon: a name opens with a capital.
+    if (!/\bwork is for\s*[:|]/i.test(line) && !/^(?:[A-Z0-9]|(?:my |our |your )?own business)/.test(who)) continue
+    if (!/^(?:(?:my|our|your) )?own business[.!]?$/i.test(who)) return who
+    if (line.split(/[·|]/).some(x => /^\s*(?:the )?client\b/i.test(x))) return line.trim()
+    own = 'own'
+  }
+  return own
+}
+
+/** The mark an open run carries in its run.md for good, on a line of its own above § Step log: "Lock: open from 2027-01-04". */
+export const markedOpen = (text: string): boolean =>
+  /^\s*(?:[-*]\s+)?lock:\s*open\b/im.test(text.split(/^## Step log/m)[0]!.replace(/[*_`]/g, ''))
+
+/** Whether a full path is a folder or sits in it. */
+export const within = (folder: string, path: string): boolean => `${path}/`.startsWith(`${folder.replace(/\/+$/, '')}/`)
 
 /** The "agents" part: a role to the project's own agent for it. */
 function readSwaps(agents: unknown, notes: string[]): Record<string, string> {
@@ -212,7 +242,15 @@ export function leadMayWrite(path: string): boolean {
   )
 }
 
+/** The run's own log and packets: writing one after a check needs no new check. Any other project file does, in open mode. */
+export const isRecord = (path: string): boolean =>
+  /(^|\/)(node_modules|supabase\/\.temp)\//.test(path) || /^(?:(?:run|STATUS|crm|overrides)\.md|(?:stop-|handoff).*|.*\.log)$/.test(path.slice(path.lastIndexOf('/') + 1))
+
 const UNNAMED = 'a file the script names itself'
+const FORMATTED = 'files, through a formatter'
+const PATCHED = 'files, from a patch'
+const FOUND = 'the files it finds'
+const GIVEN = 'the files it is given'
 const INLINE_WRITE =
   /\bopen\([^)\n]*(?:,\s*|mode\s*=\s*)['"][wax]b?\+?['"]|\.write_(?:text|bytes)\(|\bshutil\.(?:copy\w*|move)\(|\b(?:write|append|copy)File(?:Sync)?\(/
 const RUNNER = /(?:^|[\s;&|(])(?:\S*\/)?(?:python3?|node|bun|deno|tsx|ts-node|ruby|uv)\b/
@@ -281,7 +319,8 @@ function steps(command: string): Step[] {
     const plainWords = words.map(back)
     out.push({ words: plainWords, raw: part.replace(/\u0001(\d+)\u0002/g, (_, i: string) => kept[Number(i)]!), base })
     const to = plainWords[1]
-    if (plainWords[0] === 'cd') base = !to || to === '-' ? '' : /^[/~$]/.test(to) || !base ? to : `${base}/${to}`
+    if (plainWords[0] === 'popd') base = '$OLDPWD'
+    if (plainWords[0] === 'cd' || plainWords[0] === 'pushd') base = !to ? '~' : to === '-' ? '$OLDPWD' : /^[/~$]/.test(to) || !base ? to : `${base}/${to}`
   }
   return out
 }
@@ -323,15 +362,15 @@ export function shellWrites(command: string): string[] {
       const named = args.filter((x, n) => x !== '' && !x.startsWith('-') && !/^-\w*e$/.test(args[n - 1] ?? ''))
       named.slice(scripted || named.length < 2 ? 0 : 1).forEach(put)
     }
-    if (name === 'find' && /-exec\s+(?:\S*\/)?(?:sed\s+(?:-\w*i|--in-place)|tee|cp|mv)\b/.test(raw)) out.push('the files it finds')
+    if (name === 'find' && /-exec\s+(?:\S*\/)?(?:sed\s+(?:-\w*i|--in-place)|tee|cp|mv)\b/.test(raw)) out.push(FOUND)
     if (name === 'curl' && args.some(x => /^-[a-zA-Z]*o$|^--output$/.test(x))) put(after(/^-[a-zA-Z]*o$|^--output$/) ?? '')
     if (name === 'wget' && args.some(x => /^-O$/.test(x))) put(after(/^-O$/) ?? '')
-    if (args.some(x => x === '--write' || x === '-w' || x === '--fix') && /\b(prettier|eslint|biome|ruff|stylelint)\b/.test(raw)) out.push('files, through a formatter')
-    if (name === 'xargs' && /\bsed\s+(?:-\w*i|--in-place)|\btee\b/.test(raw)) out.push('the files it is given')
-    if (name === 'patch' && !args.includes('--dry-run')) out.push('files, from a patch')
+    if (args.some(x => x === '--write' || x === '-w' || x === '--fix') && /\b(prettier|eslint|biome|ruff|stylelint)\b/.test(raw)) out.push(FORMATTED)
+    if (name === 'xargs' && /\bsed\s+(?:-\w*i|--in-place)|\btee\b/.test(raw)) out.push(GIVEN)
+    if (name === 'patch' && !args.includes('--dry-run')) out.push(PATCHED)
     if (name === 'git') {
       const g = gitArgs(words)
-      if (g[0] === 'apply' && !g.some(x => /^--(check|stat|numstat|summary)$/.test(x))) out.push('files, from a patch')
+      if (g[0] === 'apply' && !g.some(x => /^--(check|stat|numstat|summary)$/.test(x))) out.push(PATCHED)
       if (g[0] === 'restore' && !g.includes('--staged')) g.slice(1).filter((x, n) => !x.startsWith('-') && !/^(-s|--source)$/.test(g[n] ?? '')).forEach(put)
       if (g[0] === 'checkout' && g.includes('--') && g.indexOf('--') > 1) g.slice(g.indexOf('--') + 1).forEach(put)
     }
@@ -351,6 +390,57 @@ export function shellWrites(command: string): string[] {
   }
   return out
 }
+
+/** A write whose files the command's text doesn't name. */
+export const isLoose = (path: string): boolean => [UNNAMED, FORMATTED, PATCHED, FOUND, GIVEN].some(x => path.endsWith(x))
+/** A path with a variable or a command left in it: it could be anywhere. */
+export const isUnknown = (path: string): boolean => /\$[\w({]|`/.test(path)
+export const usesSsh = (command: string): boolean => steps(command).some(({ words }) => /(?:^|\/)ssh$/.test(words[0]!))
+
+/**
+ * Where a loose write could land. `sure` is each folder the command goes to; `maybe` is every word or string in it that
+ * could be a path, which counts only if it's there on disk: "/api/v1" in a script is no place.
+ */
+export function placesIn(command: string): { sure: string[]; maybe: string[] } {
+  const sure: string[] = []
+  const maybe: string[] = []
+  for (const { words, base } of steps(command)) {
+    const from = (x: string): string => (base && !/^[/~$]/.test(x) ? `${base}/${x}` : x)
+    sure.push(base)
+    words.forEach((x, i) => {
+      if (words[i - 1] === '-C') sure.push(from(x))
+      else if (i > 0) maybe.push(from(x.replace(/^-[^=]*=?/, '').split(/[*?[{]/)[0]!))
+    })
+  }
+  for (const m of command.matchAll(/(?:^|[\s"'=(:])((?:~|\.\.)?\/[^\s"'`;|&)<>,]*|\.\.(?=[\s"';|&)]|$))/g)) maybe.push(m[1]!)
+  const real = (all: string[]): string[] => [...new Set(all)].filter(x => x !== '' && !/^\/(?:usr|bin|sbin|opt|dev|Applications)(?:\/|$)/.test(x))
+
+  return { sure: real(sure), maybe: real(maybe) }
+}
+
+/** What a command deletes or moves away: a file, a folder or a pattern. */
+export function removals(command: string): string[] {
+  return steps(command).flatMap(({ words, base }) => {
+    const name = words[0]!.slice(words[0]!.lastIndexOf('/') + 1)
+    const g = name === 'git' ? gitArgs(words) : words.map((x, i) => (i === 0 ? name : x))
+    const files = g.slice(1).filter(x => !x.startsWith('-') && !/^\d?>/.test(x))
+    const gone = ['rm', 'rmdir'].includes(g[0] ?? '') ? files : g[0] === 'mv' ? files.slice(0, -1) : []
+
+    return gone.map(x => (base && !/^[/~$]/.test(x) ? `${base}/${x}` : x))
+  })
+}
+
+/** Whether removing `gone` (a full path, "*" and "?" allowed) takes `path` with it. */
+export const takesAway = (gone: string, path: string): boolean =>
+  new RegExp(`^${gone.replace(/\/+$/, '').replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0001').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]').replace(/\u0001/g, '.*')}(?:/|$)`).test(path)
+
+/** Whether a command removes, moves or brings in files without writing one by name: rm, git rm, revert, cherry-pick, am. */
+export const changesFiles = (command: string): boolean =>
+  steps(command).some(({ words }) => {
+    const args = words.slice(1).filter(x => !x.startsWith('-'))
+    if (/(?:^|\/)rm$/.test(words[0]!)) return args.some(x => !leadMayWrite(x))
+    return words[0] === 'git' && ['rm', 'mv', 'revert', 'cherry-pick', 'am'].includes(gitArgs(words)[0] ?? '')
+  })
 
 /** What an ssh call runs on the other machine: the words after its host. */
 function sshCommand(args: readonly string[]): string {
@@ -394,8 +484,23 @@ function nested(raw: string): string[] {
   return [...live.matchAll(/\$\(([\s\S]*)\)|(?<!\\)`([^`]*)`/g)].map(m => m[1] ?? m[2] ?? '')
 }
 
+const CLAUDE_FOLDER = /(?:^|\/)\.claude\/?$/
+/** A command that replaces the folder the settings file is in, or the whole checkout with it. */
+const coversSettings = (command: string): boolean =>
+  shellWrites(command).some(p => CLAUDE_FOLDER.test(p)) ||
+  steps(command).some(({ words }) => {
+    const name = words[0]!.slice(words[0]!.lastIndexOf('/') + 1)
+    const files = words.slice(1).filter(x => !x.startsWith('-'))
+    if (['cp', 'rsync', 'ditto', 'ln'].includes(name)) return files.slice(0, -1).some(x => CLAUDE_FOLDER.test(x)) && !leadMayWrite(`${files.at(-1)}/x`)
+    if (name !== 'git') return false
+    const g = gitArgs(words)
+
+    return (g[0] === 'checkout' || (g[0] === 'restore' && !g.includes('--staged'))) && g.slice(1).some(x => /^(?:\.\/?|:\/|\*)$/.test(x))
+  })
+
 /** A command that names the settings file and does more than read, stage or commit it. */
 export function shellTouchesSettings(command: string): boolean {
+  if (coversSettings(command)) return true
   if (!command.includes('$') && !names(command.replace(/["'\\]/g, ''))) return false
   if (shellWrites(command).some(isSettings)) return true
   const all = steps(command)

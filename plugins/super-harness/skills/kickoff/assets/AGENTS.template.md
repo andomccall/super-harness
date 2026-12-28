@@ -41,7 +41,7 @@ design plugin's accessibility-review and design-critique; check a run with
 | `/4go` (or `/4go all`) | takes the work in hand live: a small change from idea to production, or, after the SH1 mh2 STOP, the approved designs through mh3 | every gate, the next STOP, or a change too big for it |
 | `/team` | team setup: the owner first, a new person, someone leaving | every gate |
 | `/trueup` | everything the client asked for against the live app: done, outstanding, missed, and the fix | the outstanding table, before anything is built |
-| `/harness-status` | which agents have run in this session and how many writes the harness lock refused, and the project's swapped agents and extra writers (`.claude/super-harness.json`, rule 51) | right away |
+| `/harness-status` | the harness lock's mode (locked or open), which agents have run in this session, how many writes it refused, and the project's swapped agents and extra writers (`.claude/super-harness.json`, rule 51) | right away |
 | `/harness-off` | lifts the harness lock for this session, so the main session may write the work itself; the person types it, never an agent | right away |
 Full card: `<plugin>/play/uh/team-setup.md`.
 

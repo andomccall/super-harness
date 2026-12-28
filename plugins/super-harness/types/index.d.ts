@@ -30,7 +30,11 @@ export type HarnessLock = {
   extra?: string[]
   /** Roles the project gave to its own agents, role to agent, taken in at the same moments. */
   swaps?: Record<string, string>
-  /** What was wrong with either, in plain words. */
+  /** Open mode: any agent may write in this project. Off when absent. Client work never gets it. */
+  open?: boolean
+  /** A project file was written in open mode, so the run keeps its open mark. */
+  wasOpen?: boolean
+  /** What was wrong with any of these, in plain words. */
   extraNotes?: string[]
 }
 
