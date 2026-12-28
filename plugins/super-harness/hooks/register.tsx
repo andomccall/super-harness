@@ -5,7 +5,7 @@ import type { HarnessLock, HygieneProgress } from '../types'
 import type { OwnAgents } from './lock'
 import {
   commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
-  placesIn, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, usesSsh, within, workIsFor,
+  placesIn, removals, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, takesAway, usesSsh, within, workIsFor,
 } from './lock'
 
 // The Hygiene panel: `/hygiene-panel` opens a pane fed by the progress.json a hygiene run
@@ -91,13 +91,13 @@ function startedBy(e: Prompt): string | undefined {
 const there = async ($: EngineInterface, path: string): Promise<boolean> =>
   (await $.fs.exists(path).catch(() => false)) || (await $.fs.stat(path).then(() => true, () => false))
 
-/** The session's folder and every one above it, as far up as the repo's top. Outside a repo, just its own. */
+/** The session's folder and every one above it, as far up as the repo's top, or the disk's outside a repo. check-run.mjs climbs the same way. */
 async function foldersUp($: EngineInterface): Promise<string[]> {
   const root = await $.session.root()
   const folders = [root]
   for (let at = root; !(await there($, `${at}/.git`)); ) {
     at = at.slice(0, at.lastIndexOf('/'))
-    if (at === '') return [root]
+    if (at === '') break
     folders.push(at)
   }
 
@@ -348,25 +348,35 @@ async function runLogs($: EngineInterface): Promise<string[]> {
  * Two things on record that no agent takes back: a run's open mark, and, where the settings ask for open mode, a client's
  * name on the "Work is for" line. `next` is the file's text after an edit; a shell command has none, so it's refused outright.
  */
-async function recordRefusal($: EngineInterface, paths: readonly string[], next?: (now: string) => string): Promise<string | undefined> {
+async function recordRefusal(
+  $: EngineInterface, paths: readonly string[], next?: (now: string) => string, gone: readonly string[] = [],
+): Promise<string | undefined> {
   const refuse = async (why: string): Promise<string> => {
     await save($, l => ({ ...l, blocked: l.blocked + 1 }))
 
     return why
   }
   const files: string[] = []
-  const inside = new Set<string>() // the log in a folder that's moved or replaced: only one that is marked now counts
   for (const p of paths) {
     const full = await fullPath($, p)
-    inside.add(`${full}/run.md`)
     // A script that doesn't name its file could mean any of the logs.
     if (isLoose(p)) files.push(...(await runLogs($)))
-    else files.push(full, ...(next ? [] : [`${full}/run.md`]))
+    else files.push(full)
   }
-  for (const file of files) {
+  if (gone.length > 0) {
+    const out: string[] = []
+    for (const p of gone) out.push(await realOf($, await fullPath($, p)))
+    const up = await foldersUp($)
+    for (const at of [...(await runLogs($)), ...up.flatMap(x => ['AGENTS.md', 'business.md', 'run/business.md', 'docs/clients'].map(y => `${x}/${y}`))]) {
+      const real = await realOf($, at)
+      if (out.some(x => takesAway(x, real) || takesAway(x, at)) && (await there($, at))) files.push(at)
+    }
+  }
+  const logs = (await foldersUp($)).flatMap(x => [`${x}/run/run.md`, `${x}/run.md`])
+  for (const file of new Set(files)) {
     const now = await $.fs.read(file).catch(() => '')
     if (/(^|\/)run\.md$/i.test(file)) {
-      const must = markedOpen(now) || ((await current($)).wasOpen === true && !inside.has(file) && (await inProject($, file)))
+      const must = markedOpen(now) || ((await current($)).wasOpen === true && logs.some(x => x.toLowerCase() === file.toLowerCase()))
       if (must && !(next && markedOpen(next(now)))) return refuse(next ? MARK_STAYS : MARK_BY_EDIT)
     }
     const names = /(^|\/)docs\/clients\/?$/.test(file) && !next
@@ -402,7 +412,15 @@ async function landing($: EngineInterface, paths: readonly string[], text: strin
     // The files aren't named: every place the command names has to be in this project.
     if (loose === undefined) {
       loose = true
-      for (const place of ['.', ...placesIn(text ?? '')]) {
+      const { sure, maybe } = placesIn(text ?? '')
+      const places = ['.', ...sure]
+      for (const x of maybe) {
+        const full = await fullPath($, x)
+        const above = full.slice(0, full.lastIndexOf('/'))
+        // There now, or a new file in a folder that is.
+        if ((await there($, full)) || (/^(?:[/~]|\.\.)/.test(x) && above !== '' && (await there($, above)))) places.push(x)
+      }
+      for (const place of places) {
         const full = await fullPath($, place)
         if (!(await inProject($, full)) && !leadMayWrite(full)) loose = false
       }
@@ -528,7 +546,7 @@ export const register: Register = on => {
     if (!l.on) return next(e)
     const writes = shellWrites(e.command)
     const deny = (await settingsRefusal($, shellTouchesSettings(e.command))) ??
-      (await recordRefusal($, writes.filter(p => !isLoose(p) || /run\.md/i.test(e.command)))) ??
+      (await recordRefusal($, writes.filter(p => !isLoose(p) || /run\.md/i.test(e.command)), undefined, removals(e.command))) ??
       (await refusal($, e.agentId, writes, e.command, usesSsh(e.command)))
     if (deny) return { deny }
     if (l.open && l.checked && changesFiles(e.command)) await save($, x => ({ ...x, checked: false }))

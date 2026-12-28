@@ -131,7 +131,8 @@ save the setting, then type `/harness-status`. It says which mode you're in, and
 - Only you switch it. Claude is refused that file in both modes, and an edit counts once you type a harness command or `/harness-status`.
 - One open step marks the run open for good: a `Lock: open` line in its `run.md`, and `(open)` on each step's row.
 - A missing or broken file means locked.
-- The lock reads a command's text, so it's no sandbox in either mode.
+- The lock reads a command's text, so it's no sandbox in either mode. A formatter run on a whole folder reaches a client's repo kept
+  inside it, so keep client repos out of your own projects.
 
 ## CIS Controls
 

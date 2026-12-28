@@ -78,12 +78,16 @@ export function workIsFor(text: string): string | undefined {
   let own: string | undefined
   for (const raw of text.split('\n')) {
     const line = raw.replace(/[*_`]/g, '')
+    const named = line.match(/^[\s|>#-]*client\s*:[\s|]*([^·|]+)/i)?.[1]!.trim() ?? ''
+    if (named !== '' && !named.includes('{{') && !/^(?:none|no one|nobody|n\/a|own business)\b/i.test(named)) return named
     // With a ":" or "|" after it anywhere in a line; with neither, only where it opens the line.
     const m = line.match(/\bwork is for\s*[:|][\s:|]*([^·|]*)(.*)/i) ?? line.match(/^[\s|>#-]*work is for\s+([^·|]*)(.*)/i)
     const who = m?.[1]!.trim() ?? ''
     if (!m || who === '' || who.includes('{{')) continue
+    // Prose with no colon: a name opens with a capital.
+    if (!/\bwork is for\s*[:|]/i.test(line) && !/^(?:[A-Z0-9]|(?:my |our |your )?own business)/.test(who)) continue
     if (!/^(?:(?:my|our|your) )?own business[.!]?$/i.test(who)) return who
-    if (/\bclients?\b/i.test(m[2]!)) return `${who} ${m[2]}`.trim()
+    if (line.split(/[·|]/).some(x => /^\s*(?:the )?client\b/i.test(x))) return line.trim()
     own = 'own'
   }
   return own
@@ -317,7 +321,8 @@ function steps(command: string): Step[] {
     const plainWords = words.map(back)
     out.push({ words: plainWords, raw: part.replace(/\u0001(\d+)\u0002/g, (_, i: string) => kept[Number(i)]!), base })
     const to = plainWords[1]
-    if (plainWords[0] === 'cd') base = !to || to === '-' ? '' : /^[/~$]/.test(to) || !base ? to : `${base}/${to}`
+    if (plainWords[0] === 'popd') base = '$OLDPWD'
+    if (plainWords[0] === 'cd' || plainWords[0] === 'pushd') base = !to ? '~' : to === '-' ? '$OLDPWD' : /^[/~$]/.test(to) || !base ? to : `${base}/${to}`
   }
   return out
 }
@@ -394,12 +399,42 @@ export const isLoose = (path: string): boolean => [UNNAMED, FORMATTED, PATCHED, 
 export const isUnknown = (path: string): boolean => /\$[\w({]|`/.test(path)
 export const usesSsh = (command: string): boolean => steps(command).some(({ words }) => /(?:^|\/)ssh$/.test(words[0]!))
 
-/** Every folder or outside path a command names: where a loose write could land. The system's own programs don't count. */
-export function placesIn(command: string): string[] {
-  const out = steps(command).flatMap(({ words, base }) => [base, ...words.filter((_, i) => words[i - 1] === '-C').map(x => (base && !/^[/~$]/.test(x) ? `${base}/${x}` : x))])
-  for (const m of command.matchAll(/(?:^|[\s"'=(:])((?:~|\$\{?\w+\}?|\.\.)?\/[^\s"'`;|&)<>,]*|\.\.(?=[\s"';|&)]|$))/g)) out.push(m[1]!)
-  return [...new Set(out)].filter(x => x !== '' && !/^\/(?:usr|bin|sbin|opt|dev|Applications)(?:\/|$)/.test(x))
+/**
+ * Where a loose write could land. `sure` is each folder the command goes to; `maybe` is every word or string in it that
+ * could be a path, which counts only if it's there on disk: "/api/v1" in a script is no place.
+ */
+export function placesIn(command: string): { sure: string[]; maybe: string[] } {
+  const sure: string[] = []
+  const maybe: string[] = []
+  for (const { words, base } of steps(command)) {
+    const from = (x: string): string => (base && !/^[/~$]/.test(x) ? `${base}/${x}` : x)
+    sure.push(base)
+    words.forEach((x, i) => {
+      if (words[i - 1] === '-C') sure.push(from(x))
+      else if (i > 0) maybe.push(from(x.replace(/^-[^=]*=?/, '').split(/[*?[{]/)[0]!))
+    })
+  }
+  for (const m of command.matchAll(/(?:^|[\s"'=(:])((?:~|\.\.)?\/[^\s"'`;|&)<>,]*|\.\.(?=[\s"';|&)]|$))/g)) maybe.push(m[1]!)
+  const real = (all: string[]): string[] => [...new Set(all)].filter(x => x !== '' && !/^\/(?:usr|bin|sbin|opt|dev|Applications)(?:\/|$)/.test(x))
+
+  return { sure: real(sure), maybe: real(maybe) }
 }
+
+/** What a command deletes or moves away: a file, a folder or a pattern. */
+export function removals(command: string): string[] {
+  return steps(command).flatMap(({ words, base }) => {
+    const name = words[0]!.slice(words[0]!.lastIndexOf('/') + 1)
+    const g = name === 'git' ? gitArgs(words) : words.map((x, i) => (i === 0 ? name : x))
+    const files = g.slice(1).filter(x => !x.startsWith('-') && !/^\d?>/.test(x))
+    const gone = ['rm', 'rmdir'].includes(g[0] ?? '') ? files : g[0] === 'mv' ? files.slice(0, -1) : []
+
+    return gone.map(x => (base && !/^[/~$]/.test(x) ? `${base}/${x}` : x))
+  })
+}
+
+/** Whether removing `gone` (a full path, "*" and "?" allowed) takes `path` with it. */
+export const takesAway = (gone: string, path: string): boolean =>
+  new RegExp(`^${gone.replace(/\/+$/, '').replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0001').replace(/\*/g, '[^/]*').replace(/\?/g, '[^/]').replace(/\u0001/g, '.*')}(?:/|$)`).test(path)
 
 /** Whether a command removes, moves or brings in files without writing one by name: rm, git rm, revert, cherry-pick, am. */
 export const changesFiles = (command: string): boolean =>
