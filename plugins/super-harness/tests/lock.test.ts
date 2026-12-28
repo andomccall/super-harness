@@ -1,8 +1,8 @@
 import { expect, test } from 'claude-code/testing'
 
 import {
-  commandIn, handoffCommand, isSettings, isShippingMerge, leadMayWrite, ownAgents, partOf, rosterName, savedScriptTouchesSettings,
-  savedScriptWrites, shellTouchesSettings, shellWrites,
+  commandIn, handoffCommand, isSettings, isShippingMerge, leadMayWrite, markedOpen, ownAgents, partOf, rosterName, savedScriptTouchesSettings,
+  savedScriptWrites, shellTouchesSettings, shellWrites, within, workIsFor,
 } from '../hooks/lock'
 
 const AGENTS = [
@@ -593,4 +593,171 @@ test('a swapped agent needs a fresh check before a merge: when it runs, writes, 
   expect(await merge()).toBe(true)
   expect(await status($)).toMatch(/Changed just now: added copy-helper as build/)
   expect(await merge()).toBe(false)
+})
+
+const OWN = 'Firm: Us · Work is for: own business · Whose yes counts: Sam'
+// A project set to open, on record as the person's own, its run marked.
+const openProject = (more: Record<string, string> = {}): Record<string, string> => ({
+  '/repo/.git': 'x', [LIST]: '{"mode":"open"}', '/repo/AGENTS.md': OWN, '/repo/run/run.md': '# Run\nLock: open from 2027-01-04\n', ...more,
+})
+const reason = async (call: Promise<any>) => String((await call.catch((e: unknown) => ({ deny: String(e) })))?.deny ?? '')
+
+test('the mode in the settings file, and who the work is for', async () => {
+  expect(ownAgents('{"mode":"open"}')).toEqual({ names: [], swaps: {}, notes: [], open: true })
+  expect(ownAgents('{"mode":"locked"}')).toEqual({ names: [], swaps: {}, notes: [] })
+  for (const mode of ['"Open"', '"unlocked"', 'true', '1', 'null', '["open"]']) {
+    const got = ownAgents(`{"mode":${mode}}`)
+    expect(got.open).toBe(undefined)
+    expect(got.notes.join()).toMatch(/mode is locked/)
+  }
+  for (const text of ['{', '[]', '"open"', 'mode: open', '{}', undefined]) expect(ownAgents(text).open).toBe(undefined)
+  expect(ownAgents('{"mode":"open","agents":{"design":"a"}}')).toEqual({ names: [], swaps: { design: 'a' }, notes: [], open: true })
+
+  for (const t of [OWN, '**Work is for:** own business', 'Work is for: my own business (Acme)', '| Who the work is for | own business |']) expect(workIsFor(t)).toBe('own')
+  expect(workIsFor('Work is for: Acme Roofing · x')).toBe('Acme Roofing')
+  expect(workIsFor(`${OWN}\n| Who the work is for | Acme |`)).toBe('Acme')
+  for (const t of ['', 'Work is for: {{OWN BUSINESS OR CLIENT NAME}}', "who the work is for and what they've agreed", 'Work is for: ']) expect(workIsFor(t)).toBe(undefined)
+  for (const t of ['Lock: open from 2027-01-04', '- **Lock:** open', 'x\nlock: OPEN']) expect(markedOpen(t)).toBe(true)
+  for (const t of ['Lock: locked', 'The lock: open it', 'Lock: opened', '']) expect(markedOpen(t)).toBe(false)
+  expect(within('/repo', '/repo/a/../b.ts')).toBe(true)
+  for (const p of ['/repo/../other/b.ts', '/repo2/b.ts', '/other/b.ts']) expect(within('/repo', p)).toBe(false)
+})
+
+test('open mode: any agent and the lead write in this project, and nowhere else', async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran, '/repo', openProject())
+  let lead: unknown
+  on('prompt.submit', (_: unknown, e: any) => { lead = e.context; return { text: e.text } })
+  await $.prompt.submit(typed('/sh1'))
+  expect(JSON.stringify(lead)).toMatch(/mode here is open/)
+  for (const agentId of [undefined, 'gp1', 'mine1', 'design1', 'owncritic1']) {
+    await $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x', agentId } as any)
+  }
+  await $.tool.call({ tool: 'Bash', command: 'echo x > src/b.ts' })
+  expect(ran.length).toBe(6)
+  for (const file_path of ['/client/src/a.ts', '/repo/../client/src/a.ts', '/repo2/a.ts']) {
+    expect(await reason($.tool.call({ tool: 'Write', file_path, content: 'x' }))).toMatch(/nothing outside it/)
+  }
+  // The settings file stays the person's.
+  expect(await reason($.tool.call({ tool: 'Write', file_path: LIST, content: '{}' }))).toMatch(/nobody but the person/)
+  expect(await reason($.tool.call({ tool: 'Bash', command: `echo '{}' > .claude/super-harness.json` }))).toMatch(/nobody but the person/)
+  expect(ran.length).toBe(6)
+  const { text } = await $.command.run({ command: 'harness-status', args: '', origin: { kind: 'composer' } } as any) as any
+  expect(text).toMatch(/on, open \(/)
+  expect(text).toMatch(/Mode: open/)
+})
+
+test('open mode never applies to client work, or when nothing says who it is for', async ($, on) => {
+  const ran: string[] = []
+  const files: Record<string, string> = {}
+  engine(on, ran, '/repo', files)
+  let lead: unknown
+  on('prompt.submit', (_: unknown, e: any) => { lead = e.context; return { text: e.text } })
+  const cases: [Record<string, string>, RegExp][] = [
+    [{ '/repo/AGENTS.md': 'Work is for: Acme' }, /for Acme/],
+    [{ '/repo/AGENTS.md': 'nothing here' }, /nothing says who/],
+    [{ '/repo/docs/clients': 'dir' }, /holds client runs/],
+    [{ '/repo/run/business.md': 'Work is for: Acme' }, /run\/business.md says/],
+    [{ [LIST]: '{"mode":"open"' }, /^((?!mode here is open).)*$/],
+    [{ [LIST]: '{"mode":"locked"}' }, /^((?!mode here is open).)*$/],
+  ]
+  for (const [more, says] of cases) {
+    for (const k of Object.keys(files)) delete files[k]
+    Object.assign(files, openProject(more))
+    await $.prompt.submit(typed('/sh1'))
+    expect(JSON.stringify(lead)).toMatch(says)
+    expect(await reason($.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x' }))).toMatch(/can't write/)
+  }
+  expect(ran).toEqual([])
+})
+
+test('opened in a folder of the repo, a client run at its top still locks', async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran, '/repo/app', { '/repo/.git': 'x', '/repo/docs/clients': 'dir', '/repo/app/AGENTS.md': OWN, '/repo/app/.claude/super-harness.json': '{"mode":"open"}' })
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  expect(await reason($.tool.call({ tool: 'Write', file_path: '/repo/app/a.ts', content: 'x' }))).toMatch(/can't write/)
+})
+
+test('a sign of a client ends open mode at the next write', async ($, on) => {
+  const ran: string[] = []
+  const files = openProject()
+  engine(on, ran, '/repo', files)
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  const write = () => $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x' })
+  await write()
+  files['/repo/run/business.md'] = 'Work is for: Acme'
+  expect(await reason(write())).toMatch(/Open mode has just ended/)
+  // Taking the sign away again doesn't reopen it: that's the person's command.
+  delete files['/repo/run/business.md']
+  expect(await reason(write())).toMatch(/can't write/)
+  await $.prompt.submit(typed('/sh1'))
+  await write()
+  expect(ran.length).toBe(2)
+})
+
+test('only the person switches the mode, with a typed command', async ($, on) => {
+  const ran: string[] = []
+  const files = openProject()
+  engine(on, ran, '/repo', files)
+  passPrompts(on)
+  const write = () => $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x' })
+  const status = (kind: string) => $.command.run({ command: 'harness-status', args: '', origin: { kind } } as any)
+  // A skill call turns the lock on, and locked.
+  await $.tool.call({ tool: 'Skill', skill: 'super-harness:sh1' })
+  expect(await reason(write())).toMatch(/can't write/)
+  await status('model')
+  expect(await reason(write())).toMatch(/can't write/)
+  await status('composer')
+  await write()
+  // Switched back, it counts from the person's next command.
+  files[LIST] = '{"mode":"locked"}'
+  await write()
+  const { text } = await status('composer') as any
+  expect(text).toMatch(/mode open to locked/)
+  expect(await reason(write())).toMatch(/can't write/)
+  expect(ran).toEqual(['Skill', 'Write', 'Write'])
+})
+
+test('an open run is marked in run.md before the first write, and the mark stays', async ($, on) => {
+  const ran: string[] = []
+  const files = openProject({ '/repo/run/run.md': '# Run\n' })
+  engine(on, ran, '/repo', files)
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  const write = (agentId?: string) => $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x', agentId } as any)
+  expect(await reason(write())).toMatch(/Lock: open from/)
+  expect(await reason(write('design1'))).toMatch(/Lock: open from/)
+  files['/repo/run/run.md'] = '# Run\nLock: open from 2027-01-04\n'
+  await write()
+  const edit = (old_string: string, new_string: string) => $.tool.call({ tool: 'Edit', file_path: '/repo/run/run.md', old_string, new_string } as any)
+  await edit('# Run', '# The run')
+  expect(await reason(edit('Lock: open from 2027-01-04\n', ''))).toMatch(/stays for good/)
+  expect(await reason($.tool.call({ tool: 'Write', file_path: '/repo/run/run.md', content: '# Run' }))).toMatch(/stays for good/)
+  // Back in locked mode it still stays.
+  files[LIST] = '{"mode":"locked"}'
+  await $.prompt.submit(typed('/sh1'))
+  expect(await reason(edit('Lock: open', 'Lock: locked'))).toMatch(/stays for good/)
+  expect(ran).toEqual(['Write', 'Edit'])
+})
+
+test('in open mode a merge still needs a checker, after the last file written', async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran, '/repo', openProject())
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  const merge = () => $.tool.call({ tool: 'Bash', command: 'gh pr merge 3 --merge' })
+  const check = () => $.agent.spawn({ subagentType: 'super-harness:review', prompt: 'x', description: 'x' } as any)
+  expect(await reason(merge())).toMatch(/nothing merges/)
+  await check()
+  await $.tool.call({ tool: 'Edit', file_path: '/repo/run/run.md', old_string: '# Run', new_string: '# R' } as any)
+  await merge()
+  for (const agentId of [undefined, 'gp1', 'design1']) {
+    await check()
+    await $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x', agentId } as any)
+    expect(await reason(merge())).toMatch(/nothing merges/)
+  }
+  await $.agent.spawn({ subagentType: 'critic', prompt: 'x', description: 'x' } as any)
+  expect(await reason(merge())).toMatch(/nothing merges/)
 })

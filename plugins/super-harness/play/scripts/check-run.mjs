@@ -20,6 +20,7 @@
 // header, a number used twice, a blank cell, an unknown State, a Default of none with no reason, a topic that isn't on the
 // business map, "this build" or "other: <name>", and an If or Replaces that points at no row are misses. It counts the
 // rows late, set aside and weekly. --questions runs only this part, on a STATUS.md too. A run without the tables prints "old list" and passes.
+// A run with a `Lock: open` line or a Writer cell ending "(open)" is an open run (rule 51): it prints "ok, open run", never plain "ok".
 // agent-scores.mjs imports the functions marked export, so a Step log is read one way; the check runs only as a command.
 import { readFileSync, readdirSync, existsSync, realpathSync } from "node:fs";
 import { join, dirname, resolve } from "node:path";
@@ -303,6 +304,34 @@ export const swapsIn = (text) => {
   }
   return swaps;
 };
+// ---- Open mode (rule 51)
+// Who a file says the work is for: "own", a client's name, or undefined. hooks/lock.ts reads it the same way; test-open.mjs compares them.
+export const workIsFor = (text) => {
+  let own;
+  for (const m of text.matchAll(/\bwork is for\b[*_`]*\s*[:|]([^·|\n]*)/gi)) {
+    const who = m[1].replace(/[*_`]/g, "").trim();
+    if (!who || who.includes("{{")) continue;
+    if (!/^(?:(?:my|our|your) )?own business\b/i.test(who)) return who;
+    own = "own";
+  }
+  return own;
+};
+export const markedOpen = (text) => /^\s*(?:[-*]\s+)?[*_]*lock:[*_]*\s*open\b/im.test(text);
+// Why this run is a client's, or "": it sits in docs/clients/, or its business.md or the project's AGENTS.md names one.
+const clientSign = (runPath) => {
+  const full = resolve(runPath);
+  if (/\/docs\/clients\//.test(full)) return "it sits in docs/clients/";
+  for (let dir = dirname(full); ; dir = dirname(dir)) {
+    for (const f of ["business.md", "AGENTS.md"]) {
+      const who = existsSync(join(dir, f)) && workIsFor(readFileSync(join(dir, f), "utf8"));
+      if (who && who !== "own") return `${f} says the work is for ${who}`;
+    }
+    if (existsSync(join(dir, ".git")) || dirname(dir) === dir) return "";
+  }
+};
+// "`build` (open)", "main session (open)": a step run in open mode.
+const isOpenRow = (writer) => /\(open(?: mode)?\)/i.test(writer);
+
 // The nearest settings file above a run, no higher than its repo.
 export const swapsFor = (runPath) => {
   for (let dir = dirname(resolve(runPath)); ; dir = dirname(dir)) {
@@ -403,9 +432,12 @@ const C = { date: col("date"), start: col("start"), end: col("end"), step: col("
 const offset = (head[C.start] || "").match(/\(([^)]*)\)/)?.[1] || "";
 const harness = harnessOf(runPath);
 
+const marked = markedOpen(run.split(/^## Step log.*$/m)[0]), client = clientSign(runPath);
+let openSteps = 0, loggedSteps = 0;
 const latest = new Map(); // step key -> misses on its latest row
 const timeMiss = [];
 const formMiss = [];
+const modeMiss = [];
 const openFails = new Map(); // step label and checker -> its last numbered verdict (rule 38f)
 const latestRow = new Map(); // step key -> the row its misses come from
 const timed = [];
@@ -437,6 +469,15 @@ if ((C.start < 0 || C.end < 0) && dataRows.some((r) => (C.date >= 0 ? r[C.date] 
 for (const r of dataRows) {
   const cell = (k) => (C[k] >= 0 ? r[C[k]] || "" : "");
   if ((/\byes\b/i.test(cell("step") + " " + cell("writer")) || isWait(cell("step"), cell("writer"))) && !/\bre-?run\b/i.test(cell("step"))) continue; // records a STOP's answer or a wait
+  loggedSteps++;
+  const inOpen = isOpenRow(cell("writer")); // any agent may write it, on the person's own business only (rule 51)
+  if (inOpen) {
+    openSteps++;
+    const at = `${r[0]} ${cell("step")}`, by = ticks(cell("writer")).map((x) => x.replace(/^.*:/, ""));
+    if (client) modeMiss.push(`${at}: the row says open, but client work is always locked: ${client} (rule 51)`);
+    if (!by.length && !/\bmain session\b/i.test(cell("writer"))) modeMiss.push(`${at}: an open row still names who wrote it (rule 51)`);
+    if (by.some((x) => CHECKER_NAMES.includes(x))) modeMiss.push(`${at}: a checker never writes the step, in open mode too (rule 38)`);
+  }
   const own = stepIds(ownStep(periodOf(cell("step")).rest).text, harness, cell("date")), past = own.length && own.every((x) => x.old); // history isn't held to its form
   const isNew = cell("date") >= RULE_38F && !isPending(cell("checker")) && !past;
   if (isNew) formMiss.push(...formOf(cell("checker"), cell("lesson"), `${r[0]} ${cell("step")}`));
@@ -475,7 +516,7 @@ for (const r of dataRows) {
     const writer = s.subWriters[id] || s.writer;
     // "not `scout`" doesn't name the writer, and a logged miss is a miss whoever else the cell names.
     const early = /^sh1 mh1\.4/.test(step) && cell("date") < MH14_BEFORE;
-    if (!early && writer && (!isWriter(cell("writer"), writer, cell("date")) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
+    if (!early && writer && !(inOpen && !client) && (!isWriter(cell("writer"), writer, cell("date")) || /rule 38c? miss|main session (?:wrote|ran|fixed|took)/i.test(cell("writer"))) && !/rule 38 flex/.test(cell("writer")))
       miss.push(`${at}: writer should be \`${writer}\`${swaps[writer] ? ` or \`${swaps[writer]}\` as \`${writer}\`` : ""} (${s.file}), row says "${cell("writer")}"`);
     for (const g of s.skills) if (!early && !g.optional && !letOff(g, "skills") && !g.any.some((k) => called.has(k)))
       miss.push(`${at}: skill \`${g.any.join("` or `")}\` not called`);
@@ -490,7 +531,10 @@ for (const r of dataRows) {
 }
 const flagged = (o) => [...latest].some(([key, list]) => latestRow.get(key) === o.row && list.some((m) => m.endsWith(`\`${o.name}\` verdict is fail`)));
 formMiss.push(...new Set([...openFails.values()].filter((o) => o.last === "fail" && !flagged(o)).map((o) => `${o.at}: \`${o.name}\` ends on a fail with no pass after it (rule 38f)`)));
-const miss = [...latest.values()].flat().concat(timeMiss, formMiss, asked.misses);
+if (openSteps && !marked) modeMiss.push("rows say open, but no line above § Step log reads `Lock: open from YYYY-MM-DD` (rule 51)");
+if (marked && client) modeMiss.push(`run.md says "Lock: open", but client work is always locked: ${client} (rule 51)`);
+const openRun = marked || openSteps > 0;
+const miss = [...latest.values()].flat().concat(timeMiss, formMiss, modeMiss, asked.misses);
 const hm = (m) => `${Math.floor(m / 60)} h ${m % 60} m`;
 const span = (t) => [t.startMs, t.startMs + t.minutes * 60000];
 // The minutes covered by at least one row in the list (overlapping rows count once).
@@ -506,9 +550,10 @@ const est = timed.filter((t) => t.estimated).length;
 if (json) {
   console.log(JSON.stringify({ run: runPath, ok: !miss.length, misses: miss, offset, timedRows: timed.length, openRows, estimatedRows: est,
     wallMinutes: wall, busyMinutes: busy, agentMinutes: agentHours, waitingMinutes: wait, unloggedMinutes: gap, questions: asked.counts,
-    swapsOnRecordOnly: [...onRecord], rows: timed.map(({ startMs, ...t }) => t) }, null, 2));
+    swapsOnRecordOnly: [...onRecord], lock: openRun ? "open" : "locked", openSteps, rows: timed.map(({ startMs, ...t }) => t) }, null, 2));
 } else {
-  console.log(miss.length ? miss.join("\n") : "ok");
+  console.log(miss.length ? miss.join("\n") : openRun ? "ok, open run" : "ok");
+  if (openRun) console.log(`lock: OPEN RUN, not a locked one: ${openSteps} of ${loggedSteps} rows ran in open mode, where any agent may write (rule 51)`);
   if (timed.length) console.log(`time: ${hm(wall)} wall clock; agents busy ${hm(busy)} and did ${hm(agentHours)} of work (parallel rows add up); ${hm(wait)} waiting on a person; ${hm(gap)} with no row; ${timed.length} timed rows${est ? `, ${est} estimated (~)` : ""}${openRows ? `, ${openRows} still open` : ""}`);
   if (onRecord.size) console.log(`swaps: ${[...onRecord].join(", ")} not in .claude/super-harness.json now, only in § Decisions: ask the person if it was theirs`);
   console.log(`questions: ${tally}`);

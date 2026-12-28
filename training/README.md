@@ -197,7 +197,7 @@ refused. Nothing's broken. The fix goes back to `scout`, then `critic` reads it 
 - Take questions in one numbered list, each with a default. Answer by number. `LO` leaves one open, and that work can't close until it's settled. `DQ` drops it.
 - Brainstorm in a side chat. Bring back the decision.
 
-`/harness-status` shows which agents have run. `/harness-off` lifts the lock. Never use it on a
+`/harness-status` shows the lock's mode and which agents have run. `/harness-off` lifts the lock. Never use it on a
 client run: the fix goes back to the agent that wrote it.
 
 **Check:** `scout` wrote the plan and says it's good. Is the step done?

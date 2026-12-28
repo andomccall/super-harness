@@ -18,7 +18,7 @@ kickoff can run before either.
 - **Project name** and **slug** (lowercase, hyphens).
 - **Firm name** (who runs the play).
 - **Who it's for** (your own business, or someone else's: name it) and **whose yes counts**. No default: ask until
-  answered. UH0.1 reads the answer from `AGENTS.md` and never asks again.
+  answered. Your own business is written `own business`, in those words: the harness lock reads that line (rule 51). UH0.1 reads the answer from `AGENTS.md` and never asks again.
 - **Outcome:** one sentence of what "it worked" looks like (UH0.2 sharpens it later).
 - **Brand:** the client's identity if it has one; with none, black on white.
 - **CRM:** `crm.md` in the run folder (default) or the name of their own CRM.

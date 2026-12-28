@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.38.0
+
+- Two modes for the harness lock, set per project in `.claude/super-harness.json`: `{ "mode": "open" }` (rule 51). Locked is the default and works as before. In open mode any agent, and the main session, can write in that project without `/harness-off` in each chat. The steps, STOPs, gates and checkers don't change. README, Locked or open.
+- Client work is always locked. Open mode needs `Work is for: own business` in `AGENTS.md` or the run's `business.md`, and any sign of a client keeps it locked or ends it, with the reason. Nothing on record means locked.
+- Only the person switches it: every agent is refused the file in both modes, and an edit counts once they type a harness command or `/harness-status`.
+- In open mode a merge needs a checker after the last project file written, whoever wrote it.
+- An open run can't pass as a locked one. The lock wants a `Lock: open from <date>` line in `run/run.md` before the first write and refuses an edit that removes it, each open step's Writer cell ends with `(open)`, and `check-run.mjs` prints `ok, open run`. It fails an open row in a client's run, or one a checker wrote.
+- `business.md` now says who it's for as `Work is for: ...`, so the lock can read it.
+
 ## 2.37.0
 
 - Use your own agent for a role. In `.claude/super-harness.json`: `{ "agents": { "design": "her-agent" } }` (rule 51). It becomes the step's named writer: the lead spawns it, the lock allows its writes and refuses the play's own `design`, and `check-run.mjs` accepts it in the Writer cell as `` `her-agent` as `design` ``. The steps, STOPs, exit checks, checkers and visual check don't change. README, Use your own agent.

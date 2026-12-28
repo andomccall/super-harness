@@ -102,6 +102,34 @@ For both:
   lock turns on or you type a harness command or `/harness-status`. With the lock off, nothing guards it.
 - No file, or a broken one, means no swaps and no extra writers.
 
+## Locked or open
+
+The lock has two modes, set per project in the same `.claude/super-harness.json`:
+
+```json
+{ "mode": "open" }
+```
+
+| | Locked (the default) | Open |
+|---|---|---|
+| Who writes files | the play's agents, and the ones you name | any agent, and Claude itself, in this project's folder only |
+| Steps, STOPs, gates, checkers | all hold | all hold |
+| A merge | needs a checker first | needs a checker after the last file written |
+| Works on | any project | your own business only |
+| The run's record | `ok` | `ok, open run` |
+
+**Use locked** for a client, for anything other people rely on, or when you want proof of who did each step.
+**Use open** on your own business when typing `/harness-off` in every chat is slowing you down.
+
+To turn it on, put `Work is for: own business` in the project's `AGENTS.md` (`/kickoff` writes that line when you say it's yours),
+save the setting, then type `/harness-status`. It says which mode you're in, and why if open didn't take.
+
+- Client work is always locked. Another name on that line, or a `docs/clients/` folder, keeps the project locked.
+- Only you switch it. Claude is refused that file in both modes, and an edit counts once you type a harness command or `/harness-status`.
+- One open step marks the run open for good: a `Lock: open` line in `run/run.md`, and `(open)` on each step's row.
+- A missing or broken file means locked.
+- The lock reads a command's text, so it's no sandbox in either mode.
+
 ## CIS Controls
 
 The security steps cite safeguard numbers from the [CIS Controls® v8.1](https://www.cisecurity.org/controls/cis-controls-list).

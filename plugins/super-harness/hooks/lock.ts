@@ -35,24 +35,25 @@ const BUILT_IN = [
 /** The roles a project may give to its own agent: every one that isn't a checker. check-run.mjs keeps the same list. */
 export const SWAPPABLE = ROSTER.filter(x => !CHECKERS.includes(x))
 
-/** `swaps` is role to agent: `{ design: 'her-agent' }`. */
-export type OwnAgents = { names: string[]; swaps: Record<string, string>; notes: string[] }
+/** `swaps` is role to agent: `{ design: 'her-agent' }`. `open` is there only when the file asks for open mode. */
+export type OwnAgents = { names: string[]; swaps: Record<string, string>; notes: string[]; open?: true }
 
 /** The project's own agents from the settings file's text; anything wrong with it is a note, never a throw. */
 export function ownAgents(text: string | undefined): OwnAgents {
   if (text === undefined) return { names: [], swaps: {}, notes: [] }
   const broken = (why: string): OwnAgents =>
-    ({ names: [], swaps: {}, notes: [`${SETTINGS} ${why}, so there are no extra writers or swapped agents.`] })
+    ({ names: [], swaps: {}, notes: [`${SETTINGS} ${why}, so there are no extra writers or swapped agents, and the mode is locked.`] })
   let data: unknown
   try {
     data = JSON.parse(text)
   } catch {
     return broken("isn't valid JSON")
   }
-  const { extraWriters, agents } = (typeof data === 'object' && data !== null ? data : {}) as { extraWriters?: unknown; agents?: unknown }
-  if (extraWriters === undefined && agents === undefined) return broken('has no "agents" or "extraWriters" in it')
+  const { extraWriters, agents, mode } = (typeof data === 'object' && data !== null ? data : {}) as { extraWriters?: unknown; agents?: unknown; mode?: unknown }
+  if (extraWriters === undefined && agents === undefined && mode === undefined) return broken('has no "mode", "agents" or "extraWriters" in it')
   const names: string[] = []
   const notes: string[] = []
+  if (mode !== undefined && mode !== 'open' && mode !== 'locked') notes.push(`"mode" in ${SETTINGS} is neither "locked" nor "open", so the mode is locked.`)
   const swaps = readSwaps(agents, notes)
   let list: string[] = []
   if (Array.isArray(extraWriters) && extraWriters.every((x): x is string => typeof x === 'string')) list = extraWriters
@@ -65,7 +66,35 @@ export function ownAgents(text: string | undefined): OwnAgents {
     else if (BUILT_IN.includes(name.toLowerCase())) notes.push(`"${name}" in ${SETTINGS} is ignored: Claude's own agents can't be extra writers.`)
     else if (!Object.values(swaps).includes(name)) names.push(name)
   }
-  return { names, swaps, notes }
+  return { names, swaps, notes, ...(mode === 'open' ? { open: true as const } : {}) }
+}
+
+/**
+ * Who a project file says the work is for, from its "Work is for:" lines: 'own', the name it gives, or undefined when it
+ * doesn't say. Any name but "own business" is a client. check-run.mjs reads it the same way.
+ */
+export function workIsFor(text: string): string | undefined {
+  let own: string | undefined
+  for (const m of text.matchAll(/\bwork is for\b[*_`]*\s*[:|]([^·|\n]*)/gi)) {
+    const who = m[1]!.replace(/[*_`]/g, '').trim()
+    if (who === '' || who.includes('{{')) continue
+    if (!/^(?:(?:my|our|your) )?own business\b/i.test(who)) return who
+    own = 'own'
+  }
+  return own
+}
+
+/** The mark an open run carries in its run.md for good, on a line of its own: "Lock: open from 2027-01-04". */
+export const markedOpen = (text: string): boolean => /^\s*(?:[-*]\s+)?[*_]*lock:[*_]*\s*open\b/im.test(text)
+
+/** Whether a full path sits in a folder, with any ".." worked out. */
+export function within(folder: string, path: string): boolean {
+  const parts: string[] = []
+  for (const x of path.split('/')) {
+    if (x === '..') parts.pop()
+    else if (x !== '' && x !== '.') parts.push(x)
+  }
+  return `/${parts.join('/')}/`.startsWith(`${folder.replace(/\/+$/, '')}/`)
 }
 
 /** The "agents" part: a role to the project's own agent for it. */
