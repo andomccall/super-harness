@@ -4,7 +4,7 @@ import type { EngineInterface, Register } from 'claude-code'
 import type { HarnessLock, HygieneProgress } from '../types'
 import type { OwnAgents } from './lock'
 import {
-  commandIn, handoffCommand, isChecker, isCoder, isSettings, isShippingMerge, leadMayWrite, ownAgents, partOf, runSkill,
+  commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, isShippingMerge, leadMayWrite, ownAgents, partOf, runSkill,
   savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites,
 } from './lock'
 
@@ -232,7 +232,7 @@ async function refusal(
   const type = agentId === undefined ? undefined : (await $.agent.list()).find(a => a.id === agentId)?.type
   const who = outsider(agentId, type, l)
   // What one of the project's own agents writes after a check needs a new one, however it was started.
-  if (['swap', 'extra'].includes(partOf(type, l.extra, l.swaps)?.kind ?? '') && l.checked && paths.some(p => !leadMayWrite(p))) await save($, x => ({ ...x, checked: false }))
+  if (isOwn(type, partOf(type, l.extra, l.swaps)) && l.checked && paths.some(p => !leadMayWrite(p))) await save($, x => ({ ...x, checked: false }))
   if (!who) return undefined
   const cwd = await $.session.cwd()
   const home = (await $.env.get('HOME')) ?? '~'

@@ -35,17 +35,32 @@ passes("swapped for another role", false, { agents: { build: "her-design" } }, a
 passes("only an extra writer", false, { extraWriters: ["her-design"] }, asDesign);
 passes("a name that only holds hers", false, hers, "`not-her-design`");
 passes("a broken file", false, "{", asDesign);
-const row = (date) => `## Decisions\n\n| # | Date | Topic | Decided | From | Changed | Replaces |\n|---|---|---|---|---|---|---|\n| D1 | ${date} | this build | Swap: ${asDesign} | settings | nothing | none |\n`;
+for (const cell of ["`sneaky` as `super-harness:design`", "`sneaky` As `design`", "`sneaky` as the `design`", "`sneaky` (as `design`)", "`sneaky`(as design)", "`other:ui:maker` as `design`"]) {
+  passes(`nobody swapped it: ${cell}`, false, null, cell);
+  passes(`another took it: ${cell}`, false, hers, cell);
+}
+passes("hers, in other words", true, hers, "`her-design` As the `super-harness:design`");
+passes("hers denied", false, hers, `main session, not ${asDesign}`);
+passes("the play's agent denied", false, hers, "main session, not `design`");
+passes("from a plugin's folder", true, { agents: { design: "other:ui:maker" } }, "`other:ui:maker` as `design`");
+const row = (date, said = `Swap: ${asDesign}`) => `## Decisions\n\n| # | Date | Topic | Decided | From | Changed | Replaces |\n|---|---|---|---|---|---|---|\n| D1 | ${date} | this build | ${said} | settings | nothing | none |\n`;
 passes("taken out later, logged as a decision", true, null, asDesign, { decisions: row("2026-12-08") });
 passes("a decision dated after the row", false, null, asDesign, { decisions: row("2026-12-09") });
+for (const [who, said] of [["critic"], ["general-purpose"], ["build"], ["her-design", `Never use ${asDesign}`], ["her-design", `Swap: not ${asDesign}`]])
+  passes(`§ Decisions can't give it: ${said || who}`, false, null, `\`${who}\` as \`design\``, { decisions: row("2026-12-08", said || `Swap: \`${who}\` as \`design\``) });
+if (!/only in § Decisions/.test(node(join(here, "check-run.mjs"), file(null, asDesign, { decisions: row("2026-12-08") })))) fails.push("a swap only in § Decisions wasn't printed");
 passes("main session wrote it, swap or not", false, hers, `${asDesign}, main session wrote the fixes`);
 
-const scored = JSON.parse(node(join(here, "agent-scores.mjs"), file(hers, asDesign, { date: "2027-01-05" }), "--json")), who = scored.steps.map((s) => s.writers.join(" + ")).join();
-if (who !== "her-design") fails.push(`agent-scores charged ${who || "nobody"}, not her-design`);
+for (const [settings, cell, want] of [[hers, asDesign, "her-design"], [hers, "`her-design` as `super-harness:design`", "her-design"], [hers, "`her-design` (as the `design`)", "her-design"],
+  [hers, "`her-design`", "her-design"], [{ agents: { design: "other:maker" } }, "`other:maker`", "other:maker"], [{ agents: { design: "Her_Design" } }, "`Her_Design`", "Her_Design"],
+  [{ agents: { design: "design" } }, "`design` as `design`", "design (this project's)"], [hers, `main session, not ${asDesign}`, "main session"], [null, "`design`", "design"]]) {
+  const scored = JSON.parse(node(join(here, "agent-scores.mjs"), file(settings, cell, { date: "2027-01-05" }), "--json")), who = scored.steps.map((s) => s.writers.join(" + ")).join();
+  if (who !== want) fails.push(`agent-scores charged ${who || "nobody"} for ${cell}, not ${want}`);
+}
 
 // The lock is TypeScript, which this Node may not read: then the comparison is skipped, and said so.
 const lock = await import("../../hooks/lock.ts").catch(() => null);
-if (lock) for (const agents of [{ design: "x" }, { " Design ": " x " }, { critic: "x" }, { design: "critic" }, { design: "other:review" }, { design: "build" }, { design: "design" },
+if (lock) for (const agents of [{ design: "x" }, { " Design ": " x " }, { critic: "x" }, { design: "critic" }, { design: "other:review" }, { design: "other:ui:maker" }, { design: "other:ui:critic" }, { design: "a::b" }, { design: "build" }, { design: "design" },
   { design: "super-harness:design" }, { design: "general-purpose" }, { design: "a b" }, { design: 3 }, { nope: "x" }, { design: "x", build: "x" }, { design: "x", Design: "y" }, [], "x", null]) {
   const text = JSON.stringify({ agents }), a = JSON.stringify(swapsIn(text)), b = JSON.stringify(lock.ownAgents(text).swaps);
   if (a !== b) fails.push(`${text}: check-run reads ${a}, the lock ${b}`);

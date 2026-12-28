@@ -5,7 +5,7 @@
 - Use your own agent for a role. In `.claude/super-harness.json`: `{ "agents": { "design": "her-agent" } }` (rule 51). It becomes the step's named writer: the lead spawns it, the lock allows its writes and refuses the play's own `design`, and `check-run.mjs` accepts it in the Writer cell as `` `her-agent` as `design` ``. The steps, STOPs, exit checks, checkers and visual check don't change. README, Use your own agent.
 - Every role but the four checkers can be swapped, and one agent can take several. After a swapped agent runs, or a new one is listed, a checker has to start again before a merge.
 - **Changed:** `review`, `critic`, `ledger` and `compliance` are always the plugin's own. A project's own agent of the same name used to count as the checker, and could open a merge; now it doesn't, and with the lock on it can't write.
-- `check-run.mjs` no longer reads "`x` as `design`" as `design` unless the project swapped it. `agent-scores.mjs` charges a swapped agent's steps to it, never to the play's.
+- `check-run.mjs` no longer reads "`x` as `design`" as `design` unless the project swapped it, in the settings file or in a dated § Decisions row that opens with `Swap:`. A swap found only in § Decisions is printed, so the person can say if it was theirs. `agent-scores.mjs` charges a swapped agent's steps to it, never to the play's.
 
 ## 2.36.0
 

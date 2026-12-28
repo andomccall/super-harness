@@ -492,6 +492,8 @@ const swapped = (agents: unknown, more: object = {}) => JSON.stringify({ agents,
 test('the swaps in the settings file: what they take and what they ignore', async () => {
   expect(ownAgents(swapped({ design: 'her-design', ' Build ': 'other:maker', db: 'other:maker' }))).toEqual(
     { names: [], swaps: { design: 'her-design', build: 'other:maker', db: 'other:maker' }, notes: [] })
+  // A plugin's agent in a folder.
+  expect(ownAgents(swapped({ design: 'other:ui:maker' })).swaps).toEqual({ design: 'other:ui:maker' })
   // The project's own design.md, in place of the plugin's.
   expect(ownAgents(swapped({ design: 'design' })).swaps).toEqual({ design: 'design' })
   for (const agents of [
@@ -550,6 +552,17 @@ test("a project's own design.md takes the role with no settings file, its own cr
   await $.agent.spawn({ prompt: 'x', subagentType: 'super-harness:critic' } as any)
   await $.tool.call(merge)
   expect(ran).toEqual(['Write', 'Bash'])
+})
+
+test("what a project's own design.md writes needs a fresh check, with no settings file", async ($, on) => {
+  const ran: string[] = []
+  engine(on, ran)
+  passPrompts(on)
+  await $.prompt.submit(typed('/sh1'))
+  await $.agent.spawn({ prompt: 'x', subagentType: 'super-harness:review' } as any)
+  await $.tool.call({ tool: 'Write', file_path: '/repo/src/a.ts', content: 'x', agentId: 'owndesign1' })
+  await $.tool.call({ tool: 'Bash', command: 'gh pr merge 4 --merge' })
+  expect(ran).toEqual(['Write'])
 })
 
 test('a swapped agent needs a fresh check before a merge: when it runs, writes, or is newly listed', async ($, on) => {

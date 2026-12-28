@@ -85,7 +85,7 @@ function readSwaps(agents: unknown, notes: string[]): Record<string, string> {
     const own = parts.length === 1 || parts[0] === 'super-harness'
     if (CHECKERS.includes(role)) ignored("the play's checkers stay its own.")
     else if (!SWAPPABLE.includes(role)) ignored(`it's no role. The roles are ${SWAPPABLE.join(', ')}.`)
-    else if (!/^[\w.-]+(?::[\w.-]+)?$/.test(name)) ignored('it needs one agent name, as Claude Code lists it.')
+    else if (!/^[\w.-]+(?::[\w.-]+)*$/.test(name)) ignored('it needs one agent name, as Claude Code lists it.')
     else if (CHECKERS.includes(last)) ignored(`"${name}" is a checker's name, and a writer never checks.`)
     // `"design": "design"` is the project's own design.md, in place of the plugin's.
     else if (own && ROSTER.includes(last) && name !== role) ignored(`"${name}" is a play agent's name.`)
@@ -108,6 +108,10 @@ export function partOf(type: string | undefined, extra: readonly string[] = [], 
   if (play) return { kind: swaps[play] === undefined ? 'play' : 'replaced', name: play }
   return extra.includes(type) ? { kind: 'extra', name: type } : undefined
 }
+
+/** Whether what this agent writes needs a new check: the project's own, its same-named `design.md` included (no plugin prefix). */
+export const isOwn = (type: string | undefined, part: Part | undefined): boolean =>
+  part !== undefined && (part.kind === 'swap' || part.kind === 'extra' || (part.kind === 'play' && !type?.includes(':')))
 
 /** The settings file, by any path: no other file has its name. */
 export const isSettings = (path: string): boolean => {

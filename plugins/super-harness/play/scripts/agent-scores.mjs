@@ -11,7 +11,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join, dirname, resolve, basename } from "node:path";
 import { fileURLToPath } from "node:url";
-import { AS_ROLE, FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, inPeriod, isName, isWait, labelsOf, numberedIn, periodOf, stamp, stepIds, stepLog, ticks } from "./check-run.mjs";
+import { AS_ROLE, FIX_WORDS, NAME, SH, bare, cellsOf, closing, fill, flat, harnessOf, inPeriod, isName, isWait, labelsOf, numberedIn, periodOf, stamp, stepIds, stepLog, swapsFor, ticks, withoutDenied } from "./check-run.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const UNKNOWN = "[unknown]", MAIN = "main session", VISUAL = "visual check";
@@ -51,12 +51,14 @@ const AGENTS = new Set(agentDirs.flatMap((d) => readdirSync(d)).filter((f) => f.
 // The agents a Writer cell charges, [MAIN], or [] when it names none. "`critic`'s fixes" and what follows
 // "then main session" are the session's small edits, not another writer.
 // "`her-agent` as `design`" is the project's own agent in that role: its work, never the play's `design`.
-const chargedTo = (whole) => {
-  const swapped = [...bare(whole).matchAll(AS_ROLE)].map((m) => m[1]), cell = whole.replace(AS_ROLE, "");
+// A project's own `design.md` in that role is "design (this project's)", so its results stay out of the play's.
+const chargedTo = (written, swaps) => {
+  const whole = withoutDenied(written), mine = (n) => (AGENTS.has(n) ? `${n} (this project's)` : n);
+  const swapped = [...whole.matchAll(AS_ROLE)].map((m) => mine(m[1])), cell = whole.replace(AS_ROLE, "");
   const text = bare(cell).replace(/\bnot\s+`[^`]+`|`[^`]+`['’]s\b|\bthen (?:the )?main session\b[^;]*/gi, "").trim();
   const main = /^(?:the )?main session\b/i.test(text);
   const named = ticks(text).map((n) => n.replace(/^super-harness:/, "")).filter((n) => AGENTS.has(n) || (!main && isName(n) && !/[:/]/.test(n)));
-  named.push(...swapped);
+  named.push(...swapped, ...ticks(text).filter((n) => !AGENTS.has(n) && Object.values(swaps).includes(n)));
   if (!named.length && AGENTS.has(text.match(/^[a-z][a-z-]*/)?.[0])) named.push(text.match(/^[a-z][a-z-]*/)[0]);
   return named.length ? [...new Set(named)].sort() : main ? [MAIN] : [];
 };
@@ -219,14 +221,14 @@ const counted = [...runs.values()];
 // ---- Rows into steps
 const events = [], noIdRows = [], noDate = [];
 for (const run of counted) {
-  const harness = harnessOf(run.path);
+  const harness = harnessOf(run.path), swaps = swapsFor(run.path);
   for (const row of run.rows) {
     const cell = (k) => (run.at[k] >= 0 ? row.cells[run.at[k]] || "" : "");
     Object.assign(row, { date: cell("date"), start: cell("start"), end: cell("end"), step: cell("step"), writer: cell("writer"), checker: cell("checker"), output: cell("output") });
     row.wait = isWait(row.step, row.writer);
     if (row.wait) continue;
     if (!isDate(row.date)) noDate.push({ run: run.name, line: row.line });
-    row.writers = chargedTo(row.writer);
+    row.writers = chargedTo(row.writer, swaps);
     const lessons = lessonsOf(row.cells, run.at);
     if (lessons.noId) noIdRows.push(row);
     const who = row.writers.join(" + ") || `?${flat(row.writer)}`;

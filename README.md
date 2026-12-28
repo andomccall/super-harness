@@ -96,11 +96,11 @@ For both:
 - Use each agent's name exactly as Claude Code lists it. A play agent's name, a checker's name from
   any plugin, or one of Claude's own agents like `general-purpose` is ignored with a message. Your own
   `.claude/agents/build.md`, or any other writer's name, can already write. To make sure it's the one picked, list it: `"build": "build"`.
-- Neither ever counts as a checker. After one runs, or after you add a new one, a checker has to start again before a merge.
+- Neither ever counts as a checker. After one runs or writes, or after you add a new one, a checker has to start again before a merge.
 - Only you edit that file. While the lock is on, Claude is refused it, by its file tools or by shell.
   The lock reads a command's text, so it's no sandbox. That's why your list is only re-read when the
   lock turns on or you type a harness command or `/harness-status`. With the lock off, nothing guards it.
-- No file, or a broken one, means the play's own agents only.
+- No file, or a broken one, means no swaps and no extra writers.
 
 ## CIS Controls
 
