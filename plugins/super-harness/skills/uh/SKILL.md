@@ -89,8 +89,11 @@ From the step's registry row (`play-registry.mjs --row <label>` prints it):
   then the command on `run.md`'s `Command:` line (`/uh` when none is logged), and the run picks up from `run.md` in a fresh chat (rule 52c).
   The lead writes that line when the person types a harness command: `Command: <the command, with its stop point, e.g. /sh1 mh1-mh4>`,
   and, when an `Ngo` was typed, `Go: <Ngo> (YYYY-MM-DD)`.
-- What you tell the person is what was done (with its stage) and the questions, in one batch. No play
-  by play, nothing an earlier message already said. A sign-in or a step in their terminal is a WIP note, named
+- What you tell the person is what was done (with its stage) and the questions, in one batch. Every message
+  leads with one table: Item, Status (done, in progress or blocked, with N/4 where one applies), Waits on (who,
+  or none). A done row shows once, in the message where it finished, then drops off; only open work carries
+  forward. The numbered questions follow the table and stay last (rule 48); an answered one drops off too. At
+  most one line before the table. No play by play, nothing the table or an earlier message already said. A sign-in or a step in their terminal is a WIP note, named
   once; then work around it and check for yourself before naming it again (rule 52d, 52e).
 - A checker with no verdict, or `fail: incomplete`, is a fail: spawn it again on what it didn't check (rule 52b).
 - At a gate (money, a production migration, a send, a filing, a key, a live integration,

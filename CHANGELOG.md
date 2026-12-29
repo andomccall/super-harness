@@ -11,6 +11,7 @@
 - `tokens.mjs` counts an unpriced model's tokens the same way as a priced one, and the resume card reads a table cell that holds an escaped pipe.
 - A compaction keeps the run's state and drops play text already read. Kickoff suggests `"autoCompactWindow": "150k"` in your own settings.
 - Messages show what was done and the questions, nothing more. A sign-in or a terminal step is a WIP note, named once.
+- Every message, and every STOP packet, leads with one table (Item, Status with N/4, Waits on). A done row shows once and drops off, and the numbered questions come last.
 - `play/scripts/tokens.mjs` prints a project's token use by chat and agent, at list prices, to compare before and after.
 
 ## 2.38.1
