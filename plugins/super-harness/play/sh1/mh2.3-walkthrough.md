@@ -40,5 +40,5 @@ STOP: none (the client clicks through here; the sign-off is mh2.4)
 - every text pair measures at least 4.5 to 1 (body) or 3 to 1 (large text, controls), with the tool named, or is a pair the owner kept after seeing both, logged in § Decisions by a7
 - body text measures at least 16px; nothing under 24px is thin
 - the row check says "ok" at 1280 and 375
-- the owner did one real task from this week end to end on the prototype, and § Real work records it with the date and where it slowed them
+- the owner did one real task from this week end to end on the prototype, and § Real work records it with the date, where it slowed them, and whether the records were real (local prototype, mh2.1a8) or masked (published)
 - every logged change shows as folded in on the canvas

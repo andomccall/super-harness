@@ -32,3 +32,4 @@ STOP: none
 - `design.md` § As built links the new version, dated on or after the live date in `run.md`
 - the next build's mh2.1a0a has a version to copy
 - the item isn't marked live in the queue until `critic` passes mh3.4c
+- after a standalone small pass (no run): the visual check verdict is in the PR description or `design.md` § Versions, the new version is dated on or after the merge, and the queue line doesn't apply

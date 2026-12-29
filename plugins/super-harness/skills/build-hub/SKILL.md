@@ -9,7 +9,7 @@ Step file (owns the layout and order; the step wins): `${CLAUDE_PLUGIN_ROOT}/pla
 
 ## Do
 1. Read the run's `run.md`, `objective.md`, `plan.md`, and the company mod.
-2. At UH0.1: the starter Hub (step file hub0), one page, black on white. At SH1 mh1.4: update that page in place (Artifact `quickstart` for the build) (intent other), then build in the client's brand (none:
+2. At UH0.1, or UH0.8 for a resumed run: the starter Hub (step file hub0), one page, black on white, written by the main session and published straight from the artifact tool, no file on disk. Once UH0.2 agrees the aim, add the aim and the rough look. At SH1 mh1.4: update that page in place (Artifact `quickstart` for the build) (intent other), then build in the client's brand (none:
    black on white). Tabs: Overview, Projects, Designs, Platforms, as the step file lays out.
 3. Overview in the step's order (`build-hub.md`); the objective's two lines sit with the plan.
 4. Platforms: one row per service, key names only, never a value.
@@ -18,9 +18,10 @@ Step file (owns the layout and order; the step wins): `${CLAUDE_PLUGIN_ROOT}/pla
    Share menu; say so when handing over.
 
 ## Exit
-- the hub exists, links `objective.md`'s lines and the one page plan
+- hub0: the hub exists, black on white, its "at <step>" line matches `run.md`, and the aim (once agreed) is on it
+- from SH1 mh1.4: the hub links `objective.md`'s lines and the one page plan
 - every build shows its current step with prefix
 - no key value anywhere on the page
 
 ## Where it runs
-UH0.1 (the starter Hub, hub0), SH1 mh1.4 (grown into the four tabs, shared with the client's owner), and every time a step moves.
+UH0.1 or UH0.8 (the starter Hub, hub0), SH1 mh1.4 (grown into the four tabs, shared with the client's owner), and every time a step moves.

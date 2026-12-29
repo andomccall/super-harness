@@ -35,6 +35,7 @@ An outcome: "Sunbase turned off, 100% of jobs run in our build, checked on swap 
 - UH0.2d Write what's out: anything the client mentioned that this run won't move.
 - UH0.2e Read it back to the owner and record their yes with the date.
 - UH0.2f Write the STOP packet and recap ([stop-recap.md](stop-recap.md)).
+- UH0.2g Once the aim is agreed, the main session puts it and the first rough look on the starter Hub ([build-hub.md](../sh1/build-hub.md) hub0).
 
 ## Output
 - `docs/clients/<slug>/objective.md`, `stop-uh0.2.md` and `stop-uh0.2-recap.m4a`

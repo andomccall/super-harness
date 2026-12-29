@@ -74,6 +74,7 @@ here or at a STOP), a question with no default (rule 47; who the work is for and
    change on a new version of the app's canvas (SH1 mh2.1a0). A change to no screen has nothing to draw.
    No change is too small: one look-only change on one screen takes the small design pass (SH1 mh2.1a0s):
    `design` on `model: "sonnet"`, that one screen on a new canvas version, one round of notes, then code.
+   On someone else's app, show the owner the new version's link and wait for their yes to it before code.
    After it's live, run the as-built pass (SH1 mh3.4c).
 3. **Branch (1/4).** A side branch, never main, with the right git identity. The writer is
    `super-harness:build`. You may write it yourself only with the harness lock off or in open mode (rule 51), and no client run.

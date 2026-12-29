@@ -39,7 +39,7 @@ them; map these four onto it.
   ([../sh2/outbound-compliance.md](../sh2/outbound-compliance.md)).
 - UH0.1e Set a nurture: the next touch date and what it is. No date, no nurture.
 - UH0.1f Write `run.md` in the run folder (mode blank until UH0.3, § Open questions and § Decisions empty, in the shape of [questions.md](../questions.md) § Tables).
-- UH0.1f2 Make the starter Build Hub ([build-hub.md](../sh1/build-hub.md) hub0) and write its link in `run.md`. It's how the person sees where the run is from the first step on.
+- UH0.1f2 Make the starter Build Hub ([build-hub.md](../sh1/build-hub.md) hub0) and write its link in `run.md`, unless `run.md` already links one (UH0.8a3): then update it in place. It's how the person sees where the run is from the first step on.
 - UH0.1g Make the company mod `docs/sh/<slug>.md` from the 14 audit items in [the company mod template](../templates/company-mod.md), each filled or "unknown" with the step that will fill it, and add its row to the firm's mods table.
 - UH0.1h Write in `run.md` who will own the repo, the Vercel team and the Supabase org. The run sits, and moves after the go, where the [glossary](../glossary.md)'s Run folder line puts it.
 - UH0.1i Resumed at [UH0.8](uh0.8-resume.md): skip UH0.1a2 to a4, c, e and f; fill the record from the
