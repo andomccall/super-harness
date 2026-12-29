@@ -31,10 +31,10 @@ version is never republished. `design.md` lives in the app's run folder.
 - mh2.1a5 Draw every list as single line rows, secondary data inline.
 - mh2.1a6 Draw the empty, loading and broken state for every thing in `verbs.md`.
 - mh2.1a7 Draw what each role sees differently, from the role by route matrix.
+- mh2.1a8 Private data that must stay on the owner's computer (the company mod's data handling item): the canvas is a local HTML file in the run folder, opened from disk, never published. `design.md` § Canvas and § Versions give its path where a link would go, and the Build Hub names the file without opening it. Every other line of this step holds.
 - mh2.1b1 Give every in scope verb in `verbs.md` a control on a named screen.
 - mh2.1b2 Write the verb to screen table: verb, screen, control. A verb with no control is a gap to fix here.
 - mh2.1b3 Write the canvas link into `design.md` and `run.md`, and on the Build Hub Designs tab.
-- mh2.1a8 Private data that must stay on the owner's computer (the company mod's data handling item): the canvas is a local HTML file in the run folder, opened from disk, never published. `design.md` § Canvas and § Versions give its path where a link would go, and the Build Hub names the file without opening it. Every other line of this step holds.
 - mh2.1b4 A stage 1 prototype or a stage 2 to 5 live app with no as-built canvas is redrawn here as the target; what exists is evidence, never the canvas, except the as-built version (a00, mh3.4c).
 
 ## Output
