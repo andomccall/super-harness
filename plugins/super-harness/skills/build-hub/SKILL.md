@@ -18,7 +18,7 @@ Step file (owns the layout and order; the step wins): `${CLAUDE_PLUGIN_ROOT}/pla
    Share menu; say so when handing over.
 
 ## Exit
-- hub0: the hub exists, black on white, its "at <step>" line matches `run.md`, and the aim (once agreed) is on it
+- hub0: the hub exists, black on white, its "at <step>" line matches `run.md`, and, once the aim is agreed, the aim and the rough look headed as hub0 says are on it
 - from SH1 mh1.4: the hub links `objective.md`'s lines and the one page plan
 - every build shows its current step with prefix
 - no key value anywhere on the page

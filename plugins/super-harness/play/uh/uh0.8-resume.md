@@ -43,7 +43,7 @@ A closed list. A step not named here is met only by its own Output file at a com
   [step-template.md](../step-template.md) § The run folder and the company mod as `mod.md`.
 - UH0.8a2 Write `business.md` in the run folder by [business terms](business-terms.md) BT2, from what's live: who the work is for,
   whose yes counts, and each agreement, price and payment already in force with its source. One that isn't found reads `needed`.
-- UH0.8a3 Once `scout` hands back, the main session makes the starter Build Hub ([build-hub.md](../sh1/build-hub.md) hub0) and link it in `run.md`, so a resumed run shows where it is from its first step too.
+- UH0.8a3 Once `scout` hands back, the main session makes the starter Build Hub ([build-hub.md](../sh1/build-hub.md) hub0) and links it in `run.md`, so a resumed run shows where it is from its first step too.
 - UH0.8b Name the mode first, from what's live and what the owner says the work covers, and write `run.md`
   § Mode as UH0.3c asks; mark it provisional while UH0.2 is owed.
 - UH0.8c Write `resume.md` § Steps: one row per step of each harness in the mode, from UH0.0 to the
