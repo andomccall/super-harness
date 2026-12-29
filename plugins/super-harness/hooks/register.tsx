@@ -3,6 +3,7 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { HarnessLock, HygieneProgress } from '../types'
 import type { OwnAgents } from './lock'
+import { card, CARRY, CLIENT_RUNS, RUN_LOGS, trim } from './tokens'
 import {
   commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
   placesIn, removals, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, takesAway, usesSsh, within, workIsFor,
@@ -476,13 +477,55 @@ async function refusal(
   return `${l.open ? ENDED : ''}${REFUSED(what, who!, $.plugin.root, l.swaps ?? {})}`
 }
 
+/** The project's newest run log, from its root, or undefined. */
+async function runLog($: EngineInterface): Promise<{ path: string; text: string } | undefined> {
+  const root = await $.session.root()
+  const clients = await $.fs.list(`${root}/${CLIENT_RUNS}`).catch(() => [])
+  const paths = [...RUN_LOGS, ...clients.filter(c => c.kind === 'directory').map(c => `${CLIENT_RUNS}/${c.name}/run.md`)]
+  let best: { path: string; at: number } | undefined
+  for (const path of paths) {
+    const at = (await $.fs.stat(`${root}/${path}`).catch(() => undefined))?.mtimeMs
+    if (at !== undefined && (!best || at > best.at)) best = { path, at }
+  }
+  if (!best) return undefined
+
+  return { path: best.path, text: await $.fs.read(`${root}/${best.path}`).catch(() => '') }
+}
+
+/** The resume card for the first prompt of a chat, or undefined. */
+async function fresh($: EngineInterface): Promise<string | undefined> {
+  if ((await $.session.messages()).length > 0) return undefined
+  const log = await runLog($)
+
+  return log && card(log.path, log.text)
+}
+
 export const register: Register = on => {
+  // Rule 52: compaction keeps the run's state, so compacting early loses nothing that matters.
+  on('session.compact', async ($, e, next) => {
+    if (e.agentId !== undefined || !((await read($, lock)).on || (await runLog($)))) return next(e)
+
+    return next({ ...e, instructions: [e.instructions, CARRY].filter(Boolean).join('\n\n') })
+  }).catch(($, e, next) => next(e))
+
+  // Rule 52: long command output keeps its start and end.
+  on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
+    const done = await next(e)
+    if (!('result' in done) || !done.result || typeof done.result.stdout !== 'string') return done
+    const stdout = trim(done.result.stdout)
+
+    return stdout === done.result.stdout ? done : { ...done, result: { ...done.result, stdout } }
+  })
+
   on('prompt.submit', async ($, e, next) => {
+    // Rule 52: a fresh chat (a new session, or after /clear) gets the run's resume card, so it
+    // picks up from run.md instead of re-reading the play or the old chat.
+    const resume = await fresh($).catch(() => undefined)
     const by = startedBy(e)
-    if (!by) return next(e)
+    if (!by) return resume ? next({ ...e, context: [...(e.context ?? []), resume] }) : next(e)
     const own = await turnOn($, by, PERSON.includes(e.origin.kind))
 
-    return next({ ...e, context: [...(e.context ?? []), BRIEF(by, $.plugin.root, own)] })
+    return next({ ...e, context: [...(e.context ?? []), ...(resume ? [resume] : []), BRIEF(by, $.plugin.root, own)] })
   }).catch(($, e, next) =>
     next.called || !startedBy(e)
       ? next(e)

@@ -5,6 +5,9 @@
 // whole (never cut), so the table can't drift from the play or drop a gate.
 //   node scripts/play-registry.mjs              write step-registry.md, print the lint, exit 1 on any error
 //   node scripts/play-registry.mjs --check      write nothing; also exit 1 when step-registry.md is stale
+//   node scripts/play-registry.mjs --row <label or words>   print the header and the matching rows only
+//                                               (a label like "SH1 mh2.3", else every row holding the words), so
+//                                               a step is found without reading the whole registry (rule 52)
 //   --no-home                                   skip the checks that read this machine's installed
 //                                               agents, skills and plugins (CI, another machine)
 
@@ -22,6 +25,24 @@ const SH = inRepo ? join(here, "..", "docs", "sh") : join(here, "..");
 const ROOT = inRepo ? join(here, "..") : join(here, "..", "..");
 const CHECK = process.argv.includes("--check");
 const HOME = !process.argv.includes("--no-home");
+
+const ROW = process.argv.indexOf("--row");
+if (ROW > -1) {
+  const want = process.argv.slice(ROW + 1).filter((a) => !a.startsWith("--")).join(" ").trim().toLowerCase();
+  const lines = readFileSync(join(SH, "step-registry.md"), "utf8").split("\n");
+  const head = lines.find((l) => /^\| Step \|/.test(l)) ?? lines.find((l) => l.startsWith("|")) ?? "";
+  const rows = lines.filter((l) => l.startsWith("|") && !/^\|[\s|:-]+\|\s*$/.test(l) && l !== head);
+  const label = (l) => l.split("|")[1]?.trim().toLowerCase() ?? "";
+  const exact = rows.filter((l) => label(l) === want);
+  const hits = exact.length ? exact : rows.filter((l) => want && l.toLowerCase().includes(want));
+  if (!want || !hits.length) {
+    console.log(`no row for "${want}"`);
+    process.exit(1);
+  }
+  console.log([head, ...hits.slice(0, 12)].join("\n"));
+  if (hits.length > 12) console.log(`(${hits.length - 12} more: add words to narrow it)`);
+  process.exit(0);
+}
 
 const DIRS = ["uh", "price", "sh1", "sh2", "sh3", "sh4"];
 const HARNESS_ORDER = { UH: 0, P: 1, SH1: 2, SH2: 3, SH3: 4, SH4: 5 };

@@ -41,7 +41,8 @@ Scan this machine and the client's repo first, on any machine:
 - Someone names a label: that's the step. A sub-step (SH1 mh1.3b3, UH0.4h) runs from its parent
   file (mh1.3, UH0.4).
 - Every new run starts at UH0.0 (the profile), then UH0.1 (the CRM record), UH0.2 (the objective).
-- Someone names a situation, not a label: read the registry (Read the whole file; it's small)
+- Someone names a situation, not a label: find its row with
+  `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/play-registry.mjs --row <words>` (never read the whole registry, rule 52)
   and match the Name, Runs in and Output columns, then the step files' Runs in lines, and name the step with its label before acting.
   Examples: "what did we miss" or "what's outstanding" is the true-up (TU, the `trueup` skill); no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the
   cookie consent template at SH1 mh1.1e and its live check at SH1 mh3.4a8; a price is P1 to P5.
@@ -49,13 +50,15 @@ Scan this machine and the client's repo first, on any machine:
 
 ## 2. Load only what the row names
 
-From the step's registry row:
+From the step's registry row (`play-registry.mjs --row <label>` prints it):
 1. Read the step file.
 2. Name the writer agent and every checker agent in the row, all of them. The writer is never
    the checker. Read the project's `.claude/super-harness.json` if it's there: a role under
    `agents` is written by the agent it names, never the play's (rule 51). Any other writer resolves to
    the project's `.claude/agents/<name>.md`, then `~/.claude/agents/`, then `super-harness:<name>`.
    A checker is always `super-harness:<name>`. No such agent: stop and say so, never an improvised writer.
+   Spawn each on the model its file names; a `build` task touching sign-in, payments or money, access
+   policies or a data migration gets `model: "opus"` on the Agent call (rule 52a).
 3. Call each skill on its Skills line with the Skill tool; a skill marked "(when ...)" only when
    that holds.
 4. Open each template it names, and the design rules when the Design cell isn't "none"
@@ -82,7 +85,11 @@ From the step's registry row:
   runs the visual check and measures again itself (rule 40).
 - At a STOP, write the STOP packet and the recap (`recap` skill) and hand it to the person who
   decides. Nothing past a STOP runs until they say yes; only a logged override
-  line skips one (rule 35).
+  line skips one (rule 35). Just above its questions (they stay last), the packet tells them to type `/clear` before answering: the
+  run picks up from `run.md` in the fresh chat (rule 52c).
+- What you tell the person is what was done (with its stage) and the questions, in one batch. No play
+  by play, nothing an earlier message already said. A sign-in or a step in their terminal is asked once;
+  then work around it and check for yourself before asking again (rule 52d, 52e).
 - At a gate (money, a production migration, a send, a filing, a key, a live integration,
   anything public), write the exact command or diff and stop. The agent never enters a
   credential, an account number or an ID.
