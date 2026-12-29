@@ -3,7 +3,7 @@
 Serves: the long term line in `objective.md`. Brings the design to what's live, so the next build
 starts from the truth and never redraws a screen that already shipped.
 Runs in: every mode with SH1, both lanes, after mh3.4 on every item that went live. Entry: mh3.4
-done, `live-vs-design.md` written. Also after a standalone `/4go` that went straight to code ([rule 39](../rules.md)), when the app has a canvas: Entry is the change seen live, and this pass starts its drift row.
+done, `live-vs-design.md` written. Also after a small design pass (mh2.1a0s, [rule 39](../rules.md)): Entry is the change seen live.
 Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions` (the version's look, unchanged)
 STOP: none

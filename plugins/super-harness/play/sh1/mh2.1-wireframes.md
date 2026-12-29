@@ -23,6 +23,7 @@ version is never republished. `design.md` lives in the app's run folder.
 - mh2.1a0b Draw only the change on the new version.
 - mh2.1a0c Mark each changed or new screen on the canvas and list it in `design.md` § Changes in this version: screen, what changed, item id.
 - mh2.1a0d Apply a2 to a7 to the marked screens only, then go to b1.
+- mh2.1a0s The small design pass, for one small, look-only change on one screen ([rule 39](../rules.md)), in a run or a standalone `/4go`: spawn `design` with `model: "sonnet"` and a brief of the screen, the change and the canvas version. It runs a0a to a0c on that one screen (an app with no canvas yet: it first draws that one screen from the live app as the as-built version), takes one round of notes, and the visual check measures that screen alone. b1 to b3 apply only when the change adds a control. Then code. The as-built pass (mh3.4c) follows once it's live.
 - mh2.1a1 New build: start here. Full ring or new build only: check `directions.md` has a pick, a name and a date. None: stop and go back to [UH0.7](../uh/uh0.7-design.md).
 - mh2.1a2 Start the canvas from the picked board: its layout, type and density. Never a fresh look.
 - mh2.1a3 Draw every screen of every surface in scope, desktop and phone.
