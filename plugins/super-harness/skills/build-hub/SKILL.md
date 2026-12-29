@@ -9,7 +9,7 @@ Step file (owns the layout and order; the step wins): `${CLAUDE_PLUGIN_ROOT}/pla
 
 ## Do
 1. Read the run's `run.md`, `objective.md`, `plan.md`, and the company mod.
-2. At UH0.1: the starter Hub (step file hub0), one page, black on white. At SH1 mh1.4: Artifact `quickstart` (intent other), then build in the client's brand (none:
+2. At UH0.1: the starter Hub (step file hub0), one page, black on white. At SH1 mh1.4: update that page in place (Artifact `quickstart` for the build) (intent other), then build in the client's brand (none:
    black on white). Tabs: Overview, Projects, Designs, Platforms, as the step file lays out.
 3. Overview in the step's order (`build-hub.md`); the objective's two lines sit with the plan.
 4. Platforms: one row per service, key names only, never a value.

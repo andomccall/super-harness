@@ -6,7 +6,7 @@ the item in the CRM (default: `crm.md` in the run folder).
 - **Pilot push:** front end or cosmetic only. Copy, layout, or a button on data that already
   exists. No migration, no new permission, no integration, no automation, no new surface. After
   approval it runs SH1's short path: mh2.1a0 (the changed screens on a new version of the
-  as-built canvas), mh3.1 to mh3.4, then mh3.4c As built.
+  as-built canvas; one screen, look only, takes the small design pass mh2.1a0s instead), mh3.1 to mh3.4, then mh3.4c As built.
 - **Full ring:** new function, backend plus front end. Anything with a migration, a new role or
   permission, an external system, an automation or job, money, or a new surface. It runs SH1
   mh1 to mh4, with mh2 design (and UH0.7's three boards when the new surface is a site or landing page).

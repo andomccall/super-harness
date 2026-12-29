@@ -22,7 +22,7 @@ STOP: none (the client clicks through here; the sign-off is mh2.4)
 ## Do: the client clicks through (mh2.3b)
 - mh2.3b1 Have the client click through every flow on the prototype, live or on a call. The owner opens one full record and each main list in it before the freeze.
 - mh2.3b2 Record what they say in their words, per screen.
-- mh2.3b2a The owner does one piece of their real work on the prototype: a task from this week, with that week's real records (on a local prototype, mh2.1a8, where they're private), start to finish, saying aloud where it slows them. A click-through shows the screens work. Real work shows whether they fit how the owner works, and a screen that feels wrong there is a change here, not after the build.
+- mh2.3b2a The owner does one piece of their real work on the prototype: a task from this week, with that week's records, real only on a local prototype ([mh2.1a8](mh2.1-wireframes.md)) and masked on a published one, start to finish, saying aloud where it slows them. A click-through shows the screens work. Real work shows whether they fit how the owner works, and a screen that feels wrong there is a change here, not after the build.
 - mh2.3b3 Refine inside the picked direction. A request for a different direction is a change with its cost in days, never a reopened pick (UH0.7).
 
 ## Do: the change log (mh2.3c)
@@ -40,5 +40,5 @@ STOP: none (the client clicks through here; the sign-off is mh2.4)
 - every text pair measures at least 4.5 to 1 (body) or 3 to 1 (large text, controls), with the tool named, or is a pair the owner kept after seeing both, logged in § Decisions by a7
 - body text measures at least 16px; nothing under 24px is thin
 - the row check says "ok" at 1280 and 375
-- the owner did one real task end to end on the prototype, and § Real work records it
+- the owner did one real task from this week end to end on the prototype, and § Real work records it with the date and where it slowed them
 - every logged change shows as folded in on the canvas

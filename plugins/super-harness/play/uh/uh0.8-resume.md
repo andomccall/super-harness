@@ -43,6 +43,7 @@ A closed list. A step not named here is met only by its own Output file at a com
   [step-template.md](../step-template.md) § The run folder and the company mod as `mod.md`.
 - UH0.8a2 Write `business.md` in the run folder by [business terms](business-terms.md) BT2, from what's live: who the work is for,
   whose yes counts, and each agreement, price and payment already in force with its source. One that isn't found reads `needed`.
+- UH0.8a3 Make the starter Build Hub ([build-hub.md](../sh1/build-hub.md) hub0) and link it in `run.md`, so a resumed run shows where it is from its first step too.
 - UH0.8b Name the mode first, from what's live and what the owner says the work covers, and write `run.md`
   § Mode as UH0.3c asks; mark it provisional while UH0.2 is owed.
 - UH0.8c Write `resume.md` § Steps: one row per step of each harness in the mode, from UH0.0 to the
@@ -96,6 +97,7 @@ A closed list. A step not named here is met only by its own Output file at a com
 - live software has an SH1 mh3.3 and an SH1 mh3.4 row in § Steps, whatever the mode
 - § Due names each step's last date, the Runs in line it's due under, and its Entry met or owed
 - `business.md` names who the work is for and whose yes counts, from what's live
+- the starter Build Hub exists and `run.md` links it
 - `mod.md` is the company mod as the firm last wrote it, with that date, or "none yet: UH0.1g owes it"
 - the run folder is committed where UH0.8k puts it, as that repo's owner
 - `check-run.mjs` on `run.md` prints ok

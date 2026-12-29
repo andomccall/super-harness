@@ -39,9 +39,10 @@ kickoff can run before either.
    crm-setup skill, unless they named their own CRM.
 4. Write `STATUS.md`: one line naming the current step ("UH0.0, next UH0.1") and an empty
    "Open items" table (item, who, unblocks, date added).
-5. If they named their own agents, build the file for them and hand it over as one line to paste, filled with
-   their agents' names, so nobody saves a hidden file by hand:
-   `! mkdir -p .claude && printf '%s\n' '{ "agents": { "design": "ui-designer" }, "extraWriters": ["my-helper"] }' > .claude/super-harness.json`
+5. If they named their own agents, build the file for them and hand it over as one line to paste, so nobody saves
+   a hidden file by hand. Only the names and roles they gave, never a `mode` key and never an agent they didn't name.
+   If `.claude/super-harness.json` already exists, show it and stop: they edit it themselves. Otherwise, for example:
+   `! mkdir -p .claude && [ ! -e .claude/super-harness.json ] && printf '%s\n' '{ "agents": { "design": "ui-designer" } }' > .claude/super-harness.json`
    Say: paste it into the prompt and press Enter (the leading `!` runs it as you, in this folder; in a terminal,
    drop the `!`), then type `/harness-status` to check it took. Don't write it: only the person edits that file (rule 51). With none named, say
    in one line that they can swap one in later the same way (README, Use your own agent).

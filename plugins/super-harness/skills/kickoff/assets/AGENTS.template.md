@@ -38,7 +38,7 @@ design plugin's accessibility-review and design-critique; check a run with
 | `/sh4` | runs every Assurance check that's due today | every STOP and gate |
 | `/sh1 mh2` | runs SH1 through the end of mh2 (the design freeze), then stops | the end of mh2 |
 | `/sh1 mh1-mh2`, `/sh1 mh1.3` | a range from mh1, or through one step | the named end |
-| `/4go` (or `/4go all`) | takes the work in hand live: a small change from idea to production, or, after the SH1 mh2 STOP, the approved designs through mh3 | every gate, the next STOP, or a change too big for it |
+| `/4go` (or `/4go all`) | takes the work in hand live: a small change from idea to production, through the small design pass, or, after the SH1 mh2 STOP, the approved designs through mh3 | every gate, the next STOP, or a change too big for it |
 | `/team` | team setup: the owner first, a new person, someone leaving | every gate |
 | `/trueup` | everything the client asked for against the live app: done, outstanding, missed, and the fix | the outstanding table, before anything is built |
 | `/harness-status` | the harness lock's mode (locked or open), which agents have run in this session, how many writes it refused, and the project's swapped agents and extra writers (`.claude/super-harness.json`, rule 51) | right away |

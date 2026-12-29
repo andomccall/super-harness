@@ -13,7 +13,7 @@ STOP means Show The Owner Progress: a full check-in, never a formality.
 - the step's outputs, `objective.md`, `run.md` § Open questions
 
 ## Do
-- recap0 Open the packet with the agreed aim: `objective.md`'s two lines word for word, with the date they were agreed. Under them, one line on whether this step still builds that aim. Anything narrower than the agreed aim (a feature, a surface or a user dropped, a line reworded smaller) is named there as drift, with the owner's own dated words agreeing to it, or as a question this STOP asks.
+- recap0 Open the packet with the agreed aim: `objective.md`'s two lines word for word, with the date they were agreed (at UH0.2's own STOP: "proposed, not agreed yet"). Under them, one line on whether this step still builds that aim. Anything narrower than the agreed aim (a feature, a surface or a user dropped, a line reworded smaller) is named there as drift, with the owner's own dated words agreeing to it, or as a question this STOP asks.
 - recap0a Check the Build Hub shows this step, the same as `run.md`. A stale Hub is brought up to date before the packet goes out ([build-hub.md](../sh1/build-hub.md) hub0).
 - recap1 Write the STOP packet in the run folder (`stop-<step>.md`): what was built against the
   objective and the frozen design, what drifted or got skipped, what's still owed, every

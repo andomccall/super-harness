@@ -2,9 +2,9 @@
 
 Serves: the short term line in `objective.md`. Draws every screen the 90 day line needs in the picked look (UH0.7), so the
 build is checked against a target and no verb reaches mh3 without a control.
-Runs in: every mode with SH1, every Full ring build, and every Pilot push on a live app (a00 to
-a0d, then b1 to b3). Entry: Full ring or new build: mh1.3 STOP closed (or an override line), `directions.md`
-holds a recorded pick. Pilot push: the item approved.
+Runs in: every mode with SH1, every Full ring build, every Pilot push on a live app (a00 to
+a0d, then b1 to b3), and every small, look-only change on one screen, in a run or a standalone `/4go` (a0s alone). Entry: Full ring or new build: mh1.3 STOP closed (or an override line), `directions.md`
+holds a recorded pick. Pilot push: the item approved. Small design pass: the change sized as small (the `4go` skill, step 1, or the lane call in [lanes.md](../lanes.md)).
 Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `directions` (the picked board as the starting style)
 STOP: none. Pilot push: none unless `run.md` records a client ask to see it.
@@ -23,7 +23,7 @@ version is never republished. `design.md` lives in the app's run folder.
 - mh2.1a0b Draw only the change on the new version.
 - mh2.1a0c Mark each changed or new screen on the canvas and list it in `design.md` § Changes in this version: screen, what changed, item id.
 - mh2.1a0d Apply a2 to a7 to the marked screens only, then go to b1.
-- mh2.1a0s The small design pass, for one small, look-only change on one screen ([rule 39](../rules.md)), in a run or a standalone `/4go`: spawn `design` with `model: "sonnet"` and a brief of the screen, the change and the canvas version. It runs a0a to a0c on that one screen (an app with no canvas yet: it first draws that one screen from the live app as the as-built version), takes one round of notes, and the visual check measures that screen alone. b1 to b3 apply only when the change adds a control. Then code. The as-built pass (mh3.4c) follows once it's live.
+- mh2.1a0s The small design pass, for one small, look-only change on one screen ([rule 39](../rules.md)), in a run or a standalone `/4go`: spawn `design` with `model: "sonnet"` and a brief of the screen, the change and the canvas version. It runs a0a to a0c on that one screen (an app with no canvas yet: it first draws that one screen from the live app as the as-built version). One round of notes: the visual check's on that screen alone, applied once by `design`. On someone else's app the lead also shows the owner the new version's link, and code waits for their yes to it (the `4go` skill, step 1); on your own app the request that asked for the change is the yes. `critic` runs only when the change adds a control, and then b1 to b3 apply too. Then code. The as-built pass (mh3.4c) follows once it's live.
 - mh2.1a1 New build: start here. Full ring or new build only: check `directions.md` has a pick, a name and a date. None: stop and go back to [UH0.7](../uh/uh0.7-design.md).
 - mh2.1a2 Start the canvas from the picked board: its layout, type and density. Never a fresh look.
 - mh2.1a3 Draw every screen of every surface in scope, desktop and phone.
@@ -43,6 +43,7 @@ version is never republished. `design.md` lives in the app's run folder.
 
 ## Exit
 - the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
+- a0s alone: the one screen's visual check passed, its verdict in the Step log in a run or in the PR description in a standalone `/4go`, and the change is on a new canvas version; the lines below apply only to the screen it touched
 - the canvas uses the picked direction's layout, type and density
 - every surface in scope has its screens at desktop and phone
 - every in scope verb has a row in the verb to screen table with a control

@@ -1,6 +1,6 @@
 ---
 name: 4go
-description: "Take the work in hand live, ship stage 4, with no check-in per stage: a small change from idea to production, the approved designs after the SH1 design STOP, or, after a batch of questions, a yes to all of them. Use when someone types \"/4go\", \"4go\", \"go4\" or \"/4go all\", alone or at the end of a request. A question about what 4go means isn't a run."
+description: "Take the work in hand live, ship stage 4, with no check-in per stage: a small change from idea to production, through the small design pass, the approved designs after the SH1 design STOP, or, after a batch of questions, a yes to all of them. Use when someone types \"/4go\", \"4go\", \"go4\" or \"/4go all\", alone or at the end of a request. A question about what 4go means isn't a run."
 ---
 
 # /4go: take it live
