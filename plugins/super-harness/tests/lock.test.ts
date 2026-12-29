@@ -143,6 +143,37 @@ test('what a shell command writes', async () => {
   ]) expect(shellWrites(c).filter(p => !leadMayWrite(p))).toEqual([])
 })
 
+test("an object's own open() and text a script only searches for are no writes", () => {
+  for (const t of [
+    "MONEY.open('pay', 100, 'x')", "self.money.open('pay', amount, 'x')", "await vault.open(name, 'w')",
+    `t = t.replace("open('docs/scope.md','w').write(x)", '')`, "t = t.replaceAll('fs.writeFileSync(p, s)', '')",
+    `t = re.sub(r"open\\(p, 'w'\\)", '', t)`, `t = t.replace("""\nopen(p, 'w').write(s)\n""", '')`,
+  ]) {
+    expect(savedScriptWrites('/tmp/t.py', t)).toEqual([])
+    expect(shellWrites(`python3 - <<'E'\n${t}\nE`)).toEqual([])
+  }
+  const save = `t = t.replace("open('.claude/super-harness.json','w').write(x)", '')\nopen(sys.argv[1],'w').write(t)`
+  expect(savedScriptTouchesSettings('/tmp/t.py', save)).toBe(false)
+  expect(shellTouchesSettings(`python3 - a.py <<'E'\n${save}\nE`)).toBe(false)
+})
+
+test('a real write beside those is still caught', () => {
+  for (const [t, path] of [
+    ["open('a.txt','w').write('x')", 'a.txt'], ["io.open('a.txt', 'a')", 'a.txt'], ["codecs.open('a.txt', 'x')", 'a.txt'],
+    ["fs.openSync(p, 'r'); fs.open('a.txt', 'w', cb)", 'a.txt'], ["fs.promises.open('a.txt', 'w')", 'a.txt'],
+    ["import io as i\ni.open('a.txt', 'w')", 'a.txt'], ["const f = require('fs/promises')\nf.open('a.txt', 'w')", 'a.txt'],
+    ["Path('a.txt').open('w').write('x')", 'a.txt'], ["p = Path('a.txt')\np.open(mode='w', encoding='utf8')", 'a.txt'],
+    ["open('a.txt','w').write(t.replace('old', ''))", 'a.txt'],
+    ["open('a.txt','w').write(f\"{s.replace(f'{x}', '')}\")", 'a.txt'],
+  ] as const) expect(savedScriptWrites('/tmp/t.py', t)).toContain(path)
+  for (const t of [
+    "open('.claude/super-harness.json','w').write('{}')", "Path('.claude/super-harness.json').open('w')",
+    "t = s.replace('a', 'b')\nopen('.claude/super-harness.json','w').write(t)",
+    "os.replace('.claude/super-harness.json', 'x')\nopen(sys.argv[1],'w')",
+    "Path(tmp).replace('.claude/super-harness.json')\nopen(sys.argv[1],'w')",
+  ]) expect(savedScriptTouchesSettings('/tmp/t.py', t)).toBe(true)
+})
+
 test('names, lead files and merges', async () => {
   expect(rosterName('super-harness:scout')).toBe('scout')
   expect(rosterName('build')).toBe('build')
