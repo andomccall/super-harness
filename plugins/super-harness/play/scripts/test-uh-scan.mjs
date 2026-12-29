@@ -136,6 +136,22 @@ for (const [name, dir, args, next, rows] of [
     if (!got.startsWith(want)) bad.push(`${name}, ${label}: got "${got}", want "${want}"`);
   }
 }
+// A past row stops only the backlog: the monthly true-up still counts from the merge. A past with no reason exempts nothing.
+for (const [name, rows, today, args, wants] of [
+  ["a past true-up, 17 months on", `| SH1 mh3.3 Merge | met | the PR, 2027-01-05 |\n| TU The true-up | past | nothing to true up then |\n`, "2028-06-05", [], [["TU True-up", "DUE never run, and one is due every month"]]],
+  ["past with no reason", `| SH1 mh3.3 Merge | met | the PR, 2027-01-05 |\n| SH1 mh4.2 Security sweep | past | |\n`, TODAY, [], [["SH1 mh4.2 Security sweep", "DUE never run, and owed now"], ["resume.md row, no reason", "INFO \"SH1 mh4.2"]]],
+  ["--live beside a run.md", "", TODAY, ["--live", "https://example.com/app"], [["live, per --live", "INFO https://example.com/app"]]],
+]) {
+  const dir = join(tmp, name.replace(/\W+/g, "-"));
+  mkdirSync(dir);
+  if (args.length) writeFileSync(join(dir, "run.md"), "# Run\n");
+  writeFileSync(join(dir, "resume.md"), `## Steps\n\n| Step | State | Evidence |\n|---|---|---|\n${rows}`);
+  const out = spawnSync("node", [join(here, "uh-scan.mjs"), dir, "--today", today, "--claude", tmp, ...args], { encoding: "utf8" }).stdout.split("\n");
+  for (const [label, want] of wants) {
+    const got = (out.find((l) => l.slice(6).startsWith(label)) || "no row").replace(label, "").replace(/\s+/g, " ");
+    if (!got.startsWith(want)) bad.push(`${name}, ${label}: got "${got}", want "${want}"`);
+  }
+}
 rmSync(tmp, { recursive: true });
 console.log(bad.length ? bad.join("\n") : "ok");
 process.exit(bad.length ? 1 : 0);

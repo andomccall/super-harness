@@ -169,7 +169,10 @@ function sh4Dates(file, run) {
   table(section(read(join(dirname(file), "resume.md")), "Steps")).forEach((r, i, all) => {
     if (isLine(r)) return;
     if (all[i + 1] && isLine(all[i + 1])) { const c = r.findIndex((h) => /^\W*(?:state|status)\b/i.test(h)); col = c < 0 ? 1 : c; return; }
-    if (/^\W*past\b/i.test(r[col] || "")) for (const label of labelsOf(r[0], TODAY, harness).labels) past.add(label);
+    if (/^\W*past\b/i.test(r[col] || "")) {
+      if (r.some((c, k) => k && k !== col && !/^[-\s]*$/.test(c))) for (const label of labelsOf(r[0], TODAY, harness).labels) past.add(label);
+      else row("INFO", "resume.md row, no reason", `"${r[0]}" is past with no evidence: add why, or it's still owed`);
+    }
     if (!/^\W*(?:met|done)\b/i.test(r[col] || "")) return;
     const date = (r.slice(1).join(" ").match(/\d{4}-\d{2}-\d{2}/g) || []).find((d) => !why(d));
     if (!date) row("INFO", "resume.md row, no date", `"${r[0]}" is met with no date that has been: add it`);
@@ -220,8 +223,7 @@ function sh4Dates(file, run) {
     else if (d && days(d) > every) { row("DUE", label, `last ${d} (${days(d)} days), runs every ${word}`); due.push(name); }
     else if (d) row("INFO", label, `last ${d} (${days(d)} days)`);
     else if (lost) row("INFO", label, "met in resume.md with no date");
-    else if (name === "TU" && isPast(TRUEUP)) row("INFO", label, "past in resume.md: not owed");
-    else if (now) { row("DUE", label, "never run, and owed now"); due.push(name); }
+    else if (now && !(name === "TU" && isPast(TRUEUP))) { row("DUE", label, "never run, and owed now"); due.push(name); }
     else if (from && days(from) > every) { row("DUE", label, `never run, and one is due every ${word} from ${from} (${days(from)} days)`); due.push(name); }
     else row("INFO", label, from ? `none yet, first due ${every} days after ${from}` : wait);
   }
@@ -233,6 +235,7 @@ let next;
 if (found.length) {
   const run = read(found[0]);
   row("PASS", "run.md", found[0].replace(HOME, "~"));
+  if (live) row("INFO", "live, per --live", `${live}${top ? "" : " (no code repo)"}`);
   // Current step: one `| Current step |` row, or the rows of a "Current step of each harness" table.
   const one = (run.match(/^\|\s*Current step\s*\|([^\n]*)\|\s*$/mi) || [])[1];
   // The first table after a "Current step" heading or bold line (UH0.3c writes one row per harness).

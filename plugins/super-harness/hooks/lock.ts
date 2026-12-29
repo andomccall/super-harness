@@ -258,32 +258,51 @@ const FORMATTED = 'files, through a formatter'
 const PATCHED = 'files, from a patch'
 const FOUND = 'the files it finds'
 const GIVEN = 'the files it is given'
-const INLINE_WRITE =
-  /\bopen\([^)\n]*(?:,\s*|mode\s*=\s*)['"][wax]b?\+?['"]|\.open\(\s*(?:mode\s*=\s*)?['"][wax]b?\+?['"]\s*[,)]|\.write_(?:text|bytes)\(|\bshutil\.(?:copy\w*|move)\(|\b(?:write|append|copy)File(?:Sync)?\(/
+/** A mode string that writes: w, a, x in any spelling, or r with a "+". */
+const MODE = `['"](?:[wax][bt+]{0,2}|r[bt]?\\+[bt]?)['"]`
+const INLINE_WRITE = new RegExp(
+  `\\bopen\\([^)\\n]*(?:,\\s*|mode\\s*=\\s*)${MODE}|\\.open\\(\\s*${MODE}\\s*[,)]|\\.write_(?:text|bytes)\\(|\\bshutil\\.(?:copy\\w*|move)\\(|\\b(?:write|append|copy)File(?:Sync)?\\(`,
+)
 const RUNNER = /(?:^|[\s;&|(])(?:\S*\/)?(?:python3?|node|bun|deno|tsx|ts-node|ruby|uv)\b/
 
-/** Modules whose `open` opens a file by path. Any other name's `.open(path, mode)` is its own method. */
-const OPENERS = ['io', 'os', 'codecs', 'pathlib', 'builtins', 'gzip', 'bz2', 'lzma', 'tarfile', 'aiofiles', 'fs', 'fsp', 'fsPromises', 'promises']
-const ALIASES = [
-  /\bimport\s+(?:io|os|codecs|pathlib|builtins|gzip|bz2|lzma|tarfile|aiofiles)\s+as\s+(\w+)/g,
-  /\bimport\s+(?:\*\s+as\s+)?(\w+)\s+from\s+['"](?:node:)?fs(?:\/promises)?['"]/g,
-  /\b(\w+)\s*=\s*(?:await\s+)?(?:require|import)\(\s*['"](?:node:)?fs(?:\/promises)?['"]/g,
-]
 // The string a `.replace(old, new)` or `re.sub(pattern, ...)` looks for. Not an f-string or a `${}` template, which run code.
 const SOUGHT =
   /((?:\b([A-Za-z_]\w*))?\.replace(?:All)?\(\s*|\bre\.subn?\(\s*)(?:[rRbBuU]{0,2})("{3}(?:(?!"{3})[\s\S])*"{3}|'{3}(?:(?!'{3})[\s\S])*'{3}|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|(?!\$\{)[^`\\\n])*`)(?=\s*,)/g
 
+/** The arguments of the call whose "(" ends just before `from`, split at its own commas. Nothing when it never closes. */
+function argsAt(script: string, from: number): string[] | undefined {
+  const out: string[] = []
+  const token = /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`|[([{]|[)\]}]|,/g
+  token.lastIndex = from
+  let depth = 0
+  let start = from
+  for (let m = token.exec(script); m; m = token.exec(script)) {
+    if ('([{'.includes(m[0])) depth += 1
+    else if (depth > 0) depth -= ')]}'.includes(m[0]) ? 1 : 0
+    else if (m[0] === ',' || m[0] === ')') {
+      out.push(script.slice(start, m.index))
+      if (m[0] === ')') return out
+      start = m.index + 1
+    }
+  }
+  return undefined
+}
+
 /**
  * A script with the look-alikes taken out: text it only searches for (to remove or swap) saves nothing,
- * and `MONEY.open('pay', 'x')` opens no file. `os.replace(from, to)` and one-argument `replace` move files, so they stay.
+ * and `MONEY.open('pay', 100, 'x')` opens no file. A named object's `.open(` still counts with a write mode
+ * first or second, or in `mode=`, so no import or alias needs following.
+ * `os.replace(from, to)` and one-argument `replace` move files, so they stay.
  */
 function code(script: string): string {
-  const openers = new Set([...OPENERS, ...ALIASES.flatMap(a => [...script.matchAll(a)].map(m => m[1]!))])
+  const mode = new RegExp(`^\\s*[rRbBuU]?${MODE}`)
+  const keyword = new RegExp(`\\bmode\\s*=\\s*${MODE}`)
+  const text = script.replace(SOUGHT, (all, call: string, on: string | undefined) => (on === 'os' ? all : `${call}''`))
 
-  return script
-    .replace(SOUGHT, (all, call: string, on: string | undefined) => (on === 'os' ? all : `${call}''`))
-    .replace(/(?<![\w.)\]])((?:[A-Za-z_]\w*\.)*)([A-Za-z_]\w*)\.open\((?!\s*(?:mode\s*=\s*)?['"][wax]b?\+?['"]\s*[,)])/g,
-      (all, chain: string, name: string) => (openers.has(name) || chain.startsWith('fs.') ? all : `${chain}${name}.opened(`))
+  return text.replace(/(?<=\b[A-Za-z_]\w*)\.open\(/g, (all, at: number) => {
+    const args = argsAt(text, at + all.length)
+    return !args || args.some((x, i) => (i < 2 && mode.test(x)) || keyword.test(x)) ? all : '.opened('
+  })
 }
 
 /** The paths a Python or Node script writes: a literal, a name set to one, or UNNAMED. */
@@ -302,9 +321,10 @@ export function scriptWrites(source: string): string[] {
     return (id && set.get(id[1]!)) || UNNAMED
   }
   return [
-    ...script.matchAll(/\bopen\(\s*((?:[^,()\n]|\([^()\n]*\))+?)\s*,[^)\n]*?['"][wax]b?\+?['"]/g),
+    // A keyword that isn't the file is no path: `p.open(encoding='utf8', mode='w')` writes `p`, read below.
+    ...script.matchAll(new RegExp(`\\bopen\\(\\s*(?!(?:mode|encoding|errors|newline|buffering)\\s*=)((?:[^,()\\n]|\\([^()\\n]*\\))+?)\\s*,[^)\\n]*?${MODE}`, 'g')),
     ...script.matchAll(/(\((?:[^()\n]|\([^()\n]*\))*\)|(?:pathlib\.)?Path\([^)\n]*\)|\b[A-Za-z_]\w*)\.write_(?:text|bytes)\(/g),
-    ...script.matchAll(/(\((?:[^()\n]|\([^()\n]*\))*\)|(?:pathlib\.)?Path\([^)\n]*\)|\b[A-Za-z_]\w*)\.open\(\s*(?:mode\s*=\s*)?['"][wax]b?\+?['"]\s*[,)]/g),
+    ...script.matchAll(new RegExp(`(\\((?:[^()\\n]|\\([^()\\n]*\\))*\\)|(?:pathlib\\.)?Path\\([^)\\n]*\\)|\\b[A-Za-z_]\\w*)\\.open\\(\\s*(?:${MODE}\\s*[,)]|(?=(?:mode|encoding|errors|newline|buffering)\\s*=)[^)\\n]*?\\bmode\\s*=\\s*${MODE})`, 'g')),
     ...script.matchAll(/\bshutil\.(?:copy\w*|move)\([^,\n]+,\s*([^)\n]+)\)/g),
     ...script.matchAll(/\bcopyFile(?:Sync)?\([^,\n]+,\s*([^,)\n]+)/g),
     ...script.matchAll(/(?:write|append)File(?:Sync)?\(\s*((?:[^,()\n]|\([^()\n]*\))+?)\s*,/g),

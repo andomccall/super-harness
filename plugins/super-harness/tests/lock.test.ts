@@ -145,7 +145,7 @@ test('what a shell command writes', async () => {
 
 test("an object's own open() and text a script only searches for are no writes", () => {
   for (const t of [
-    "MONEY.open('pay', 100, 'x')", "self.money.open('pay', amount, 'x')", "await vault.open(name, 'w')",
+    "MONEY.open('pay', 100, 'x')", "self.money.open('pay', amount, 'x')", "await MONEY.open('pay', total(a, b), 'x')",
     `t = t.replace("open('docs/scope.md','w').write(x)", '')`, "t = t.replaceAll('fs.writeFileSync(p, s)', '')",
     `t = re.sub(r"open\\(p, 'w'\\)", '', t)`, `t = t.replace("""\nopen(p, 'w').write(s)\n""", '')`,
   ]) {
@@ -167,6 +167,15 @@ test('a real write beside those is still caught', () => {
     ["open('a.txt','w').write(f\"{s.replace(f'{x}', '')}\")", 'a.txt'],
   ] as const) expect(savedScriptWrites('/tmp/t.py', t)).toContain(path)
   for (const t of [
+    "p.open(encoding='utf8', mode='w')", "x.open('a.txt','w')", "fsx.open('a.txt','w')", "await vault.open(name, 'w')",
+    "import io, os as o2\no2.open('a.txt','w')", "m = io\nm.open('a.txt','w')", "__builtins__.open('a.txt','w')",
+    "const {promises: p} = require('fs')\np.open('a.txt','w')", "import { promises as pfs } from 'fs'\npfs.open('a.txt','w')",
+    "gzip.open('a.txt','wt')", "open('a.txt','r+')", "open('a.txt','w+b')", "h.open('a.txt', 'rb+')",
+    "MONEY.open('pay', 100, mode='x')",
+  ]) expect(savedScriptWrites('/tmp/t.py', t).length).toBeGreaterThan(0)
+  for (const t of [
+    "Path('.claude/super-harness.json').open(encoding='utf8', mode='w')",
+    "open('.claude/super-harness.json','r+').write('{}')",
     "open('.claude/super-harness.json','w').write('{}')", "Path('.claude/super-harness.json').open('w')",
     "t = s.replace('a', 'b')\nopen('.claude/super-harness.json','w').write(t)",
     "os.replace('.claude/super-harness.json', 'x')\nopen(sys.argv[1],'w')",
