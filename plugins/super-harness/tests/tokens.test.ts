@@ -161,3 +161,11 @@ Go: 4go (2027-01-04, at SH1 mh2.4 STOP)
   expect(c).toContain('1: Pick a \\| b? (default: a) [open]')
   expect(c).not.toContain('Done?')
 })
+
+test('a Go line above a newer Command is not shown; one below it is', () => {
+  const stale = card('run.md', 'Go: 4go (2026-12-28)\nCommand: /sh1 mh1-mh4\n')!
+  expect(stale).toContain('Command: /sh1 mh1-mh4')
+  expect(stale).not.toContain('4go')
+  const fresh = card('run.md', 'Command: /sh1 mh1-mh4\nGo: 4go (2026-12-28)\n')!
+  expect(fresh).toContain('Go: 4go (2026-12-28)')
+})

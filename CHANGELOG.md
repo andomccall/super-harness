@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.39.1
+
+- A new `Command:` line in `run.md` clears the old `Go:` line, and the resume card shows a `Go:` only when it sits below the last `Command:`.
+- `play-registry.mjs` rejects an unknown `--` option with a usage line (exit 2) and writes nothing.
+
 ## 2.39.0
 
 - Fewer tokens per run (rule 52). The writers `scout`, `sweep`, `goals`, `observer`, `operator` and `build` run on Sonnet. The four checkers, `critic`, `compliance`, `ledger` and `review`, run on Opus. A `build` task that touches sign-in, payments, access policies or a data migration is spawned on Opus.

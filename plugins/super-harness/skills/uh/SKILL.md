@@ -91,6 +91,8 @@ From the step's registry row (`play-registry.mjs --row <label>` prints it):
   The lead writes that line when the person types a harness command: `Command: <the command, with its stop point, e.g. /sh1 mh1-mh4>`,
   and, when an `Ngo` was typed, `Go: <Ngo> (YYYY-MM-DD)`, naming the STOP when it was a yes at one
   (`Go: 4go (2027-01-04, at SH1 mh2.4 STOP)`). One `Command:` line and at most one `Go:` line, each replaced, never appended.
+  Writing a new `Command:` line removes any `Go:` line, unless the person typed an `Ngo` with that same command; the `Go:` line
+  always goes below the `Command:` line.
 - What you tell the person is what was done (with its stage) and the questions, in one batch. Every message
   leads with one table: Item, Status (done, in progress or blocked, with N/4 where one applies), Waits on (who,
   or none). A done row shows once, in the message where it finished, then drops off; only open work carries
