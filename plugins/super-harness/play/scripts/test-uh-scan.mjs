@@ -4,7 +4,7 @@
 // quarter ends on SH1 mh4.4; software live before its run owes its first sweeps now; our own run needs
 // no client; nothing recurs after closing access.
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tmpdir } from "node:os";
 import { fileURLToPath } from "node:url";
@@ -118,6 +118,23 @@ for (const [name, files, firm, own, theirs, next, args = []] of [
   }
   const said = out.find((l) => l.startsWith("next:")) || "";
   if (!said.includes(next)) bad.push(`${name}: got "${said}", want "${next}"`);
+}
+// Live with no code repo: --live, or a resume.md with no run.md, is never "nothing found", and what resume.md
+// marks met or past isn't owed. [the folder, args, words in next:, rows that start so].
+const fixture = join(tmp, "live-no-repo"); // copied out, so it isn't inside this git repo
+cpSync(join(here, "fixtures", "live-no-repo"), fixture, { recursive: true });
+for (const [name, dir, args, next, rows] of [
+  ["a live address, no repo, no run", join(tmp, "bare"), ["--live", "https://example.com/app"], "UH0.8 Resume (live at https://example.com/app)", []],
+  ["resume.md and no run.md", fixture, [], "UH0.8 Resume: finish it", [["SH1 mh4.1 Speed sweep", "INFO past in resume.md"], ["SH1 mh4.2 Security sweep", "INFO past in resume.md"], ["TU True-up", "DUE never run"]]],
+]) {
+  mkdirSync(dir, { recursive: true });
+  const out = spawnSync("node", [join(here, "uh-scan.mjs"), dir, "--today", TODAY, "--claude", tmp, ...args], { encoding: "utf8" }).stdout.split("\n");
+  const said = out.find((l) => l.startsWith("next:")) || "";
+  if (!said.includes(next) || said.includes("nothing found")) bad.push(`${name}: got "${said}", want "${next}"`);
+  for (const [label, want] of rows) {
+    const got = (out.find((l) => l.slice(6).startsWith(label)) || "no row").replace(label, "").replace(/\s+/g, " ");
+    if (!got.startsWith(want)) bad.push(`${name}, ${label}: got "${got}", want "${want}"`);
+  }
 }
 rmSync(tmp, { recursive: true });
 console.log(bad.length ? bad.join("\n") : "ok");
