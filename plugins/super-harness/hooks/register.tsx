@@ -5,7 +5,7 @@ import type { HarnessLock, HygieneProgress } from '../types'
 import type { OwnAgents } from './lock'
 import { card, CARRY, CLIENT_RUNS, pick, RUN_LOGS } from './tokens'
 import {
-  commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
+  commandIn, handoffCommand, isChecker, isSubagentReport, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
   placesIn, removals, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, takesAway, usesSsh, within, workIsFor,
 } from './lock'
 
@@ -86,6 +86,7 @@ type Prompt = { text: string; isMeta?: true; origin: { kind: string } }
  * the session that ran the phase before (rule 49). Another session's chatter starts nothing.
  */
 function startedBy(e: Prompt): string | undefined {
+  if (isSubagentReport(e.text)) return undefined
   if (PERSON.includes(e.origin.kind)) return e.isMeta ? undefined : commandIn(e.text) ?? handoffCommand(e.text)
 
   return e.origin.kind === 'task-notification' ? undefined : handoffCommand(e.text)
@@ -478,8 +479,9 @@ async function refusal(
 }
 
 /**
- * The run this chat is on: the client folder the session sits in, else the project's own run log,
- * else its one client run. Several client runs and nothing to choose by: their paths.
+ * The run this chat is on: the client folder the session sits in, else the one run the project
+ * holds, its own run log or a client run. Several runs and nothing to choose by: their paths,
+ * so a project's own run log never hides its client runs.
  */
 async function runLog($: EngineInterface): Promise<{ path: string; text: string } | { paths: string[] } | undefined> {
   const root = await $.session.root()
@@ -487,12 +489,11 @@ async function runLog($: EngineInterface): Promise<{ path: string; text: string 
   const read1 = async (path: string) => ({ path, text: await $.fs.read(`${root}/${path}`) })
   const inside = cwd.startsWith(`${root}/${CLIENT_RUNS}/`) ? cwd.slice(root.length + 1).split('/').slice(0, 3).join('/') : undefined
   if (inside && (await $.fs.exists(`${root}/${inside}/run.md`).catch(() => false))) return read1(`${inside}/run.md`)
-  for (const path of RUN_LOGS) if (await $.fs.exists(`${root}/${path}`).catch(() => false)) return read1(path)
   const clients = (await $.fs.list(`${root}/${CLIENT_RUNS}`).catch(() => []))
     .filter(c => c.kind === 'dir')
     .map(c => `${CLIENT_RUNS}/${c.name}/run.md`)
   const runs: string[] = []
-  for (const path of clients) if (await $.fs.exists(`${root}/${path}`).catch(() => false)) runs.push(path)
+  for (const path of [...RUN_LOGS, ...clients]) if (await $.fs.exists(`${root}/${path}`).catch(() => false)) runs.push(path)
   if (runs.length === 1) return read1(runs[0]!)
 
   return runs.length > 1 ? { paths: runs } : undefined

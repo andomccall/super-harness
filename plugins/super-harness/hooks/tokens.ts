@@ -25,7 +25,9 @@ const CARD_MAX = 2000
 
 type Table = { head: string[]; rows: string[][] }
 
-const cellsOf = (l: string): string[] => l.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim())
+/** A table row's cells; an escaped pipe (`\|`) stays inside its cell. */
+const cellsOf = (l: string): string[] =>
+  l.trim().replace(/^\|/, '').replace(/(?<!\\)\|$/, '').split(/(?<!\\)\|/).map(c => c.trim())
 const isRule = (l: string) => /^\|[\s|:-]+\|\s*$/.test(l)
 const level = (l: string) => /^(#{1,6})\s/.exec(l)?.[1]?.length ?? 0
 
@@ -66,6 +68,11 @@ export function card(path: string, text: string): string | undefined {
     .split('\n')
     .filter(l => /^current step\s*:/i.test(l.trim()))
     .map(l => short(l.trim(), 200))
+  // The harness command the person typed and any Ngo with it (rule 52c): the fresh chat types it again.
+  const typed: string[] = text
+    .split('\n')
+    .filter(l => /^(command|go)\s*:/i.test(l.trim()))
+    .map(l => short(l.trim(), 200))
   for (const t of tables(text)) {
     const c = col(t, /current step/i)
     if (c < 0) continue
@@ -84,11 +91,12 @@ export function card(path: string, text: string): string | undefined {
       open.push(short(`${r[0]}: ${q < 0 ? '' : r[q]}${d < 0 ? '' : ` (default: ${r[d]})`} [${r[s]}]`, 180))
     }
   }
-  if (!last && now.length === 0 && open.length === 0) return undefined
+  if (!last && now.length === 0 && open.length === 0 && typed.length === 0) return undefined
   const parts = [
     `Super Harness resume card (rule 52). The run log is ${path}: resume from it.`,
     "Read its current step and § Open questions there, then only the step file you need. Don't re-read the play or repeat what the log already says.",
     ...now.slice(0, 4),
+    ...typed.slice(0, 4),
     ...(last ? [`Last Step log row: ${short(last.join(' | '), 400)}`] : []),
     `Open questions: ${open.length}.`,
     ...open.slice(0, 5),

@@ -6,7 +6,8 @@
 //   node scripts/play-registry.mjs              write step-registry.md, print the lint, exit 1 on any error
 //   node scripts/play-registry.mjs --check      write nothing; also exit 1 when step-registry.md is stale
 //   node scripts/play-registry.mjs --row <label or words>   print the header and the matching rows only;
-//                                               --after <label> prints the row that follows it
+//                                               --after <label> prints the step that follows it
+//                                               (devices and UH0.8 skipped)
 //                                               (a label like "SH1 mh2.3", else every row holding the words), so
 //                                               a step is found without reading the whole registry (rule 52)
 //   --no-home                                   skip the checks that read this machine's installed
@@ -40,11 +41,15 @@ if (ROW > -1) {
   const at = rows.findIndex((l) => label(l) === want);
   const exact = at > -1 ? at : rows.findIndex((l) => label(l) === parent);
   if (after) {
-    if (exact < 0 || exact + 1 >= rows.length) {
-      console.log(exact < 0 ? `no row for "${want}"` : `"${want}" is the last row`);
+    // The next step to run: a device (a "device" or "board" label) is read when its step points at it,
+    // and UH0.8 runs only when a run resumes, so neither is ever the step after another.
+    const skip = (l) => /(^|\s)(device|board)$/.test(label(l)) || label(l) === "uh0.8";
+    const next = exact < 0 ? -1 : rows.findIndex((l, i) => i > exact && !skip(l));
+    if (next < 0) {
+      console.log(exact < 0 ? `no row for "${want}"` : `"${want}" is the last step`);
       process.exit(1);
     }
-    console.log([head, rows[exact + 1]].join("\n"));
+    console.log([head, rows[next]].join("\n"));
     process.exit(0);
   }
   const words = new RegExp(`\\b${want.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");

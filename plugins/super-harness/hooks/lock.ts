@@ -208,8 +208,15 @@ export function commandIn(text: string): string | undefined {
 
 const NOT_RUN = /\b(?:don'?t|do not|never|not|no need|without|instead of|skip)\b/i
 
-/** The command a handoff from another session carries on with (rule 49). */
+/**
+ * A subagent's own report delivered into the session: `[Subagent hand-back]` opens it, after any
+ * whitespace or an `<agent-message ...>` tag. It names commands it saw, but it never starts a run.
+ */
+export const isSubagentReport = (text: string): boolean => /^\s*(?:<agent-message\b[^>]*>\s*)?\[Subagent hand-back\]/i.test(text)
+
+/** The command a handoff from another session carries on with (rule 49). A subagent's report is never one. */
 export function handoffCommand(text: string): string | undefined {
+  if (isSubagentReport(text)) return undefined
   if (!/^\s*(?:#+\s*|\*\*)?hand(?:ed)?[ -]?off\b|\bcommand typed\b/im.test(text)) return undefined
   for (const line of text.split(/\n|(?<=[.?!])\s+/)) {
     const m = line.match(SLASH) ?? line.match(/\b(uhgo|shgo|sh[1-4]|uh)\b/i)

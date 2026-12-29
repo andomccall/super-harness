@@ -33,7 +33,7 @@ Scan this machine and the client's repo first, on any machine:
 
 - A run exists: open its `run.md`. The next step is the one it names (each step writes it, as
   UH0.4g does); if none is named, it's the row `play-registry.mjs --after <label>` prints for the last § Step log row whose
-  verdict is pass. A failed row's step runs again first. A step taken out in 2.35.0 (§ Old labels in that harness's README) is never next: go to the step that follows it in [UH0.3](../../play/uh/uh0.3-run-mode.md)'s order. A run with no `run.md` starts at
+  verdict is pass (it skips devices and UH0.8; when the run's mode skips a harness, P or an SH, [UH0.3](../../play/uh/uh0.3-run-mode.md)'s mode order wins over the registry's). A failed row's step runs again first. A step taken out in 2.35.0 (§ Old labels in that harness's README) is never next: go to the step that follows it in [UH0.3](../../play/uh/uh0.3-run-mode.md)'s order. A run with no `run.md` starts at
   UH0.0 for a new client, or at UH0.8 Resume for work that's live, in use or already agreed (`uh-scan.mjs` says which, or
   asks).
 - Running a mini harness runs every step and sub-step under it, in order; a label is never a
@@ -86,7 +86,9 @@ From the step's registry row (`play-registry.mjs --row <label>` prints it):
 - At a STOP, write the STOP packet and the recap (`recap` skill) and hand it to the person who
   decides. Nothing past a STOP runs until they say yes; only a logged override
   line skips one (rule 35). Once the person's answers are logged in `run.md`, end that message: type `/clear`,
-  then `/uh`, and the run picks up from `run.md` in a fresh chat (rule 52c).
+  then the command on `run.md`'s `Command:` line (`/uh` when none is logged), and the run picks up from `run.md` in a fresh chat (rule 52c).
+  The lead writes that line when the person types a harness command: `Command: <the command, with its stop point, e.g. /sh1 mh1-mh4>`,
+  and, when an `Ngo` was typed, `Go: <Ngo> (YYYY-MM-DD)`.
 - What you tell the person is what was done (with its stage) and the questions, in one batch. No play
   by play, nothing an earlier message already said. A sign-in or a step in their terminal is a WIP note, named
   once; then work around it and check for yourself before naming it again (rule 52d, 52e).

@@ -4,8 +4,11 @@
 
 - Fewer tokens per run (rule 52). The writers `scout`, `sweep`, `goals`, `observer`, `operator` and `build` run on Sonnet. The four checkers, `critic`, `compliance`, `ledger` and `review`, run on Opus. A `build` task that touches sign-in, payments, access policies or a data migration is spawned on Opus.
 - The checkers read the piece, its step's Exit lines and the files it cites, and have a turn cap (40, `review` 60). One that runs out reports `fail: incomplete`, and no verdict counts as a fail.
-- `play-registry.mjs --row <label or words>` prints one row, and `--after <label>` the row that follows, so a step is found without reading the whole 52KB registry. A sub-step finds its parent's row.
-- After you answer a STOP's questions and they're logged, the lead tells you to type `/clear`, then `/uh`. The fresh chat gets a short resume card from `run.md`: the current step, the last Step log row and every open question in full.
+- `play-registry.mjs --row <label or words>` prints one row, and `--after <label>` the step that follows (devices and UH0.8 skipped), so a step is found without reading the whole 52KB registry. A sub-step finds its parent's row.
+- The lead logs the harness command you typed in `run.md` as `Command: /sh1 mh1-mh4` (and any `Ngo` as `Go: 3go (date)`). After you answer a STOP's questions and they're logged, the lead tells you to type `/clear`, then that command (`/uh` when none is logged). The fresh chat gets a short resume card from `run.md`: the current step, the `Command:` and `Go:` lines, the last Step log row and up to five open questions with their defaults.
+- With client runs in `docs/clients/`, the project's own run log no longer hides them: a fresh chat at the root names every run, unless it sits inside one client's folder.
+- A subagent's report delivered into the chat (`[Subagent hand-back]`) never turns the harness lock on, even when it names a command typed. Only another session's handoff carries a run on (rule 49).
+- `tokens.mjs` counts an unpriced model's tokens the same way as a priced one, and the resume card reads a table cell that holds an escaped pipe.
 - A compaction keeps the run's state and drops play text already read. Kickoff suggests `"autoCompactWindow": "150k"` in your own settings.
 - Messages show what was done and the questions, nothing more. A sign-in or a terminal step is a WIP note, named once.
 - `play/scripts/tokens.mjs` prints a project's token use by chat and agent, at list prices, to compare before and after.

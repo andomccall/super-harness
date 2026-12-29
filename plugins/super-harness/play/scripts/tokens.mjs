@@ -67,15 +67,15 @@ for (const f of files) {
     if (seen.has(key)) continue;
     seen.add(key);
     const fam = Object.keys(PRICE).find((k) => (m.model ?? "").includes(k));
-    if (!fam) {
-      add(`unpriced: ${m.model ?? "?"}`, 0, (m.usage.input_tokens ?? 0) + (m.usage.output_tokens ?? 0));
-      continue;
-    }
-    const [i, w5, w1, r, o] = PRICE[fam];
     const u = m.usage;
     const h1 = u.cache_creation?.ephemeral_1h_input_tokens ?? 0;
     const m5 = (u.cache_creation_input_tokens ?? 0) - h1;
     const t = (u.input_tokens ?? 0) + m5 + h1 + (u.cache_read_input_tokens ?? 0) + (u.output_tokens ?? 0);
+    if (!fam) {
+      add(`unpriced: ${m.model ?? "?"}`, 0, t);
+      continue;
+    }
+    const [i, w5, w1, r, o] = PRICE[fam];
     add(`${who} (${fam})`, ((u.input_tokens ?? 0) * i + m5 * w5 + h1 * w1 + (u.cache_read_input_tokens ?? 0) * r + (u.output_tokens ?? 0) * o) / 1e6, t);
   }
 }

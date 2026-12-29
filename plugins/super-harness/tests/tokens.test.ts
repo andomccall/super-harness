@@ -126,3 +126,34 @@ test('with two client runs, the one the session sits in wins; at the root, both 
   expect(said.context?.join('\n')).toContain('docs/clients/bolt/run.md')
   expect(said.context?.join('\n')).not.toContain('acme')
 })
+
+test('the project\'s own run log never hides its client runs: at the root, all three are named', async ($, on) => {
+  const said: { context?: readonly string[] } = {}
+  const files = { '/repo/docs/sh/runs/own/run.md': RUN, '/repo/docs/clients/acme/run.md': RUN, '/repo/docs/clients/bolt/run.md': PLAY }
+  engine(on, files, '/repo', said)
+  await $.prompt.submit(typed('where are we?'))
+  const c = said.context?.join('\n') ?? ''
+  expect(c).toContain('3 runs')
+  for (const p of ['docs/sh/runs/own/run.md', 'docs/clients/acme/run.md', 'docs/clients/bolt/run.md']) expect(c).toContain(p)
+})
+
+test('the card carries the command typed and its Go line, and a table cell may hold an escaped pipe', () => {
+  const text = `# Run
+
+Command: /sh1 mh1-mh4
+Go: 3go (2026-12-29)
+
+## Open questions
+
+| # | Topic | Question | Default | State |
+|---|---|---|---|---|
+| 1 | Ops | Pick a \\| b? | a | open |
+| 2 | Ops | Done? | y | answered |
+`
+  const c = card('run.md', text)!
+  expect(c).toContain('Command: /sh1 mh1-mh4')
+  expect(c).toContain('Go: 3go (2026-12-29)')
+  expect(c).toContain('Open questions: 1.')
+  expect(c).toContain('1: Pick a \\| b? (default: a) [open]')
+  expect(c).not.toContain('Done?')
+})
