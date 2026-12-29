@@ -137,11 +137,13 @@ test('the project\'s own run log never hides its client runs: at the root, all t
   for (const p of ['docs/sh/runs/own/run.md', 'docs/clients/acme/run.md', 'docs/clients/bolt/run.md']) expect(c).toContain(p)
 })
 
-test('the card carries the command typed and its Go line, and a table cell may hold an escaped pipe', () => {
+test('the card carries only the last Command and Go lines, and a table cell may hold an escaped pipe', () => {
   const text = `# Run
 
+Command: /uh
+Go: 2go (2026-12-28)
 Command: /sh1 mh1-mh4
-Go: 3go (2026-12-29)
+Go: 4go (2027-01-04, at SH1 mh2.4 STOP)
 
 ## Open questions
 
@@ -152,7 +154,9 @@ Go: 3go (2026-12-29)
 `
   const c = card('run.md', text)!
   expect(c).toContain('Command: /sh1 mh1-mh4')
-  expect(c).toContain('Go: 3go (2026-12-29)')
+  expect(c).toContain('Go: 4go (2027-01-04, at SH1 mh2.4 STOP)')
+  expect(c).not.toContain('Command: /uh')
+  expect(c).not.toContain('2go')
   expect(c).toContain('Open questions: 1.')
   expect(c).toContain('1: Pick a \\| b? (default: a) [open]')
   expect(c).not.toContain('Done?')

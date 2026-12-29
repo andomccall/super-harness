@@ -69,10 +69,12 @@ export function card(path: string, text: string): string | undefined {
     .filter(l => /^current step\s*:/i.test(l.trim()))
     .map(l => short(l.trim(), 200))
   // The harness command the person typed and any Ngo with it (rule 52c): the fresh chat types it again.
-  const typed: string[] = text
-    .split('\n')
-    .filter(l => /^(command|go)\s*:/i.test(l.trim()))
-    .map(l => short(l.trim(), 200))
+  // run.md keeps one of each; should an old one linger, the last is the one in force.
+  const lines = text.split('\n').map(l => l.trim())
+  const typed: string[] = [/^command\s*:/i, /^go\s*:/i]
+    .map(r => lines.filter(l => r.test(l)).pop())
+    .filter((l): l is string => l !== undefined)
+    .map(l => short(l, 200))
   for (const t of tables(text)) {
     const c = col(t, /current step/i)
     if (c < 0) continue
@@ -96,7 +98,7 @@ export function card(path: string, text: string): string | undefined {
     `Super Harness resume card (rule 52). The run log is ${path}: resume from it.`,
     "Read its current step and § Open questions there, then only the step file you need. Don't re-read the play or repeat what the log already says.",
     ...now.slice(0, 4),
-    ...typed.slice(0, 4),
+    ...typed,
     ...(last ? [`Last Step log row: ${short(last.join(' | '), 400)}`] : []),
     `Open questions: ${open.length}.`,
     ...open.slice(0, 5),

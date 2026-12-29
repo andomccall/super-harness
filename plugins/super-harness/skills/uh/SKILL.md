@@ -32,8 +32,9 @@ Scan this machine and the client's repo first, on any machine:
 ## 1. Find the step
 
 - A run exists: open its `run.md`. The next step is the one it names (each step writes it, as
-  UH0.4g does); if none is named, it's the row `play-registry.mjs --after <label>` prints for the last § Step log row whose
-  verdict is pass (it skips devices and UH0.8; when the run's mode skips a harness, P or an SH, [UH0.3](../../play/uh/uh0.3-run-mode.md)'s mode order wins over the registry's). A failed row's step runs again first. A step taken out in 2.35.0 (§ Old labels in that harness's README) is never next: go to the step that follows it in [UH0.3](../../play/uh/uh0.3-run-mode.md)'s order. A run with no `run.md` starts at
+  UH0.4g does); if none is named, it's the next step in [UH0.3](../../play/uh/uh0.3-run-mode.md)'s order for the run's mode
+  after the last § Step log row whose verdict is pass (UH0.3's file gives the order, never the whole registry; once the
+  label is known, `play-registry.mjs --row <label>` prints its row). A failed row's step runs again first. A step taken out in 2.35.0 (§ Old labels in that harness's README) is never next: go to the step that follows it in [UH0.3](../../play/uh/uh0.3-run-mode.md)'s order. A run with no `run.md` starts at
   UH0.0 for a new client, or at UH0.8 Resume for work that's live, in use or already agreed (`uh-scan.mjs` says which, or
   asks).
 - Running a mini harness runs every step and sub-step under it, in order; a label is never a
@@ -88,11 +89,15 @@ From the step's registry row (`play-registry.mjs --row <label>` prints it):
   line skips one (rule 35). Once the person's answers are logged in `run.md`, end that message: type `/clear`,
   then the command on `run.md`'s `Command:` line (`/uh` when none is logged), and the run picks up from `run.md` in a fresh chat (rule 52c).
   The lead writes that line when the person types a harness command: `Command: <the command, with its stop point, e.g. /sh1 mh1-mh4>`,
-  and, when an `Ngo` was typed, `Go: <Ngo> (YYYY-MM-DD)`.
+  and, when an `Ngo` was typed, `Go: <Ngo> (YYYY-MM-DD)`, naming the STOP when it was a yes at one
+  (`Go: 4go (2027-01-04, at SH1 mh2.4 STOP)`). One `Command:` line and at most one `Go:` line, each replaced, never appended.
 - What you tell the person is what was done (with its stage) and the questions, in one batch. Every message
   leads with one table: Item, Status (done, in progress or blocked, with N/4 where one applies), Waits on (who,
   or none). A done row shows once, in the message where it finished, then drops off; only open work carries
-  forward. The numbered questions follow the table and stay last (rule 48); an answered one drops off too. At
+  forward. The numbered questions follow the table and stay last (rule 48); an answered one drops off too, and an `LO` waits for
+  the epic's next batch (questions.md). A row that waits on the person (a sign-in, a click, a terminal step) shows
+  in at most two messages, then moves to the `STATUS.md` WIP list and the table carries one line, "WIP list: N
+  items, no changes", until one changes. At
   most one line before the table. No play by play, nothing the table or an earlier message already said. A sign-in or a step in their terminal is a WIP note, named
   once; then work around it and check for yourself before naming it again (rule 52d, 52e).
 - A checker with no verdict, or `fail: incomplete`, is a fail: spawn it again on what it didn't check (rule 52b).

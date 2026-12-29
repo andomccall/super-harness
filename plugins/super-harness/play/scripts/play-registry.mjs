@@ -6,8 +6,6 @@
 //   node scripts/play-registry.mjs              write step-registry.md, print the lint, exit 1 on any error
 //   node scripts/play-registry.mjs --check      write nothing; also exit 1 when step-registry.md is stale
 //   node scripts/play-registry.mjs --row <label or words>   print the header and the matching rows only;
-//                                               --after <label> prints the step that follows it
-//                                               (devices and UH0.8 skipped)
 //                                               (a label like "SH1 mh2.3", else every row holding the words), so
 //                                               a step is found without reading the whole registry (rule 52)
 //   --no-home                                   skip the checks that read this machine's installed
@@ -28,9 +26,8 @@ const ROOT = inRepo ? join(here, "..") : join(here, "..", "..");
 const CHECK = process.argv.includes("--check");
 const HOME = !process.argv.includes("--no-home");
 
-const ROW = Math.max(process.argv.indexOf("--row"), process.argv.indexOf("--after"));
+const ROW = process.argv.indexOf("--row");
 if (ROW > -1) {
-  const after = process.argv[ROW] === "--after";
   const want = process.argv.slice(ROW + 1).filter((a) => !a.startsWith("--")).join(" ").trim().toLowerCase();
   const lines = readFileSync(join(SH, "step-registry.md"), "utf8").split("\n");
   const head = lines.find((l) => /^\| Step \|/.test(l)) ?? "";
@@ -40,18 +37,6 @@ if (ROW > -1) {
   const parent = want.replace(/^((?:sh\d|uh|p|tu|su)?\s*(?:mh)?\d+(?:\.\d+)?)[a-z]\w*$/i, "$1").replace(/^(sh\d\s+mh\d+\.\d+)[a-z]\w*$/i, "$1");
   const at = rows.findIndex((l) => label(l) === want);
   const exact = at > -1 ? at : rows.findIndex((l) => label(l) === parent);
-  if (after) {
-    // The next step to run: a device (a "device" or "board" label) is read when its step points at it,
-    // and UH0.8 runs only when a run resumes, so neither is ever the step after another.
-    const skip = (l) => /(^|\s)(device|board)$/.test(label(l)) || label(l) === "uh0.8";
-    const next = exact < 0 ? -1 : rows.findIndex((l, i) => i > exact && !skip(l));
-    if (next < 0) {
-      console.log(exact < 0 ? `no row for "${want}"` : `"${want}" is the last step`);
-      process.exit(1);
-    }
-    console.log([head, rows[next]].join("\n"));
-    process.exit(0);
-  }
   const words = new RegExp(`\\b${want.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`, "i");
   const hits = exact > -1 ? [rows[exact]] : rows.filter((l) => want && words.test(l));
   if (!want || !hits.length) {
