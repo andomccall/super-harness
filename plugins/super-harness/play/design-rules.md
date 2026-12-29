@@ -60,7 +60,8 @@ caps label repeating the headline.
 ## Readable before pretty
 Contrast measured on rendered colors: 4.5 to 1 for body text, 3 to 1 for large text and
 controls. Body at least 16px. No thin weight under 24px. When an owner's preferred look fails,
-show it beside a passing version with both numbers; the passing one is the default.
+show it beside a passing version with both numbers; the passing one is the default. If the owner keeps
+theirs after seeing both, it's logged as their decision with both ratios ([SH1 mh2.3a7](sh1/mh2.3-walkthrough.md)).
 
 ## Rows and lists
 Every repeated item is one line high: tables, chat, threads, kanban cards, feeds. Secondary data
@@ -69,7 +70,8 @@ touched page at 1280 and 375 (a repeated sibling check script, ship only on "ok"
 
 ## Navigation (every app)
 A vertical icon rail pinned left, collapsible; on mobile the same icons as a bottom bar. The
-active item reads in ink; the action color is for a primary action, never the nav.
+active item reads in ink; the action color is for a primary action, never the nav. The one exception is a board whose own nav the owner picked at UH0.7,
+recorded in `directions.md` in their words ([SH1 mh2.1a4](sh1/mh2.1-wireframes.md)).
 
 ## Every screen has a way back
 Every screen a user reaches below the rail (a record, a detail, a settings page, a step in a

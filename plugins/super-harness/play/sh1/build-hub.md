@@ -2,7 +2,7 @@
 
 Serves: both lines in `objective.md`. One shared page where the client sees every build's step
 against the plan, so progress on the short and long term lines is read, not asked about ([rule 11](../rules.md)).
-Runs in: every mode with SH1. Made at mh1.4b; updated every time a build changes step. Entry: the mh1.3 and mh2.4 STOPs closed.
+Runs in: every run, every mode. The starter Hub (hub0) is made at [UH0.1](../uh/uh0.1-crm.md) as soon as `run.md` exists; with SH1 it grows into the four tabs at mh1.4b. Updated every time a step moves. Entry: hub0, `run.md`; hub1 onward, the mh1.3 and mh2.4 STOPs closed.
 Agent: writer `design` · checker `critic` · visual check ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
 Skills: `build-hub`
 STOP: none (sharing it with the client's owner is the builder's send)
@@ -17,6 +17,7 @@ STOP: none (sharing it with the client's owner is the builder's send)
 - **P4 Platforms:** every service, key names only, spend caps, state. Fed by mh1, mh4.2.
 
 ## Do
+- hub0 The starter Hub, from the first step: one page, black on white, so a person always knows where they are. In order: the agreed aim (`objective.md`'s two lines, or "not agreed yet" until UH0.2), where the run is now (the current step in the plain journey of hub10), what comes next and who it waits on, and a link to each STOP packet as it lands. Once UH0.2 agrees the aim, the main session adds a first rough look in the same pass: one screen of the main thing the aim is about, black on white like the rest of hub0, headed "Rough sketch: the real look is picked at UH0.7". Something to look at in the first half hour, not after discovery. It's never a board and never shown as a pick. Under the title, "Updated <date>, at <step>". It's republished in the same pass that moves a step (hub11), and every STOP packet checks it ([stop-recap.md](../uh/stop-recap.md) recap0a). With SH1, mh1.4b builds hub1 to hub10 on top of it at the same link. The main session running UH0.1 (or UH0.8, for a resumed run, once `scout` hands back) writes hub0 and publishes it straight from the artifact tool, with no file on disk and no visual check: it's plain, black on white, nothing designed. Later moves update that page in place.
 - hub1 Build the top bar: the client's logo, "Build Hub", tabs Overview, Projects, Designs, Platforms.
 - hub2 Put `plan.md` first on Overview, then links to the decks and every STOP recap, in order.
 - hub3 Under it, four boxes mh1 to mh4, each with its build count and names; a tap opens its steps, the builds at each, and the STOPs.
@@ -34,6 +35,11 @@ STOP: none (sharing it with the client's owner is the builder's send)
 - the Build Hub (a published page), its link in `run.md`
 
 ## Exit
+hub0, from UH0.1 or UH0.8 on:
+- the Hub exists, black on white, and its "at <step>" line matches `run.md`
+- once UH0.2 agrees the aim, the rough look is on it, headed as hub0 says
+
+hub1 on, from SH1 mh1.4:
 - the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
 - all four tabs exist and Overview opens on `plan.md`
 - every build in `run.md` has a Projects row whose step matches `run.md`

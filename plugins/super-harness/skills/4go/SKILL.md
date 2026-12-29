@@ -1,6 +1,6 @@
 ---
 name: 4go
-description: "Take the work in hand live, ship stage 4, with no check-in per stage: a small change from idea to production, the approved designs after the SH1 design STOP, or, after a batch of questions, a yes to all of them. Use when someone types \"/4go\", \"4go\", \"go4\" or \"/4go all\", alone or at the end of a request. A question about what 4go means isn't a run."
+description: "Take the work in hand live, ship stage 4, with no check-in per stage: a small change from idea to production, through the small design pass, the approved designs after the SH1 design STOP, or, after a batch of questions, a yes to all of them. Use when someone types \"/4go\", \"4go\", \"go4\" or \"/4go all\", alone or at the end of a request. A question about what 4go means isn't a run."
 ---
 
 # /4go: take it live
@@ -72,8 +72,10 @@ here or at a STOP), a question with no default (rule 47; who the work is for and
    suggest `/sh1`. The same goes if one turns up halfway.
 2. **Design.** Rule 39 (`${CLAUDE_PLUGIN_ROOT}/play/rules.md`) says what's drawn before code: the
    change on a new version of the app's canvas (SH1 mh2.1a0). A change to no screen has nothing to draw.
-   One look-only change on one screen, on data that already exists, goes straight to code: tell the
-   writer and `review` so, and after it's live run the as-built pass (SH1 mh3.4c) when the app has a canvas.
+   No change is too small: one look-only change on one screen takes the small design pass (SH1 mh2.1a0s):
+   `design` on `model: "sonnet"`, that one screen on a new canvas version, one round of notes, then code.
+   On someone else's app, show the owner the new version's link and wait for their yes to it before code.
+   After it's live, run the as-built pass (SH1 mh3.4c).
 3. **Branch (1/4).** A side branch, never main, with the right git identity. The writer is
    `super-harness:build`. You may write it yourself only with the harness lock off or in open mode (rule 51), and no client run.
 4. **Check.** `super-harness:review` reads the diff, never the agent that wrote it. Fix every finding, then

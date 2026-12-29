@@ -12,7 +12,7 @@ STOP: none (sharing the Hub or a deck is the builder's send)
 - `scope.md`, `plan.md`, `run.md`, `design.md` (the frozen version, mh2.4), `directions.md` § The look, `intake.md` (their words for the decks)
 
 ## Do: the Build Hub (mh1.4b)
-- mh1.4b1 Make the Build Hub per [build-hub.md](build-hub.md), in the picked look (`directions.md` § The look), with `plan.md` at the top of Overview.
+- mh1.4b1 Grow the starter Hub (hub0) into hub1 to hub10 at its link, per [build-hub.md](build-hub.md), in the picked look (`directions.md` § The look), with `plan.md` at the top of Overview.
 - mh1.4b2 Share it with the client's owner. Sharing is the builder's send.
 
 ## Do: the decks (mh1.4c)

@@ -139,7 +139,7 @@ save the setting, then type `/harness-status`. It says which mode you're in, and
 A run spends most of its tokens re-reading: every turn sends the whole chat again, and every agent re-reads what it opened. Rule 52 cuts that.
 
 - **Models by fit.** The writers `scout`, `sweep`, `goals`, `observer`, `operator` and `build` run on Sonnet. The four checkers, `critic`, `compliance`, `ledger` and `review`, run on Opus, and always the plugin's own. `design`, `db` and `marketer` follow your session. A `build` task on sign-in, payments, access policies or a data migration runs on Opus. Want another model for a writer's role? Swap in your own agent (Use your own agent).
-- **Fresh chats.** The lead logs the harness command you typed in `run.md` as a `Command:` line (for example `Command: /sh1 mh1-mh4`). Answer a STOP's questions, and once they're logged, type `/clear`, then that command (`/uh` when none is logged). The fresh chat gets a short resume card from `run.md` (the step, the command, the last row, up to five open questions with their defaults), so nothing is lost and nothing is re-read.
+- **Fresh chats, and why.** Every turn of a long chat sends the whole conversation again, so the same question costs more the longer the chat runs. A fresh chat with a short resume card does the same work for far less, which is why each mini harness hands over to a new one (rule 49). The lead logs the harness command you typed in `run.md` as a `Command:` line (for example `Command: /sh1 mh1-mh4`). Answer a STOP's questions, and once they're logged, type `/clear`, then that command (`/uh` when none is logged). The fresh chat gets a short resume card from `run.md` (the step, the command, the last row, up to five open questions with their defaults), so nothing is lost and nothing is re-read.
 - **Compact early.** Add `"autoCompactWindow": "150k"` to your own `~/.claude/settings.json`. The plugin tells a compaction what to keep: the step, the open questions and answers, gates, branches and stages.
 - **One table per message.** Every message leads with a table of Item, Status (with N/4) and Waits on. A done row shows once and drops off; the numbered questions come last.
 - **Measure it.** `node <plugin>/play/scripts/tokens.mjs` prints the last 14 days of a project by chat and agent, at list prices. On a subscription those dollars are only for comparison: your plan's usage page is what counts.
@@ -148,6 +148,12 @@ A run spends most of its tokens re-reading: every turn sends the whole chat agai
 
 The security steps cite safeguard numbers from the [CIS Controls® v8.1](https://www.cisecurity.org/controls/cis-controls-list).
 CIS Controls® is a registered trademark of the Center for Internet Security, Inc. This project is independent and not authorized, sponsored or approved by CIS.
+
+## Thanks
+
+The people who ran the play on real work and wrote up where it broke. Each found problems we've since solved.
+
+- **Paira**, 2.40.0: ran it end to end on her own CRM and found the hidden progress, the shrinking aim, the missing audit command, the hand-saved settings file, the slow first look, the click-through walkthrough, three rules that couldn't all be met, the missing private-data route, the 14 missing audit items, the lock's false refusals and the scan's blind spot for a live app with no repo.
 
 ## License
 

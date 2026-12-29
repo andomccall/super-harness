@@ -45,7 +45,7 @@ Scan this machine and the client's repo first, on any machine:
 - Someone names a situation, not a label: find its row with
   `node ${CLAUDE_PLUGIN_ROOT}/play/scripts/play-registry.mjs --row <words>` (never read the whole registry, rule 52)
   and match the Name, Runs in and Output columns, then the step files' Runs in lines, and name the step with its label before acting.
-  Examples: "what did we miss" or "what's outstanding" is the true-up (TU, the `trueup` skill); no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the
+  Examples: "what did we miss" or "what's outstanding" is the true-up (TU, the `trueup` skill); "audit this project" or "where are we against the play" is the read-only audit (the `audit` skill); no entity, bank or Stripe yet is business setup (UH0.4h); a cookie banner is the
   cookie consent template at SH1 mh1.1e and its live check at SH1 mh3.4a8; a price is P1 to P5.
 - Always say the step back in its full address (rule 30): "SH2 mh2.3 Launch", never "the launch step".
 

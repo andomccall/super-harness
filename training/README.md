@@ -71,7 +71,7 @@ The shorthand came first, and its stages became the steps of mh3:
 
 `/4go` takes whatever's left through to live. It has three uses:
 
-- **Alone, for one small look-only change on one screen.** It skips mh1 and mh2 and goes straight to code. The design catches up once it's live. On someone else's app it needs their yes to that change on record.
+- **Alone, for one small look-only change on one screen.** It skips mh1 and takes the small design pass: that one screen on a new canvas version, checked, then code. Nothing goes straight to code. On someone else's app it needs their yes to that change on record.
 - **After the mh2 STOP, when the designs are approved.** It runs mh3. `/4go all` means everything in flight in that session.
 - **After a list of questions.** "Yes to all of those, keep moving." It takes the default on each.
 

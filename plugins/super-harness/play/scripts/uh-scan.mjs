@@ -7,6 +7,7 @@
 //   --git-email <e>   the owner's git email (else ~/mini-kit/client.env GIT_EMAIL)
 //   --firm <repo>     the firm's repo, to find a run in its docs/clients/ (--slug <slug> to pick one)
 //   --today <date>    read the run as on this date (YYYY-MM-DD), for tests
+//   --live <url>      something is live at this address with no code repo (a hosted tool, a spreadsheet, a site built elsewhere)
 // Exits with the FAIL count.
 
 import { readFileSync, existsSync, readdirSync, realpathSync, statSync } from "node:fs";
@@ -19,7 +20,8 @@ import { cellsOf, harnessOf, isPending, isWait, labelsOf, lastVerdicts, periodOf
 const args = process.argv.slice(2);
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : null);
 const runArg = opt("--run");
-const repo = resolve(args.find((a, i) => !a.startsWith("--") && !["--run", "--claude", "--git-email", "--firm", "--slug", "--today"].includes(args[i - 1])) || process.cwd());
+const live = opt("--live");
+const repo = resolve(args.find((a, i) => !a.startsWith("--") && !["--run", "--claude", "--git-email", "--firm", "--slug", "--today", "--live"].includes(args[i - 1])) || process.cwd());
 const HOME = homedir();
 const C = opt("--claude") ? resolve(opt("--claude")) : join(HOME, ".claude");
 const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "") && !Number.isNaN(Date.parse(d)) && new Date(d).toISOString().startsWith(d);
@@ -160,12 +162,18 @@ function sh4Dates(file, run) {
       if (verdicts.size ? last.every((v) => v === "pass") : yes || (/^the agents\b/.test(key) && at(r, "end"))) done.push({ ...entry, yes: !verdicts.size && yes });
     }
   }
-  // resume.md § Steps, by its State column: only "met" counts, and a met row needs a date that has been.
+  // resume.md § Steps, by its State column: "met" (or "done") counts and needs a date that has been. A "past" row
+  // isn't done, but nothing of it is owed.
   let col = 1;
+  const past = new Set();
   table(section(read(join(dirname(file), "resume.md")), "Steps")).forEach((r, i, all) => {
     if (isLine(r)) return;
     if (all[i + 1] && isLine(all[i + 1])) { const c = r.findIndex((h) => /^\W*(?:state|status)\b/i.test(h)); col = c < 0 ? 1 : c; return; }
-    if (!/^\W*met\b/i.test(r[col] || "")) return;
+    if (/^\W*past\b/i.test(r[col] || "")) {
+      if (r.some((c, k) => k && k !== col && !/^[-\s]*$/.test(c))) for (const label of labelsOf(r[0], TODAY, harness).labels) past.add(label);
+      else row("INFO", "resume.md row, no reason", `"${r[0]}" is past with no evidence: add why, or it's still owed`);
+    }
+    if (!/^\W*(?:met|done)\b/i.test(r[col] || "")) return;
     const date = (r.slice(1).join(" ").match(/\d{4}-\d{2}-\d{2}/g) || []).find((d) => !why(d));
     if (!date) row("INFO", "resume.md row, no date", `"${r[0]}" is met with no date that has been: add it`);
     for (const label of labelsOf(r[0], date || TODAY, harness).labels) {
@@ -176,6 +184,7 @@ function sh4Dates(file, run) {
   });
 
   const dates = (list, re, ok = () => true) => list.filter((e) => e.date && re.test(e.label) && ok(e)).map((e) => e.date).sort();
+  const isPast = (re) => [...past].some((l) => re.test(l));
   const quarter = (e) => e.period.startsWith("quarter"), passed = (e) => !e.yes, noDate = (re) => [...undated].some((l) => re.test(l));
   const MERGE = /^sh1 mh3\.[34]/, CODE = /^sh1 mh4\.1$/, SWEEP = /^sh1 mh4\.2$/, CLOSE = /^sh1 mh4\.4$/, TRUEUP = /^tu9?$/, CHECKIN = /^sh4 mh1\.5$/;
   // Delivery starts at the first SH1 mh3, SH2 mh2.3 or SH3 mh1.1 row, or with what UH0.8 found live.
@@ -199,6 +208,7 @@ function sh4Dates(file, run) {
     const d = dates(done, re, passed).pop();
     if (d) row("INFO", label, `last ${d} (${days(d)} days)`);
     else if (noDate(re)) row("INFO", label, "met in resume.md with no date");
+    else if (isPast(re)) row("INFO", label, "past in resume.md: not owed");
     else if (owed) { row("DUE", label, "never run, and owed now (UH0.8h)"); due.push(label.split(" ").slice(0, 2).join(" ")); }
     else row("INFO", label, "no passed row in this run");
   }
@@ -213,16 +223,19 @@ function sh4Dates(file, run) {
     else if (d && days(d) > every) { row("DUE", label, `last ${d} (${days(d)} days), runs every ${word}`); due.push(name); }
     else if (d) row("INFO", label, `last ${d} (${days(d)} days)`);
     else if (lost) row("INFO", label, "met in resume.md with no date");
-    else if (now) { row("DUE", label, "never run, and owed now"); due.push(name); }
+    else if (now && !(name === "TU" && isPast(TRUEUP))) { row("DUE", label, "never run, and owed now"); due.push(name); }
     else if (from && days(from) > every) { row("DUE", label, `never run, and one is due every ${word} from ${from} (${days(from)} days)`); due.push(name); }
     else row("INFO", label, from ? `none yet, first due ${every} days after ${from}` : wait);
   }
   return due;
 }
+// A run folder with resume.md and no run.md: UH0.8 started, often for a live product with no code repo.
+const resumed = found.length ? null : [join(base, "run", "resume.md"), join(base, "resume.md")].find((p) => existsSync(p));
 let next;
 if (found.length) {
   const run = read(found[0]);
   row("PASS", "run.md", found[0].replace(HOME, "~"));
+  if (live) row("INFO", "live, per --live", `${live}${top ? "" : " (no code repo)"}`);
   // Current step: one `| Current step |` row, or the rows of a "Current step of each harness" table.
   const one = (run.match(/^\|\s*Current step\s*\|([^\n]*)\|\s*$/mi) || [])[1];
   // The first table after a "Current step" heading or bold line (UH0.3c writes one row per harness).
@@ -245,6 +258,16 @@ if (found.length) {
   const h1 = harnessOf(found[0]), hOf = (h) => (clean(h).match(/\bSH[1-4]\b/i) || [h1])[0].toLowerCase();
   const curText = one ? step(clean(one), h1).slice(0, 80) : per.length ? per.map(([h, c]) => `${clean(h)}: ${step(clean(c), hOf(h)).slice(0, 40)}`).join("; ") : "read run.md § Mode";
   next = `the run's current step (${curText})${due.length ? `, with ${due.join(", then ")} due beside it` : ""}`;
+} else if (resumed) {
+  row("INFO", "run.md", "none yet, but resume.md is here: a run UH0.8 started");
+  row("PASS", "resume.md", resumed.replace(HOME, "~"));
+  if (live) row("INFO", "live, per --live", live);
+  const due = sh4Dates(join(dirname(resumed), "run.md"), "");
+  next = `UH0.8 Resume: finish it and write run.md (steps resume.md marks met or past aren't owed)${due.length ? `, with ${due.join(", then ")} due beside it` : ""}`;
+} else if (live) {
+  row("INFO", "run.md", "none at run/run.md or run.md");
+  row("INFO", "live, per --live", `${live}${top ? "" : " (no code repo)"}`);
+  next = `UH0.8 Resume (live at ${live}): steps it marks met or past aren't owed`;
 } else if (isFirm) {
   row("INFO", "run.md", "this is the firm's own repo: its runs sit in docs/clients/<slug>/ and docs/sh/runs/");
   next = "pass --run <path to run.md> for a client's run";

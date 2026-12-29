@@ -6,7 +6,7 @@ the item in the CRM (default: `crm.md` in the run folder).
 - **Pilot push:** front end or cosmetic only. Copy, layout, or a button on data that already
   exists. No migration, no new permission, no integration, no automation, no new surface. After
   approval it runs SH1's short path: mh2.1a0 (the changed screens on a new version of the
-  as-built canvas), mh3.1 to mh3.4, then mh3.4c As built.
+  as-built canvas; one screen, look only, takes the small design pass mh2.1a0s instead), mh3.1 to mh3.4, then mh3.4c As built.
 - **Full ring:** new function, backend plus front end. Anything with a migration, a new role or
   permission, an external system, an automation or job, money, or a new surface. It runs SH1
   mh1 to mh4, with mh2 design (and UH0.7's three boards when the new surface is a site or landing page).
@@ -24,7 +24,7 @@ the item in the CRM (default: `crm.md` in the run folder).
 When unsure: Full ring. A company's mod can send more to Full ring, never less.
 
 Both lanes are SH1; neither skips it. Design comes before code and the as-built check comes after
-live, in both ([rule 39](rules.md)). The one exception is a standalone `/4go`, outside the run
-the session is on: one small, look-only change on one screen, on data that already exists, may go straight to code, with
-the as-built check after it's live. Anything bigger takes its lane. When the run's mode includes SH2, SH2 runs after SH1 for the
+live, in both ([rule 39](rules.md)). No change is too small: one small, look-only change on one
+screen, in a run or a standalone `/4go`, takes the small design pass ([sh1/mh2.1-wireframes.md](sh1/mh2.1-wireframes.md) mh2.1a0s), never
+straight to code. Anything bigger takes its lane. When the run's mode includes SH2, SH2 runs after SH1 for the
 change, the same as for a first build.

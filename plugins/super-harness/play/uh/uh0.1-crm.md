@@ -39,7 +39,8 @@ them; map these four onto it.
   ([../sh2/outbound-compliance.md](../sh2/outbound-compliance.md)).
 - UH0.1e Set a nurture: the next touch date and what it is. No date, no nurture.
 - UH0.1f Write `run.md` in the run folder (mode blank until UH0.3, § Open questions and § Decisions empty, in the shape of [questions.md](../questions.md) § Tables).
-- UH0.1g Make the company mod `docs/sh/<slug>.md` from the 14 audit items, each filled or "unknown", and add its row to the firm's mods table.
+- UH0.1f2 Make the starter Build Hub ([build-hub.md](../sh1/build-hub.md) hub0) and write its link in `run.md`, unless `run.md` already links one (UH0.8a3): then update it in place. It's how the person sees where the run is from the first step on.
+- UH0.1g Make the company mod `docs/sh/<slug>.md` from the 14 audit items in [the company mod template](../templates/company-mod.md), each filled or "unknown" with the step that will fill it, and add its row to the firm's mods table.
 - UH0.1h Write in `run.md` who will own the repo, the Vercel team and the Supabase org. The run sits, and moves after the go, where the [glossary](../glossary.md)'s Run folder line puts it.
 - UH0.1i Resumed at [UH0.8](uh0.8-resume.md): skip UH0.1a2 to a4, c, e and f; fill the record from the
   client repo's `run.md`. Set the phase to In delivery, or Live with the live date, whichever the evidence shows. The next
@@ -52,6 +53,7 @@ them; map these four onto it.
 ## Exit
 - `business.md` names who the work is for; an outside client has one record for the company, phase set, owner set, next touch dated (resumed: per UH0.1i)
 - consent filled in its fields, or marked "no outreach yet"
+- the starter Build Hub exists and `run.md` links it
 - `run.md` exists, links the record when there is one (resumed: the URL handed to the client's session), and names the repo, Vercel and Supabase owners
 - the mod exists with all 14 items filled or "unknown", and has its row in the mods table
 

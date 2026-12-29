@@ -54,6 +54,7 @@ combination, declared at UH0.3; SH4 runs once something is live or being deliver
 | [uh/business-setup.md](uh/business-setup.md) | business setup: the entity, cap table, bank account, books, Stripe, domain and email, before the step that needs each |
 | [templates/cookie-consent.md](templates/cookie-consent.md) | the cookie banner and policy for any app or site with non-essential cookies |
 | [uh/feedback-loop.md](uh/feedback-loop.md) | the feedback loop: a button in every app sends a note and screenshot to the builder's CRM, with status and replies back to the user; and every client's requests, read each business day |
+| [../skills/audit/SKILL.md](../skills/audit/SKILL.md) | the audit (`/audit`): read only, every build against the play, HAVE, PARTIAL or MISSING with evidence, the top 5 gaps; the Book's Audit button |
 | [uh/trueup.md](uh/trueup.md) | the true-up (`/trueup`): every ask from mail, calls, design and the scope against the live app; what's outstanding, what was missed, the fix and the leak |
 | [uh/comms-loop.md](uh/comms-loop.md) | the comms loop: every call, meeting, email and share captured, ingested, parsed, then pushed or paused for a yes |
 
