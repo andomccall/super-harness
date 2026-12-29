@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.40.0
+
+Found by Paira, who ran the play end to end on her own CRM (2026-12-28 and 29) and wrote up every place it broke or lost her. Every fix below except rule 39 comes from her report.
+
+- A starter Build Hub from UH0.1 (rule 11, `build-hub.md` hub0): the agreed aim, where the run is, what's next and who it waits on, from the first step instead of after design approval. It grows into the four tabs at SH1 mh1.4. Once the aim is agreed it carries a first rough look, so there's something to see in the first half hour.
+- Every STOP packet opens with `objective.md`'s two lines word for word, names any narrowing as drift with the owner's dated words or as a question, and checks the Hub matches `run.md` (`stop-recap.md` recap0, recap0a).
+- `/audit`: the plugin's version of the Book's Audit button. Read only, every build against the play, the top 5 gaps by how soon they bite.
+- Kickoff fills `.claude/super-harness.json` with your own agents and hands it over as one `!` line to paste. Only you still write that file.
+- The walkthrough includes real work: the owner does one task from this week on the prototype before the freeze (SH1 mh2.3b2a).
+- Three rules that couldn't all be met: an owner's kept look is a logged decision with both ratios (mh2.3a7 and its Exit), masking holds for published and shared prototypes (mh2.2b2 and its Exit), and the rail gives way only to a nav the owner picked on record (mh2.1a4).
+- Private data that must stay on the owner's computer gets a local canvas and prototype, never published (mh2.1a8).
+- The company mod's 14 audit items are written down (`play/templates/company-mod.md`, UH0.1g).
+- UH0.8 writes `business.md`, as business terms said it did (UH0.8a2).
+- The lock no longer refuses checks that write no files: an object's `.open(...)` and a line quoted only as `.replace()` search text don't count. `Path('a').open('w')` is now caught.
+- `uh-scan.mjs`: a live product with no code repo resumes at UH0.8 (`--live <url>`), and past rows aren't counted as owed.
+- Fewer tokens: `design` runs on Sonnet to save, publish, screenshot or measure a page (rule 52a). The README says why each mini harness hands over to a fresh chat.
+- Rule 39: no change is too small for design. A small, look-only change takes the small design pass (SH1 mh2.1a0s): `design` on Sonnet, that one screen on a new canvas version, one round of notes, then code. The standalone `/4go` straight-to-code exception is gone. Going straight to code on small changes was tried first and caused more problems than it solved.
+
 ## 2.39.1
 
 - A new `Command:` line in `run.md` clears the old `Go:` line, and the resume card shows a `Go:` only when it sits below the last `Command:`.
