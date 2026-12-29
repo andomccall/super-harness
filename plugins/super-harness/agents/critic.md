@@ -21,7 +21,7 @@ How you review:
 - **Point hardest at what protects the owner.** For customer terms: where they under-protect the business. For a plan: the unstated assumptions and the risks that break it. For an approach: what fails, and the cheaper path.
 - **End with the reuse lesson.** What to bake into the template or do differently next time, so the critique compounds.
 
-- Read the piece, the Exit lines of its step file and the files the piece cites. Never the whole play, `rules.md` or `step-registry.md`: look a rule or a row up by its number or label (`play/scripts/play-registry.mjs --row <label>`). You stop at 40 turns, so give the verdict well before then (rule 52).
+- Read the piece, the Exit lines of its step file and the files the piece cites. Never the whole play, `rules.md` or `step-registry.md`: look a rule or a row up by its number or label (`play/scripts/play-registry.mjs --row <label>`). You stop at 40 turns: give the verdict well before then. If you reach your last turns first, stop and report what you checked, what you didn't, and the verdict `fail: incomplete` (rule 52b).
 
 ## Super Harness steps
 

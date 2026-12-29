@@ -3,7 +3,7 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { HarnessLock, HygieneProgress } from '../types'
 import type { OwnAgents } from './lock'
-import { card, CARRY, CLIENT_RUNS, RUN_LOGS, trim } from './tokens'
+import { card, CARRY, CLIENT_RUNS, pick, RUN_LOGS } from './tokens'
 import {
   commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
   placesIn, removals, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, takesAway, usesSsh, within, workIsFor,
@@ -219,8 +219,8 @@ const OPEN_BRIEF =
 
 const BRIEF = (by: string, root: string, { names: extra, swaps, notes, open }: OwnAgents): string =>
   `The harness lock is on for this session (${by}, rule 51). You are the lead: you route and log, ` +
-  "you don't do the step. For each step, read its row in " +
-  `${root}/play/step-registry.md, spawn ` +
+  "you don't do the step. For each step, print its row with " +
+  `node ${root}/play/scripts/play-registry.mjs --row <label> (never read the whole registry, rule 52), spawn ` +
   'the writer agent that row names with the Agent tool, then each checker it names, and call its ' +
   'skills with the Skill tool. Reading the step files is not running them. ' +
   (open ? '' : 'Your own file writes are refused, except the run\'s records (run.md, STATUS.md, crm.md, overrides.md, stop-* and handoff*), memory, ' +
@@ -235,8 +235,8 @@ const BRIEF = (by: string, root: string, { names: extra, swaps, notes, open }: O
   (open ? OPEN_BRIEF : notes.filter(x => x.startsWith(cantOpen(''))).map(x => ` ${x} Tell the person that once.`).join(''))
 
 const REFUSED = (what: string, who: string, root: string, swaps: Readonly<Record<string, string>>): string =>
-  `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Read the step's row in ` +
-  `${root}/play/step-registry.md and spawn that agent (super-harness:scout, design, marketer, operator, goals, ` +
+  `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Print the step's row with ` +
+  `node ${root}/play/scripts/play-registry.mjs --row <label> and spawn that agent (super-harness:scout, design, marketer, operator, goals, ` +
   'build or db) with what you have as input. ' +
   (Object.keys(swaps).length === 0 ? '' : `This project swapped agents: ${swapList(swaps)}. Spawn those instead. `) +
   'Do not write it another way, in the shell or in scratch ' +
@@ -477,45 +477,43 @@ async function refusal(
   return `${l.open ? ENDED : ''}${REFUSED(what, who!, $.plugin.root, l.swaps ?? {})}`
 }
 
-/** The project's newest run log, from its root, or undefined. */
-async function runLog($: EngineInterface): Promise<{ path: string; text: string } | undefined> {
+/**
+ * The run this chat is on: the client folder the session sits in, else the project's own run log,
+ * else its one client run. Several client runs and nothing to choose by: their paths.
+ */
+async function runLog($: EngineInterface): Promise<{ path: string; text: string } | { paths: string[] } | undefined> {
   const root = await $.session.root()
-  const clients = await $.fs.list(`${root}/${CLIENT_RUNS}`).catch(() => [])
-  const paths = [...RUN_LOGS, ...clients.filter(c => c.kind === 'directory').map(c => `${CLIENT_RUNS}/${c.name}/run.md`)]
-  let best: { path: string; at: number } | undefined
-  for (const path of paths) {
-    const at = (await $.fs.stat(`${root}/${path}`).catch(() => undefined))?.mtimeMs
-    if (at !== undefined && (!best || at > best.at)) best = { path, at }
-  }
-  if (!best) return undefined
+  const cwd = await $.session.cwd()
+  const read1 = async (path: string) => ({ path, text: await $.fs.read(`${root}/${path}`) })
+  const inside = cwd.startsWith(`${root}/${CLIENT_RUNS}/`) ? cwd.slice(root.length + 1).split('/').slice(0, 3).join('/') : undefined
+  if (inside && (await $.fs.exists(`${root}/${inside}/run.md`).catch(() => false))) return read1(`${inside}/run.md`)
+  for (const path of RUN_LOGS) if (await $.fs.exists(`${root}/${path}`).catch(() => false)) return read1(path)
+  const clients = (await $.fs.list(`${root}/${CLIENT_RUNS}`).catch(() => []))
+    .filter(c => c.kind === 'dir')
+    .map(c => `${CLIENT_RUNS}/${c.name}/run.md`)
+  const runs: string[] = []
+  for (const path of clients) if (await $.fs.exists(`${root}/${path}`).catch(() => false)) runs.push(path)
+  if (runs.length === 1) return read1(runs[0]!)
 
-  return { path: best.path, text: await $.fs.read(`${root}/${best.path}`).catch(() => '') }
+  return runs.length > 1 ? { paths: runs } : undefined
 }
 
 /** The resume card for the first prompt of a chat, or undefined. */
 async function fresh($: EngineInterface): Promise<string | undefined> {
   if ((await $.session.messages()).length > 0) return undefined
   const log = await runLog($)
+  if (!log) return undefined
 
-  return log && card(log.path, log.text)
+  return 'paths' in log ? pick(log.paths) : card(log.path, log.text)
 }
 
 export const register: Register = on => {
   // Rule 52: compaction keeps the run's state, so compacting early loses nothing that matters.
   on('session.compact', async ($, e, next) => {
-    if (e.agentId !== undefined || !((await read($, lock)).on || (await runLog($)))) return next(e)
+    if (e.agentId !== undefined || !((await read($, lock)).on || (await runLog($).catch(() => undefined)))) return next(e)
 
     return next({ ...e, instructions: [e.instructions, CARRY].filter(Boolean).join('\n\n') })
   }).catch(($, e, next) => next(e))
-
-  // Rule 52: long command output keeps its start and end.
-  on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
-    const done = await next(e)
-    if (!('result' in done) || !done.result || typeof done.result.stdout !== 'string') return done
-    const stdout = trim(done.result.stdout)
-
-    return stdout === done.result.stdout ? done : { ...done, result: { ...done.result, stdout } }
-  })
 
   on('prompt.submit', async ($, e, next) => {
     // Rule 52: a fresh chat (a new session, or after /clear) gets the run's resume card, so it

@@ -17,6 +17,7 @@ const days = at > -1 ? Number(args[at + 1]) : 14;
 const all = args.includes("--all");
 const dir = resolve(args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--days") ?? process.cwd());
 // Input, 5 minute cache write, 1 hour cache write, cache read, output: dollars per million tokens.
+// A model of another family is listed as "unpriced" with its tokens, so a total that misses some says so.
 const PRICE = { opus: [4, 5, 8, 0.2, 20], sonnet: [2, 2.5, 4, 0.1, 10], haiku: [0.1, 0.125, 0.2, 0.01, 0.5], fable: [8, 10, 16, 0.2, 40] };
 const base = join(homedir(), ".claude", "projects");
 const slug = dir.replace(/[^a-zA-Z0-9]/g, "-");
@@ -66,7 +67,10 @@ for (const f of files) {
     if (seen.has(key)) continue;
     seen.add(key);
     const fam = Object.keys(PRICE).find((k) => (m.model ?? "").includes(k));
-    if (!fam) continue;
+    if (!fam) {
+      add(`unpriced: ${m.model ?? "?"}`, 0, (m.usage.input_tokens ?? 0) + (m.usage.output_tokens ?? 0));
+      continue;
+    }
     const [i, w5, w1, r, o] = PRICE[fam];
     const u = m.usage;
     const h1 = u.cache_creation?.ephemeral_1h_input_tokens ?? 0;

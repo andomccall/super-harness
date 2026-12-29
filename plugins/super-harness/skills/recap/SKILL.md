@@ -12,7 +12,7 @@ The packet and audio reach a client only on the operator's send.
 1. Write `stop-<step>.md` in the run folder: what was built against `objective.md` and the frozen
    design; what drifted or got skipped; what's still owed; every `open`, `late` and `LO`
    question this STOP needs, in one batch, each with a default or why it has none, and a count of those set aside; the one decision only the owner makes.
-   Just above the questions, which stay last: "Type `/clear` before you answer: the run picks up from `run.md` in a fresh chat." (rule 52c)
+   The questions are answered in this chat; once the answers are logged in `run.md`, the lead's message ends: "Type `/clear`, then `/uh`: the run picks up from `run.md` in a fresh chat." (rule 52c)
 2. Write the script at the end of that file: under 1,200 characters. Start with the step and where
    it stands. Say numbers the way a person says them ("twenty two thousand"). No names of the
    owner. End on the one decision.

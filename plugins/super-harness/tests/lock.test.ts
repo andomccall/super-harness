@@ -197,7 +197,7 @@ test('on: the lead is refused, the named agents are not', async ($, on) => {
   })
   await $.prompt.submit(typed('/SH1'))
   expect(context?.[0]).toMatch(/You are the lead/)
-  expect(context?.[0]).toMatch(/\/play\/step-registry\.md/)
+  expect(context?.[0]).toMatch(/play-registry\.mjs --row/)
 
   const scope = { tool: 'Write', file_path: '/repo/docs/scope.md', content: 'x' } as const
   await $.tool.call(scope)

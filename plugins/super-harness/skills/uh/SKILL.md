@@ -5,7 +5,7 @@ description: "Route and run the Super Harness (the ultra harness, UH), the play 
 
 # Run the UH
 
-The play is too big to read whole. Read the registry, then one step file.
+The play is too big to read whole. Print the step's row (`node ${CLAUDE_PLUGIN_ROOT}/play/scripts/play-registry.mjs --row <label>`), then read one step file.
 
 - Registry: `${CLAUDE_PLUGIN_ROOT}/play/step-registry.md` (one row per step: file, writer, checkers,
   skills, tools, templates, design, STOP, output).
@@ -32,7 +32,7 @@ Scan this machine and the client's repo first, on any machine:
 ## 1. Find the step
 
 - A run exists: open its `run.md`. The next step is the one it names (each step writes it, as
-  UH0.4g does); if none is named, it's the registry row after the last § Step log row whose
+  UH0.4g does); if none is named, it's the row `play-registry.mjs --after <label>` prints for the last § Step log row whose
   verdict is pass. A failed row's step runs again first. A step taken out in 2.35.0 (§ Old labels in that harness's README) is never next: go to the step that follows it in [UH0.3](../../play/uh/uh0.3-run-mode.md)'s order. A run with no `run.md` starts at
   UH0.0 for a new client, or at UH0.8 Resume for work that's live, in use or already agreed (`uh-scan.mjs` says which, or
   asks).
@@ -85,11 +85,12 @@ From the step's registry row (`play-registry.mjs --row <label>` prints it):
   runs the visual check and measures again itself (rule 40).
 - At a STOP, write the STOP packet and the recap (`recap` skill) and hand it to the person who
   decides. Nothing past a STOP runs until they say yes; only a logged override
-  line skips one (rule 35). Just above its questions (they stay last), the packet tells them to type `/clear` before answering: the
-  run picks up from `run.md` in the fresh chat (rule 52c).
+  line skips one (rule 35). Once the person's answers are logged in `run.md`, end that message: type `/clear`,
+  then `/uh`, and the run picks up from `run.md` in a fresh chat (rule 52c).
 - What you tell the person is what was done (with its stage) and the questions, in one batch. No play
-  by play, nothing an earlier message already said. A sign-in or a step in their terminal is asked once;
-  then work around it and check for yourself before asking again (rule 52d, 52e).
+  by play, nothing an earlier message already said. A sign-in or a step in their terminal is a WIP note, named
+  once; then work around it and check for yourself before naming it again (rule 52d, 52e).
+- A checker with no verdict, or `fail: incomplete`, is a fail: spawn it again on what it didn't check (rule 52b).
 - At a gate (money, a production migration, a send, a filing, a key, a live integration,
   anything public), write the exact command or diff and stop. The agent never enters a
   credential, an account number or an ID.

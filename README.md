@@ -138,8 +138,8 @@ save the setting, then type `/harness-status`. It says which mode you're in, and
 
 A run spends most of its tokens re-reading: every turn sends the whole chat again, and every agent re-reads what it opened. Rule 52 cuts that.
 
-- **Models by fit.** The routine agents (`scout`, `sweep`, `goals`, `ledger`, `observer`, `operator`, `build`) run on Sonnet. The checkers that guard quality (`critic`, `compliance`, `review`) run on Opus. `design`, `db` and `marketer` follow your session. A `build` task on sign-in, payments, access policies or a data migration runs on Opus. Want another model for a role? Swap in your own agent (Use your own agent).
-- **Fresh chats.** Type `/clear` at each STOP. The next chat gets a short resume card from `run.md`, so nothing is lost and nothing is re-read.
+- **Models by fit.** The writers `scout`, `sweep`, `goals`, `observer`, `operator` and `build` run on Sonnet. The four checkers, `critic`, `compliance`, `ledger` and `review`, run on Opus, and always the plugin's own. `design`, `db` and `marketer` follow your session. A `build` task on sign-in, payments, access policies or a data migration runs on Opus. Want another model for a writer's role? Swap in your own agent (Use your own agent).
+- **Fresh chats.** Answer a STOP's questions, and once they're logged, type `/clear`, then `/uh`. The fresh chat gets a short resume card from `run.md` (the step, the last row, the open questions), so nothing is lost and nothing is re-read.
 - **Compact early.** Add `"autoCompactWindow": "150k"` to your own `~/.claude/settings.json`. The plugin tells a compaction what to keep: the step, the open questions and answers, gates, branches and stages.
 - **Measure it.** `node <plugin>/play/scripts/tokens.mjs` prints the last 14 days of a project by chat and agent, at list prices. On a subscription those dollars are only for comparison: your plan's usage page is what counts.
 

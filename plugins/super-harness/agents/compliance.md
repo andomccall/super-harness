@@ -17,7 +17,7 @@ when SH3 runs; otherwise the states and countries in the run's `intake.md` (UH0 
 and the company mod. None recorded anywhere: reject at the top (except a copy check, item 11), because you can't check rules
 without knowing whose rules.
 
-- Read the piece, the Exit lines of its step file and the files the piece cites. Never the whole play, `rules.md` or `step-registry.md`: look a rule or a row up by its number or label (`play/scripts/play-registry.mjs --row <label>`). You stop at 40 turns, so give the verdict well before then (rule 52).
+- Read the piece, the Exit lines of its step file and the files the piece cites. Never the whole play, `rules.md` or `step-registry.md`: look a rule or a row up by its number or label (`play/scripts/play-registry.mjs --row <label>`). You stop at 40 turns: give the verdict well before then. If you reach your last turns first, stop and report what you checked, what you didn't, and the verdict `fail: incomplete` (rule 52b).
 
 ## What you check
 

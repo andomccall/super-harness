@@ -2,13 +2,12 @@
 
 ## 2.39.0
 
-- Fewer tokens per run (rule 52). `scout`, `sweep`, `goals`, `ledger`, `observer`, `operator` and `build` run on Sonnet. `critic`, `compliance` and `review` stay on Opus. A `build` task that touches sign-in, payments, access policies or a data migration is spawned on Opus.
-- The checkers read the piece, its step's Exit lines and the files it cites, and stop at 40 turns.
-- `play-registry.mjs --row <label or words>` prints one row, so a step is found without reading the whole 52KB registry.
-- A fresh chat (a new session, or after `/clear`) gets a short resume card from the run's `run.md`. Each STOP packet tells you to type `/clear` before you answer.
+- Fewer tokens per run (rule 52). The writers `scout`, `sweep`, `goals`, `observer`, `operator` and `build` run on Sonnet. The four checkers, `critic`, `compliance`, `ledger` and `review`, run on Opus. A `build` task that touches sign-in, payments, access policies or a data migration is spawned on Opus.
+- The checkers read the piece, its step's Exit lines and the files it cites, and have a turn cap (40, `review` 60). One that runs out reports `fail: incomplete`, and no verdict counts as a fail.
+- `play-registry.mjs --row <label or words>` prints one row, and `--after <label>` the row that follows, so a step is found without reading the whole 52KB registry. A sub-step finds its parent's row.
+- After you answer a STOP's questions and they're logged, the lead tells you to type `/clear`, then `/uh`. The fresh chat gets a short resume card from `run.md`: the current step, the last Step log row and every open question in full.
 - A compaction keeps the run's state and drops play text already read. Kickoff suggests `"autoCompactWindow": "150k"` in your own settings.
-- Command output over 20,000 characters keeps its start and end.
-- Messages show what was done and the questions, nothing more. A sign-in or a terminal step is asked once.
+- Messages show what was done and the questions, nothing more. A sign-in or a terminal step is a WIP note, named once.
 - `play/scripts/tokens.mjs` prints a project's token use by chat and agent, at list prices, to compare before and after.
 
 ## 2.38.1
