@@ -23,6 +23,11 @@ const here = dirname(fileURLToPath(import.meta.url));
 const inRepo = existsSync(join(here, "..", "docs", "sh"));
 const SH = inRepo ? join(here, "..", "docs", "sh") : join(here, "..");
 const ROOT = inRepo ? join(here, "..") : join(here, "..", "..");
+const unknown = process.argv.slice(2).filter((a) => a.startsWith("--") && !["--check", "--no-home", "--row"].includes(a));
+if (unknown.length) {
+  console.error("usage: node play-registry.mjs | node play-registry.mjs --check | node play-registry.mjs --row <label or words>  (add --no-home to skip this machine's checks)");
+  process.exit(2);
+}
 const CHECK = process.argv.includes("--check");
 const HOME = !process.argv.includes("--no-home");
 
