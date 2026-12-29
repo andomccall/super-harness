@@ -301,7 +301,7 @@ function code(script: string): string {
 
   return text.replace(/(?<=\b[A-Za-z_]\w*)\.open\(/g, (all, at: number) => {
     const args = argsAt(text, at + all.length)
-    return !args || args.some((x, i) => (i < 2 && mode.test(x)) || keyword.test(x)) ? all : '.opened('
+    return !args || args.some((x, i) => (i < 2 && mode.test(x)) || keyword.test(x) || /^\s*(?:\*|\.\.\.)/.test(x)) ? all : '.opened('
   })
 }
 
@@ -321,6 +321,8 @@ export function scriptWrites(source: string): string[] {
     return (id && set.get(id[1]!)) || UNNAMED
   }
   return [
+    // `open(*('a.txt', 'w'))`: the path is the first string of what's unpacked.
+    ...script.matchAll(new RegExp(`\\bopen\\(\\s*(?:\\*|\\.\\.\\.)\\s*[([]\\s*(['"][^'"\\n]+['"])\\s*,[^\\n]*?${MODE}`, 'g')),
     // A keyword that isn't the file is no path: `p.open(encoding='utf8', mode='w')` writes `p`, read below.
     ...script.matchAll(new RegExp(`\\bopen\\(\\s*(?!(?:mode|encoding|errors|newline|buffering)\\s*=)((?:[^,()\\n]|\\([^()\\n]*\\))+?)\\s*,[^)\\n]*?${MODE}`, 'g')),
     ...script.matchAll(/(\((?:[^()\n]|\([^()\n]*\))*\)|(?:pathlib\.)?Path\([^)\n]*\)|\b[A-Za-z_]\w*)\.write_(?:text|bytes)\(/g),

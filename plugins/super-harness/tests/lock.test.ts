@@ -172,9 +172,12 @@ test('a real write beside those is still caught', () => {
     "const {promises: p} = require('fs')\np.open('a.txt','w')", "import { promises as pfs } from 'fs'\npfs.open('a.txt','w')",
     "gzip.open('a.txt','wt')", "open('a.txt','r+')", "open('a.txt','w+b')", "h.open('a.txt', 'rb+')",
     "MONEY.open('pay', 100, mode='x')",
+    "import fs from 'fs'\nfs.open(...['a.txt', 'w'], cb)", "import io\nio.open(*('a.txt', 'a'))",
   ]) expect(savedScriptWrites('/tmp/t.py', t).length).toBeGreaterThan(0)
   for (const t of [
     "Path('.claude/super-harness.json').open(encoding='utf8', mode='w')",
+    "import fs from 'fs'\nfs.open(...['.claude/super-harness.json', 'w'], cb)",
+    "import io\nio.open(*('.claude/super-harness.json', 'a'))",
     "open('.claude/super-harness.json','r+').write('{}')",
     "open('.claude/super-harness.json','w').write('{}')", "Path('.claude/super-harness.json').open('w')",
     "t = s.replace('a', 'b')\nopen('.claude/super-harness.json','w').write(t)",
