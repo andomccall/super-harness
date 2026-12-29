@@ -43,11 +43,13 @@ kickoff can run before either.
    `{ "agents": { "design": "ui-designer" }, "extraWriters": ["my-helper"] }`, and say: save it yourself, then type
    `/harness-status` to check it took. Don't write it: only the person edits that file (rule 51). With none named, say
    in one line that they can swap one in later the same way (README, Use your own agent).
+6. Say in one line, once: long runs cost fewer tokens when the chat compacts early, so set
+   `"autoCompactWindow": "150k"` in your own `~/.claude/settings.json` (rule 52c). It's their file: don't edit it.
 
 No em or en dashes in anything written.
 
 ## 3. Stop at the plan
-Don't build. Show the main file, any agent swap from step 2.5, name the next step (UH0.0 Profile), and wait for the person.
+Don't build. Show the main file, any agent swap from step 2.5, the compaction tip from step 2.6, name the next step (UH0.0 Profile), and wait for the person.
 Anything on the gates list waits on their yes.
 
 ## Where it runs

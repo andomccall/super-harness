@@ -3,8 +3,9 @@ import type { EngineInterface, Register } from 'claude-code'
 
 import type { HarnessLock, HygieneProgress } from '../types'
 import type { OwnAgents } from './lock'
+import { card, CARRY, CLIENT_RUNS, pick, RUN_LOGS } from './tokens'
 import {
-  commandIn, handoffCommand, isChecker, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
+  commandIn, handoffCommand, isChecker, isSubagentReport, isCoder, isOwn, isSettings, changesFiles, isLoose, isRecord, isShippingMerge, isUnknown, leadMayWrite, markedOpen, ownAgents, partOf, runSkill,
   placesIn, removals, savedScriptTouchesSettings, savedScriptWrites, SETTINGS, shellTouchesSettings, shellWrites, takesAway, usesSsh, within, workIsFor,
 } from './lock'
 
@@ -85,6 +86,7 @@ type Prompt = { text: string; isMeta?: true; origin: { kind: string } }
  * the session that ran the phase before (rule 49). Another session's chatter starts nothing.
  */
 function startedBy(e: Prompt): string | undefined {
+  if (isSubagentReport(e.text)) return undefined
   if (PERSON.includes(e.origin.kind)) return e.isMeta ? undefined : commandIn(e.text) ?? handoffCommand(e.text)
 
   return e.origin.kind === 'task-notification' ? undefined : handoffCommand(e.text)
@@ -218,8 +220,8 @@ const OPEN_BRIEF =
 
 const BRIEF = (by: string, root: string, { names: extra, swaps, notes, open }: OwnAgents): string =>
   `The harness lock is on for this session (${by}, rule 51). You are the lead: you route and log, ` +
-  "you don't do the step. For each step, read its row in " +
-  `${root}/play/step-registry.md, spawn ` +
+  "you don't do the step. For each step, print its row with " +
+  `node ${root}/play/scripts/play-registry.mjs --row <label> (never read the whole registry, rule 52), spawn ` +
   'the writer agent that row names with the Agent tool, then each checker it names, and call its ' +
   'skills with the Skill tool. Reading the step files is not running them. ' +
   (open ? '' : 'Your own file writes are refused, except the run\'s records (run.md, STATUS.md, crm.md, overrides.md, stop-* and handoff*), memory, ' +
@@ -234,8 +236,8 @@ const BRIEF = (by: string, root: string, { names: extra, swaps, notes, open }: O
   (open ? OPEN_BRIEF : notes.filter(x => x.startsWith(cantOpen(''))).map(x => ` ${x} Tell the person that once.`).join(''))
 
 const REFUSED = (what: string, who: string, root: string, swaps: Readonly<Record<string, string>>): string =>
-  `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Read the step's row in ` +
-  `${root}/play/step-registry.md and spawn that agent (super-harness:scout, design, marketer, operator, goals, ` +
+  `Super Harness lock: ${who} can't write ${what}. The step's named writer does. Print the step's row with ` +
+  `node ${root}/play/scripts/play-registry.mjs --row <label> and spawn that agent (super-harness:scout, design, marketer, operator, goals, ` +
   'build or db) with what you have as input. ' +
   (Object.keys(swaps).length === 0 ? '' : `This project swapped agents: ${swapList(swaps)}. Spawn those instead. `) +
   'Do not write it another way, in the shell or in scratch ' +
@@ -476,13 +478,53 @@ async function refusal(
   return `${l.open ? ENDED : ''}${REFUSED(what, who!, $.plugin.root, l.swaps ?? {})}`
 }
 
+/**
+ * The run this chat is on: the client folder the session sits in, else the one run the project
+ * holds, its own run log or a client run. Several runs and nothing to choose by: their paths,
+ * so a project's own run log never hides its client runs.
+ */
+async function runLog($: EngineInterface): Promise<{ path: string; text: string } | { paths: string[] } | undefined> {
+  const root = await $.session.root()
+  const cwd = await $.session.cwd()
+  const read1 = async (path: string) => ({ path, text: await $.fs.read(`${root}/${path}`) })
+  const inside = cwd.startsWith(`${root}/${CLIENT_RUNS}/`) ? cwd.slice(root.length + 1).split('/').slice(0, 3).join('/') : undefined
+  if (inside && (await $.fs.exists(`${root}/${inside}/run.md`).catch(() => false))) return read1(`${inside}/run.md`)
+  const clients = (await $.fs.list(`${root}/${CLIENT_RUNS}`).catch(() => []))
+    .filter(c => c.kind === 'dir')
+    .map(c => `${CLIENT_RUNS}/${c.name}/run.md`)
+  const runs: string[] = []
+  for (const path of [...RUN_LOGS, ...clients]) if (await $.fs.exists(`${root}/${path}`).catch(() => false)) runs.push(path)
+  if (runs.length === 1) return read1(runs[0]!)
+
+  return runs.length > 1 ? { paths: runs } : undefined
+}
+
+/** The resume card for the first prompt of a chat, or undefined. */
+async function fresh($: EngineInterface): Promise<string | undefined> {
+  if ((await $.session.messages()).length > 0) return undefined
+  const log = await runLog($)
+  if (!log) return undefined
+
+  return 'paths' in log ? pick(log.paths) : card(log.path, log.text)
+}
+
 export const register: Register = on => {
+  // Rule 52: compaction keeps the run's state, so compacting early loses nothing that matters.
+  on('session.compact', async ($, e, next) => {
+    if (e.agentId !== undefined || !((await read($, lock)).on || (await runLog($).catch(() => undefined)))) return next(e)
+
+    return next({ ...e, instructions: [e.instructions, CARRY].filter(Boolean).join('\n\n') })
+  }).catch(($, e, next) => next(e))
+
   on('prompt.submit', async ($, e, next) => {
+    // Rule 52: a fresh chat (a new session, or after /clear) gets the run's resume card, so it
+    // picks up from run.md instead of re-reading the play or the old chat.
+    const resume = await fresh($).catch(() => undefined)
     const by = startedBy(e)
-    if (!by) return next(e)
+    if (!by) return resume ? next({ ...e, context: [...(e.context ?? []), resume] }) : next(e)
     const own = await turnOn($, by, PERSON.includes(e.origin.kind))
 
-    return next({ ...e, context: [...(e.context ?? []), BRIEF(by, $.plugin.root, own)] })
+    return next({ ...e, context: [...(e.context ?? []), ...(resume ? [resume] : []), BRIEF(by, $.plugin.root, own)] })
   }).catch(($, e, next) =>
     next.called || !startedBy(e)
       ? next(e)

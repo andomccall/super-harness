@@ -40,7 +40,7 @@ combination, declared at UH0.3; SH4 runs once something is live or being deliver
 | [lanes.md](lanes.md) | Pilot push and Full ring |
 | [templates/customer-terms.md](templates/customer-terms.md) | the contract the business's own customers sign, by price model |
 | [efficiency.md](efficiency.md) | fewer PRs, builds and tokens: batch features onto one PR, build a Preview only when someone will look at it, and when not to batch |
-| [step-registry.md](step-registry.md) | every step in one table: writer, checkers, skills, tools, templates, design, STOP, output; generated, read it first |
+| [step-registry.md](step-registry.md) | every step in one table: writer, checkers, skills, tools, templates, design, STOP, output; generated; print one row with `scripts/play-registry.mjs --row <label>` (rule 52) |
 | [step-template.md](step-template.md) | the shape of every step file |
 | [design-rules.md](design-rules.md) | the look, readability, single line rows |
 | [price/README.md](price/README.md) | the business's own price and terms, for its own customers: market, model, three rungs, terms, the contract its buyers sign. It gates nothing |
@@ -75,7 +75,7 @@ log lives in the CRM (default: `crm.md` in the run folder).
 
 ## Reading order for an agent
 
-1. This file. 2. [step-registry.md](step-registry.md), to find the step and what it loads. 3. The
+1. This file. 2. The step's row in [step-registry.md](step-registry.md) (`scripts/play-registry.mjs --row <label>`), to find the step and what it loads. 3. The
 run's `run.md` and `objective.md`. 4. The company's mod. 5. The step file for the step you're on,
 and the shared files its registry row and its own lines link. Nothing else.
 

@@ -175,6 +175,12 @@ test('names, lead files and merges', async () => {
   expect(handoffCommand('Handoff. Command typed: SH1 mh1-mh4')).toBe('sh1')
   expect(handoffCommand("Handoff: the billing fix. Not a harness run, don't use /sh1.")).toBe(undefined)
   expect(handoffCommand('New rules: /trueup now runs by itself')).toBe(undefined)
+  // A subagent's own report names the command it saw, but only another session's handoff starts a run (rule 49).
+  const report = 'Fixes pushed. Command typed: /uh. Handoff to the lead: carry on with /uh.'
+  expect(handoffCommand(`[Subagent hand-back] ${report}`)).toBe(undefined)
+  expect(handoffCommand(`\n  [Subagent hand-back]\n${report}`)).toBe(undefined)
+  expect(handoffCommand(`<agent-message from="build" id="a1">[Subagent hand-back] ${report}</agent-message>`)).toBe(undefined)
+  expect(handoffCommand(report)).toBe('/uh')
 })
 
 test('off: an ordinary session is left alone', async ($, on) => {
@@ -197,7 +203,7 @@ test('on: the lead is refused, the named agents are not', async ($, on) => {
   })
   await $.prompt.submit(typed('/SH1'))
   expect(context?.[0]).toMatch(/You are the lead/)
-  expect(context?.[0]).toMatch(/\/play\/step-registry\.md/)
+  expect(context?.[0]).toMatch(/play-registry\.mjs --row/)
 
   const scope = { tool: 'Write', file_path: '/repo/docs/scope.md', content: 'x' } as const
   await $.tool.call(scope)
