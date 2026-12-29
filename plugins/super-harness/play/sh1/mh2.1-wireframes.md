@@ -26,17 +26,18 @@ version is never republished. `design.md` lives in the app's run folder.
 - mh2.1a1 New build: start here. Full ring or new build only: check `directions.md` has a pick, a name and a date. None: stop and go back to [UH0.7](../uh/uh0.7-design.md).
 - mh2.1a2 Start the canvas from the picked board: its layout, type and density. Never a fresh look.
 - mh2.1a3 Draw every screen of every surface in scope, desktop and phone.
-- mh2.1a4 Draw the nav as the left icon rail, collapsible, and the bottom bar on phone.
+- mh2.1a4 Draw the nav as the left icon rail, collapsible, and the bottom bar on phone. The one exception: the owner picked the board's own nav at UH0.7, and `directions.md` records that pick in their words with its date. Then a2's board sets the nav too, and `design.md` notes why there's no rail.
 - mh2.1a5 Draw every list as single line rows, secondary data inline.
 - mh2.1a6 Draw the empty, loading and broken state for every thing in `verbs.md`.
 - mh2.1a7 Draw what each role sees differently, from the role by route matrix.
 - mh2.1b1 Give every in scope verb in `verbs.md` a control on a named screen.
 - mh2.1b2 Write the verb to screen table: verb, screen, control. A verb with no control is a gap to fix here.
 - mh2.1b3 Write the canvas link into `design.md` and `run.md`, and on the Build Hub Designs tab.
+- mh2.1a8 Private data that must stay on the owner's computer (the company mod's data handling item): the canvas is a local HTML file in the run folder, opened from disk, never published. `design.md` § Canvas and § Versions give its path where a link would go, and the Build Hub names the file without opening it. Every other line of this step holds.
 - mh2.1b4 A stage 1 prototype or a stage 2 to 5 live app with no as-built canvas is redrawn here as the target; what exists is evidence, never the canvas, except the as-built version (a00, mh3.4c).
 
 ## Output
-- the canvas (a published page), linked from `design.md` § Canvas and § Versions; the verb to
+- the canvas (a published page, or the local file mh2.1a8 names), linked from `design.md` § Canvas and § Versions; the verb to
   screen table in `design.md`; on a live app, `design.md` § Changes in this version
 
 ## Exit
@@ -46,4 +47,6 @@ version is never republished. `design.md` lives in the app's run folder.
 - every in scope verb has a row in the verb to screen table with a control
 - every thing shows empty, loading and broken
 - every list row on the canvas is one line
+- the nav is the left icon rail and bottom bar, or `directions.md` records the owner's pick of the board's own nav (a4)
+- a canvas holding private data that must stay local is a file in the run folder, not a published page (a8)
 - on a live app: the canvas is a new version of the as-built one, and every changed screen is marked and listed
