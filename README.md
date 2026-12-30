@@ -153,7 +153,7 @@ CIS Controls® is a registered trademark of the Center for Internet Security, In
 
 The people who ran the play on real work and wrote up where it broke. Each found problems we've since solved.
 
-- **Paira**, 2.40.0: ran it end to end on her own CRM and found the hidden progress, the shrinking aim, the missing audit command, the hand-saved settings file, the slow first look, the click-through walkthrough, three rules that couldn't all be met, the missing private-data route, the 14 missing audit items, the lock's false refusals and the scan's blind spot for a live app with no repo.
+- **Saskia (Sas), Paira design studio**, 2.40.0: ran it end to end on her studio's CRM and found the hidden progress, the shrinking aim, the missing audit command, the hand-saved settings file, the slow first look, the click-through walkthrough, three rules that couldn't all be met, the missing private-data route, the 14 missing audit items, the lock's false refusals and the scan's blind spot for a live app with no repo.
 
 ## License
 

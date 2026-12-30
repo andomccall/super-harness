@@ -2,7 +2,7 @@
 
 ## 2.40.0
 
-Found by Paira, who ran the play end to end on her own CRM (2026-12-28 and 29) and wrote up every place it broke or lost her. Every fix below except rule 39 comes from her report.
+Found by Saskia (Sas) of Paira design studio, who ran the play end to end on her studio's CRM (2026-12-28 and 29) and wrote up every place it broke or lost her. Every fix below except rule 39 comes from her report.
 
 - A starter Build Hub from UH0.1 (rule 11, `build-hub.md` hub0): the agreed aim, where the run is, what's next and who it waits on, from the first step instead of after design approval. It grows into the four tabs at SH1 mh1.4. Once the aim is agreed it carries a first rough look, so there's something to see in the first half hour.
 - Every STOP packet opens with `objective.md`'s two lines word for word, names any narrowing as drift with the owner's dated words or as a question, and checks the Hub matches `run.md` (`stop-recap.md` recap0, recap0a).
