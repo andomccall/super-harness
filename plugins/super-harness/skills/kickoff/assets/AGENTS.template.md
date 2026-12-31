@@ -64,7 +64,7 @@ SH2 and SH3 run in the order UH0.3 declares. Report every update as the step: "U
 | SH1 mh1.3 scope, cut list, running costs | the client |
 | SH1 mh2.4 design frozen, no code before it | the client |
 | SH1 mh4.4 new rules | the builder |
-SH2 and SH3 STOPs: their READMEs. Every STOP ships a packet and a 60 second recap (recap skill).
+SH2 and SH3 STOPs: their READMEs. Every STOP ships a written packet (recap skill), no audio.
 A STOP is skipped only by an override line (`play/uh/overrides.md`).
 
 ## Gates (no agent does these alone)

@@ -7,7 +7,7 @@ Runs in: any mode with SH2, solo or combo. The client's own deck for its
 reps. Entry: `playbook.md` (mh1.3); the UH0.7 boards made (`directions.md`,
 [../uh/uh0.7-design.md](../uh/uh0.7-design.md)). The pick comes at this STOP.
 Agent: writer `marketer` (the words and the objection sheet), `design` (the deck, in the client's UH0.7 look) · checkers `critic`, `compliance` (the words, before layout) · visual check on the `design` part ([rule 40](../rules.md)): `design:accessibility-review`, `design:design-critique`
-Skills: `marketing:draft-content`, `design:ux-copy` (the words) · `deck` · `recap` (the STOP packet and audio)
+Skills: `marketing:draft-content`, `design:ux-copy` (the words) · `deck` · `recap` (the STOP packet)
 STOP: the client approves the scripts and the deck, and sets the rep comp ([rep-comp.md](rep-comp.md) rc10) when anyone but the owner sells: they say yes to the STOP packet in writing.
 
 ## Input
@@ -24,13 +24,13 @@ STOP: the client approves the scripts and the deck, and sets the rep comp ([rep-
 - mh1.4f Make the deck in the UH0.7 board the firm owner recommends; when the client picks another at this STOP, reset it into the picked look before the step closes.
 - mh1.4g Write the STOP packet: the scripts by stage (`playbook.md` and its version), the deck, the objection sheet, the UH0.7 boards, the rep comp (`rep-comp.md`: the split, the money test, the three pay scenarios, each bonus option with `compliance`'s read), the open questions this STOP needs from `run.md`, each with a default or why it has none.
 - mh1.4h Bring the UH0.7 boards to this STOP and record the pick per UH0.7k to UH0.7m ([../uh/uh0.7-design.md](../uh/uh0.7-design.md)).
-- mh1.4i Render the 60 second audio recap with the `recap` skill ([../uh/stop-recap.md](../uh/stop-recap.md)). Hand the packet and audio to the firm owner; they reach the client only on their send.
+- mh1.4i Write the STOP packet with the `recap` skill ([../uh/stop-recap.md](../uh/stop-recap.md)). Hand the packet to the firm owner; they reach the client only on their send.
 - mh1.4j Record the client's answer and the date in the packet.
 
 ## Output
 - `docs/clients/<slug>/sh2/sales-deck.md` (the deck link, the word sheet, its cut lines, the finished deck's full text, the `playbook.md` version it matches)
 - `docs/clients/<slug>/sh2/objections.md`
-- `docs/clients/<slug>/sh2/stop-mh1.4.md` and `stop-mh1.4-recap.m4a`
+- `docs/clients/<slug>/sh2/stop-mh1.4.md`
 
 ## Exit
 - the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log
@@ -42,4 +42,4 @@ STOP: the client approves the scripts and the deck, and sets the rep comp ([rep-
 - No draft figure from `pricing.md` shows on the deck as final.
 - The UH0.7 pick is recorded in `directions.md`, and the deck is in the picked look, or a skip line is in `overrides.md`.
 - The client's yes, with its date, is in `stop-mh1.4.md`, or a skip line is in `overrides.md`.
-- The recap audio is in the run folder, and the packet went to the client on your send.
+- The STOP packet is in the run folder, and it went to the client on your send.

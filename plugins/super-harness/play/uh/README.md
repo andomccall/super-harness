@@ -31,7 +31,7 @@ SH1, SH2 and SH3 run alone or in any combination, in the order UH0.3 declares; S
 
 | File | When |
 |---|---|
-| [stop-recap.md](stop-recap.md) | every STOP ships a packet and a 60 second audio recap |
+| [stop-recap.md](stop-recap.md) | every STOP ships a written packet (no audio) |
 | [overrides.md](overrides.md) | a STOP is skipped on purpose |
 | [setup-code.md](setup-code.md) | a person isn't on Claude Code yet (runs once, before UH0) |
 | [client-mini.md](client-mini.md) | a client's own build machine, after the go and before mh3.1 (the kit is `mini/` at the repo root, outside the plugin) |

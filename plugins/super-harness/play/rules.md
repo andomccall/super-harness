@@ -21,7 +21,7 @@ it; the detail lives there, once.
 16. A build with users isn't scoped until its people, onboarding, payment, access and fine print are ([sh1/mh1.1e-people-access.md](sh1/mh1.1e-people-access.md)).
 17. A replacement isn't scoped until its replacement inventory is ([sh1/mh1.1f-replacement-migration.md](sh1/mh1.1f-replacement-migration.md)).
 18. Every screen says each thing once, passes the readability floor, has a `Back` button below the rail, and opens details in place before it navigates away ([design-rules.md](design-rules.md)).
-19. Every STOP ships a 60 second audio recap ([uh/stop-recap.md](uh/stop-recap.md)).
+19. Every STOP ships a written STOP packet ([uh/stop-recap.md](uh/stop-recap.md)). No audio recap (dropped 2026-12-31: it wasn't effective).
 20. Name the build type and run build or buy before scope locks ([sh1/mh1.1i-type-buy-market.md](sh1/mh1.1i-type-buy-market.md)).
 21. A go to market build isn't scoped until the company and funding scan is in `plan.md` (same file).
 22. Every epic has a writer and a checker. The checker signs off before merge, never with an `LO` question still open (rule 48).

@@ -46,7 +46,7 @@ combination, declared at UH0.3; SH4 runs once something is live or being deliver
 | [price/README.md](price/README.md) | the business's own price and terms, for its own customers: market, model, three rungs, terms, the contract its buyers sign. It gates nothing |
 | [glossary.md](glossary.md) | labels, shorthand, terms |
 | [uh/overrides.md](uh/overrides.md) | how a STOP gets skipped on purpose |
-| [uh/stop-recap.md](uh/stop-recap.md) | the 60 second audio recap at every STOP |
+| [uh/stop-recap.md](uh/stop-recap.md) | the STOP packet at every STOP (no audio) |
 | [uh/setup-code.md](uh/setup-code.md) | setting up a person on Claude Code |
 | [uh/team-setup.md](uh/team-setup.md) | the owner first, then the team, and the command card everyone runs |
 | [uh/client-mini.md](uh/client-mini.md) | setting up the client's own build machine, the operator's own mini, and reaching any mini from the laptop (Tailscale, ssh, Claude Duet) |

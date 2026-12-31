@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.40.1
+
+- No more audio recap at a STOP (rule 19, Ando 2026-12-31: it wasn't effective). Every STOP still ships its written packet, `stop-<step>.md`; the `recap` skill now writes only that. No `say`, no `.m4a`, no script.
+
 ## 2.40.0
 
 Found by Saskia (Sas) of Paira design studio, who ran the play end to end on her studio's CRM (2026-12-28 and 29) and wrote up every place it broke or lost her. Every fix below except rule 39 comes from her report.
