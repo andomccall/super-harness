@@ -36,7 +36,7 @@ campaign reaches. Often they're the same people: then `buyer.md` says so.
 - **Open items:** one place, `run.md` § Open questions ([../rules.md](../rules.md) rule 14).
 - **Skipping a STOP:** one line in the run's `overrides.md` ([../uh/overrides.md](../uh/overrides.md)).
   No line, no skip. Every STOP ships the recap ([../uh/stop-recap.md](../uh/stop-recap.md)); a
-  client STOP's packet and audio reach the client only on your send.
+  client STOP's packet reaches the client only on your send.
 - **Nothing outbound** leaves a step without its owner's yes in chat
   ([../gates.md](../gates.md)). Outbound rules: [outbound-compliance.md](outbound-compliance.md).
 

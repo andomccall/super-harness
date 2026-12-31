@@ -223,7 +223,6 @@ for (const s of steps) {
   const outNoLinks = s.outputText.replace(/\[[^\]]*\]\([^)]*\)/g, "");
   if (!/^(none(\s+here)?\s*($|[.;,(])|the gates\b)/i.test(s.stop)) {
     if (!/stop-(?!recap\.md)[^`]*\.md|STOP packet/.test(outNoLinks)) err(path, "has a STOP but its Output names no STOP packet (`stop-<step>.md`, step-template.md)");
-    if (!/recap/i.test(outNoLinks)) err(path, "has a STOP but its Output names no recap (rule 19)");
   }
   if (s.label) {
     const key = `${s.harness} ${s.label.toLowerCase()}`;

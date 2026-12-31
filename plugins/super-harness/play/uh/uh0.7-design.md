@@ -37,7 +37,7 @@ When shown (default, the firm owner can overrule): at the SH2 mh1.4 STOP when SH
 - `directions.md` in the run folder: the boards (links), each board's layout, type, density,
   contrast and type numbers, the picks, who picked, the date, § The look;
   the campaign boards' word sheet, its cut lines and the finished text
-- `stop-uh0.7.md` and `stop-uh0.7-recap.m4a`
+- `stop-uh0.7.md`
 
 ## Exit
 - the visual check ([rule 40](../rules.md)) passed and its verdict is in the Step log

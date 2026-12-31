@@ -17,11 +17,11 @@ STOP: the client approves anything public, word for word, with their name or not
 - tr2 Write the testimonial questions for the buyer and three audience members: numbers and a before and after, not praise.
 - tr3 Draft the review ask for the one or two platforms the audience checks (from the stack map), with a direct link to the review form, to every customer.
 - tr4 Draft a reply to every review, good or bad, within 2 business days, in the client's voice. A bad review gets a fix offered offline, never an argument. The client posts it.
-- tr5 Write the STOP packet (each public item word for word) and render the recap with `recap` ([../uh/stop-recap.md](../uh/stop-recap.md)). The packet and audio reach the client only on your send.
+- tr5 Write the STOP packet (each public item word for word) with `recap` ([../uh/stop-recap.md](../uh/stop-recap.md)). The packet reaches the client only on your send.
 
 ## Output
 - `docs/clients/<slug>/sh2/testimonial.md`, `reviews.md` (asks sent, each review, each reply and its date)
-- `stop-mh2.4h.md`, `stop-mh2.4h-recap.m4a`; rows in `asks.md`
+- `stop-mh2.4h.md`; rows in `asks.md`
 
 ## Exit
 - The first ask is dated at or before the first win plus 7 days.

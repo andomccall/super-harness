@@ -61,7 +61,7 @@ Every mode:
 ## Output
 - `<run>/sh3/intake.md`: the add-on's answers, each beside the UH0 discovery core file it builds on;
   with SH1 in the mix, the size, the cut list and the running costs too (mh1.0a6)
-- with mh1.0b: `<run>/sh3/scope.md`, `stop-mh1.0b3.md` and its recap (`stop-mh1.0b3-recap.m4a`)
+- with mh1.0b: `<run>/sh3/scope.md`, `stop-mh1.0b3.md`
 - `run.md`: SH3's size, the yes to data handling, § Open questions, the current step
 
 ## Exit
