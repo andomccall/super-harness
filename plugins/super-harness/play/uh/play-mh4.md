@@ -16,12 +16,15 @@ STOP: the builder approves the patch
 
 ## The quarterly pass
 - Score: read the scoreboards and the quarter files above across runs. What got slower, what keeps coming back.
+- Run `scripts/check-run.mjs` on every run folder and table the misses by kind; a kind over 5
+  across runs gets a diff. A build past mh4.4 with no scoreboard row is a finding, and its row is
+  written before the grade is recorded.
 - Agents: run `/observe agents` over every run folder, since the last report's date, or take the report SH4 mh4.2 saved this quarter. The report goes in the firm's private repo, never this one. The agent it names gets its instructions fixed first, as a diff in this patch. Named twice running: the last fix didn't land.
 - Queue: collect every mh4.4 diff the runs proposed since the last pass, and every node's `sh-propose` file (`sh-sync`).
 - Hygiene: run `/hygiene skills agents` ([the hygiene harness](hygiene.md)) on the hub; its findings join the queue.
 - Critic: grade every super harness cold against the six principles:
   index files, every step tied to the
-  objective, agent and skills named, every file under 100 lines, an output and an exit on every
+  objective, agent and skills named, every file under 100 lines (generated files exempt), an output and an exit on every
   step, each harness runs alone. Plus one Company A run with numbers, checked like a real run.
 - Grep every agent and skill file for an instruction that contradicts a rule (the design agent's
   "never invent a look" once cancelled three directions).

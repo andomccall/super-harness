@@ -1,7 +1,7 @@
 # Lessons
 
 One line per template lesson a checker left, with its id. A Step log row's Lesson cell names the
-id (Step log rows before 2026-12-05 have no Lesson cell); the same id twice means the last edit didn't land ([business-map.md](business-map.md)).
+id (Step log rows before 2026-12-05 have no Lesson cell); the same id twice means the last edit didn't land ([business-map.md](business-map.md)). A lesson that restates an earlier one reuses its id.
 
 | Id | Date | Lesson | Landed in |
 |---|---|---|---|
@@ -25,4 +25,4 @@ id (Step log rows before 2026-12-05 have no Lesson cell); the same id twice mean
 | L-018 | 2026-12-09 | Before changing a shared style or constant, count every place that uses it and state the count in the PR | here |
 | L-019 | 2026-12-09 | A copy of production data is named `scratch_*`, so the cleanup sweep finds it | skills/hygiene/modules/space.md |
 | L-020 | 2026-12-09 | One lead per harness phase; the next phase starts in a fresh session from a short handoff | rules.md rule 49 |
-| L-021 | 2026-12-25 | A lead that has read the step files writes the step itself; a rule didn't stop it twice, so a lock does | rules.md rule 51, hooks/lock.ts |
+| L-001 | 2026-12-25 | Second time (logged as L-021 until 2027-01-01): a lead that has read the step files writes the step itself; a rule didn't stop it twice, so a lock does | rules.md rule 51, hooks/lock.ts |

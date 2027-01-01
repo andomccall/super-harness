@@ -27,5 +27,7 @@ STOP: none
 - Every result cites its source; none is read from a doc the system contradicts.
 - The objective result says met, missed by how much, or not countable and why.
 - The scoreboard row matches the Step log's dates (`ledger`).
+- `ledger` fails the results when a funnel stage has no actual rate, or ran under 80 percent of
+  its funnel sheet rate with no mh4.3 root cause row.
 - Each playbook stage has its winning line or its losing reason codes.
 - Every seller in `certifications.md` has a training result row.
