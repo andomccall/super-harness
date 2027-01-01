@@ -33,7 +33,10 @@ STOP: the builder approves the patch
 - Read `lessons.md`: any id used twice is a repeat miss; fix the edit that didn't land first.
 - Any reorder updates `uh0.3-run-mode.md` § The order in the same commit; grep every place that states run order, not just the labels.
 - After any step moves, list every step whose Entry names it and walk each mode's order on paper to confirm the Entry still comes earlier.
-- Patch: rewrite to fit, as a diff. Log a line in the firm's harness change log.
+- Patch: rewrite to fit, as a diff. Log a line in the firm's harness change log. A Book diff is
+  scoped by section, never by line: the chapter text, its diagram, its Company A run, the
+  registry rows and the agent payload together. Book parts copied from the registry are
+  regenerated whole. Count STOPs by grepping every `STOP:` header that isn't "none", devices included.
 
 ## The new model pass
 - Read the model's release notes, specs and prompting guidance from the source.
