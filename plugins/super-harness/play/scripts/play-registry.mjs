@@ -148,7 +148,10 @@ for (const dir of DIRS) {
     const harness = dir === "uh" ? "UH" : dir === "price" ? "P" : dir.toUpperCase();
     const agent = header(text, "Agent");
     const cut = agent.search(/·\s*checkers?\b|\bcheckers?:?\s+`/i);
-    const writerPart = cut < 0 ? agent : agent.slice(0, cut);
+    // A sequencer (e.g. `goals` ordering epics) orders the work but doesn't write it: list it apart.
+    const seqMatch = (cut < 0 ? agent : agent.slice(0, cut)).match(/·\s*sequencers?\b[^·]*/i);
+    const sequencers = seqMatch ? ticks(seqMatch[0].replace(/\([^)]*\)/g, "")).filter(isName) : [];
+    const writerPart = (cut < 0 ? agent : agent.slice(0, cut)).replace(/·\s*sequencers?\b[^·]*/i, "");
     const checkerPart = (cut < 0 ? "" : agent.slice(cut).replace(/^·?\s*checkers?:?\s*/i, "")).replace(/on the `[^`]+` part/g, "");
     const runsIn = header(text, "Runs in");
     const writer = [...new Set(ticks(writerPart.replace(/\([^)]*\)/g, "")).filter(isName))];
@@ -159,7 +162,7 @@ for (const dir of DIRS) {
       name: lab ? lab[2] : h1.replace(/^SH\d\s+/, ""),
       runsIn: plain(runsIn.split(/Entry:/)[0]),
       entry: plain(runsIn.split(/Entry:/)[1] || header(text, "Entry")),
-      board, subAgents,
+      board, subAgents, sequencers,
       writer,
       writerText: writer.length ? "" : plain(writerPart.replace(/^\s*writers?:?\s*/i, "")),
       subWriters: subAgents.length ? [`also ${subAgents.map((a) => "`" + a + "`").join(", ")}`] : [],
@@ -330,7 +333,8 @@ for (const h of Object.keys(HARNESS_ORDER)) {
   for (const s of rows) {
     const pre = h === "UH" || h === "P" ? "" : `${h} `;
     const step = s.label ? `${pre}${s.label}` : `${pre}${s.board ? "board" : "device"}`;
-    const writer = (s.writer.length ? names(s.writer) : s.writerText) + (s.subWriters.length ? ` (${s.subWriters.join("; ")})` : "");
+    const aside = [...s.subWriters, ...(s.sequencers.length ? [`sequencer ${names(s.sequencers)}`] : [])];
+    const writer = (s.writer.length ? names(s.writer) : s.writerText) + (aside.length ? ` (${aside.join("; ")})` : "");
     const checkers = s.checkers.length ? names(s.checkers) : s.checkerText;
     out.push(`| ${step} | ${plain(s.name)} | [${s.path}](${s.path}) | ${s.runsIn || "none"} | ${s.entry || "none"} | ${writer} | ${checkers} | ${s.skills.length ? s.skillsText : "none"} | ${names(s.tools)} | ${names(s.templates)} | ${s.design.join(", ") || "none"} | ${s.stop || "none"} | ${names(s.outputs)} |`);
   }
